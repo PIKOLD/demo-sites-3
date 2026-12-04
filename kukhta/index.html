@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>KUKHTA — концепции нового сайта · Демо</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Forum&family=Great+Vibes&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2ece2;--ink:#1f2419;--ol:#2c3322;--mut:#7a7464;--terra:#b65a2c;--gold:#b08a48}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.w{width:min(1200px,100% - 32px);margin:0 auto;padding:56px 0 80px}
+.lg{text-align:center}
+.lg b{display:block;font:400 clamp(44px,8vw,86px)/1 "Forum",serif;letter-spacing:.24em;padding-left:.24em}
+.lg i{display:block;font:400 clamp(28px,4vw,42px)/1 "Great Vibes",cursive;color:var(--gold);font-style:normal;margin-top:-6px}
+.lg p{margin-top:18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+h1{font:italic 400 clamp(26px,3vw,36px)/1.2 "Cormorant Garamond",serif;text-align:center;margin:40px auto 46px;max-width:760px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.c{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:520px;padding:30px;overflow:hidden;isolation:isolate;border-radius:22px;color:#f4ede1;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.c:hover{transform:translateY(-6px)}
+.c .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center 25%;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.c:hover .bg{transform:scale(1.05)}
+.c:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,18,12,0) 30%,rgba(15,18,12,.88))}
+.c small{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#e8c98f}
+.c h2{font:400 clamp(34px,3.6vw,48px)/1.05 "Cormorant Garamond",serif;margin:10px 0 10px}
+.c p{font-size:14px;color:#ddd4c3;max-width:460px}
+.c span.go{margin-top:20px;display:inline-flex;font-size:12px;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid #e8c98f;align-self:flex-start;padding-bottom:4px}
+.c.b{color:var(--ink)}.c.b:after{background:linear-gradient(180deg,rgba(245,240,232,0) 35%,rgba(245,240,232,.94))}
+.c.b small{color:var(--terra)}.c.b p{color:#4b4a40}.c.b span.go{border-color:var(--terra)}
+.gift{grid-column:1/-1;min-height:300px;background:radial-gradient(90% 140% at 20% 50%,#3a4530,#141811);justify-content:center}
+.gift:after{display:none}
+.gift .bg{left:auto;width:52%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.gift .tag{position:absolute;top:24px;left:30px;background:var(--terra);color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.notes{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px;color:#4b4a40}
+.notes h3{font:400 22px "Cormorant Garamond",serif;color:var(--ink);margin-bottom:6px}
+.notes ul{padding-left:18px}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin-top:50px}
+@media(max-width:800px){.g,.notes{grid-template-columns:1fr}.c{min-height:440px}.gift .bg{width:100%;opacity:.45;-webkit-mask-image:none;mask-image:none}}
+</style>
+</head>
+<body>
+<div class="w">
+ <div class="lg"><b>KUKHTA</b><i>Ekaterina</i><p>Студия &amp; школа перманентного макияжа · концепции нового сайта</p></div>
+ <h1>Два направления одного бренда — «Раскрывать красоту. Зажигать таланты.»</h1>
+ <div class="g">
+  <a class="c" href="a/"><div class="bg" style="background-image:url(img/a-hero.webp)"></div><small>Вариант A</small><h2>Внутренний свет</h2><p>Тёмный оливковый бархат и живой свет: 3D-светлячки в первом экране (WebGL), светлячок следует за курсором, слова философии «загораются» при прокрутке, горизонтальная лента работ, светящаяся линия этапов.</p><span class="go">Открыть</span></a>
+  <a class="c b" href="b/"><div class="bg" style="background-image:url(img/b-hero.webp)"></div><small>Вариант B</small><h2>Журнал</h2><p>Светлая редакционная эстетика: сайт как номер журнала — 3D-обложка, которая раскрывается на скролле, колонка редактора, каталог-таблица цен по мастерам, тест номера и «след света» через всю страницу.</p><span class="go">Открыть</span></a>
+  <a class="c gift" href="gift/"><div class="bg" style="background-image:url(img/gift-still.webp)"></div><span class="tag">Флагман</span><small>Онлайн-сертификаты</small><h2>3D-конструктор подарочного сертификата</h2><p>Бархатная карта с лентой и золотым тиснением в реальном 3D: сумма, процедура у мастера или курс, 4 дизайна, имя и пожелание прямо на карте, доставка на почту, в мессенджер или в конверте. Вращается мышью и наклоном телефона.</p><span class="go">Собрать сертификат</span></a>
+ </div>
+ <div class="notes">
+  <div><h3>Что внутри обоих</h3><ul><li>Путь «процедура → запись» и «курс → заявка»</li><li>Квизы для клиентов и будущих мастеров</li><li>Цены всех мастеров, тарифы школы</li><li>Отзывы, FAQ, противопоказания, мобильная панель</li></ul></div>
+  <div><h3>Реальный контент</h3><ul><li>Цены, курсы, мастера — с e-kukhta.ru</li><li>Отзывы и часы работы — Яндекс Карты (5,0 · 47)</li><li>Фото работ и мастеров — со старого сайта</li><li>Атмосферные фото — сгенерированы под мудборд</li></ul></div>
+  <div><h3>Уточнить у студии</h3><ul><li>Цена курса REALISM, доп. курсов</li><li>Срок действия сертификата, доставка курьером</li><li>Памятка по подготовке, цены ресниц/пилинга</li><li>Реальная фотосессия мастера и интерьера</li></ul></div>
+ </div>
+ <p class="foot">Демо-концепты для обсуждения · не индексируется</p>
+</div>
+</body>
+</html>
