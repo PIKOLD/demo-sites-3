@@ -6,6 +6,23 @@ var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 
+/* ---------- loader ---------- */
+(function(){
+ var ld=$('#ld'),H=document.documentElement;if(!ld)return;
+ if(H.classList.contains('ld-skip')){ld.remove();return}
+ var bar=$('.ld-bar i',ld),num=$('.ld-n',ld),t0=performance.now(),MIN=1900,MAX=3600,ok=document.readyState==='complete',done=false;
+ window.addEventListener('load',function(){ok=true});
+ H.style.overflow='hidden';
+ var tick=function(now){
+  var e=now-t0,p=Math.min(1,e/MIN);p=1-Math.pow(1-p,2.2);if(!ok&&e<MAX)p=Math.min(p,.9);
+  bar.style.setProperty('--p',p);num.textContent=Math.round(p*100);
+  if(p>=1||e>=MAX){if(done)return;done=true;bar.style.setProperty('--p',1);num.textContent='100';
+   setTimeout(function(){ld.classList.add('out');H.style.overflow='';setTimeout(function(){ld.remove()},1150)},220);return}
+  requestAnimationFrame(tick);
+ };
+ requestAnimationFrame(tick);
+})();
+
 /* ---------- data ---------- */
 var M={
  ek:{n:'Екатерина',f:'Екатерина Кухта',r:'Основатель, топ-мастер · 9+ лет',img:'m-ekaterina-ava'},
@@ -250,8 +267,9 @@ if(lz){
 /* ---------- healing timeline ---------- */
 var tl=$('#tl');
 if(tl){
- var T=JSON.parse($('script[type="application/json"]',tl).textContent);
+ var TS=JSON.parse($('script[type="application/json"]',tl).textContent),T=TS.brows||TS;
  var bs=$$('.tl-track button',tl);
+ document.addEventListener('seg:tl-p',function(e){T=TS[e.detail];bs.forEach(function(b,i){b.innerHTML='<b>'+T[i].h+'</b>'+T[i].k});show(0)});
  var show=function(i){
   bs.forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.classList.toggle('past',j<i)});
   var d=T[i],b=$('.tl-body',tl);
@@ -268,10 +286,15 @@ if(cal){
  var DW=['вс','пн','вт','ср','чт','пт','сб'];
  var add=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x};
  var f=function(d){return d.getDate()+' '+MO[d.getMonth()]+', '+DW[d.getDay()]};
- var ev=[];
+ var ev=[],cp='brows';
+ var EV={
+  brows:[[0,'Процедура · брови','1,5–2 часа. Эскиз согласуем с вами — только потом начинаем.'],[3,'Брови «выравниваются»','Первые ~3 дня возможны «проплешинки»: корочка ярче пигмента в коже. Это нормально.'],[28,'Оцениваем итог','Окончательный результат — через 28–30 дней. В коже остаётся 30–70% пигмента.'],[30,'Время записаться на коррекцию','Мастер скорректирует оттенок, яркость и насыщенность.']],
+  lips:[[0,'Процедура · губы','Эскиз кистями и консилером — согласуем с вами, потом начинаем.'],[2,'Губы «выравниваются»','Первые ~2 дня возможны «проплешинки». Увлажняйте — корочки сойдут быстрее.'],[28,'Оцениваем итог','Итог — через 2–4 недели. В коже остаётся 30–50% пигмента.'],[30,'Коррекция — если нужна','Нравится результат — коррекция не требуется. Иначе мастер скорректирует оттенок и насыщенность.']],
+  eyes:[[0,'Процедура · межресничка','Эскиз кистями или карандашом — согласуем с вами, потом начинаем.'],[2,'Корочки сходят','Первые ~2 дня возможны «проплешинки» — корочка ярче пигмента в коже.'],[14,'Пигмент проявился','За 14 дней цвет постепенно становится ярче — но не так, как сразу после процедуры.'],[28,'Оцениваем итог','Итог — через 2–4 недели. В коже остаётся 30–50% пигмента.'],[30,'Коррекция — если нужна','Если всё устраивает — коррекция не требуется.']]};
+ document.addEventListener('seg:cal-p',function(e){cp=e.detail;run()});
  var run=function(){
   var d=inp.value?new Date(inp.value+'T12:00:00'):null;if(!d||isNaN(d))return;
-  ev=[[0,'Процедура','1,5–2 часа. Перед началом — эскиз и подбор пигмента.'],[7,'Корочки отходят','Около недели. Не торопите кожу — всё сойдёт само.'],[14,'Уходят зуд и шелушение','Уменьшить зуд помогает холод.'],[28,'Оцениваем итог','Окончательный результат виден через 2–4 недели.'],[30,'Время записаться на коррекцию','Мастер добавит насыщенность там, где кожа «отдала» пигмент.']];
+  ev=EV[cp];
   out.innerHTML=ev.map(function(e){return'<li><b>'+f(add(d,e[0]))+'</b><span><strong>'+e[1]+'</strong>'+e[2]+'</span></li>'}).join('');
   dl.hidden=false;dl._d=d;
  };
@@ -280,7 +303,7 @@ if(cal){
  dl.addEventListener('click',function(){
   var d=dl._d,p=function(n){return(n<10?'0':'')+n},ds=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())};
   var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//KUKHTA//care//RU\r\n'+ev.map(function(e,i){var x=add(d,e[0]);return'BEGIN:VEVENT\r\nUID:kukhta-'+ds(x)+'-'+i+'\r\nDTSTAMP:'+ds(new Date())+'T000000Z\r\nDTSTART;VALUE=DATE:'+ds(x)+'\r\nDTEND;VALUE=DATE:'+ds(add(x,1))+'\r\nSUMMARY:KUKHTA · '+e[1]+'\r\nDESCRIPTION:'+e[2]+'\r\nEND:VEVENT'}).join('\r\n')+'\r\nEND:VCALENDAR';
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='kukhta-zazhivlenie.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='kukhta-'+cp+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
  });
 }
 
