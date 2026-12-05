@@ -60,7 +60,7 @@ function countTo(n){
 }
 function drawDes(){
  faces.forEach(function(f){f.className=f.className.replace(/\bd-\w+/,'d-'+st.des)});
- card.classList.remove('sweep');void card.offsetWidth;card.classList.add('sweep');
+ card.classList.remove('sweep');void card.offsetWidth;card.classList.add('sweep');clearTimeout(drawDes.t);drawDes.t=setTimeout(function(){card.classList.remove('sweep')},1100);
 }
 var typeT;
 function drawMsg(anim){
@@ -71,17 +71,37 @@ function drawMsg(anim){
  (function f(){i++;el.msg.innerHTML=esc(s.slice(0,i))+(i<s.length?'<span class="cur"></span>':'');if(i<s.length)typeT=setTimeout(f,24)})();
 }
 
+/* ---------- strip (что уже собрано) ---------- */
+var strip=$$('#strip li');
+function short(s,n){return s.length>n?s.slice(0,n-1)+'…':s}
+function drawStrip(){
+ var v=value(),vals=[
+  st.to||(cur>1?'Без имени':''),
+  v?v.v:'',
+  cur>=3?DES[st.des]:'',
+  st.msg?'«'+short(st.msg,22)+'»':(cur>4?'Без слов':''),
+  DEL[st.del]?DEL[st.del].split(',')[0]:''];
+ strip.forEach(function(li,i){
+  var b=li.querySelector('b'),t=vals[i]||'—';
+  if(b.textContent!==t){b.textContent=t;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+  li.classList.toggle('done',!!vals[i]&&cur!==i+1);li.classList.toggle('cur',cur===i+1);
+ });
+}
+setInterval(drawStrip,250);
+/* пылинки */
+(function(){var d=$('.dust');if(!d||RM)return;for(var i=0;i<16;i++){var p=document.createElement('i');p.style.left=(15+Math.random()*70)+'%';p.style.top=(30+Math.random()*60)+'%';p.style.setProperty('--t',(10+Math.random()*10)+'s');p.style.setProperty('--dl',(-Math.random()*20)+'s');p.style.setProperty('--dx',(Math.random()*60-30)+'px');d.appendChild(p)}})();
+
 /* ---------- tilt + shine ---------- */
 if(!RM&&matchMedia('(hover:hover)').matches){
  var front=$('.face.front .shine');
- cwrap.parentNode.addEventListener('pointermove',function(e){
+ $('.stage').addEventListener('pointermove',function(e){
   if(body.classList.contains('fin'))return;
   var r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
   x=Math.max(-.3,Math.min(1.3,x));y=Math.max(-.3,Math.min(1.3,y));
   tilt.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*10)+'deg)';
   front.style.setProperty('--sx',x*100+'%');front.style.setProperty('--sy',y*100+'%');
  });
- cwrap.parentNode.addEventListener('pointerleave',function(){tilt.style.transform=''});
+ $('.stage').addEventListener('pointerleave',function(){tilt.style.transform=''});
 }
 
 /* ---------- scenes ---------- */

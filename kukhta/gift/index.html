@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Inter+Tight:wght@500..700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css?v=2">
-<link rel="stylesheet" href="gift.css?v=2">
+<link rel="stylesheet" href="gift.css?v=3">
 </head>
 <body class="gift">
 <header class="gbar">
@@ -23,6 +23,8 @@
 </header>
 
 <main class="stage">
+ <div class="lcol">
+ <div class="dust" aria-hidden="true"></div>
  <div class="cwrap" aria-hidden="true">
   <div class="cglow"></div>
   <div class="tilt" id="tilt">
@@ -41,6 +43,14 @@
    </div>
   </div>
   <div class="env" id="env"><div class="env-back"></div><div class="env-front"></div><div class="env-flap"></div><div class="seal">K</div></div>
+ </div>
+ <ol class="strip" id="strip" aria-label="Что уже собрано">
+  <li data-i="1"><span>01 · Кому</span><b>—</b></li>
+  <li data-i="2"><span>02 · Внутри</span><b>—</b></li>
+  <li data-i="3"><span>03 · Отделка</span><b>—</b></li>
+  <li data-i="4"><span>04 · Слова</span><b>—</b></li>
+  <li data-i="5"><span>05 · Вручение</span><b>—</b></li>
+ </ol>
  </div>
 
  <div class="scenes" id="scenes">
@@ -138,10 +148,10 @@
     <div class="btns"><button class="btn btn-o" data-again>Собрать ещё один</button><a class="btn btn-g" href="../">На сайт</a></div>
    </div>
   </section>
+  <button class="gback" data-back>‹ Назад</button>
  </div>
- <button class="gback" data-back>‹ Назад</button>
 </main>
 <div class="demo">Демо</div>
-<script src="gift.js?v=2"></script>
+<script src="gift.js?v=3"></script>
 </body>
 </html>
