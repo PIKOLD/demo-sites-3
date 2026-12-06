@@ -278,56 +278,167 @@ const _user = user;
 user = function(t){ if (/^Да, оставить заявку$/.test(t)){ bubble(esc(t),'me'); startLead(lead.pending || 'Заявка'); return; } _user(t); };
 
 
-/* ---------------- GIFT ---------------- */
+/* ---------------- GIFT STUDIO ---------------- */
 const g = $('#gift');
 if (g){
-  const scenes = $$('.g-scene', g), prog = $$('.g-prog i', g), cube = $('#cube'), bw = $('#bw');
-  const st = {occ:'День рождения', val:'Номинал 5 000 ₽', price:5000, dl:'Электронно', to:'', from:'', wish:''};
-  const fmt = n => n.toLocaleString('ru-RU').replace(/ /g,' ') + ' ₽';
-  const clean = s => s.replace(/\s*от\s[\d\s]+₽|\s[\d\s]+₽$/,'').replace(/^Номинал\s/,'').trim();
+  const scenes = $$('.gc-scene', g), psteps = $$('.gc-pstep', g);
+  const cube = $('#cube'), bw = $('#bw');
+  const defaultState = () => ({
+    occ:'День рождения', kind:'nominal', label:'Номинал 5 000 ₽', price:5000,
+    to:'', from:'', wish:'', contact:'', dl:'Электронно', date:'', box:'Графит', rib:'Перламутр', pay:'Картой'
+  });
+  let st = defaultState();
+  const fmt = n => n.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
+  const priceLbl = () => (st.kind === 'nominal' ? '' : 'от ') + fmt(st.price);
+  const selLbl = () => st.label + (st.kind === 'nominal' ? '' : ' · ' + priceLbl());
+  const paidLbl = () => priceLbl();
+  const dateLbl = () => {
+    const v = $('#gDate')?.value;
+    if (!v) return '';
+    const [y,m,d] = v.split('-');
+    return [d,m,y].filter(Boolean).join('.');
+  };
+  const dlLbl = () => st.dl + (st.dl === 'Электронно' ? '' : ' · Пугачёва 51Б') + (dateLbl() ? ' · ' + dateLbl() : '');
+
   function upd(){
-    const valLbl = st.val.startsWith('Номинал') ? fmt(st.price) : clean(st.val);
-    $('#tOcc').textContent = st.occ; $('#tTo').textContent = st.to ? 'Кому: ' + st.to : 'Для тебя'; $('#tVal').textContent = valLbl;
-    $('#cVal').textContent = valLbl; $('#cTo').textContent = (st.to ? 'Кому: ' + st.to : 'Для тебя') + (st.from ? ' · от ' + st.from : '');
-    $('#cWish').textContent = st.wish ? '«' + st.wish + '»' : '';
-    $('#pVal').textContent = valLbl; $('#pOcc').textContent = st.occ; $('#pTo').textContent = st.to || '—'; $('#pDl').textContent = st.dl + ($('#gDate').value ? ', ' + $('#gDate').value.split('-').reverse().join('.') : '');
-    $('#pSum').textContent = (st.val.startsWith('Номинал') ? '' : 'от ') + fmt(st.price);
+    const val = st.kind === 'nominal' ? fmt(st.price) : st.label;
+    if ($('#cOcc')) $('#cOcc').textContent = st.occ;
+    if ($('#cVal')) $('#cVal').textContent = val;
+    if ($('#cTo')) $('#cTo').textContent = st.to ? 'Кому: ' + st.to : 'Для тебя';
+    if ($('#cWish')) $('#cWish').textContent = st.wish ? '«' + st.wish + '»' : '';
+    if ($('#tSel')) $('#tSel').textContent = selLbl();
+    if ($('#tPrice')) $('#tPrice').textContent = paidLbl();
+    if ($('#pVal')) $('#pVal').textContent = selLbl();
+    if ($('#pOcc')) $('#pOcc').textContent = st.occ;
+    if ($('#pTo')) $('#pTo').textContent = st.to || '—';
+    if ($('#pDl')) $('#pDl').textContent = dlLbl();
+    if ($('#pSum')) $('#pSum').textContent = paidLbl();
+    if ($('#gcTo2')) $('#gcTo2').textContent = st.to || '—';
+    if ($('#gcDl2')) $('#gcDl2').textContent = dlLbl();
+    if ($('#gcNote0')) $('#gcNote0').innerHTML = 'Выбрано: <b>' + esc(st.occ) + '</b> · <b>' + esc(selLbl()) + '</b>';
+    if ($('#gcNote1')) $('#gcNote1').innerHTML = 'Упаковка: <b>' + esc(st.box) + '</b> · лента <b>' + esc(st.rib) + '</b>';
+    if ($('#gcPreviewPack')) $('#gcPreviewPack').textContent = 'Упаковка: ' + st.box + ' · лента ' + st.rib;
+    $$('#gcTabs [data-tab]', g).forEach(t => t.classList.toggle('has-sel', t.dataset.tab === st.kind));
+    const cnt = $('#gcWishCount'); if (cnt) cnt.textContent = (st.wish.length) + ' / 60';
   }
-  $$('.opts', g).forEach(o => $$('.opt', o).forEach(b => b.onclick = () => {
-    $$('.opt', o).forEach(x => x.classList.toggle('on', x === b));
-    const k = o.dataset.k, t = b.textContent.trim();
-    if (k === 'occ') st.occ = t;
-    if (k === 'val'){ st.val = t; st.price = +b.dataset.p; }
-    if (k === 'rib') cube.style.setProperty('--rib', b.dataset.r);
-    if (k === 'dl') st.dl = t.startsWith('Электрон') ? 'Электронно' : 'В коробке, в студии';
+
+  /* occasion */
+  $$('.gc-occ', g).forEach(b => b.onclick = () => {
+    st.occ = b.dataset.occ;
+    $$('.gc-occ', g).forEach(x => x.classList.toggle('on', x === b));
     bump(); upd();
-  }));
-  $$('.sw', g).forEach(b => b.onclick = () => { $$('.sw', g).forEach(x => x.classList.toggle('on', x === b)); const [a, c] = b.dataset.c.split(','); cube.style.setProperty('--c1', a); cube.style.setProperty('--c2', c); $('.mono', cube).style.color = a.startsWith('#e') ? 'rgba(23,18,28,.6)' : ''; bump(); });
-  [['gTo','to'],['gFrom','from'],['gWish','wish']].forEach(([id,k]) => $('#' + id).addEventListener('input', e => { st[k] = e.target.value.trim(); upd(); }));
-  $('#gDate').addEventListener('change', upd);
-  function bump(){ if (RM) return; cube.animate([{scale:1},{scale:1.06},{scale:1}], {duration:500, easing:'cubic-bezier(.2,.9,.3,1.4)', composite:'add'}); }
+  });
+
+  /* type tabs */
+  $$('#gcTabs [data-tab]', g).forEach(t => t.onclick = () => {
+    $$('#gcTabs [data-tab]', g).forEach(x => { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', String(x === t)); });
+    $$('.gc-pane', g).forEach(p => p.classList.toggle('on', p.dataset.pane === t.dataset.tab));
+  });
+
+  /* certificate option */
+  $$('.gc-opt', g).forEach(b => b.onclick = () => {
+    st.kind = b.dataset.kind; st.label = b.dataset.label; st.price = +b.dataset.p;
+    $$('.gc-opt', g).forEach(x => x.classList.toggle('on', x === b));
+    bump(); upd();
+  });
+
+  /* box colour */
+  $$('.gc-sw', g).forEach(b => b.onclick = () => {
+    st.box = b.dataset.name;
+    $$('.gc-sw', g).forEach(x => x.classList.toggle('on', x === b));
+    cube.style.setProperty('--c1', b.dataset.c1);
+    cube.style.setProperty('--c2', b.dataset.c2);
+    const mono = $('.mono', cube);
+    if (mono) mono.style.color = b.dataset.name === 'Жемчуг' ? 'rgba(23,18,28,.62)' : '';
+    bump(); upd();
+  });
+
+  /* ribbon */
+  $$('.gc-rib', g).forEach(b => b.onclick = () => {
+    st.rib = b.dataset.name;
+    $$('.gc-rib', g).forEach(x => x.classList.toggle('on', x === b));
+    cube.style.setProperty('--rib', b.dataset.r);
+    bump(); upd();
+  });
+
+  /* inputs */
+  [['gTo','to'],['gFrom','from'],['gWish','wish'],['gContact','contact']].forEach(([id,k]) => {
+    const el = $('#' + id);
+    if (el) el.addEventListener('input', e => { st[k] = e.target.value.trim(); upd(); });
+  });
+  const gDate = $('#gDate'); if (gDate) gDate.addEventListener('change', upd);
+  $$('.gc-quick [data-to]', g).forEach(b => b.onclick = () => {
+    st.to = b.dataset.to;
+    const el = $('#gTo'); if (el) el.value = st.to;
+    upd();
+  });
+
+  /* delivery */
+  $$('.gc-dlopt', g).forEach(b => b.onclick = () => {
+    st.dl = b.dataset.dl;
+    $$('.gc-dlopt', g).forEach(x => x.classList.toggle('on', x === b));
+    upd();
+  });
+
+  /* payment */
+  $$('.gc-pay', g).forEach(b => b.onclick = () => {
+    st.pay = b.dataset.pay;
+    $$('.gc-pay', g).forEach(x => x.classList.toggle('on', x === b));
+  });
+
+  /* steps */
   let cur = 0;
   function go(n){
-    scenes[cur].classList.remove('on'); scenes[cur].classList.add('out'); const prev = scenes[cur]; setTimeout(() => prev.classList.remove('out'), 800);
-    cur = n; scenes[n].classList.add('on');
-    prog.forEach((p,i) => p.classList.toggle('done', i <= n));
-    bw.classList.toggle('done', n === 5);
+    if (n < 0) n = 0; if (n > 5) n = 5;
+    scenes.forEach((s,i) => s.classList.toggle('on', i === n));
+    psteps.forEach((p,i) => {
+      p.classList.toggle('on', i === n);
+      p.classList.toggle('done', i < n);
+      p.setAttribute('aria-current', i === n ? 'step' : 'false');
+    });
     if (n === 5){
-      $('#cNo').textContent = 'GV-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
-      qr(); if (!RM) confetti();
+      bw.classList.add('done');
+      finish();
+    } else {
+      bw.classList.remove('done');
     }
-    if (innerWidth < 1100) scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'});
+    cur = n;
+    if (innerWidth < 1100) {
+      const top = $('.gc-studio').getBoundingClientRect().top + scrollY - 76;
+      scrollTo({ top, behavior: RM ? 'auto' : 'smooth' });
+    }
   }
-  $$('[data-gn]', g).forEach(b => b.onclick = () => { if (b.hasAttribute('data-reset')){ $$('.g-in', g).forEach(i => i.value = ''); st.to = st.from = st.wish = ''; upd(); } go(+b.dataset.gn); });
-  prog[0].classList.add('done');
-  function qr(){
-    const s = $('#cQr'); let h = ''; const seed = $('#cNo').textContent; let r = [...seed].reduce((a,c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+  $$('[data-gn]', g).forEach(b => b.onclick = () => go(+b.dataset.gn));
+  $$('.gc-pstep', g).forEach(b => b.onclick = () => go(+b.dataset.goto));
+
+  /* finish */
+  function finish(){
+    const no = 'GV-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    if ($('#cNo')) $('#cNo').textContent = no;
+    if ($('#gcNo2')) $('#gcNo2').textContent = no;
+    qr(no);
+    if (!RM) confetti();
+  }
+  function qr(seed){
+    const s = $('#cQr'); if (!s) return;
+    let h = ''; let r = [...(seed || 'GV-2026-0000')].reduce((a,c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
     const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 4294967296;
     const fin = (x,y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#17121C"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#17121C"/>`;
-    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++){ if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (rnd() > .52) h += `<rect x="${x}" y="${y}" width="1" height="1" fill="#17121C"/>`; }
+    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++){
+      if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+      if (rnd() > .52) h += `<rect x="${x}" y="${y}" width="1" height="1" fill="#17121C"/>`;
+    }
     s.innerHTML = h + fin(0,0) + fin(14,0) + fin(0,14);
   }
+  qr('GV-2026-0000');
+
+  function bump(){
+    if (RM || !cube) return;
+    cube.animate([{scale:1},{scale:1.05},{scale:1}], {duration:450, easing:'cubic-bezier(.2,.9,.3,1.4)', composite:'add'});
+  }
+
   function confetti(){
+    if (!bw) return;
     const c = document.createElement('div'); c.className = 'confetti'; bw.appendChild(c);
     const cols = ['#8E7CFF','#E0457B','#FFB38A','#F4F1F7'];
     for (let i = 0; i < 46; i++){
@@ -338,11 +449,55 @@ if (g){
     }
     setTimeout(() => c.remove(), 3800);
   }
-  // rotation by pointer / gyro
+
+  /* reset */
+  $$('[data-reset]', g).forEach(b => b.onclick = () => {
+    st = defaultState();
+    const firstOpt = $$('.gc-opt', g)[0];
+    $$('.gc-opt', g).forEach(x => x.classList.toggle('on', x === firstOpt));
+    $$('.gc-occ', g).forEach((x,i) => x.classList.toggle('on', i === 0));
+    $$('.gc-sw', g).forEach((x,i) => x.classList.toggle('on', i === 0));
+    $$('.gc-rib', g).forEach((x,i) => x.classList.toggle('on', i === 0));
+    $$('.gc-dlopt', g).forEach((x,i) => x.classList.toggle('on', i === 0));
+    $$('.gc-pay', g).forEach((x,i) => x.classList.toggle('on', i === 0));
+    ['gTo','gFrom','gWish','gContact','gDate'].forEach(id => { const el = $('#' + id); if (el) el.value = ''; });
+    $$('#gcTabs [data-tab]', g).forEach((x,i) => { x.classList.toggle('on', i === 0); x.setAttribute('aria-selected', String(i === 0)); });
+    $$('.gc-pane', g).forEach((x,i) => x.classList.toggle('on', i === 0));
+    if ($('#cNo')) $('#cNo').textContent = 'GV-2026-XXXX';
+    if ($('#gcNo2')) $('#gcNo2').textContent = '—';
+    cube.style.setProperty('--c1', '#2a2133'); cube.style.setProperty('--c2', '#3a2d47'); cube.style.setProperty('--rib', 'linear-gradient(90deg,#8E7CFF,#E0457B,#FFB38A)');
+    qr('GV-2026-0000'); upd(); go(0);
+  });
+
+  /* demo actions */
+  $$('[data-act]', g).forEach(b => b.onclick = () => {
+    const msg = b.dataset.act === 'send'
+      ? 'Демо: сертификат никуда не отправлен — в рабочей версии придёт в Telegram или WhatsApp.'
+      : 'Демо: скачивание появится в рабочей версии сайта.';
+    toast(msg);
+  });
+  function toast(text){
+    let el = $('.gc-toast');
+    if (!el){ el = document.createElement('div'); el.className = 'gc-toast'; document.body.appendChild(el); }
+    el.textContent = text; el.classList.add('on');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 3400);
+  }
+
+  /* rotation */
   let rx = -18, ry = -32, tx = -18, ty = -32;
-  addEventListener('pointermove', e => { const r = bw.getBoundingClientRect(); const cx = (e.clientX - (r.left + r.width/2)) / innerWidth, cy = (e.clientY - (r.top + r.height/2)) / innerHeight; ty = -32 + cx * 70; tx = -18 - cy * 30; });
-  addEventListener('deviceorientation', e => { if (e.gamma == null) return; ty = -32 + Math.max(-30, Math.min(30, e.gamma)) * 1.3; tx = -18 - Math.max(-20, Math.min(20, (e.beta || 45) - 45)) * .6; });
-  if (!RM){ (function loop(){ rx += (tx - rx) * .08; ry += (ty - ry) * .08; cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; requestAnimationFrame(loop); })(); }
+  addEventListener('pointermove', e => {
+    if (!bw) return;
+    const r = bw.getBoundingClientRect();
+    const cx = (e.clientX - (r.left + r.width/2)) / innerWidth, cy = (e.clientY - (r.top + r.height/2)) / innerHeight;
+    ty = -32 + cx * 60; tx = -18 - cy * 24;
+  });
+  addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    ty = -32 + Math.max(-30, Math.min(30, e.gamma)) * 1.2;
+    tx = -18 - Math.max(-20, Math.min(20, (e.beta || 45) - 45)) * .5;
+  });
+  if (!RM && cube) (function loop(){ rx += (tx - rx) * .06; ry += (ty - ry) * .06; cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; requestAnimationFrame(loop); })();
+
   upd();
 }
 })();

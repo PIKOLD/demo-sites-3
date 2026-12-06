@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#17121C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body class="gift-body">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gift.css"></head><body class="gift-body">
 <div class="util"><a href="../">← все варианты</a><span>Вариант C · Stories</span></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><i><b></b></i>gaevaya<span class="gtx">.pmu</span></a>
@@ -14,49 +14,273 @@
 <div class="mmenu" id="mmenu" aria-hidden="true"><div class="mm-top"><a class="logo" href="index.html"><i><b></b></i>gaevaya<span class="gtx">.pmu</span></a><button aria-label="Закрыть меню" data-menu-close>×</button></div>
 <nav><a href="index.html"><small>01</small>Главная</a><a href="school.html"><small>02</small>Школа</a><a href="works.html"><small>03</small>Работы</a><a href="prices.html"><small>04</small>Прайс</a><a href="gift.html" aria-current="page"><small>05</small>Сертификат</a><a href="about.html"><small>06</small>О&nbsp;Евгении</a><a href="contacts.html"><small>07</small>Контакты</a></nav>
 <div class="mm-b"><a class="btn btn-g" href="https://dikidi.net/1615054" target="_blank" rel="noopener">Записаться в&nbsp;DIKIDI</a><a class="btn btn-o" href="tel:+79271180003">+7&nbsp;927 118-00-03</a></div></div>
-<main><div class="g-stage" id="gift">
-<div class="g-prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-<div class="g-scene-wrap">
-<div class="g-scene on" data-g="0"><span class="g-step">01 / 06 · повод и&nbsp;подарок</span><h1 class="h">Подарок,<br>который <span class="gtx">открывают</span></h1>
-<div class="g-label">Повод</div><div class="opts" data-k="occ"><button class="opt on">День рождения</button><button class="opt">8 Марта</button><button class="opt">Новый год</button><button class="opt">Просто так</button></div>
-<div class="g-label">Что дарим</div><div class="opts" data-k="val"><button class="opt on" data-p="5000">Номинал 5&nbsp;000&nbsp;₽</button><button class="opt" data-p="10000">Номинал 10&nbsp;000&nbsp;₽</button><button class="opt" data-p="15000">Номинал 15&nbsp;000&nbsp;₽</button><button class="opt" data-p="8000">ПМ бровей <small>от&nbsp;8&nbsp;000&nbsp;₽</small></button><button class="opt" data-p="15000">Губы 3D <small>15&nbsp;000&nbsp;₽</small></button><button class="opt" data-p="4000">Чистка лица <small>от&nbsp;4&nbsp;000&nbsp;₽</small></button><button class="opt" data-p="35000">Курс Magnum Lips <small>от&nbsp;35&nbsp;000&nbsp;₽</small></button><button class="opt" data-p="45000">Базовый курс PMU <small>от&nbsp;45&nbsp;000&nbsp;₽</small></button></div>
-<div class="g-nav"><button class="btn btn-g" data-gn="1">Дальше → упаковка</button></div></div>
+<main class="gc-main" id="gift">
 
-<div class="g-scene" data-g="1"><span class="g-step">02 / 06 · упаковка</span><h2 class="h">Цвет коробки<br>и&nbsp;<span class="gtx">лента</span></h2>
-<div class="g-label">Коробка</div><div class="swatches" data-k="box"><button class="sw on" data-c="#2a2133,#3a2d47" aria-label="Графит"><span style="background:linear-gradient(135deg,#3a2d47,#2a2133)"></span></button><button class="sw" data-c="#5b1530,#9b2a55" aria-label="Вишня"><span style="background:linear-gradient(135deg,#9b2a55,#5b1530)"></span></button><button class="sw" data-c="#3d3577,#6f62d6" aria-label="Сирень"><span style="background:linear-gradient(135deg,#6f62d6,#3d3577)"></span></button><button class="sw" data-c="#e9e3ef,#ffffff" aria-label="Жемчуг"><span style="background:linear-gradient(135deg,#fff,#e2dbe9)"></span></button></div>
-<div class="g-label">Лента</div><div class="opts" data-k="rib"><button class="opt on" data-r="linear-gradient(90deg,#8E7CFF,#E0457B,#FFB38A)">Перламутр</button><button class="opt" data-r="linear-gradient(90deg,#f4f1f7,#cfc7d8)">Жемчужная</button><button class="opt" data-r="linear-gradient(90deg,#E0457B,#b0285a)">Вишнёвая</button><button class="opt" data-r="linear-gradient(90deg,#FFB38A,#f08a5d)">Абрикос</button></div>
-<div class="g-nav"><button class="btn btn-o" data-gn="0">←</button><button class="btn btn-g" data-gn="2">Дальше → кому</button></div></div>
+<section class="gc-hero"><div class="wrap">
+  <div class="gc-hero-grid">
+    <div class="gc-hero-copy">
+      <div class="kicker">gift studio · Beauty Home</div>
+      <h1 class="h gc-title">Подарок,<br>который <span class="gtx">открывают</span></h1>
+      <p class="gc-lead">Сертификат на номинал, процедуру или обучение. Соберите за минуту — и сразу увидите, как он будет выглядеть.</p>
+    </div>
+    <div class="gc-hero-side" aria-label="Условия">
+      <div class="gc-stat"><b>1 мин</b><span>на оформление</span></div>
+      <div class="gc-stat"><b>12 мес</b><span>действует</span></div>
+      <div class="gc-stat"><b>0 ₽</b><span>упаковка</span></div>
+    </div>
+  </div>
+  <div class="gc-progress" id="gcProgress" aria-label="Шаги оформления">
+    <button class="gc-pstep on" data-goto="0"><i>01</i><span>Повод</span></button>
+    <button class="gc-pstep" data-goto="1"><i>02</i><span>Упаковка</span></button>
+    <button class="gc-pstep" data-goto="2"><i>03</i><span>Подпись</span></button>
+    <button class="gc-pstep" data-goto="3"><i>04</i><span>Доставка</span></button>
+    <button class="gc-pstep" data-goto="4"><i>05</i><span>Оплата</span></button>
+    <button class="gc-pstep" data-goto="5"><i>06</i><span>Готово</span></button>
+  </div>
+</div></section>
 
-<div class="g-scene" data-g="2"><span class="g-step">03 / 06 · кому</span><h2 class="h">Подпишем<br><span class="gtx">бирку</span></h2>
-<input class="g-in" id="gTo" placeholder="Кому — например, Анне" maxlength="24"><input class="g-in" id="gFrom" placeholder="От кого" maxlength="24"><input class="g-in" id="gWish" placeholder="Пожелание (до 60 знаков)" maxlength="60">
-<div class="g-nav"><button class="btn btn-o" data-gn="1">←</button><button class="btn btn-g" data-gn="3">Дальше → доставка</button></div></div>
+<section class="gc-studio"><div class="wrap">
+  <div class="gc-left">
+    <div class="gc-scenes">
 
-<div class="g-scene" data-g="3"><span class="g-step">04 / 06 · доставка</span><h2 class="h">Как <span class="gtx">вручить</span></h2>
-<div class="opts" data-k="dl"><button class="opt on">Электронно — в&nbsp;WhatsApp / Telegram</button><button class="opt">В&nbsp;коробке — забрать в&nbsp;студии, Пугачёва 51Б</button></div>
-<div class="g-label">Дата вручения</div><input class="g-in" type="date" id="gDate" style="max-width:260px;color-scheme:dark">
-<div class="g-nav"><button class="btn btn-o" data-gn="2">←</button><button class="btn btn-g" data-gn="4">Дальше → оплата</button></div></div>
+      <section class="gc-scene on" data-g="0">
+        <div class="gc-step-head">
+          <span class="gc-k">01 / 06 · повод и подарок</span>
+          <h2 class="h">Что <span class="gtx">дарим</span></h2>
+          <p>Выберите повод и подарок — сертификат справа обновится сразу.</p>
+        </div>
+        <div class="gc-field">
+          <div class="gc-label">Повод</div>
+          <div class="gc-occs" data-k="occ">
+            <button class="gc-occ on" data-occ="День рождения"><span class="gc-ic">✦</span><b>День рождения</b><small>самый популярный</small></button>
+            <button class="gc-occ" data-occ="8 Марта"><span class="gc-ic">✿</span><b>8 Марта</b><small>весенний повод</small></button>
+            <button class="gc-occ" data-occ="Новый год"><span class="gc-ic">❄</span><b>Новый год</b><small>под ёлку</small></button>
+            <button class="gc-occ" data-occ="Просто так"><span class="gc-ic">♡</span><b>Просто так</b><small>без повода</small></button>
+          </div>
+        </div>
+        <div class="gc-field">
+          <div class="gc-label-row">
+            <div class="gc-label">Что дарим</div>
+            <div class="gc-tabs" id="gcTabs" role="tablist" aria-label="Тип сертификата">
+              <button class="on" data-tab="nominal" role="tab" aria-selected="true">Номинал</button>
+              <button data-tab="procedure" role="tab" aria-selected="false">Процедура</button>
+              <button data-tab="course" role="tab" aria-selected="false">Обучение</button>
+            </div>
+          </div>
+          <div class="gc-panes">
+            <div class="gc-pane on" data-pane="nominal">
+              <button class="gc-opt on" data-kind="nominal" data-p="5000" data-label="Номинал 5 000 ₽"><b>5 000 ₽</b><span>на любую услугу</span><i class="gc-check">✓</i></button>
+              <button class="gc-opt" data-kind="nominal" data-p="10000" data-label="Номинал 10 000 ₽"><b>10 000 ₽</b><span>на любую услугу</span><i class="gc-check">✓</i></button>
+              <button class="gc-opt" data-kind="nominal" data-p="15000" data-label="Номинал 15 000 ₽"><b>15 000 ₽</b><span>на любую услугу</span><i class="gc-check">✓</i></button>
+            </div>
+            <div class="gc-pane" data-pane="procedure">
+              <button class="gc-opt" data-kind="procedure" data-p="8000" data-label="ПМ бровей"><b>ПМ бровей</b><span>от 8 000 ₽ · 1 ч 20 мин</span><i class="gc-check">✓</i></button>
+              <button class="gc-opt" data-kind="procedure" data-p="15000" data-label="Губы 3D"><b>Губы 3D</b><span>15 000 ₽ · 1 ч 45 мин</span><i class="gc-check">✓</i></button>
+              <button class="gc-opt" data-kind="procedure" data-p="4000" data-label="Чистка лица"><b>Чистка лица</b><span>от 4 000 ₽ · косметология</span><i class="gc-check">✓</i></button>
+            </div>
+            <div class="gc-pane" data-pane="course">
+              <button class="gc-opt" data-kind="course" data-p="35000" data-label="Курс Magnum Lips"><b>Magnum Lips</b><span>от 35 000 ₽ · курс</span><i class="gc-check">✓</i></button>
+              <button class="gc-opt" data-kind="course" data-p="45000" data-label="Базовый курс PMU"><b>Базовый курс PMU</b><span>от 45 000 ₽ · с нуля</span><i class="gc-check">✓</i></button>
+              <button class="gc-opt" data-kind="course" data-p="45000" data-label="Камуфляж шрамов"><b>Камуфляж шрамов</b><span>от 45 000 ₽ · PRO</span><i class="gc-check">✓</i></button>
+            </div>
+          </div>
+        </div>
+        <div class="gc-foot">
+          <p class="gc-note" id="gcNote0">Выбрано: <b>День рождения</b> · <b>Номинал 5 000 ₽</b></p>
+          <div class="gc-nav"><button class="btn btn-g gc-next" data-gn="1">Дальше — упаковка <span>→</span></button></div>
+        </div>
+      </section>
 
-<div class="g-scene" data-g="4"><span class="g-step">05 / 06 · оплата</span><h2 class="h">Проверим<br>и&nbsp;<span class="gtx">оплатим</span></h2>
-<div class="paybox"><div class="row"><span>Подарок</span><b id="pVal">—</b></div><div class="row"><span>Повод</span><b id="pOcc">—</b></div><div class="row"><span>Кому</span><b id="pTo">—</b></div><div class="row"><span>Вручение</span><b id="pDl">—</b></div><div class="row tot"><span>Итого</span><span id="pSum">—</span></div></div>
-<p class="g-label">Демо: оплата картой или&nbsp;СБП не&nbsp;проводится, данные карты не&nbsp;запрашиваются.</p>
-<div class="g-nav"><button class="btn btn-o" data-gn="3">←</button><button class="btn btn-g" data-gn="5">Оплатить онлайн · демо</button></div></div>
+      <section class="gc-scene" data-g="1">
+        <div class="gc-step-head">
+          <span class="gc-k">02 / 06 · упаковка</span>
+          <h2 class="h">Коробка и <span class="gtx">лента</span></h2>
+          <p>Упакуем подарок так, чтобы его хотелось открыть. Коробка и лента — бесплатно.</p>
+        </div>
+        <div class="gc-field">
+          <div class="gc-label">Цвет коробки</div>
+          <div class="gc-swatches">
+            <button class="gc-sw on" data-name="Графит" data-c1="#2a2133" data-c2="#3a2d47"><i style="background:linear-gradient(135deg,#3a2d47,#2a2133)"></i><span>Графит</span><b>✓</b></button>
+            <button class="gc-sw" data-name="Вишня" data-c1="#5b1530" data-c2="#9b2a55"><i style="background:linear-gradient(135deg,#9b2a55,#5b1530)"></i><span>Вишня</span><b>✓</b></button>
+            <button class="gc-sw" data-name="Сирень" data-c1="#3d3577" data-c2="#6f62d6"><i style="background:linear-gradient(135deg,#6f62d6,#3d3577)"></i><span>Сирень</span><b>✓</b></button>
+            <button class="gc-sw" data-name="Жемчуг" data-c1="#e9e3ef" data-c2="#ffffff"><i style="background:linear-gradient(135deg,#fff,#e2dbe9)"></i><span>Жемчуг</span><b>✓</b></button>
+          </div>
+        </div>
+        <div class="gc-field">
+          <div class="gc-label">Лента</div>
+          <div class="gc-ribs">
+            <button class="gc-rib on" data-name="Перламутр" data-r="linear-gradient(90deg,#8E7CFF,#E0457B,#FFB38A)"><i></i><span>Перламутр</span><b>✓</b></button>
+            <button class="gc-rib" data-name="Жемчужная" data-r="linear-gradient(90deg,#f4f1f7,#cfc7d8)"><i></i><span>Жемчужная</span><b>✓</b></button>
+            <button class="gc-rib" data-name="Вишнёвая" data-r="linear-gradient(90deg,#E0457B,#b0285a)"><i></i><span>Вишнёвая</span><b>✓</b></button>
+            <button class="gc-rib" data-name="Абрикос" data-r="linear-gradient(90deg,#FFB38A,#f08a5d)"><i></i><span>Абрикос</span><b>✓</b></button>
+          </div>
+        </div>
+        <div class="gc-foot">
+          <p class="gc-note" id="gcNote1">Упаковка: <b>Графит</b> · лента <b>Перламутр</b></p>
+          <div class="gc-nav"><button class="btn btn-o" data-gn="0">←</button><button class="btn btn-g gc-next" data-gn="2">Дальше — подпись <span>→</span></button></div>
+        </div>
+      </section>
 
-<div class="g-scene" data-g="5"><span class="g-step">06 / 06 · готово</span><h2 class="h">Сертификат<br><span class="gtx">отправлен</span></h2><p class="mut" style="max-width:420px">Демо: ничего не&nbsp;отправлено и&nbsp;не&nbsp;оплачено. В&nbsp;рабочей версии сертификат придёт получателю, а&nbsp;заявка — в&nbsp;Telegram-бот студии.</p>
-<div class="g-nav"><button class="btn btn-o" data-gn="0" data-reset>Собрать ещё один</button><a class="btn btn-g" href="index.html">На&nbsp;главную</a></div></div>
-</div>
+      <section class="gc-scene" data-g="2">
+        <div class="gc-step-head">
+          <span class="gc-k">03 / 06 · подпись</span>
+          <h2 class="h">Подпишем <span class="gtx">бирку</span></h2>
+          <p>Имя получателя и пожелание появятся на сертификате и бирке на коробке.</p>
+        </div>
+        <div class="gc-field">
+          <label class="gc-label" for="gTo">Кому</label>
+          <input class="gc-in" id="gTo" placeholder="Например, Анне" maxlength="24" autocomplete="off">
+          <div class="gc-quick"><button data-to="Маме">Маме</button><button data-to="Подруге">Подруге</button><button data-to="Себе">Себе</button><button data-to="Коллеге">Коллеге</button></div>
+        </div>
+        <div class="gc-field">
+          <label class="gc-label" for="gFrom">От кого</label>
+          <input class="gc-in" id="gFrom" placeholder="Ваше имя" maxlength="24" autocomplete="off">
+        </div>
+        <div class="gc-field">
+          <div class="gc-label-row"><label class="gc-label" for="gWish">Пожелание</label><b class="gc-counter" id="gcWishCount">0 / 60</b></div>
+          <textarea class="gc-in gc-ta" id="gWish" placeholder="Несколько тёплых слов — напечатаем внутри сертификата" maxlength="60"></textarea>
+        </div>
+        <div class="gc-foot">
+          <p class="gc-note">Пожелание можно оставить пустым — подпишем сертификат от руки в студии.</p>
+          <div class="gc-nav"><button class="btn btn-o" data-gn="1">←</button><button class="btn btn-g gc-next" data-gn="3">Дальше — доставка <span>→</span></button></div>
+        </div>
+      </section>
 
-<div class="box3d-wrap" id="bw"><div class="floor"></div><div class="float"><div class="cube" id="cube">
-<div class="f fr"><span class="rb v"></span><span class="mono">gaevaya</span><div class="tagcard"><span class="ln" id="tOcc">День рождения</span><b id="tTo">Для&nbsp;тебя</b><span class="ln" id="tVal">5&nbsp;000&nbsp;₽</span></div></div>
-<div class="f bk"><span class="rb v"></span></div><div class="f rt"><span class="rb v"></span></div><div class="f lf"><span class="rb v"></span></div><div class="f bt"></div>
-<div class="lid"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"><span class="bow"></span></i></div>
-</div></div>
-<div class="cert" id="cert"><small>Подарочный сертификат</small><div class="h" id="cVal">5&nbsp;000&nbsp;₽</div><small id="cTo">Для&nbsp;тебя</small><br><small id="cWish"></small><div class="row"><div><div class="no" id="cNo">GV-0000</div><small>Beauty Home · Пугачёва, 51Б</small></div><svg class="qr" id="cQr" viewBox="0 0 21 21"></svg></div></div>
-</div>
-</div></main><footer class="last" id="contacts">
+      <section class="gc-scene" data-g="3">
+        <div class="gc-step-head">
+          <span class="gc-k">04 / 06 · доставка</span>
+          <h2 class="h">Как <span class="gtx">вручить</span></h2>
+          <p>Отправим электронный сертификат в мессенджер или подготовим коробку в студии.</p>
+        </div>
+        <div class="gc-dl">
+          <button class="gc-dlopt on" data-dl="Электронно"><span class="gc-dic">✈</span><b>Электронно</b><small>в WhatsApp или Telegram</small><i class="gc-check">✓</i></button>
+          <button class="gc-dlopt" data-dl="В коробке"><span class="gc-dic">▣</span><b>В коробке</b><small>забрать в студии, Пугачёва 51Б</small><i class="gc-check">✓</i></button>
+        </div>
+        <div class="gc-field">
+          <label class="gc-label" for="gContact">Куда отправить</label>
+          <input class="gc-in" id="gContact" placeholder="Телефон или @username" maxlength="40" autocomplete="off">
+        </div>
+        <div class="gc-field">
+          <label class="gc-label" for="gDate">Дата вручения</label>
+          <input class="gc-in gc-date" type="date" id="gDate">
+        </div>
+        <div class="gc-foot">
+          <p class="gc-note">Электронный сертификат придёт сразу после оплаты. Коробку готовим в студии в день обращения.</p>
+          <div class="gc-nav"><button class="btn btn-o" data-gn="2">←</button><button class="btn btn-g gc-next" data-gn="4">Дальше — оплата <span>→</span></button></div>
+        </div>
+      </section>
+
+      <section class="gc-scene" data-g="4">
+        <div class="gc-step-head">
+          <span class="gc-k">05 / 06 · оплата</span>
+          <h2 class="h">Проверим и <span class="gtx">оплатим</span></h2>
+          <p>Это демо: оплата не проводится, данные карты не запрашиваются.</p>
+        </div>
+        <div class="gc-order">
+          <div class="gc-orow"><span>Подарок</span><b id="pVal">—</b></div>
+          <div class="gc-orow"><span>Повод</span><b id="pOcc">—</b></div>
+          <div class="gc-orow"><span>Кому</span><b id="pTo">—</b></div>
+          <div class="gc-orow"><span>Вручение</span><b id="pDl">—</b></div>
+          <div class="gc-orow"><span>Упаковка и лента</span><b>0 ₽</b></div>
+          <div class="gc-orow tot"><span>Итого</span><b id="pSum">—</b></div>
+        </div>
+        <div class="gc-pays">
+          <button class="gc-pay on" data-pay="Картой"><i></i><b>Картой</b><small>Visa · Mastercard · МИР</small></button>
+          <button class="gc-pay" data-pay="СБП"><i></i><b>СБП</b><small>по QR-коду банка</small></button>
+        </div>
+        <div class="gc-foot">
+          <label class="gc-agree"><input type="checkbox" id="gAgree" checked><span>Согласен с условиями демо-оплаты и обработкой данных</span></label>
+          <div class="gc-nav"><button class="btn btn-o" data-gn="3">←</button><button class="btn btn-g gc-next" data-gn="5">Оплатить · демо <span>→</span></button></div>
+        </div>
+      </section>
+
+      <section class="gc-scene" data-g="5">
+        <div class="gc-success">
+          <div class="gc-success-ic">✓</div>
+          <span class="gc-k">06 / 06 · готово</span>
+          <h2 class="h">Сертификат <span class="gtx">готов</span></h2>
+          <p>В демо ничего не отправлено и не оплачено. В рабочей версии сертификат сразу придёт получателю, а заявка — в Telegram-бот студии.</p>
+          <div class="gc-success-card">
+            <div><span>Номер</span><b id="gcNo2">GV-2026-0000</b></div>
+            <div><span>Кому</span><b id="gcTo2">—</b></div>
+            <div><span>Вручение</span><b id="gcDl2">—</b></div>
+          </div>
+          <div class="gc-acts">
+            <button class="btn btn-g" data-act="send">Отправить в Telegram</button>
+            <button class="btn btn-o" data-act="download">Скачать превью</button>
+            <button class="btn btn-o" data-reset>Собрать ещё</button>
+          </div>
+          <a class="gc-success-home" href="index.html">На главную →</a>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="gc-demo-note"><i></i>Демо-режим: сертификат собирается и показывает, как всё будет работать. Оплата и отправка не подключены.</div>
+  </div>
+
+  <aside class="gc-preview" aria-label="Предпросмотр сертификата">
+    <div class="gc-preview-head"><span>Предпросмотр</span><span class="gc-live"><i></i>обновляется</span></div>
+    <div class="gc-showcase" id="bw">
+      <div class="gc-box" aria-hidden="true">
+        <div class="cube" id="cube">
+          <div class="f fr"><span class="rb v"></span><span class="mono">gaevaya</span></div>
+          <div class="f bk"><span class="rb v"></span></div>
+          <div class="f rt"><span class="rb v"></span></div>
+          <div class="f lf"><span class="rb v"></span></div>
+          <div class="f bt"></div>
+          <div class="lid"><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"><span class="bow"></span></i></div>
+        </div>
+      </div>
+      <div class="gc-cert" id="cert">
+        <div class="gc-cert-top"><span class="gc-brand"><i><b></b></i>gaevaya<span>.pmu</span></span><span class="gc-occ-chip" id="cOcc">День рождения</span></div>
+        <div class="gc-cert-body">
+          <span class="gc-cert-kicker">Подарочный сертификат</span>
+          <div class="gc-cert-val" id="cVal">5 000 ₽</div>
+          <div class="gc-cert-for" id="cTo">Для тебя</div>
+          <p class="gc-cert-wish" id="cWish"></p>
+        </div>
+        <div class="gc-cert-bot">
+          <div class="gc-cert-no"><span>Beauty Home · Саратов</span><b id="cNo">GV-2026-0000</b></div>
+          <svg class="gc-qr" id="cQr" viewBox="0 0 21 21"></svg>
+        </div>
+      </div>
+    </div>
+    <div class="gc-preview-sum">
+      <div><span>Выбрано</span><b id="tSel">Номинал 5 000 ₽</b></div>
+      <div class="gc-price"><span>К оплате</span><b id="tPrice">5 000 ₽</b></div>
+    </div>
+    <div class="gc-preview-pack" id="gcPreviewPack">Упаковка: Графит · лента Перламутр</div>
+    <div class="gc-trust">
+      <div><b>Любая услуга</b><span>или обучение в школе</span></div>
+      <div><b>Упаковка в подарок</b><span>коробка и лента бесплатно</span></div>
+      <div><b>Можно подарить онлайн</b><span>ссылка в WhatsApp / Telegram</span></div>
+    </div>
+  </aside>
+</div></section>
+
+<section class="gc-info"><div class="wrap">
+  <div class="gc-info-head">
+    <div class="kicker">почему это работает</div>
+    <h2 class="h">Сертификат, который<br><span class="gtx">не откладывают</span></h2>
+    <p>Не нужно угадывать с процедурой: получатель сам выберет услугу, курс или удобное время.</p>
+  </div>
+  <div class="gc-info-grid">
+    <article><span>01</span><h3>Любая услуга</h3><p>Перманент, камуфляж, косметология, лазер или обучение — сертификат действует на всё.</p></article>
+    <article><span>02</span><h3>12 месяцев</h3><p>Целый год, чтобы выбрать время, мастера и процедуру без спешки.</p></article>
+    <article><span>03</span><h3>Красиво вручить</h3><p>Коробка, лента и подписанная бирка — или электронная открытка в мессенджер.</p></article>
+  </div>
+  <div class="gc-info-cta">
+    <div><b>Не знаете, что выбрать?</b><span>Подскажем номинал, процедуру или курс — ответим в Директе.</span></div>
+    <a class="btn btn-g" href="https://t.me/+79271180003" target="_blank" rel="noopener">Написать в Telegram <span>→</span></a>
+  </div>
+</div></section>
+
+</main><footer class="last" id="contacts">
 <div class="wrap" style="position:relative">
-<div class="kicker">последняя сторис</div>
+<div class="kicker">нужна помощь с подарком</div>
 <div class="mega-ring rv"><span></span></div>
-<h2 class="h">Вы досмотрели<br><span class="gtx">до&nbsp;конца</span></h2>
+<h2 class="h">Соберём подарок<br><span class="gtx">вместе</span></h2>
 <p class="mut">Ответим в&nbsp;Директе, мессенджерах или&nbsp;по&nbsp;телефону.</p>
 <div class="rounds">
 <a class="round" href="tel:+79271180003"><i><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3.5h3.5l2 5-2.6 1.6a11.5 11.5 0 0 0 6 6l1.6-2.6 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg></b></i>Позвонить</a>

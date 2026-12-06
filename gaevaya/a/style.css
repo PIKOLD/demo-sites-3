@@ -686,3 +686,5 @@ input,select,textarea{font:inherit;color:inherit}
   .stu figure{flex:none;width:72%;scroll-snap-align:start}
 }
 .mnav a.btn{display:inline-flex;align-self:flex-start;padding:0 10px 0 26px;font-size:14px;line-height:1;border:0}
+/* mobile hero: позднее правило .hero-g не должно перебивать медиа-ветку (390/768: фото сжималось до 105px) */
+@media (max-width:860px){.hero-g{grid-template-columns:1fr}}
