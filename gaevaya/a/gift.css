@@ -28,7 +28,7 @@ body[data-page="gift"] .ai-fab{display:none}
 .ga-edition{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.15);border-radius:14px;background:rgba(255,255,255,.04)}
 .ga-edition b{font:700 24px/1 var(--g1);color:var(--lime);letter-spacing:-.03em}
 .ga-edition span{font:600 9.5px/1 var(--g1);letter-spacing:.16em;text-transform:uppercase;color:#a99a8e;max-width:70px}
-.ga .gp{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:640px}
+.ga .gp{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:680px}
 .ga .gp li{counter-increment:s;display:flex;align-items:center;gap:7px;padding:7px 11px 7px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:700;color:#a99a8e;transition:.3s}
 .ga .gp li::before{content:counter(s);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font:700 9px var(--g1)}
 .ga .gp li.on{background:var(--lime);color:var(--esp);border-color:var(--lime)}
