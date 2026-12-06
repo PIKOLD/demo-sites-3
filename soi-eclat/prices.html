@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Цены — Soi Éclat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+.prices{padding:clamp(20px,3vw,40px)}
+.ptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.ptools input{flex:1 1 240px;height:52px;border-radius:99px;border:0;background:var(--bg);padding:0 22px;font-size:15px;outline:none}
+.ptools input:focus{box-shadow:0 0 0 2px var(--gold2)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:0;cursor:pointer;height:44px;padding:0 16px;border-radius:99px;background:var(--bg);font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.grp{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:26px 4px 8px}
+.pl{list-style:none;padding:0}
+.pl li{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:16px 4px;border-top:1px solid var(--line)}
+.pl li b{font-weight:500;font-size:17px;letter-spacing:-.01em}
+.pl li small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.pl li .p{font-size:17px;white-space:nowrap}
+.add{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:var(--bg);font-size:20px;line-height:1;transition:background .2s,transform .3s}
+.add:hover{background:var(--blush)}
+.add[aria-pressed=true]{background:var(--ink);color:#fff;transform:rotate(45deg)}
+.plan{position:sticky;top:96px;padding:26px;scroll-margin-top:100px}
+.plan h3{font-size:30px}
+.plan>p{color:var(--mut);font-size:14px;margin-top:8px}
+.plan ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:6px}
+.plan li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:14.5px;animation:fd .3s ease}
+.plan li button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:18px}
+.plan .empty{padding:22px;border-radius:16px;border:1px dashed rgba(21,20,18,.2);color:var(--mut);font-size:14px;text-align:center;margin-top:18px}
+.plan .sum{display:flex;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.plan .btn{width:100%;justify-content:space-between;margin-top:16px}
+.plan .cnt{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:99px;background:var(--gold2);font-size:13px;margin-left:8px;padding:0 6px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.notes div{padding:24px}
+.notes b{font-weight:500;font-size:18px}
+.notes p{color:var(--mut);font-size:14px;margin-top:8px}
+.mplan{display:none}
+@media (max-width:1000px){.pgrid{grid-template-columns:1fr}.plan{position:static}.notes{grid-template-columns:1fr}}
+@media (max-width:640px){.pl li{grid-template-columns:1fr auto;gap:10px}.pl li .p{grid-column:1;font-size:15px;color:var(--mut)}.pl li .add{grid-row:1/3;grid-column:2}
+  .mplan{display:flex;position:fixed;left:12px;right:12px;bottom:78px;z-index:74;height:52px;border-radius:99px;background:var(--gold2);align-items:center;justify-content:center;gap:8px;font-weight:500;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+  .mplan[hidden]{display:none}}
+</style>
+</head>
+<body data-page="prices">
+<main>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Главная</a> / Цены</p>
+    <h1>Стоимость — <i class="s">заранее</i></h1>
+    <p class="lead">Цены «от». Отметьте процедуры, которые вас интересуют, — соберётся план визита. Отправьте его администратору, и врач подготовится к консультации.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap pgrid">
+    <div class="prices card rv">
+      <div class="ptools">
+        <input type="search" id="q" placeholder="Найти процедуру" aria-label="Поиск по прайсу">
+        <div class="tabs" role="group" aria-label="Раздел прайса">
+          <button aria-pressed="true" data-c="all">Все</button><button aria-pressed="false" data-c="Консультации">Консультации</button><button aria-pressed="false" data-c="Инъекции">Инъекции</button><button aria-pressed="false" data-c="Уход">Уход</button><button aria-pressed="false" data-c="Лечение">Лечение</button>
+        </div>
+      </div>
+      <div id="pl"></div>
+    </div>
+    <aside class="plan card" id="plan" aria-live="polite"></aside>
+  </div>
+  <div class="wrap">
+    <div class="notes">
+      <div class="card rv"><b>Смета письменно</b><p>После консультации врач составит план и смету. Стоимость курса не изменится без вашего согласия.</p></div>
+      <div class="card rv"><b>Налоговый вычет</b><p>По запросу выдаём справку об оплате медицинских услуг для налогового вычета.</p></div>
+      <div class="card rv"><b>Полный прайс</b><p>Перечень платных медицинских услуг с ценами — в разделе <a href="docs.html" style="text-decoration:underline">«Документы»</a>. Информация не является публичной офертой.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<a class="mplan" href="#plan" id="mplan" hidden>План визита <span class="cnt" id="mcnt">0</span></a>
+
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){
+  var AR=window.SE_AR;
+  var PR=[
+    ['Консультации','Консультация врача-косметолога','Осмотр, план, смета · 30–40 минут','— ₽'],
+    ['Консультации','Повторная консультация','Контроль результата','— ₽'],
+    ['Инъекции','Биоревитализация, лицо','1 процедура','от — ₽'],
+    ['Инъекции','Биоревитализация, зона вокруг глаз','1 процедура','от — ₽'],
+    ['Инъекции','Ботулинотерапия, 1 зона','Препарат и доза — после консультации','от — ₽'],
+    ['Инъекции','Биостимуляторы','1 процедура','от — ₽'],
+    ['Уход','Skin Fitness 25+','Профилактическая программа','от — ₽'],
+    ['Уход','Пилинг поверхностный','1 процедура','от — ₽'],
+    ['Уход','Пилинг срединный','1 процедура','от — ₽'],
+    ['Лечение','Программа лечения акне','Курс по плану врача','от — ₽'],
+    ['Лечение','Восстановление барьера кожи','Курс по плану врача','от — ₽']
+  ];
+  var plan=[];try{plan=JSON.parse(localStorage.getItem('se_plan')||'[]')}catch(e){}
+  var pl=document.getElementById('pl'),q=document.getElementById('q'),cat='all',box=document.getElementById('plan');
+  function render(){var s=q.value.trim().toLowerCase(),html='',last='';
+    PR.forEach(function(p,i){if((cat!=='all'&&p[0]!==cat)||(s&&(p[1]+' '+p[2]).toLowerCase().indexOf(s)<0))return;
+      if(p[0]!==last){if(last)html+='</ul>';html+='<p class="grp">'+p[0]+'</p><ul class="pl">';last=p[0]}
+      var on=plan.indexOf(i)>=0;html+='<li><div><b>'+p[1]+'</b><small>'+p[2]+'</small></div><span class="p">'+p[3]+'</span><button class="add" data-i="'+i+'" aria-pressed="'+on+'" aria-label="'+(on?'Убрать из плана':'Добавить в план')+': '+p[1]+'">+</button></li>'});
+    pl.innerHTML=html?html+'</ul>':'<p class="grp">Ничего не нашли — спросите администратора в чате</p>';}
+  function side(){localStorage.setItem('se_plan',JSON.stringify(plan));
+    var n=plan.length;document.getElementById('mcnt').textContent=n;document.getElementById('mplan').hidden=!n;
+    box.innerHTML='<span class="eyebrow">План визита</span><h3 style="margin-top:14px">Ваш план <span class="cnt">'+n+'</span></h3><p>Не обязательство — просто подсказка врачу, что вас интересует.</p>'+
+    (n?'<ul>'+plan.map(function(i){return '<li>'+PR[i][1]+'<button data-rm="'+i+'" aria-label="Убрать">×</button></li>'}).join('')+'</ul><div class="sum"><span>Итог</span><span>после консультации</span></div><a class="btn" href="#" id="send">Отправить администратору <span class="ar">'+AR+'</span></a>':'<div class="empty">Нажмите «+» у процедуры, чтобы добавить её в план</div><a class="btn btn--ghost" href="#" data-book="Консультация" style="width:100%;justify-content:center;margin-top:12px">Сразу на консультацию</a>');
+    var s=document.getElementById('send');if(s)s.onclick=function(e){e.preventDefault();window.SE.book('План: '+plan.map(function(i){return PR[i][1]}).join(', '))};}
+  pl.addEventListener('click',function(e){var b=e.target.closest('.add');if(!b)return;var i=+b.dataset.i,k=plan.indexOf(i);k>=0?plan.splice(k,1):plan.push(i);render();side()});
+  box.addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(!b)return;plan.splice(plan.indexOf(+b.dataset.rm),1);render();side()});
+  q.addEventListener('input',render);
+  document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cat=b.dataset.c;render()}});
+  render();side();
+})();
+</script>
+</body>
+</html>

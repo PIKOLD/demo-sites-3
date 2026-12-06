@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Подарочный сертификат — Soi Éclat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.gx{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:start}
+.stage{position:sticky;top:96px;border-radius:calc(var(--r) + 8px);min-height:560px;display:grid;place-items:center;padding:clamp(24px,4vw,60px);background:radial-gradient(120% 90% at 50% 0%,#fff 0%,#ece4d8 70%);box-shadow:0 0 0 1px var(--line);perspective:1200px;overflow:hidden}
+.stage .hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut)}
+.cert{width:min(100%,520px);aspect-ratio:1.6;border-radius:22px;position:relative;transform-style:preserve-3d;transition:transform .15s ease-out,background .5s,color .5s;box-shadow:0 40px 70px -30px rgba(40,28,14,.55),0 0 0 1px rgba(0,0,0,.04);padding:clamp(18px,3.4vw,30px);display:flex;flex-direction:column;overflow:hidden;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -8px}}
+.cert::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;background-position:var(--sx,100%) 0;mix-blend-mode:soft-light;pointer-events:none}
+.cert .arch{position:absolute;right:-8%;top:-30%;width:62%;height:160%;border-radius:999px 999px 0 0;border:1px solid currentColor;opacity:.22}
+.cert .arch2{position:absolute;right:-1%;top:-18%;width:48%;height:150%;border-radius:999px 999px 0 0;border:1px solid currentColor;opacity:.14}
+.cert .lg{font-weight:500;letter-spacing:.22em;font-size:clamp(11px,1.6vw,14px);position:relative}
+.cert .lg small{display:block;letter-spacing:.14em;font-size:.72em;opacity:.65;margin-top:4px;font-weight:400}
+.cert .kind{margin-top:auto;font-size:clamp(10px,1.3vw,12px);letter-spacing:.16em;text-transform:uppercase;opacity:.7;position:relative}
+.cert .val{font-size:clamp(34px,6.4vw,62px);font-weight:500;letter-spacing:-.04em;line-height:1;margin-top:6px;position:relative}
+.cert .val i{font-family:var(--serif);font-style:italic;font-weight:400}
+.cert .to{font:italic clamp(16px,2.4vw,22px)/1.2 var(--serif);margin-top:10px;position:relative;min-height:1.2em}
+.cert .msg{font-size:clamp(11px,1.4vw,13px);opacity:.75;margin-top:4px;position:relative;max-width:70%;min-height:1.3em}
+.cert .no{position:absolute;right:clamp(18px,3.4vw,30px);bottom:clamp(18px,3.4vw,30px);font-size:11px;letter-spacing:.12em;opacity:.6}
+.cert .spark{position:absolute;right:clamp(18px,3.4vw,30px);top:clamp(16px,3vw,26px);width:26px;height:26px;color:var(--gold2)}
+.t-light{background:linear-gradient(140deg,#FBF8F2,#EFE6D8);color:#2a241d}
+.t-light .spark{color:#B58E55}
+.t-dark{background:linear-gradient(140deg,#1d1b18,#3a332a);color:#F3E7D3}
+.t-silk{background:linear-gradient(140deg,#F1E1D6,#E2C9BA);color:#3b2c24}
+.t-silk .spark{color:#9a6f4f}
+.t-gold{background:linear-gradient(140deg,#D9BE8E,#B89159);color:#1d1710}
+.t-gold .spark{color:#fff}
+.form{padding:clamp(22px,3vw,40px);display:grid;gap:30px}
+.q b{display:flex;gap:10px;align-items:center;font-weight:500;font-size:18px;margin-bottom:14px}
+.q b span{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:0;cursor:pointer;min-height:48px;padding:0 18px;border-radius:99px;background:var(--bg);font-size:15px}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw button{border:0;cursor:pointer;border-radius:16px;aspect-ratio:1.45;position:relative;font-size:12px;display:flex;align-items:flex-end;padding:10px;box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink);outline:3px solid var(--bg);outline-offset:-5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fields input,.fields textarea{width:100%;border:0;border-radius:16px;background:var(--bg);padding:16px 18px;font-size:15px;outline:none;resize:none}
+.fields textarea{grid-column:1/-1;height:88px}
+.fields input:focus,.fields textarea:focus,.own:focus{box-shadow:0 0 0 2px var(--gold2)}
+.ideas{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ideas button{border:0;cursor:pointer;padding:8px 12px;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:var(--mut)}
+.ideas button:hover{color:var(--ink);background:var(--bg)}
+.own{width:150px;height:48px;border:0;border-radius:99px;background:var(--bg);padding:0 18px;font-size:15px;outline:none}
+.total{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line)}
+.total small{display:block;color:var(--mut);font-size:13px}
+.total b{font-size:32px;font-weight:500;letter-spacing:-.03em}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.rules div{padding:24px}
+.rules b{font-weight:500;font-size:18px}
+.rules p{color:var(--mut);font-size:14px;margin-top:8px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,13,11,.5);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.modal.open{display:grid}
+.modal>div{background:var(--paper);border-radius:var(--r);padding:clamp(24px,4vw,40px);max-width:460px;animation:fd .3s}
+.modal h3{font-size:32px}
+.modal p{color:var(--mut);margin-top:12px}
+@media (max-width:1000px){.gx{grid-template-columns:1fr}.stage{position:relative;top:0;min-height:380px}.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fields{grid-template-columns:1fr}.sw{grid-template-columns:repeat(2,1fr)}.rules{grid-template-columns:1fr}.stage{min-height:300px}.total .btn{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body data-page="gift">
+<main>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Главная</a> / Сертификаты</p>
+    <h1>Подарите <i class="s">сияние</i></h1>
+    <p class="lead">Соберите сертификат за минуту: дизайн, сумма, пожелание. Оплата онлайн — электронный сертификат придёт сразу, а конверт можно забрать в клинике.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap gx">
+    <div class="stage rv" id="stage">
+      <div class="cert t-light" id="cert">
+        <span class="arch"></span><span class="arch2"></span>
+        <svg class="spark" viewBox="0 0 26 26"><path d="M13 0l2.6 10.4L26 13l-10.4 2.6L13 26l-2.6-10.4L0 13l10.4-2.6z" fill="currentColor"/></svg>
+        <div class="lg">SOI ÉCLAT<small>суа экла · клиника</small></div>
+        <div class="kind" id="cKind">Подарочный сертификат</div>
+        <div class="val" id="cVal">10 000 <i>₽</i></div>
+        <div class="to" id="cTo">Для Анны</div>
+        <div class="msg" id="cMsg">Сияй — ты этого достойна</div>
+        <div class="no">№ SE-<span id="cNo">0412</span></div>
+      </div>
+      <p class="hint">Проведите по сертификату — он повернётся</p>
+    </div>
+
+    <div class="form card rv">
+      <div class="q"><b><span>1</span>Дизайн</b>
+        <div class="sw" id="sw" role="group" aria-label="Дизайн">
+          <button class="t-light" data-t="t-light" aria-pressed="true">Свет</button>
+          <button class="t-dark" data-t="t-dark" aria-pressed="false">Графит</button>
+          <button class="t-silk" data-t="t-silk" aria-pressed="false">Шёлк</button>
+          <button class="t-gold" data-t="t-gold" aria-pressed="false">Шампань</button>
+        </div>
+      </div>
+      <div class="q"><b><span>2</span>Номинал</b>
+        <div class="opts" id="sum" role="group" aria-label="Номинал">
+          <button data-v="5000" aria-pressed="false">5 000 ₽</button><button data-v="10000" aria-pressed="true">10 000 ₽</button><button data-v="15000" aria-pressed="false">15 000 ₽</button><button data-v="25000" aria-pressed="false">25 000 ₽</button><button data-v="cons" aria-pressed="false">Консультация врача</button>
+          <input class="own" id="own" inputmode="numeric" placeholder="Своя сумма" aria-label="Своя сумма">
+        </div>
+      </div>
+      <div class="q"><b><span>3</span>Кому и от кого</b>
+        <div class="fields">
+          <input id="to" maxlength="24" placeholder="Для кого: Анны, мамы…" value="Анны" aria-label="Для кого">
+          <input id="from" maxlength="24" placeholder="От кого: Ольги… (необязательно)" aria-label="От кого">
+          <textarea id="msg" maxlength="90" placeholder="Пожелание" aria-label="Пожелание">Сияй — ты этого достойна</textarea>
+        </div>
+        <div class="ideas" id="ideas"><button>С днём рождения! Время для себя</button><button>Самой красивой маме</button><button>Спасибо, что ты есть</button><button>С Новым годом — сияй!</button></div>
+      </div>
+      <div class="q"><b><span>4</span>Как вручить</b>
+        <div class="opts" id="dl" role="group" aria-label="Как вручить">
+          <button aria-pressed="true" data-v="e">Электронный — сразу в мессенджер</button><button aria-pressed="false" data-v="p">В конверте — забрать в клинике</button>
+        </div>
+      </div>
+      <div class="total">
+        <div><small>К оплате</small><b id="tot">10 000 ₽</b></div>
+        <a class="btn" href="#" id="pay">Оплатить онлайн <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="rules">
+      <div class="card rv"><b>На любые услуги</b><p>Сертификат можно потратить на консультацию и любые процедуры клиники.</p></div>
+      <div class="card rv"><b>Сначала консультация</b><p>Процедуры назначает врач после осмотра — так требует медицина и так безопасно.</p></div>
+      <div class="card rv"><b>Срок действия</b><p>Срок и условия заполнит клиника. Номер сертификата проверяет администратор.</p></div>
+      <div class="card rv"><b>Онлайн-оплата</b><p>Безопасная оплата картой. Чек придёт на почту.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div><h3 id="mt">Это демо ✨</h3><p>На готовом сайте здесь откроется оплата через ЮKassa. После оплаты сертификат с уникальным номером сразу придёт покупателю, а клиника получит уведомление в Telegram.</p><button class="btn" style="margin-top:22px" id="mclose">Понятно <span class="ar">✓</span></button></div></div>
+
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){
+  var cert=document.getElementById('cert'),stage=document.getElementById('stage');
+  var st={v:'10000',t:'t-light'};
+  function money(n){return (+n).toLocaleString('ru-RU').replace(/ /g,' ')}
+  function upd(){
+    var v=st.v,cons=v==='cons';
+    document.getElementById('cKind').textContent=cons?'Сертификат на услугу':'Подарочный сертификат';
+    document.getElementById('cVal').innerHTML=cons?'Консультация <i>врача</i>':(v?money(v)+' <i>₽</i>':'— <i>₽</i>');
+    var to=document.getElementById('to').value.trim(),fr=document.getElementById('from').value.trim();
+    document.getElementById('cTo').textContent=(to?'Для '+to:'')+(fr?(to?' · ':'')+'от '+fr:'');
+    document.getElementById('cMsg').textContent=document.getElementById('msg').value;
+    document.getElementById('tot').textContent=cons?'по прайсу':(v?money(v)+' ₽':'—');
+    cert.className='cert '+st.t;
+  }
+  function group(id,cb){var g=document.getElementById(id);g.querySelectorAll('button').forEach(function(b){b.onclick=function(){g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cb(b)}})}
+  group('sw',function(b){st.t=b.dataset.t;upd()});
+  group('sum',function(b){st.v=b.dataset.v;document.getElementById('own').value='';upd()});
+  group('dl',function(){});
+  document.getElementById('own').oninput=function(e){var n=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=n?money(n):'';st.v=n;document.querySelectorAll('#sum button').forEach(function(x){x.setAttribute('aria-pressed','false')});upd()};
+  ['to','from','msg'].forEach(function(id){document.getElementById(id).oninput=upd});
+  document.querySelectorAll('#ideas button').forEach(function(b){b.onclick=function(){document.getElementById('msg').value=b.textContent;upd()}});
+  document.getElementById('cNo').textContent=('000'+Math.floor(Math.random()*9999)).slice(-4);
+  stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cert.style.animation='none';cert.style.transform='rotateY('+x*22+'deg) rotateX('+(-y*18)+'deg)';cert.style.setProperty('--sx',(50-x*100)+'%')});
+  stage.addEventListener('pointerleave',function(){cert.style.transform='';cert.style.animation=''});
+  var m=document.getElementById('modal');
+  document.getElementById('pay').onclick=function(e){e.preventDefault();m.classList.add('open')};
+  document.getElementById('mclose').onclick=function(){m.classList.remove('open')};
+  m.onclick=function(e){if(e.target===m)m.classList.remove('open')};
+  upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Восстановление по дням — Soi Éclat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.setup{padding:clamp(20px,3vw,36px);display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end}
+.setup label{display:grid;gap:10px;font-size:13px;color:var(--mut)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:0;cursor:pointer;height:48px;padding:0 18px;border-radius:99px;background:var(--bg);font-size:15px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.setup input[type=date]{height:48px;border-radius:99px;border:0;background:var(--bg);padding:0 18px;font-size:15px;color:var(--ink)}
+.setup .btn{margin-left:auto;height:48px;font-size:14px}
+.today{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:center;margin-top:14px;padding:clamp(22px,3vw,36px);background:var(--ink);color:#fff;border-radius:var(--r)}
+.today .d{font-size:clamp(64px,8vw,120px);font-weight:500;letter-spacing:-.06em;line-height:.85}
+.today .d small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.today ul{list-style:none;padding:0;display:grid;gap:8px}
+.today li{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);font-size:15px}
+.today li.no::before{content:"✕  ";color:#e7a28f}.today li.ok::before{content:"✓  ";color:#9cd3a5}.today li.res::before{content:"✦  ";color:var(--gold2)}.today li.ctl::before{content:"●  ";color:var(--gold2)}
+.strip{display:grid;grid-template-columns:repeat(22,1fr);gap:4px;margin-top:14px}
+.strip button{border:0;cursor:pointer;aspect-ratio:1/1.25;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1px var(--line);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);padding:0}
+.strip button b{font-weight:500;font-size:14px;color:var(--ink)}
+.strip button.no{background:var(--soft)}
+.strip button.res{background:var(--gold2)}
+.strip button.ctl{background:var(--ink)}.strip button.ctl b,.strip button.ctl{color:#fff}
+.strip button[aria-current=true]{box-shadow:0 0 0 2px var(--ink);transform:translateY(-3px)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.legend .a::before{background:var(--soft);box-shadow:0 0 0 1px var(--line)}.legend .b::before{background:var(--gold2)}.legend .c::before{background:var(--ink)}
+.tl{margin-top:14px;padding:clamp(20px,3vw,36px)}
+.tl h3{font-size:clamp(26px,2.6vw,36px);margin-bottom:18px}
+.ti{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.ti .when{font-size:14px;color:var(--mut)}
+.ti .what{font-size:16px}
+.ti .what em{font-style:normal;font-size:12px;padding:4px 9px;border-radius:99px;margin-right:8px;vertical-align:1px}
+.ti.no em{background:var(--soft)}.ti.ok em{background:#e3efe4}.ti.res em{background:var(--gold2)}.ti.ctl em{background:var(--ink);color:#fff}
+.ti.now{background:linear-gradient(90deg,rgba(216,188,140,.18),transparent);border-radius:12px}
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.flags>div{padding:clamp(22px,3vw,36px)}
+.flags h3{font-size:26px}
+.flags ul{margin-top:14px;padding-left:18px;color:var(--mut);display:grid;gap:6px}
+@media (max-width:900px){.strip{grid-template-columns:repeat(11,1fr)}.flags{grid-template-columns:1fr}.today{grid-template-columns:1fr}}
+@media (max-width:640px){.ti{grid-template-columns:1fr;gap:4px}.setup .btn{margin-left:0;width:100%;justify-content:space-between}.strip{grid-template-columns:repeat(7,1fr)}}
+</style>
+</head>
+<body data-page="care">
+<main>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Главная</a> / Восстановление</p>
+    <h1>Знайте, что будет <i class="s">завтра</i></h1>
+    <p class="lead">Выберите процедуру и дату — календарь покажет по дням, что можно, чего пока нельзя и когда ждать результат. Сохраните его в телефон.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="setup card rv">
+      <label>Процедура<div class="seg" id="seg" role="group" aria-label="Процедура"></div></label>
+      <label>Дата процедуры<input type="date" id="date"></label>
+      <a class="btn" href="#" id="ics">Добавить в календарь <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M3 6l4 4 4-4M2 12h10" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+    </div>
+    <div class="today rv" id="today" aria-live="polite"></div>
+    <div class="strip" id="strip" aria-label="Первые три недели"></div>
+    <div class="legend"><span class="a">есть ограничения</span><span class="b">появляется результат</span><span class="c">контроль у врача</span></div>
+    <div class="tl card rv" id="tl"></div>
+    <div class="flags">
+      <div class="card rv"><h3>Когда сразу звонить врачу</h3><ul><li>боль или отёк не уменьшаются, а нарастают;</li><li>поднялась температура;</li><li>кожа в зоне побледнела, посинела или стала горячей;</li><li>появились пузырьки, гнойнички или сильный зуд.</li></ul><a class="btn" href="tel:+78452000000" style="margin-top:22px">Позвонить в клинику <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+      <div class="card rv"><h3>Мы на связи</h3><ul style="list-style:none;padding:0"><li>Пишите в мессенджер в любой день восстановления — врач ответит на вопросы и при необходимости пригласит на осмотр.</li><li style="margin-top:10px">Рекомендации здесь — общие. Ваш врач может дать другие, с учётом кожи и препарата: следуйте им.</li></ul><a class="btn btn--ghost" href="https://t.me/beauty_estetic64" target="_blank" rel="noopener" style="margin-top:22px">Написать в Telegram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){
+  var R={
+    bio:{n:'Биоревитализация',r:[[0,1,'no','Не трогать зону и не наносить макияж'],[0,3,'ok','Небольшие папулы и покраснение — нормально, проходят за 1–3 дня'],[0,3,'no','Без бани, сауны, бассейна и интенсивного спорта'],[0,14,'no','Без солярия и активного солнца, SPF 30–50 каждый день'],[7,14,'res','Кожа становится увлажнённой и сияющей'],[14,14,'ctl','Следующая процедура курса — по плану врача']]},
+    botox:{n:'Ботулинотерапия',r:[[0,0,'no','4 часа не наклоняться и не ложиться, не трогать и не массировать зону'],[0,1,'no','Без спорта, алкоголя и горячей ванны'],[0,14,'no','Без бани, сауны, массажа лица и процедур в зоне'],[3,7,'res','Начинает проявляться эффект'],[14,14,'ctl','Контрольный осмотр: оцениваем результат']]},
+    stim:{n:'Биостимуляторы',r:[[0,3,'ok','Возможны отёк и небольшие синяки — проходят за несколько дней'],[0,1,'no','Не наносить макияж'],[0,7,'no','Без бани, сауны, бассейна и интенсивного спорта'],[0,14,'no','Без солярия и активного солнца, SPF каждый день'],[21,42,'res','Кожа постепенно становится плотнее и упругее'],[30,30,'ctl','Контроль у врача и план следующего шага']]},
+    peel:{n:'Пилинг',r:[[0,2,'ok','Покраснение и стянутость — нормальная реакция'],[2,5,'ok','Шелушение: не сдирать, увлажнять кожу'],[0,5,'no','Без бани, сауны, скрабов и ретиноидов'],[0,30,'no','SPF 50 каждый день, без загара'],[7,14,'res','Тон выравнивается, текстура становится глаже'],[14,14,'ctl','Следующий пилинг курса — по плану врача']]}
+  };
+  var L={no:'нельзя',ok:'норма',res:'результат',ctl:'контроль'};
+  var M=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  var cur=location.hash.slice(1);if(!R[cur])cur='bio';
+  var seg=document.getElementById('seg'),di=document.getElementById('date'),sel=null;
+  var t0=new Date();t0.setHours(0,0,0,0);di.value=iso(t0);
+  Object.keys(R).forEach(function(k){var b=document.createElement('button');b.textContent=R[k].n;b.dataset.k=k;b.onclick=function(){cur=k;sel=null;draw()};seg.appendChild(b)});
+  di.onchange=function(){sel=null;draw()};
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+  function fmt(d){return d.getDate()+' '+M[d.getMonth()]}
+  function base(){var p=di.value.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+  function on(day){return R[cur].r.filter(function(r){return day>=r[0]&&day<=r[1]})}
+  function draw(){
+    seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===cur)});
+    var b=base(),now=Math.round((t0-b)/864e5),day=sel!=null?sel:Math.max(0,now);
+    var items=on(day),d=add(b,day);
+    var head=now<0&&sel==null?'<small>До процедуры '+(-now)+' дн.</small>День 0':'<small>'+(sel==null&&now===day?'Сегодня · ':'')+fmt(d)+'</small>День '+day;
+    document.getElementById('today').innerHTML='<div class="d">'+head+'</div><ul>'+(items.length?items.map(function(r){return '<li class="'+r[2]+'">'+r[3]+'</li>'}).join(''):'<li class="ok">Особых ограничений нет — обычный уход и SPF</li>')+'</ul>';
+    var s='';for(var i=0;i<=21;i++){var it=on(i),c=it.some(function(r){return r[2]==='ctl'})?'ctl':it.some(function(r){return r[2]==='res'})?'res':it.some(function(r){return r[2]==='no'})?'no':'';var dd=add(b,i);s+='<button class="'+c+'" data-d="'+i+'"'+(i===day?' aria-current="true"':'')+' aria-label="День '+i+', '+fmt(dd)+'"><b>'+dd.getDate()+'</b>'+(i?'д'+i:'день 0')+'</button>'}
+    var st=document.getElementById('strip');st.innerHTML=s;st.querySelectorAll('button').forEach(function(x){x.onclick=function(){sel=+x.dataset.d;draw()}});
+    document.getElementById('tl').innerHTML='<h3>'+R[cur].n+': по дням</h3>'+R[cur].r.slice().sort(function(a,c){return a[0]-c[0]||a[1]-c[1]}).map(function(r){var w=r[0]===r[1]?fmt(add(b,r[0])):fmt(add(b,r[0]))+' — '+fmt(add(b,r[1]));return '<div class="ti '+r[2]+(day>=r[0]&&day<=r[1]?' now':'')+'"><span class="when">'+w+'</span><span class="what"><em>'+L[r[2]]+'</em>'+r[3]+'</span></div>'}).join('');
+    history.replaceState(null,'','#'+cur);
+  }
+  document.getElementById('ics').onclick=function(e){e.preventDefault();var b=base();
+    var ev=R[cur].r.filter(function(r){return r[2]==='ctl'||r[2]==='res'||(r[2]==='no'&&r[1]>2)}).map(function(r,i){var day=r[2]==='no'?r[1]+1:r[0];var d=add(b,day),d2=add(d,1);var t=r[2]==='no'?'Ограничение снято: '+r[3].charAt(0).toLowerCase()+r[3].slice(1):r[3];
+      return 'BEGIN:VEVENT\r\nUID:se-'+cur+'-'+i+'-'+iso(b)+'@soi-eclat\r\nDTSTAMP:'+iso(new Date()).replace(/-/g,'')+'T000000Z\r\nDTSTART;VALUE=DATE:'+iso(d).replace(/-/g,'')+'\r\nDTEND;VALUE=DATE:'+iso(d2).replace(/-/g,'')+'\r\nSUMMARY:Soi Éclat · '+t+'\r\nEND:VEVENT'});
+    var ics='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Soi Eclat//care//RU\r\n'+ev.join('\r\n')+'\r\nEND:VCALENDAR';
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='soi-eclat-'+cur+'.ics';a.click();};
+  draw();
+})();
+</script>
+</body>
+</html>

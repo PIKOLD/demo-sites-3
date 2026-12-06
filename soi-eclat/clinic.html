@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Врачи и клиника — Soi Éclat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.doc{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}
+.doc__img{border-radius:var(--r);overflow:hidden;min-height:560px;position:relative}
+.doc__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.tagx{position:absolute;left:16px;bottom:16px;padding:9px 14px;font-size:12px;color:var(--mut);background:rgba(251,250,247,.85);backdrop-filter:blur(10px);border-radius:99px}
+.doc__info{padding:clamp(24px,3.5vw,48px);display:flex;flex-direction:column}
+.doc__info h3{font-size:clamp(32px,3.4vw,50px);margin-top:16px}
+.doc__info>p{color:var(--mut);margin-top:6px}
+.quote{font:italic clamp(22px,2.2vw,28px)/1.25 var(--serif);margin-top:26px;max-width:560px}
+.rows{margin-top:auto;padding-top:30px}
+.row{display:grid;grid-template-columns:180px 1fr;gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15px}
+.row span{color:var(--mut)}
+.fill{border-bottom:1px dashed rgba(21,20,18,.3);color:var(--mut)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad) 10px;scrollbar-width:none;cursor:grab}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:none;width:min(78vw,560px);scroll-snap-align:start;margin:0}
+.gal figure:nth-child(2){width:min(64vw,400px)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);pointer-events:none}
+.gal figure:nth-child(2) img{aspect-ratio:4/5}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:12px}
+.gnav{display:flex;gap:8px}
+.gnav button{width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer;font-size:18px}
+.gnav button:hover{background:var(--ink);color:#fff}
+.std{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.std div{padding:26px}
+.std .n{font:italic 40px/1 var(--serif);color:var(--gold)}
+.std b{display:block;font-weight:500;font-size:20px;margin-top:26px}
+.std p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.facade{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.facade img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);min-height:380px}
+.facade .card{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;justify-content:center}
+.facade h3{font-size:clamp(30px,3vw,44px)}
+.facade p{color:var(--mut);margin-top:12px}
+.hist{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hist div{padding:clamp(24px,3vw,40px)}
+.hist .y{font-size:clamp(56px,7vw,100px);font-weight:500;letter-spacing:-.06em;line-height:.9}
+.hist .y i{color:var(--gold)}
+.hist p{color:var(--mut);margin-top:16px;max-width:440px}
+.hist div:last-child{background:var(--ink);color:#fff;box-shadow:none}
+.hist div:last-child p{color:rgba(255,255,255,.65)}
+@media (max-width:1000px){.doc,.facade,.hist{grid-template-columns:1fr}.doc__img{min-height:460px}.std{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.std{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:4px}.gnav{display:none}}
+</style>
+</head>
+<body data-page="clinic">
+<main>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Главная</a> / Клиника</p>
+    <h1>Врачи, пространство <i class="s">и правила</i></h1>
+    <p class="lead">Медицинская клиника, в которой спокойно: врач слушает, всё объясняет и не предлагает лишнего.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap doc">
+    <div class="doc__img rv"><img src="img/doctor.webp" alt="Врач-косметолог"><span class="tagx">Иллюстрация · заменим на фото врача</span></div>
+    <div class="doc__info card rv">
+      <span class="eyebrow">Врач-косметолог</span>
+      <h3>Имя Фамилия</h3>
+      <p>Главный врач клиники</p>
+      <p class="quote">«Хорошая косметология та, которую не видно — видно только, что вы прекрасно выглядите».</p>
+      <div class="rows">
+        <div class="row"><span>Образование</span><span class="fill">Медицинский университет, ординатура</span></div>
+        <div class="row"><span>Специальность</span><span class="fill">Косметология</span></div>
+        <div class="row"><span>Аккредитация</span><span class="fill">действует до 20__ г.</span></div>
+        <div class="row"><span>Стаж</span><span class="fill">__ лет</span></div>
+      </div>
+      <div style="margin-top:26px"><a class="btn" href="#" data-book="Консультация у врача">Записаться к врачу <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap sec-head">
+    <div><span class="eyebrow">Пространство</span><h2>Тихо, светло, <i class="s">стерильно</i></h2></div>
+    <div class="gnav"><button aria-label="Назад" data-g="-1">←</button><button aria-label="Вперёд" data-g="1">→</button></div>
+  </div>
+  <div class="gal" id="gal">
+    <figure><img src="img/interior.webp" alt="Кабинет косметолога" loading="lazy"><figcaption>Кабинет врача-косметолога</figcaption></figure>
+    <figure><img src="img/d-room.webp" alt="Процедурный кабинет" loading="lazy"><figcaption>Процедурная</figcaption></figure>
+    <figure><img src="img/still.webp" alt="Средства домашнего ухода" loading="lazy"><figcaption>Домашний уход — по плану врача</figcaption></figure>
+    <figure><img src="img/drop.webp" alt="Текстура" loading="lazy"><figcaption>Препараты с регистрационными удостоверениями РФ</figcaption></figure>
+  </div>
+  <p class="wrap crumbs" style="margin-top:10px">Иллюстрации концепции. После открытия заменим на фото клиники.</p>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Стандарты</span><h2>Шесть правил, <i class="s">которые не нарушаем</i></h2></div></div>
+    <div class="std">
+      <div class="card rv"><span class="n">i</span><b>Консультация первой</b><p>Ни одной процедуры без осмотра врача и разговора о противопоказаниях.</p></div>
+      <div class="card rv"><span class="n">ii</span><b>Только врач</b><p>Инъекционные процедуры выполняет врач-косметолог с действующей аккредитацией.</p></div>
+      <div class="card rv"><span class="n">iii</span><b>Зарегистрированные препараты</b><p>Работаем только с препаратами и оборудованием, разрешёнными в России.</p></div>
+      <div class="card rv"><span class="n">iv</span><b>Стерильность</b><p>Одноразовые расходники, стерилизация инструментов, медицинские отходы — по СанПиН.</p></div>
+      <div class="card rv"><span class="n">v</span><b>Договор и согласие</b><p>Перед процедурой — договор и информированное согласие. Всё объясняем простыми словами.</p></div>
+      <div class="card rv"><span class="n">vi</span><b>Смета заранее</b><p>Стоимость курса известна до начала и не меняется без вашего согласия.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap facade">
+    <img class="rv" src="img/vitrina1.webp" alt="Витрины клиники Soi Éclat" loading="lazy">
+    <div class="card rv"><span class="eyebrow">Как нас узнать</span><h3 style="margin-top:16px">Ищите <i class="s">окна света</i></h3><p>Светлые витрины с золотой аркой под вывеской «Клиника красоты и здоровья». QR-код на окне ведёт на этот сайт.</p><a class="btn btn--ghost" href="contacts.html" style="margin-top:24px;align-self:flex-start">Как добраться</a></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap hist">
+    <div class="card rv"><span class="y">2020</span><p>Команда начинала с косметологического кабинета в Саратове. Шесть лет работы с кожей пациентов — и те же люди, которые вам доверяют.</p></div>
+    <div class="card rv"><span class="y">Soi <i class="s">É</i>clat</span><p>Теперь — медицинская клиника с лицензией, врачами и полным набором документов. Тот же бережный подход, больше возможностей.</p></div>
+  </div>
+</section>
+</main>
+
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){
+  var g=document.getElementById('gal');
+  document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){g.scrollBy({left:+b.dataset.g*g.clientWidth*.6,behavior:'smooth'})}});
+  var down=false,sx=0,sl=0;
+  g.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=g.scrollLeft;g.style.scrollSnapType='none';g.style.cursor='grabbing'});
+  addEventListener('pointerup',function(){if(!down)return;down=false;g.style.scrollSnapType='';g.style.cursor=''});
+  addEventListener('pointermove',function(e){if(down)g.scrollLeft=sl-(e.clientX-sx)});
+})();
+</script>
+</body>
+</html>

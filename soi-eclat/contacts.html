@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Контакты и запись — Soi Éclat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info{padding:clamp(24px,3.5vw,44px);display:grid;gap:22px;align-content:start}
+.info dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.info dd{margin:6px 0 0;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:8px 14px;border-radius:99px;background:var(--bg);margin-top:10px}
+.live i{width:9px;height:9px;border-radius:50%;background:#58b46d;box-shadow:0 0 0 4px rgba(88,180,109,.2)}
+.live.off i{background:#c98a74;box-shadow:0 0 0 4px rgba(201,138,116,.2)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.week span{padding:10px 0;border-radius:12px;background:var(--bg);text-align:center;font-size:12px;color:var(--mut)}
+.week span b{display:block;font-weight:500;color:var(--ink);font-size:14px}
+.week span.t{background:var(--ink);color:rgba(255,255,255,.6)}.week span.t b{color:#fff}
+.msgr{display:flex;gap:8px;flex-wrap:wrap}
+.msgr a{height:48px;padding:0 20px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;font-size:15px}
+.msgr a:hover{background:var(--ink);color:#fff}
+.mapx{position:relative;border-radius:var(--r);overflow:hidden;min-height:480px;background:#e7e1d6}
+.mapx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mapx .pin{position:absolute;left:18px;right:18px;bottom:18px;padding:18px 20px;border-radius:22px;background:rgba(251,250,247,.86);backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.mapx .pin b{font-weight:500}
+.mapx .pin span{color:var(--mut);font-size:14px;display:block}
+.way{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.way div{padding:26px}
+.way b{font-weight:500;font-size:19px;display:block;margin-top:18px}
+.way p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.way .n{font:italic 36px/1 var(--serif);color:var(--gold)}
+.book{background:var(--dark);color:#fff;border-radius:calc(var(--r) + 12px);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);margin-top:14px}
+.book h2 i.s{color:var(--gold2)}
+.book p.lead{color:rgba(255,255,255,.62);margin-top:18px}
+.form{display:grid;gap:12px;align-content:start}
+.form label{font-size:13px;color:rgba(255,255,255,.55);display:grid;gap:8px}
+.form input[type=text],.form input[type=tel]{height:58px;border-radius:18px;border:0;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:0 20px;color:#fff;font-size:16px;outline:none}
+.form input:focus{box-shadow:inset 0 0 0 1px var(--gold2)}
+.agree{display:flex!important;gap:12px!important;align-items:flex-start;font-size:12.5px!important;line-height:1.45}
+.agree input{margin-top:2px;accent-color:var(--gold2);width:18px;height:18px;flex:none}
+.form .btn{justify-content:space-between;height:60px}
+.ok{display:none;padding:22px;border-radius:18px;background:rgba(216,188,140,.14);box-shadow:inset 0 0 0 1px rgba(216,188,140,.4)}
+.ok b{font-weight:500;font-size:20px}.ok p{color:rgba(255,255,255,.65);margin-top:6px;font-size:14px}
+@media (max-width:1000px){.cg,.book{grid-template-columns:1fr}.way{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="contacts">
+<main>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Главная</a> / Контакты</p>
+    <h1>Приходите <i class="s">в гости</i></h1>
+    <p class="lead">Записаться можно в чате, по телефону или через форму — администратор перезвонит и подберёт время.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap cg">
+    <dl class="info card rv">
+      <div><dt>Адрес</dt><dd>Саратов, улица …, дом …</dd></div>
+      <div><dt>Телефон</dt><dd><a href="tel:+78452000000">+7 (8452) __-__-__</a></dd></div>
+      <div><dt>Режим работы</dt><dd>Пн–Сб 10:00–20:00</dd><span class="live" id="live"><i></i><span></span></span><div class="week" id="week"></div></div>
+      <div><dt>Мессенджеры</dt><dd class="msgr" style="margin-top:12px"><a href="https://t.me/beauty_estetic64" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/beauty_estetic64" target="_blank" rel="noopener">ВКонтакте</a><a href="#" data-book>Чат на сайте</a></dd></div>
+    </dl>
+    <div class="mapx rv"><img src="img/vitrina1.webp" alt="Вход в клинику Soi Éclat"><div class="pin"><div><b>Soi Éclat</b><span>Вход с улицы, отдельная дверь</span></div><a class="btn" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2" target="_blank" rel="noopener">Маршрут <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div></div>
+  </div>
+  <div class="wrap">
+    <div class="way">
+      <div class="card rv"><span class="n">i</span><b>Ориентир</b><p>Светлые витрины с золотой аркой под вывеской «Клиника красоты и здоровья».</p></div>
+      <div class="card rv"><span class="n">ii</span><b>Парковка</b><p>Уточним после открытия: где удобно оставить машину.</p></div>
+      <div class="card rv"><span class="n">iii</span><b>Перед визитом</b><p>Приходите за 5–10 минут: оформим договор и согласие без спешки.</p></div>
+    </div>
+    <div class="book rv">
+      <div><span class="eyebrow" style="color:rgba(255,255,255,.55)">Запись</span><h2 style="margin-top:18px">Начните <i class="s">с консультации</i></h2><p class="lead">Оставьте имя и телефон. Пожалуйста, не пишите в форме сведения о здоровье — их обсудите с врачом лично.</p></div>
+      <form class="form" id="form" novalidate>
+        <label>Как к вам обращаться<input type="text" name="name" autocomplete="given-name" placeholder="Имя"></label>
+        <label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+        <label class="agree"><input type="checkbox" checked><span>Даю согласие на обработку персональных данных и принимаю <a href="docs.html#policy" style="text-decoration:underline">политику конфиденциальности</a>.</span></label>
+        <button class="btn btn--gold" type="submit">Записаться на консультацию <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+        <div class="ok" id="ok" role="status"><b>Заявка принята</b><p>Администратор перезвонит в рабочее время. В демо-версии заявка никуда не отправляется.</p></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){
+  var now=new Date(Date.now()+(new Date().getTimezoneOffset()+240)*6e4);/* Саратов, UTC+4 */
+  var d=(now.getDay()+6)%7,h=now.getHours()+now.getMinutes()/60,open=d<6&&h>=10&&h<20;
+  var l=document.getElementById('live');l.classList.toggle('off',!open);
+  l.querySelector('span').textContent=open?'Сейчас открыто · до 20:00':(d<6&&h<10?'Откроемся сегодня в 10:00':'Сейчас закрыто · откроемся '+(d===5&&h>=20||d===6?'в понедельник':'завтра')+' в 10:00');
+  document.getElementById('week').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(function(n,i){return '<span'+(i===d?' class="t"':'')+'><b>'+n+'</b>'+(i<6?'10–20':'выходной')+'</span>'}).join('');
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();var f=e.target;if(!f.name.value.trim()){f.name.focus();return}if(f.phone.value.replace(/\D/g,'').length<10){f.phone.focus();return}document.getElementById('ok').style.display='block';f.querySelector('.btn').style.display='none'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Soi Éclat — клиника естественной эстетики в Саратове</title>
+<meta name="description" content="Soi Éclat (Суа Экла) — клиника естественной эстетики в Саратове. Эстетическая косметология с медицинским подходом.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.hero{padding:clamp(28px,5vw,60px) 0 0}
+.hero__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(20px,3vw,40px)}
+.hero__txt{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(8px,2vw,24px) 0}
+.hero h1{font-size:clamp(46px,6.4vw,104px);margin-top:22px}
+.hero h1 i.s{color:var(--gold)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:9px 14px;border-radius:99px;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+.pill svg{color:var(--gold)}
+.hero__media{position:relative;border-radius:var(--r);overflow:hidden;min-height:620px;background:#e7ddd0}
+.hero__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 30%;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.glass{position:absolute;z-index:2;background:rgba(251,250,247,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 20px 50px -24px rgba(0,0,0,.4)}
+.hero__card{left:18px;right:18px;bottom:18px;padding:18px 20px;display:flex;align-items:center;gap:16px}
+.hero__card .n{font-size:42px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.hero__card p{font-size:14px;color:var(--ink2);line-height:1.4}
+.hero__card a{margin-left:auto;flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.badge{position:absolute;top:18px;right:18px;z-index:2;width:118px;height:118px}
+.badge svg{width:100%;height:100%;animation:spin 26s linear infinite}
+.badge::after{content:"É";position:absolute;inset:0;display:grid;place-items:center;font:italic 40px var(--serif);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{margin-top:clamp(28px,4vw,48px);border-block:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.marquee__t{display:inline-flex;gap:46px;padding:20px 0;animation:mq 38s linear infinite;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.02em}
+.marquee__t span{display:inline-flex;align-items:center;gap:46px}
+.marquee__t span::after{content:"✦";color:var(--gold);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.statement p{font-size:clamp(28px,4.1vw,60px);line-height:1.12;letter-spacing:-.03em;max-width:1180px;margin-top:28px}
+.statement .w{color:rgba(21,20,18,.16);transition:color .25s}
+.statement .w.on{color:var(--ink)}
+.statement .w.g.on{color:var(--gold)}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(48px,6vw,80px)}
+.pr{padding:28px}
+.pr .k{font-size:13px;color:var(--mut)}
+.pr h3{font-size:30px;margin:44px 0 10px}
+.pr p{color:var(--mut);font-size:15px}
+.pick{border-radius:calc(var(--r) + 8px);padding:clamp(22px,3.5vw,48px);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px)}
+.pick h3{font-size:clamp(28px,2.8vw,42px)}
+.pick .step{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:0;cursor:pointer;padding:13px 18px;border-radius:99px;background:var(--bg);font-size:15px;transition:background .25s,color .25s,transform .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.res{border-radius:var(--r);background:var(--bg);padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.res__top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.res__top b{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.03em}
+.res__top small{color:var(--mut);font-size:13px}
+.res ul{list-style:none;padding:0;display:grid;gap:8px}
+.res li a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:16px;background:var(--paper);font-size:15px;transition:background .2s}
+.res li a:hover{background:#fff}
+.res li em{font-style:normal;color:var(--mut);font-size:13px}
+.res .note{font-size:13px;color:var(--mut)}
+.res .btn{align-self:flex-start;margin-top:auto}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.dir{position:relative;border-radius:var(--r);overflow:hidden;background:var(--dark);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;isolation:isolate}
+.dir img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.dir::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,12,9,0) 30%,rgba(15,12,9,.74))}
+.dir:hover img{transform:scale(1.05)}
+.dir .num{position:absolute;top:22px;left:26px;font-size:13px;opacity:.8}
+.dir .go{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);display:grid;place-items:center;transition:transform .35s}
+.dir:hover .go{transform:rotate(-45deg)}
+.dir h3{font-size:clamp(26px,2.5vw,36px)}
+.dir p{opacity:.82;font-size:15px;margin-top:8px;max-width:420px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:13px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.d1{grid-column:span 7;grid-row:span 2;min-height:620px}.d2{grid-column:span 5}.d3{grid-column:span 5}.d4{grid-column:span 12;min-height:300px}
+.d4 img{object-position:center 62%}
+.dir.light{background:var(--blush);color:var(--ink)}
+.dir.light::before{display:none}
+.dir.light .tags span,.dir.light .go{background:rgba(255,255,255,.6)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tool{padding:24px;display:flex;flex-direction:column;min-height:320px;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.tool:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(0,0,0,.35)}
+.tool .vis{height:130px;border-radius:18px;background:var(--bg);margin-bottom:22px;position:relative;overflow:hidden}
+.tool h3{font-size:24px}
+.tool p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.tool .more{margin-top:auto;padding-top:18px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:8px}
+.v-face{background:url(img/portrait.webp) center 22%/cover}
+.v-face i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 5px rgba(216,188,140,.35);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(216,188,140,0)}}
+.v-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:14px}
+.v-cal span{border-radius:6px;background:var(--paper)}
+.v-cal span.a{background:var(--gold2)}.v-cal span.b{background:var(--ink)}
+.v-gift{display:grid;place-items:center;background:linear-gradient(135deg,#e9dfd2,#f7f2ea)}
+.v-gift div{width:70%;aspect-ratio:1.6;border-radius:12px;background:linear-gradient(135deg,#1c1a17,#3a332b);color:var(--gold2);display:grid;place-items:center;font:italic 26px var(--serif);transform:rotate(-6deg);box-shadow:0 20px 30px -16px rgba(0,0,0,.5)}
+.v-plan{padding:14px;display:grid;gap:6px}
+.v-plan span{height:22px;border-radius:8px;background:var(--paper);display:flex;align-items:center;padding:0 10px;font-size:11px;color:var(--mut)}
+.v-plan span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gold2);margin-right:8px}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.st{padding:24px;min-height:240px;display:flex;flex-direction:column}
+.st::before{counter-increment:s;content:"0" counter(s);font-size:13px;color:var(--mut)}
+.st h3{font-size:24px;margin-top:auto}
+.st p{font-size:14px;color:var(--mut);margin-top:8px}
+.st:first-child{background:var(--ink);color:#fff;box-shadow:none}
+.st:first-child::before,.st:first-child p{color:rgba(255,255,255,.6)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{border-radius:var(--r);padding:28px;background:var(--ink);color:#fff}
+.stat b{display:block;font-size:clamp(48px,5vw,76px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.stat b i.s{color:var(--gold2)}
+.stat p{margin-top:16px;color:rgba(255,255,255,.65);font-size:15px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,80px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:20px;transition:transform .3s,background .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--ink);color:#fff}
+.faq details p{padding:0 50px 26px 0;color:var(--mut)}
+@media (max-width:1100px){
+  .hero__grid,.pick,.faq{grid-template-columns:1fr}
+  .hero__media{min-height:520px}
+  .principles{grid-template-columns:1fr}.pr h3{margin-top:24px}
+  .d1,.d2,.d3,.d4{grid-column:span 12}.d1{grid-row:auto;min-height:460px}
+  .tools{grid-template-columns:1fr 1fr}
+  .path{grid-template-columns:1fr 1fr}.st{min-height:190px}
+  .stats{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(42px,12.4vw,64px)}
+  .hero__cta .btn{flex:1 1 100%;justify-content:space-between}
+  .hero__cta .btn--ghost{justify-content:center}
+  .hero__media{min-height:330px;order:-1}
+  .hero__card{padding:12px 14px}.hero__card p{font-size:13px}
+  .badge{width:92px;height:92px}.badge::after{font-size:32px}
+  .hero__card .n{font-size:34px}
+  .tools,.path{grid-template-columns:1fr}
+  .tool{min-height:0}
+  .st{min-height:0}.st h3{margin-top:18px}
+  .faq details p{padding-right:0}
+}
+</style>
+</head>
+<body data-page="">
+<main>
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap hero__grid">
+    <div class="hero__txt">
+      <div>
+        <span class="eyebrow">Клиника естественной эстетики · Саратов</span>
+        <h1>Красота, <i class="s">которая</i> не&nbsp;играет роль</h1>
+        <p class="lead" style="margin-top:26px">Эстетическая косметология с медицинским подходом. Возвращаем коже здоровье и свет — без «сделанных» лиц и лишних процедур.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#" data-book>Записаться на консультацию <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+          <a class="btn btn--ghost" href="#pick">Подобрать уход за 1 минуту</a>
+        </div>
+      </div>
+      <div class="pills">
+        <span class="pill"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1l1.6 4.4L13 7l-4.4 1.6L7 13l-1.6-4.4L1 7l4.4-1.6z" fill="currentColor"/></svg>Медицинская лицензия</span>
+        <span class="pill"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1l1.6 4.4L13 7l-4.4 1.6L7 13l-1.6-4.4L1 7l4.4-1.6z" fill="currentColor"/></svg>Врачи с аккредитацией</span>
+        <span class="pill"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1l1.6 4.4L13 7l-4.4 1.6L7 13l-1.6-4.4L1 7l4.4-1.6z" fill="currentColor"/></svg>Команда с 2020 года</span>
+      </div>
+    </div>
+    <div class="hero__media">
+      <img src="img/hero.webp" alt="Естественное сияние кожи" fetchpriority="high">
+      <div class="badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-size="10.5" letter-spacing="3.2" fill="#fff" font-family="Onest"><textPath href="#c">СУА ЭКЛА · СИЯНИЕ ИЗНУТРИ · СУА ЭКЛА · СИЯНИЕ ИЗНУТРИ ·</textPath></text></svg></div>
+      <div class="glass hero__card">
+        <span class="n">01</span>
+        <p><b style="font-weight:500">Первый шаг — консультация врача</b><br>Осмотр, план и смета заранее · 30–40 минут</p>
+        <a href="#" data-book="Консультация" aria-label="Записаться на консультацию"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee__t">
+    <span>Биоревитализация</span><span>Ботулинотерапия</span><span>Биостимуляторы</span><span>Пилинги</span><span>Skin Fitness 25+</span><span>Лечение акне</span><span>Аппаратная косметология</span>
+    <span>Биоревитализация</span><span>Ботулинотерапия</span><span>Биостимуляторы</span><span>Пилинги</span><span>Skin Fitness 25+</span><span>Лечение акне</span><span>Аппаратная косметология</span>
+  </div></div>
+</section>
+
+<section class="statement">
+  <div class="wrap">
+    <span class="eyebrow">Философия</span>
+    <p data-words>Мы не меняем лицо и не продаём процедуры. Мы ищем причину, лечим кожу и возвращаем ей *здоровье* и *свет,* который всегда был вашим.</p>
+    <div class="principles">
+      <div class="pr card rv"><span class="k">01</span><h3>Красота</h3><p>Естественный результат: вас спрашивают «ты отдохнула?», а не «где ты это сделала?».</p></div>
+      <div class="pr card rv"><span class="k">02</span><h3>Здоровье</h3><p>Сначала врач и диагностика. Ни одной процедуры без осмотра и разговора о противопоказаниях.</p></div>
+      <div class="pr card rv"><span class="k">03</span><h3>Долголетие</h3><p>Профилактика вместо «исправления»: ухаживаем за кожей так, чтобы она дольше оставалась молодой.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pick" class="tight">
+  <div class="wrap">
+    <div class="pick card rv">
+      <div>
+        <p class="step">Подбор за 1 минуту</p>
+        <h3>Что хочется изменить <i class="s">в коже?</i></h3>
+        <p class="lead" style="margin-top:14px;font-size:16px">Выберите, что беспокоит, — покажем, с какими направлениями обычно работает врач. Это не диагноз: точный план составим на консультации.</p>
+        <div class="chips" role="group" aria-label="Что беспокоит">
+          <button class="chip" aria-pressed="true" data-k="dull">Тусклый тон</button>
+          <button class="chip" aria-pressed="false" data-k="lines">Первые морщины</button>
+          <button class="chip" aria-pressed="false" data-k="acne">Акне и постакне</button>
+          <button class="chip" aria-pressed="false" data-k="dry">Сухость кожи</button>
+          <button class="chip" aria-pressed="false" data-k="pig">Пигментация</button>
+          <button class="chip" aria-pressed="false" data-k="prev">Профилактика 25+</button>
+        </div>
+      </div>
+      <div class="res" id="res" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Направления</span><h2>Четыре направления <i class="s">заботы</i></h2></div>
+      <p class="lead">Каждое начинается с консультации врача: подбираем только то, что действительно нужно вашей коже.</p>
+    </div>
+    <div class="bento">
+      <a class="dir d1 rv" href="procedures.html#inj"><img src="img/portrait.webp" alt="" loading="lazy"><span class="num">01</span><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Инъекционная косметология</h3><p>Деликатно и в микродозах — свежесть без потери мимики.</p><div class="tags"><span>Биоревитализация</span><span>Биостимуляторы</span><span>Ботулинотерапия</span></div></a>
+      <a class="dir d2 rv" href="procedures.html#hw"><img src="img/interior.webp" alt="" loading="lazy"><span class="num">02</span><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Аппаратная косметология</h3><p>Тон, текстура и плотность кожи.</p><div class="tags"><span>Перечень — по оборудованию клиники</span></div></a>
+      <a class="dir d3 light rv" href="procedures.html#care"><span class="num">03</span><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Уходовые программы</h3><p style="opacity:.75">Предупреждать, а не исправлять.</p><div class="tags"><span>Skin Fitness 25+</span><span>Пилинги</span></div></a>
+      <a class="dir d4 rv" href="procedures.html#treat"><img src="img/still.webp" alt="" loading="lazy"><span class="num">04</span><span class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span><h3>Лечение кожи</h3><p>Акне, постакне, чувствительность — работаем с причиной, а не с маскировкой.</p><div class="tags"><span>Лечение акне</span><span>Восстановление барьера</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Сервис</span><h2>Удобно <i class="s">ещё до визита</i></h2></div>
+      <p class="lead">Инструменты, которые отвечают на вопросы пациента раньше, чем он их задаст.</p>
+    </div>
+    <div class="tools">
+      <a class="tool card rv" href="procedures.html"><div class="vis v-face"><i style="left:52%;top:20%"></i><i style="left:36%;top:52%"></i><i style="left:58%;top:70%"></i></div><h3>Карта лица</h3><p>Нажмите на зону — увидите, какие процедуры с ней работают.</p><span class="more">Открыть карту →</span></a>
+      <a class="tool card rv" href="care.html"><div class="vis v-cal"><span></span><span class="b"></span><span class="a"></span><span class="a"></span><span class="a"></span><span></span><span></span><span></span><span></span><span class="a"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="a"></span><span></span><span></span></div><h3>Восстановление по дням</h3><p>Выберите процедуру и дату — получите календарь, что можно и нельзя.</p><span class="more">Мой календарь →</span></a>
+      <a class="tool card rv" href="gift.html"><div class="vis v-gift"><div>Soi Éclat</div></div><h3>Сертификат онлайн</h3><p>Соберите подарочный сертификат за минуту и оплатите на сайте.</p><span class="more">Создать сертификат →</span></a>
+      <a class="tool card rv" href="prices.html#plan"><div class="vis v-plan"><span>Консультация врача</span><span>Биоревитализация</span><span>Пилинг</span></div><h3>План визита</h3><p>Отметьте интересующие процедуры — администратор подготовится к звонку.</p><span class="more">Собрать план →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">Путь пациента</span><h2>Пять шагов <i class="s">к сиянию</i></h2></div>
+      <p class="lead">Вы всегда знаете, что происходит, зачем и сколько это стоит.</p>
+    </div>
+    <div class="path">
+      <div class="st card rv"><h3>Консультация</h3><p>Цели, образ жизни, здоровье</p></div>
+      <div class="st card rv"><h3>Диагностика</h3><p>Оценка кожи и противопоказаний</p></div>
+      <div class="st card rv"><h3>Ваш план</h3><p>Протокол и смета — письменно</p></div>
+      <div class="st card rv"><h3>Процедуры</h3><p>Только врач, бережно</p></div>
+      <div class="st card rv"><h3>Поддержка</h3><p>Домашний уход и календарь восстановления</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b>2020</b><p>Команда работает с кожей пациентов Саратова с 2020 года. Теперь — в формате медицинской клиники.</p></div>
+      <div class="stat rv"><b>100<i class="s">%</i></b><p>Консультация первой: ни одной процедуры без осмотра врача.</p></div>
+      <div class="stat rv"><b>★ <i class="s">—</i></b><p>Рейтинг и отзывы подтягиваются с Яндекс Карт и 2ГИС — их нельзя «нарисовать».</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap faq">
+    <div><span class="eyebrow">Вопросы</span><h2 style="margin-top:18px">Перед первым <i class="s">визитом</i></h2><p class="lead" style="margin-top:20px">Не нашли ответ? Спросите администратора в чате — ответим сразу.</p></div>
+    <div class="rv">
+      <details open><summary>С чего начать, если я не знаю, что мне нужно?</summary><p>С консультации врача. Она нужна, чтобы оценить кожу и исключить противопоказания. Без консультации процедуры не проводим.</p></details>
+      <details><summary>Будет ли заметно, что я «что-то сделала»?</summary><p>Наш подход — естественный результат. Цель — чтобы вас спросили «ты хорошо отдохнула?», а не «где ты это сделала?».</p></details>
+      <details><summary>Больно ли это?</summary><p>Большинство процедур проходят с местной анестезией или без неё и переносятся комфортно. Врач заранее расскажет об ощущениях.</p></details>
+      <details><summary>Можно ли при беременности?</summary><p>Большинство инъекционных и аппаратных процедур при беременности и грудном вскармливании противопоказаны. Врач подберёт безопасный уход.</p></details>
+      <details><summary>Можно ли получить налоговый вычет?</summary><p>Да. По запросу выдаём справку об оплате медицинских услуг для налогового вычета.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="cta rv">
+      <div><span class="eyebrow" style="color:rgba(255,255,255,.55)">Запись</span><h2 style="margin-top:18px">Начните <i class="s">с консультации</i></h2><p>Администратор ответит в чате, подберёт время и расскажет, как подготовиться.</p></div>
+      <a class="btn btn--gold" href="#" data-book>Записаться в чате <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){
+  var AR=window.SE_AR;
+  var P={
+    dull:{t:'Тусклый тон',s:'Свет и свежесть',l:[['Биоревитализация','инъекции','bio'],['Пилинги','уход','peel'],['Аппаратные методики','по оборудованию','hw']]},
+    lines:{t:'Первые морщины',s:'Мягко, без «маски»',l:[['Ботулинотерапия','инъекции','botox'],['Биостимуляторы','инъекции','stim'],['Биоревитализация','инъекции','bio']]},
+    acne:{t:'Акне и постакне',s:'Работа с причиной',l:[['Программа лечения акне','лечение','acne'],['Пилинги','уход','peel'],['Восстановление барьера','лечение','barrier']]},
+    dry:{t:'Сухость кожи',s:'Увлажнение изнутри',l:[['Биоревитализация','инъекции','bio'],['Восстановление барьера','лечение','barrier'],['Skin Fitness 25+','уход','fit']]},
+    pig:{t:'Пигментация',s:'Ровный тон',l:[['Пилинги','уход','peel'],['Аппаратные методики','по оборудованию','hw'],['Домашний уход по плану врача','поддержка','fit']]},
+    prev:{t:'Профилактика 25+',s:'Чтобы не исправлять',l:[['Skin Fitness 25+','уход','fit'],['Биоревитализация','инъекции','bio'],['Пилинги','уход','peel']]}
+  };
+  var res=document.getElementById('res');
+  function pick(k){var d=P[k];res.innerHTML='<div class="res__top fade"><b>'+d.s+'</b><small>'+d.t+'</small></div><ul class="fade">'+d.l.map(function(x){return '<li><a href="procedures.html#'+x[2]+'">'+x[0]+'<em>'+x[1]+' →</em></a></li>'}).join('')+'</ul><p class="note">Подбор ориентировочный и не заменяет осмотр. Процедуры назначает только врач после консультации.</p><a class="btn" href="#" data-book="'+d.t+'">Обсудить с врачом <span class="ar">'+AR+'</span></a>';}
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');pick(b.dataset.k)})});
+  pick('dull');
+  var p=document.querySelector('[data-words]');
+  p.innerHTML=p.textContent.split(' ').map(function(w){return '<span class="w'+(w.indexOf('*')>=0?' g':'')+'">'+w.replace(/\*/g,'')+'</span>'}).join(' ');
+  var ws=p.querySelectorAll('.w');
+  function words(){var r=p.getBoundingClientRect(),vh=innerHeight;var k=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.3)));var n=Math.round(k*ws.length);ws.forEach(function(w,i){w.classList.toggle('on',i<n)})}
+  addEventListener('scroll',words,{passive:true});words();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ws.forEach(function(w){w.classList.add('on')});
+})();
+</script>
+</body>
+</html>

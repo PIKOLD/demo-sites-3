@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Лицензия и документы — Soi Éclat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+<style>
+.lic{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+.lic>div{padding:clamp(24px,3.5vw,44px)}
+.lic .big{background:var(--ink);color:#fff;box-shadow:none;position:relative;overflow:hidden}
+.lic .big::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(216,188,140,.35)}
+.lic .no{font-size:clamp(34px,4.4vw,64px);font-weight:500;letter-spacing:-.04em;margin-top:22px;line-height:1}
+.lic .big p{color:rgba(255,255,255,.65);margin-top:14px;max-width:460px}
+.lic dl{display:grid;gap:14px}
+.lic dt{font-size:12px;color:var(--mut);letter-spacing:.06em}
+.lic dd{margin:2px 0 0;font-size:16px}
+.dgrid{display:grid;grid-template-columns:280px 1fr;gap:clamp(20px,4vw,60px);align-items:start}
+.toc{position:sticky;top:100px;display:grid;gap:2px}
+.toc a{padding:10px 14px;border-radius:12px;font-size:14.5px;color:var(--mut)}
+.toc a:hover,.toc a.on{background:var(--paper);color:var(--ink)}
+.blk{padding:clamp(22px,3vw,36px);scroll-margin-top:100px;margin-bottom:14px}
+.blk h3{font-size:clamp(24px,2.4vw,32px)}
+.blk>p{color:var(--mut);margin-top:8px}
+.files{display:grid;gap:8px;margin-top:20px}
+.files a,.files div{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px 18px;border-radius:16px;background:var(--bg);font-size:15px}
+.files a:hover{background:var(--blush)}
+.files small{color:var(--mut);font-size:12px;white-space:nowrap}
+.org{display:grid;gap:8px;margin-top:20px}
+.org div{padding:16px 18px;border-radius:16px;background:var(--bg)}
+.org b{font-weight:500;display:block}
+.org span{color:var(--mut);font-size:14px}
+@media (max-width:1000px){.lic,.dgrid{grid-template-columns:1fr}.toc{position:static;display:flex;overflow-x:auto;scrollbar-width:none}.toc a{white-space:nowrap;background:var(--paper)}}
+</style>
+</head>
+<body data-page="docs">
+<main>
+<section class="phero">
+  <div class="wrap">
+    <p class="crumbs"><a href="index.html">Главная</a> / Документы</p>
+    <h1>Мы — медицинская <i class="s">организация</i></h1>
+    <p class="lead">Всё, что клиника обязана открыть пациенту, — на одной странице и простым языком. Не мелким шрифтом в подвале.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap lic">
+    <div class="big card rv"><span class="eyebrow" style="color:var(--gold2)">Лицензия на медицинскую деятельность</span><div class="no">№ Л041-…</div><p>Выдана Министерством здравоохранения Саратовской области. Работы (услуги): косметология, сестринское дело в косметологии.</p><a class="btn btn--gold" style="margin-top:26px" href="https://roszdravnadzor.gov.ru/services/licenses" target="_blank" rel="noopener">Проверить в реестре <span class="ar"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.6"/></svg></span></a></div>
+    <div class="card rv"><dl><div><dt>ЮРИДИЧЕСКОЕ ЛИЦО</dt><dd>ООО «…»</dd></div><div><dt>ОГРН / ИНН</dt><dd>… / …</dd></div><div><dt>АДРЕС</dt><dd>Саратов, улица …, дом …</dd></div><div><dt>ДАТА РЕГИСТРАЦИИ</dt><dd>…</dd></div><div><dt>РУКОВОДИТЕЛЬ</dt><dd>…</dd></div></dl></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap dgrid">
+    <nav class="toc" id="toc" aria-label="Разделы документов">
+      <a href="#d1">Услуги и цены</a><a href="#d2">Врачи</a><a href="#d3">Договор и правила</a><a href="#d4">Права пациента</a><a href="#d5">Контролирующие органы</a><a href="#policy">Персональные данные</a>
+    </nav>
+    <div>
+      <div class="blk card rv" id="d1"><h3>Услуги и цены</h3><p>Перечень платных медицинских услуг с ценами и сроками оказания.</p><div class="files"><a href="prices.html">Прайс-лист платных медицинских услуг <small>страница →</small></a><div>Порядок и условия предоставления услуг <small>PDF · после открытия</small></div><div>Стандарты и клинические рекомендации <small>ссылки · после открытия</small></div></div></div>
+      <div class="blk card rv" id="d2"><h3>Врачи</h3><p>Сведения о медицинских работниках: образование, специальность, аккредитация, график приёма.</p><div class="files"><a href="clinic.html">Врач-косметолог · Имя Фамилия <small>подробнее →</small></a><div>Медицинская сестра · Имя Фамилия <small>после открытия</small></div></div></div>
+      <div class="blk card rv" id="d3"><h3>Договор и правила</h3><p>С ними можно познакомиться до визита — без сюрпризов на ресепшене.</p><div class="files"><div>Образец договора на оказание платных медицинских услуг <small>PDF</small></div><div>Правила внутреннего распорядка для пациентов <small>PDF</small></div><div>Формы информированных добровольных согласий <small>PDF</small></div><div>Порядок выдачи справки для налогового вычета <small>PDF</small></div></div></div>
+      <div class="blk card rv" id="d4"><h3>Права пациента</h3><p>Как записаться, как получить копии медицинских документов, как оставить обращение или жалобу.</p><div class="files"><div>Права и обязанности пациента <small>PDF</small></div><div>Порядок рассмотрения обращений <small>PDF</small></div><a href="#" data-book="Вопрос по документам">Задать вопрос администратору <small>чат →</small></a></div></div>
+      <div class="blk card rv" id="d5"><h3>Контролирующие органы</h3><p>Куда можно обратиться, если права пациента нарушены.</p><div class="org"><div><b>Министерство здравоохранения Саратовской области</b><span>адрес и телефон заполним</span></div><div><b>Территориальный орган Росздравнадзора по Саратовской области</b><span>адрес и телефон заполним</span></div><div><b>Управление Роспотребнадзора по Саратовской области</b><span>адрес и телефон заполним</span></div></div></div>
+      <div class="blk card rv" id="policy"><h3>Персональные данные</h3><p>Форма записи собирает только имя и телефон — без сведений о здоровье. Данные хранятся на серверах в России, аналитика — Яндекс Метрика.</p><div class="files"><div>Политика обработки персональных данных <small>PDF</small></div><div>Согласие на обработку персональных данных <small>PDF</small></div><div>Политика использования cookies <small>PDF</small></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="assets/site.js?v=2"></script>
+<script>
+(function(){var links=document.querySelectorAll('#toc a');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('.blk').forEach(function(b){io.observe(b)})})();
+</script>
+</body>
+</html>
