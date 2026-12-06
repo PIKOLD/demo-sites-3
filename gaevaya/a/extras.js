@@ -95,12 +95,12 @@
   <div class="xpa">
     <div class="xpa-hero"><img id="xpaImg" src="../ph/work-brows-2-s.webp" alt=""></div>
     <div class="xpa-body"><small id="xpaTag">Журнал</small><h3 id="xpaTitle">Статья</h3><div id="xpaContent"></div>
-      <div class="xpa-cta"><button class="btn btn-lime" type="button" data-book>Записаться ${arrow}</button><button class="btn btn-ghost" type="button" data-ai>Задать вопрос</button></div>
+      <div class="xpa-cta"><a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Записаться в DIKIDI ${arrow}</a><button class="btn btn-ghost" type="button" data-ai>Задать вопрос</button></div>
     </div>
   </div>`;
   const reelInner = `<div class="xpr"><video id="xprVideo" src="../ph/studio-reel.mp4" poster="../ph/studio-cabinet-s.webp" controls playsinline loop muted preload="metadata"></video><div class="xpr-cap"><b>Beauty Home</b>15 секунд атмосферы студии · Саратов, Пугачёва 51Б</div></div>`;
 
-  if (!isGift) document.body.insertAdjacentHTML('beforeend', shell('xpmBook', bookingInner, 'xpb-dialog') + shell('xpmArticle', articleInner, 'xpa') + shell('xpmReel', reelInner, 'xpr'));
+  if (!isGift) document.body.insertAdjacentHTML('beforeend', shell('xpmArticle', articleInner, 'xpa') + shell('xpmReel', reelInner, 'xpr'));
 
   const modal = id => $('#' + id);
   const openModal = m => { if (!m) return; m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('xpm-open'); const v = $('video', m); if (v) { v.currentTime = 0; v.play().catch(() => {}) } };
@@ -136,16 +136,7 @@
     $('#xpbSumWhen').textContent = dayLbl(bstate.date) + ' · ' + bstate.time;
     $('#xpbSumPrice').textContent = priceLbl(s);
   }
-  function openBooking(opts = {}) {
-    const m = modal('xpmBook'); if (!m) return;
-    if (opts.service) bstate.service = SERVICES.find(s => s.id === opts.service || s.label === opts.service)?.id || bstate.service;
-    if (opts.master) bstate.master = MASTERS.find(x => x.id === opts.master || x.label === opts.master)?.id || bstate.master;
-    if (opts.date != null) bstate.date = +opts.date;
-    if (opts.time) bstate.time = opts.time;
-    $('#xpbLive').style.display = ''; $('#xpbDone').classList.remove('on'); $('#xpbErr').classList.remove('on');
-    paintBooking(); openModal(m);
-    setTimeout(() => $('#xpbName')?.focus({ preventScroll: true }), 300);
-  }
+  function openBooking() { window.open(C.dk, '_blank', 'noopener'); }
   const submitBook = () => {
     const name = ($('#xpbName').value || '').trim(), phone = ($('#xpbPhone').value || '').replace(/\D/g, '');
     const err = $('#xpbErr');
@@ -159,15 +150,6 @@
     err.classList.remove('on');
   };
   const bsub = $('#xpbSubmit'); if (bsub) bsub.onclick = submitBook;
-  if (!isGift) {
-    buildBooking();
-    document.addEventListener('click', e => {
-      const a = e.target.closest('a[href*="dikidi.net"],[data-book]');
-      if (!a || a.closest('.xpb-done') || a.hasAttribute('data-no-book') || a.closest('.xpm')) return;
-      e.preventDefault();
-      openBooking({ service: a.dataset.service, master: a.dataset.master, date: a.dataset.date, time: a.dataset.time });
-    });
-  }
   window.bhOpenBooking = openBooking;
 
   /* ---------- journal ---------- */
@@ -236,15 +218,14 @@
   <section class="xp-book"><div class="wrap">
     <div>
       <span class="eyebrow" style="color:#c9bcae">Онлайн-запись</span>
-      <h2>Ближайшие <span class="it">свободные</span> окна</h2>
-      <p>Выберите готовое окно или соберите своё — покажем демо-расписание, как это будет работать с реальной записью.</p>
-      <button class="btn" type="button" data-book>Выбрать другое время ${arrow}</button>
-      <p class="xp-book-note">Демо-расписание. Реальные слоты подтянем из DIKIDI при подключении.</p>
+      <h2>Запись <span class="it">в&nbsp;DIKIDI</span></h2>
+      <p>Выберите процедуру, мастера и&nbsp;свободное время&nbsp;— расписание студии в&nbsp;DIKIDI всегда актуальное. Подтверждение придёт в&nbsp;сообщении.</p>
+      <a class="btn" href="${C.dk}" target="_blank" rel="noopener">Открыть запись ${arrow}</a>
     </div>
     <div class="xp-slots">
-      <button class="xp-slot" type="button" data-book data-service="brows" data-time="12:30"><b>Сегодня · 12:30</b><span>ПМ бровей · мастер студии</span><em>2 окна</em></button>
-      <button class="xp-slot" type="button" data-book data-service="lips3d" data-time="15:00"><b>Сегодня · 15:00</b><span>Губы 3D · ведущий мастер</span><em>1 окно</em></button>
-      <button class="xp-slot" type="button" data-book data-service="clean" data-date="1" data-time="18:30"><b>Завтра · 18:30</b><span>Чистка лица · косметолог</span><em>свободно</em></button>
+      <a class="xp-slot" href="${C.dk}" target="_blank" rel="noopener"><b>5,0 · 18 оценок</b><span>рейтинг студии в&nbsp;DIKIDI</span><em>отзывы</em></a>
+      <a class="xp-slot" href="${C.dk}" target="_blank" rel="noopener"><b>3 специалиста</b><span>мастер-тренер, мастер ПМ, косметик-эстетист</span><em>выбор</em></a>
+      <a class="xp-slot" href="${C.tg}" target="_blank" rel="noopener"><b>Сомневаетесь?</b><span>напишите в&nbsp;Telegram&nbsp;— подскажем процедуру</span><em>чат</em></a>
     </div>
   </div></section>`;
   const journal = `
