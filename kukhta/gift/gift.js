@@ -148,7 +148,9 @@ document.addEventListener('keydown',function(e){
 });
 
 /* scene 1: name live */
-$('#g-to').addEventListener('input',function(){st.to=this.value.trim();drawTo()});
+$('#g-to').addEventListener('input',function(){st.to=this.value.trim();st.rel=false;drawTo();qto()});
+function qto(){$$('#g-qto button').forEach(function(b){b.setAttribute('aria-pressed',st.rel&&b.dataset.to===st.to)})}
+$('#g-qto').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.to=b.dataset.to;st.rel=true;$('#g-to').value=st.to;drawTo();qto()});
 
 /* scene 2: what's inside */
 var sub=$('#g-sub'),n2=$('[data-next]',scenes[2]);
@@ -229,7 +231,7 @@ function finish(){
  var how={online:'Пришлём его в мессенджер',studio:'Он будет ждать вас в студии в конверте',courier:'Курьер привезёт его в удобное время'}[st.del]||'';
  $('#g-fin').innerHTML='Сертификат <b>№ '+no+'</b> собран. '+how+' — администратор позвонит '+esc(nm)+' в течение 15 минут, чтобы подтвердить детали.';
  card.classList.remove('flip');tilt.style.transform='';
- $('.env-front').innerHTML='<span class="env-name">'+esc(st.to||'С любовью')+'</span>';
+ $('.env-front').innerHTML='<span class="env-name">'+esc(st.to?(st.rel?'Для '+st.to:st.to):'С любовью')+'</span>';
  body.classList.add('fin');go(7);
  var seq=RM?[0,0,0,0]:[200,1500,2700,3500];
  setTimeout(function(){body.classList.add('fin1')},seq[0]);
