@@ -95,3 +95,11 @@ body.pvl-open{overflow:hidden}
 
 .pvl-link{font:700 10px/1 var(--g1);letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
 .pvl-link:hover{color:var(--esp)}
+
+.pvl-birth{grid-column:1/-1}
+.pvl-field span i{font-style:normal;color:#6c7d00;font-weight:600}
+.pvl-balance{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0}
+.pvl-balance div{padding:10px 12px;border:1px solid rgba(42,28,22,.14);border-radius:12px;background:rgba(233,226,215,.6)}
+.pvl-balance span{display:block;font:700 8px/1 var(--g1);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.pvl-balance b{font:700 13px/1.1 var(--g1);color:var(--esp)}
+.pvl-birth-note{font-size:10px;line-height:1.45;color:var(--mut)}

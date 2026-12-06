@@ -200,63 +200,140 @@ bot.innerHTML = `<button class="ai-fab" aria-label="ИИ-администрат�
 <div class="ai-log"></div><div class="ai-qr"></div><form class="ai-in"><input placeholder="Напишите вопрос…" aria-label="Ваш вопрос"><button aria-label="Отправить">${arr}</button></form></section>`;
 document.body.append(bot);
 const fab = $('.ai-fab'), win = $('.ai-win'), log = $('.ai-log'), qr = $('.ai-qr'), inp = $('.ai-in input');
-let started = false, stage = 'chat', lead = {};
+let started = false, stage = 'chat', lead = {}, unknown = 0;
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const add = (t, who) => { const d = document.createElement('div'); d.className = 'ai-m ' + who; d.innerHTML = t; log.append(d); log.scrollTop = 1e6 };
 const say = (t, q) => new Promise(r => {
   qr.innerHTML = ''; const ty = document.createElement('div'); ty.className = 'ai-m bot ty'; ty.innerHTML = '<i></i><i></i><i></i>'; log.append(ty); log.scrollTop = 1e6;
-  setTimeout(() => { ty.remove(); add(t, 'bot'); if (q) quick(q); r() }, 700 + Math.min(t.length * 6, 1300));
+  setTimeout(() => { ty.remove(); add(t, 'bot'); if (q) quick(q); r() }, 480 + Math.min(t.length * 4, 900));
 });
-const MAIN = ['Хочу учиться', 'Записаться на процедуру', 'Подарочный сертификат', 'Цены', 'Где вы находитесь'];
-const quick = q => { qr.innerHTML = q.map(x => `<button>${x}</button>`).join(''); $$('button', qr).forEach(b => b.onclick = () => user(b.textContent)) };
+const MAIN = ['Записаться', 'Услуги и цены', 'Обучение', 'Сертификат', 'Карта привилегий', 'Адрес'];
+const quick = q => { qr.innerHTML = q.map(x => `<button>${esc(x)}</button>`).join(''); $$('button', qr).forEach(b => b.onclick = () => user(b.textContent)) };
+const closeChat = () => { win.classList.remove('on'); fab.classList.remove('hide') };
+const launch = (kind, fn) => { closeChat(); setTimeout(() => fn && fn(kind), 220) };
+const goGift = () => { closeChat(); setTimeout(() => location.href = 'gift.html', 200) };
+const goContact = () => { closeChat(); setTimeout(() => window.open(C.tg, '_blank', 'noopener'), 200) };
+const openBookingAI = () => launch('book', () => window.bhOpenBooking && window.bhOpenBooking());
+const openPvl = () => launch('pvl', () => window.bhOpenPrivilege && window.bhOpenPrivilege());
+const openArticleAI = key => launch('article', () => window.bhOpenArticle && window.bhOpenArticle(key));
+const openReelAI = () => launch('reel', () => window.bhOpenReel && window.bhOpenReel());
+const MAIN_LINKS = ['Записаться', 'Услуги и цены', 'Обучение', 'Сертификат', 'Карта привилегий', 'Адрес'];
+
 const A = {
-  learn: 'В школе три программы:<br><b>01 · Базовый курс PMU</b> — брови, губы, межресничка, полный старт в профессии — от 45 000 ₽<br><b>02 · Magnum Lips</b> — авторская техника губ — от 35 000 ₽<br><b>03 · Камуфляж шрамов</b> — от 45 000 ₽<br>Подробную программу и даты пришлём лично. Оставить заявку на обучение?',
-  book: 'Записаться можно онлайн в <a href="' + C.dk + '" target="_blank" rel="noopener">DIKIDI</a> или я передам заявку администратору — она перезвонит и подберёт время. Что интересует?',
-  gift: 'Подарочный сертификат можно собрать за минуту: номинал или услуга → дизайн → кому. <a href="gift.html">Открыть конструктор</a>.',
-  price: 'Основные цены студии:<br>ПМ бровей — от 8 000 ₽<br>ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽<br>Межресничка — от 5 500 ₽<br>Камуфляж рубцов — от 5 000 ₽<br>Ареолы — от 15 500 ₽<br>Удаление ремувером — от 2 000 ₽<br><a href="prices.html">Полный прайс</a>',
-  where: 'Саратов, ул. Пугачёва, 51Б, ЖК «Лазурный» (Фрунзенский р-н). Работаем с 09:00 по предварительной записи.<br><a href="' + C.telh + '">' + C.tel + '</a> · <a href="' + C.wa + '" target="_blank" rel="noopener">WhatsApp</a> · <a href="' + C.tg + '" target="_blank" rel="noopener">Telegram</a>',
-  brows: 'Перманентный макияж бровей — от 8 000 ₽ (1 ч 20 мин), коррекция — от 5 500 ₽, рефреш через год — 12 000 ₽. Записать вас?',
-  lips: 'ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽, бьютификация губ — 12 600 ₽. А если хотите научиться — курс Magnum Lips от 35 000 ₽. Записать вас?',
-  camo: 'Камуфляж рубцов — от 5 000 ₽, витилиго — от 5 000 ₽. Обучение камуфляжу шрамов — от 45 000 ₽. Записать на консультацию?',
-  areola: 'Восстановление ареолы — от 15 500 ₽ (около 1 ч 50 мин). Это деликатная работа — Евгения сначала проконсультирует. Записать вас?',
-  lead: 'Оставьте, пожалуйста, имя и телефон — передам Евгении, с вами свяжутся.'
+  hello: 'Здравствуйте! Я ИИ-администратор студии и школы <b>Beauty Home</b>. Помогу с записью, ценами, обучением, сертификатом и картой привилегий. С чего начнём?',
+  learn: 'В школе три программы:<br><b>01 · Базовый курс PMU</b> — брови, губы, межресничка, старт с нуля — от 45 000 ₽<br><b>02 · Magnum Lips</b> — авторская техника губ — от 35 000 ₽<br><b>03 · Камуфляж шрамов</b> — от 45 000 ₽<br><br>Могу открыть запись на обучение или передать заявку администратору.',
+  learnPrice: 'Обучение:<br>Базовый PMU — от 45 000 ₽<br>Magnum Lips — от 35 000 ₽<br>Камуфляж шрамов — от 45 000 ₽<br>Оплата 100% или по договору до начала занятий. Подробную программу и даты пришлём лично.',
+  gift: 'Подарочный сертификат собирается за минуту: номинал или процедура → дизайн → подпись → доставка. <a href="gift.html">Открыть конструктор</a>.',
+  pvl: 'У нас есть <b>карта привилегий на 4 000 ₽</b> для новых гостей: на первый визит, приоритетная запись и подарок на день рождения. Демо-условия: 6 месяцев, на услуги от 5 000 ₽. Можете получить прямо сейчас.',
+  where: 'Саратов, ул. Пугачёва, 51Б, ЖК «Лазурный», Фрунзенский район. Работаем с 09:00 по предварительной записи.<br><a href="' + C.telh + '">' + C.tel + '</a> · <a href="' + C.wa + '" target="_blank" rel="noopener">WhatsApp</a> · <a href="' + C.tg + '" target="_blank" rel="noopener">Telegram</a><br><a href="' + C.ya + '" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>',
+  book: 'Могу открыть демо-расписание: выберете услугу, уровень мастера, дату и свободное время. Или запишу через администратора — в рабочей версии заявка уйдёт в Telegram-бот студии.',
+  price: 'Основные цены студии:<br>ПМ бровей — от 8 000 ₽<br>ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽<br>Межресничка — от 5 500 ₽<br>Камуфляж рубцов — от 5 000 ₽<br>Ареолы — от 15 500 ₽<br>Удаление ремувером — от 2 000 ₽<br><a href="prices.html">Полный прайс</a>',
+  levels: 'Демо-уровни мастеров:<br><b>Мастер студии</b> — от 8 000 ₽<br><b>Ведущий мастер</b> — от 12 000 ₽<br><b>Евгения Гаевая</b> — от 15 000 ₽<br>Точную цену и свободное окно подберём при записи.',
+  brows: 'ПМ бровей — от 8 000 ₽ (1 ч 20 мин), коррекция — от 5 500 ₽, рефреш через год — 12 000 ₽. Записать вас?',
+  lips: 'ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽, бьютификация губ — 12 600 ₽. А если хотите научиться — курс Magnum Lips от 35 000 ₽. Записать?',
+  camo: 'Камуфляж рубцов — от 5 000 ₽, витилиго — от 5 000 ₽. Обучение камуфляжу шрамов — от 45 000 ₽. Записать на консультацию?',
+  areola: 'Восстановление ареолы — от 15 500 ₽ (около 1 ч 50 мин). Это деликатная работа — Евгения сначала проконсультирует. Записать вас?',
+  cosmet: 'Косметология: чистка лица — от 4 000 ₽, пилинги — от 2 000 ₽, уходы — от 2 500 ₽. Мастер — косметик-эстетист с медицинским образованием. Записать?',
+  laser: 'Лазерная эпиляция — по зонам от 990 ₽. Акция «бикини + подмышки + ноги» — 3 000 ₽. Есть противопоказания, лучше начать с консультации. Записать?',
+  prep: 'Коротко о подготовке: за 2–3 дня — без алкоголя и кофе, за 24 часа — без пилингов и скрабов в зоне, в день процедуры — без макияжа. Если есть герпес или аллергия — предупредите мастера. Подробнее — в статье журнала.',
+  after: 'После ПМ первые 24 часа не мочим зону, не снимаем корочки, не ходим в баню и бассейн, не наносим декоративную косметику. Увлажняем средством, которое порекомендовал мастер. Полная памятка — в журнале.',
+  pain: 'Перманент делается с анестезией — чаще всего это терпимо, но чувствительность у всех разная. Если вы принимаете лекарства, беременны или есть герпес — обязательно скажите на консультации.',
+  pay: 'Оплата: картой на сайте, СБП, наличными или по договору до начала обучения. Предоплата возвращается при отмене не менее чем за 24 часа. Рассрочку и детали лучше уточнить у администратора.',
+  masters: 'В студии работают мастер перманентного макияжа, косметик-эстетист с медицинским образованием и Евгения Гаевая — мастер-тренер с опытом 12+ лет, амбассадор A.Sivak. Можно выбрать уровень мастера при записи.',
+  birthday: 'Если оставите дату рождения в карте привилегий, мы поздравим и подарим подарок. Это демо-механика — в рабочей версии можно настроить автоматические поздравления.',
+  article: 'В журнале есть три статьи: подготовка к ПМ, уход после и как выбрать мастера. Что открыть?',
+  reel: 'У нас есть короткое видео-визитка студии — 15 секунд атмосферы. Могу открыть.',
+  admin: 'Этот вопрос лучше уточнить у администратора — я передам его Евгении. Оставьте имя и телефон, и с вами свяжутся. Или напишите в Telegram/WhatsApp прямо сейчас.',
+  thanks: 'Пожалуйста! Если появятся вопросы — я рядом. Могу помочь с записью или ценами.',
+  bye: 'Спасибо, что заглянули! Если решите записаться — я или администратор на связи 09:00–21:00.'
 };
-const kw = t => {
-  t = t.toLowerCase();
-  if (/бров/.test(t)) return ['brows'];
-  if (/губ|lips/.test(t)) return ['lips'];
-  if (/камуф|шрам|рубц|витилиго/.test(t)) return ['camo'];
-  if (/ареол/.test(t)) return ['areola'];
-  if (/учи|обуч|курс|школ/.test(t)) return ['learn'];
-  if (/цен|сколько|стоим|прайс/.test(t)) return ['price'];
-  if (/адрес|где|наход|как добра|телефон/.test(t)) return ['where'];
-  if (/сертиф|подар/.test(t)) return ['gift'];
-  if (/запис/.test(t)) return ['book'];
-  return null;
+
+const KNOWN = {
+  'Записаться': () => { say('Открываю демо-запись — выберите услугу, мастера и время.').then(openBookingAI); },
+  'Услуги и цены': () => say(A.price, ['Записаться', 'Уровни мастеров', 'Другой вопрос']),
+  'Обучение': () => say(A.learn, ['Оставить заявку на обучение', 'Цены обучения', 'Другой вопрос']),
+  'Сертификат': () => say(A.gift, ['Открыть конструктор', 'Другой вопрос']),
+  'Карта привилегий': () => { say('Открываю карту привилегий — 4 000 ₽ на первый визит.').then(openPvl); },
+  'Получить карту': () => { say('Открываю карту привилегий — заполните имя и телефон.').then(openPvl); },
+  'Адрес': () => say(A.where, ['Записаться', 'Другой вопрос']),
+  'Уровни мастеров': () => say(A.levels, ['Записаться', 'Другой вопрос']),
+  'Оставить заявку на обучение': () => askLead(),
+  'Оставить заявку': () => askLead(),
+  'Цены обучения': () => say(A.learnPrice, ['Оставить заявку на обучение', 'Другой вопрос']),
+  'Открыть конструктор': () => { say('Открываю конструктор сертификата.').then(goGift); },
+  'Другой вопрос': () => say('Конечно. Что подсказать?', MAIN_LINKS),
+  'Подготовка': () => openArticleAI('prep'),
+  'Уход после': () => openArticleAI('after'),
+  'Как выбрать мастера': () => openArticleAI('choice'),
+  'Смотреть видео': () => openReelAI(),
+  'Написать администратору': () => { say('Открываю Telegram администратора.').then(goContact); }
 };
-const askLead = () => { stage = 'name'; return say('Отлично! ' + A.lead + '<br>Как вас зовут?') };
+
+const askLead = () => { stage = 'name'; return say('Отлично! ' + A.admin + '<br>Как вас зовут?') };
+
+const route = async t => {
+  const raw = t.trim();
+  const n = raw.toLowerCase().replace(/ё/g, 'е').replace(/[!?.,]/g, ' ').replace(/\s+/g, ' ').trim();
+  // quick known buttons first
+  if (KNOWN[raw]) return KNOWN[raw]();
+  if (stage === 'name') { lead.n = raw; stage = 'phone'; return say('Спасибо, ' + esc(raw) + '! Ваш телефон для связи?'); }
+  if (stage === 'phone') {
+    if (raw.replace(/\D/g, '').length < 10) return say('Кажется, номер неполный — напишите, пожалуйста, ещё раз.');
+    stage = 'chat';
+    const code = 'BH-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+    return say('<b>Готово, ' + esc(lead.n || '') + '!</b> Заявка сохранена (демо). Код: <b>' + code + '</b>. Евгения или администратор свяжутся с вами.<br><span class="ai-tag">В демо ничего не отправлено</span>', MAIN);
+  }
+  if (/^(привет|здравств|добрый|хай|hello)/.test(n)) return say(A.hello, MAIN);
+  if (/^(спасибо|благодар|спс|класс|супер)/.test(n)) return say(A.thanks, MAIN);
+  if (/^(пока|до свидания|бай)/.test(n)) return say(A.bye, MAIN);
+  if (/карта привилег|привилег|клубн|карту|карта гостя/.test(n) && !/подарочн.*сертиф/.test(n)) return say(A.pvl, ['Получить карту', 'Другой вопрос']);
+  if (/сертиф|подарочн/.test(n)) return say(A.gift, ['Открыть конструктор', 'Другой вопрос']);
+  if (/видео|атмосфер|визитк|ролик|посмотреть студи/.test(n)) return openReelAI();
+  if (/журнал|стать|полезн|подготов|уход после|после процедур|зажив|корочк/.test(n) && !/бров|губ/.test(n)) {
+    if (/уход|после|зажив|корочк/.test(n)) return openArticleAI('after');
+    if (/выбрать мастера/.test(n)) return openArticleAI('choice');
+    return say(A.article, ['Подготовка', 'Уход после', 'Как выбрать мастера']);
+  }
+  if (/запис|окн|слот|свобод|хочу прийти|когда можно|ближайш/.test(n)) return say(A.book, ['Записаться', 'Услуги и цены', 'Другой вопрос']);
+  if (/обуч|курс|школ|учит|магнум|magnum/.test(n)) return say(A.learn, ['Оставить заявку на обучение', 'Цены обучения', 'Другой вопрос']);
+  if (/уровн|ведущ|эксперт|кто делает|какой мастер/.test(n)) return say(A.levels, ['Записаться', 'Другой вопрос']);
+  if (/подготов|до процедур|за день|что нельзя/.test(n)) return say(A.prep, ['Уход после', 'Записаться']);
+  if (/больно|болезн|анестез|противопоказ|беремен|герпес|аллерг/.test(n)) return say(A.pain, ['Записаться', 'Другой вопрос']);
+  if (/оплат|рассроч|сбп|предоплат|вернуть|картой/.test(n)) return say(A.pay, ['Записаться', 'Другой вопрос']);
+  if (/мастер|евгени|основател|команд|тренер/.test(n)) return say(A.masters, ['Записаться', 'Другой вопрос']);
+  if (/день рожд|др\b|подарок на/.test(n)) return say(A.birthday, ['Получить карту', 'Другой вопрос']);
+  if (/бров/.test(n)) return say(A.brows, ['Записаться', 'Цены', 'Другой вопрос']);
+  if (/губ|lips/.test(n)) return say(A.lips, ['Записаться', 'Услуги и цены', 'Другой вопрос']);
+  if (/камуф|шрам|рубц|витилиго/.test(n)) return say(A.camo, ['Записаться', 'Услуги и цены', 'Другой вопрос']);
+  if (/ареол/.test(n)) return say(A.areola, ['Записаться', 'Другой вопрос']);
+  if (/космет|чистк|пилинг|уход.*кож|лицо/.test(n)) return say(A.cosmet, ['Записаться', 'Услуги и цены', 'Другой вопрос']);
+  if (/лазер|эпиляц/.test(n)) return say(A.laser, ['Записаться', 'Другой вопрос']);
+  if (/цен|стоим|сколько|прайс/.test(n)) return say(A.price, ['Записаться', 'Уровни мастеров', 'Другой вопрос']);
+  if (/адрес|где|наход|маршрут|как добра|яндекс|2гис/.test(n)) return say(A.where, ['Записаться', 'Другой вопрос']);
+  if (/телефон|связ|позвон|ватсап|whatsapp|telegram|телеграм|тг/.test(n)) return say('Телефон: <a href="' + C.telh + '">' + C.tel + '</a><br>Telegram: <a href="' + C.tg + '" target="_blank" rel="noopener">написать администратору</a><br>WhatsApp: <a href="' + C.wa + '" target="_blank" rel="noopener">написать</a>', ['Записаться', 'Другой вопрос']);
+  if (/кто ты|ты кто|бот|ии|искусствен/.test(n)) return say('Я ИИ-администратор студии Beauty Home. Отвечаю по базе знаний студии и помогаю записаться. В демо не заменяю живого администратора — сложные вопросы передаю Евгении.', MAIN);
+  if (/^(да|давай|хочу|можно|конечно)$/.test(n)) return say(A.book, ['Записаться', 'Услуги и цены']);
+  unknown++;
+  if (unknown >= 2) { unknown = 0; return askLead(); }
+  return say('Пока не уверен, что именно вы имеете в виду. Могу подсказать по услугам, ценам, обучению, карте привилегий или записать на процедуру.', ['Услуги и цены', 'Обучение', 'Записаться', 'Написать администратору']);
+};
+
 const user = async t => {
   add(esc(t), 'me');
-  if (stage === 'name') { lead.n = t; stage = 'phone'; return say('Спасибо, ' + esc(t) + '! Ваш телефон для связи?') }
-  if (stage === 'phone') {
-    if (t.replace(/\D/g, '').length < 6) return say('Кажется, номер неполный — напишите, пожалуйста, ещё раз.');
-    stage = 'chat'; return say('<b>Готово!</b> Заявка ушла в Telegram-бот студии <span class="ai-tag">демо: ничего не отправлено</span>. Евгения или администратор свяжутся с вами.', MAIN);
-  }
-  if (/^(да|хочу записаться|давайте|записать|оставить заявку)$/i.test(t.trim())) return askLead();
-  const map = { 'Хочу учиться': 'learn', 'Записаться на процедуру': 'book', 'Подарочный сертификат': 'gift', 'Цены': 'price', 'Где вы находитесь': 'where' };
-  let k = map[t] || (kw(t) || [])[0];
-  if (!k) { stage = 'name'; return say('Хороший вопрос — передам его Евгении лично. ' + A.lead + '<br>Как вас зовут?') }
-  const follow = { learn: ['Оставить заявку', 'Цены'], book: ['Брови', 'Губы', 'Камуфляж', 'Ареолы', 'Оставить заявку'], gift: ['Цены', 'Где вы находитесь'], price: ['Записаться на процедуру', 'Хочу учиться'], where: ['Записаться на процедуру'], brows: ['Записать', 'Цены'], lips: ['Записать', 'Хочу учиться'], camo: ['Записать', 'Хочу учиться'], areola: ['Записать'] };
-  say(A[k], follow[k]);
+  if (stage === 'chat') unknown = 0;
+  try { await route(t) } catch (e) { say('Что-то пошло не так. Напишите администратору в Telegram — там точно помогут.', ['Написать администратору']) }
 };
-$('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = ''; user(v) };
+
 const open = () => {
   win.classList.add('on'); fab.classList.add('hide');
-  if (!started) { started = true; say('Здравствуйте! Я ИИ-администратор студии и школы Евгении Гаевой. Подскажу по обучению, процедурам, ценам и записи. С чего начнём?', MAIN) }
+  if (!started) { started = true; say(A.hello, MAIN) }
   setTimeout(() => inp.focus({ preventScroll: true }), 300);
 };
-fab.onclick = open; $('.ai-x').onclick = () => { win.classList.remove('on'); fab.classList.remove('hide') };
+window.bhOpenAI = open;
+fab.onclick = open; $('.ai-x').onclick = closeChat;
 $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
+$('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = ''; user(v) };
+
 /* ===== PRIVILEGE CARD OFFER ===== */
 (() => {
   if (page === 'gift' || /gift\.html$/.test(location.pathname)) return;
@@ -302,6 +379,7 @@ $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
           <div class="pvl-fields">
             <label class="pvl-field"><span>Ваше имя</span><input id="pvlName" name="name" autocomplete="name" placeholder="Анна" required></label>
             <label class="pvl-field"><span>Телефон</span><input id="pvlPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+            <label class="pvl-field pvl-birth"><span>Дата рождения <i>— подарим подарок</i></span><input id="pvlBirth" name="birth" type="date"></label>
           </div>
           <p class="pvl-error" id="pvlErr"></p>
           <button class="btn btn-lime" type="submit">Забрать карту <span class="ar">${arr}</span></button>
@@ -311,6 +389,8 @@ $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
           <span class="pvl-done-k">Карта закреплена за вами</span>
           <h4>Покажите код администратору</h4>
           <div class="pvl-code"><span>Ваш код</span><b id="pvlCode">BH-0000</b><button type="button" data-copy>Скопировать</button></div>
+          <div class="pvl-balance"><div><span>Доступно</span><b>4 000 ₽</b></div><div><span>Действует до</span><b id="pvlUntil">—</b></div></div>
+          <p class="pvl-birth-note" id="pvlBirthNote"></p>
           <a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Записаться со скидкой <span class="ar">${arr}</span></a>
           <a class="pvl-link" href="gift.html">Или подарить сертификат →</a>
           <p>Код действует 6 месяцев. В демо-версии номер никуда не отправляется — карта уже «закреплена» за вами в этом браузере.</p>
@@ -321,12 +401,15 @@ $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
 
   document.body.insertAdjacentHTML('beforeend', html);
   const root = $('#pvl'), dialog = $('.pvl-dialog', root), form = $('#pvlForm'), done = $('#pvlDone');
-  const nameI = $('#pvlName'), phoneI = $('#pvlPhone'), err = $('#pvlErr'), codeEl = $('#pvlCode');
+  const nameI = $('#pvlName'), phoneI = $('#pvlPhone'), birthI = $('#pvlBirth'), err = $('#pvlErr'), codeEl = $('#pvlCode');
 
   const setCode = code => { codeEl.textContent = code; };
   const showDone = (data, animate) => {
     form.hidden = true; done.hidden = false;
     setCode(data.code);
+    const until = new Date(); until.setMonth(until.getMonth() + 6);
+    $('#pvlUntil').textContent = until.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('#pvlBirthNote').textContent = data.birth ? 'Дата рождения сохранена — подарим подарок в этом году.' : 'Можно добавить дату рождения позже — подарок всё равно будет.';
     if (animate) confetti();
   };
   const open = (manual) => {
@@ -336,6 +419,7 @@ $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
     setTimeout(() => { if (!state) nameI.focus({ preventScroll: true }) }, 320);
     if (!manual) try { localStorage.setItem(SEEN, String(Date.now())) } catch {}
   };
+  window.bhOpenPrivilege = () => open(true);
   const close = () => {
     root.classList.remove('on'); root.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('pvl-open');
@@ -366,7 +450,7 @@ $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
     nameI.classList.remove('err'); phoneI.classList.remove('err'); err.classList.remove('on');
     if (name.length < 2) { nameI.classList.add('err'); err.textContent = 'Напишите, как вас зовут'; err.classList.add('on'); nameI.focus(); return; }
     if (phone.length < 10) { phoneI.classList.add('err'); err.textContent = 'Проверьте номер телефона'; err.classList.add('on'); phoneI.focus(); return; }
-    const data = { name, phone: phoneI.value.trim(), code: 'BH-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)), ts: Date.now() };
+    const data = { name, phone: phoneI.value.trim(), birth: birthI.value || '', code: 'BH-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)), ts: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(data)) } catch {}; state = data;
     showDone(data, true);
     const foot = $('[data-pvl-open]'); if (foot) foot.textContent = 'Моя карта';
