@@ -1,0 +1,236 @@
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const page = document.body.dataset.page || 'home';
+const C = {
+  tel: '+7 (927) 118-00-03', telh: 'tel:+79271180003', dk: 'https://dikidi.net/1615054',
+  wa: 'https://wa.me/79271180003', tg: 'https://t.me/+79271180003',
+  ig: 'https://www.instagram.com/evgenia_gaevaya', vk: 'https://vk.ru/evgeniagaevaya',
+  ya: 'https://yandex.ru/maps/org/beauty_home/12686292951/', gis: 'https://2gis.ru/saratov/geo/70000001055308323'
+};
+const arr = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* svg defs: liquid chrome */
+document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" aria-hidden="true"><defs>
+<filter id="liq" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="22s" values="0.006 0.011;0.011 0.006;0.006 0.011" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
+<linearGradient id="chr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#8b8b90"/><stop offset=".32" stop-color="#f7f7f7"/><stop offset=".46" stop-color="#3a3a3e"/><stop offset=".58" stop-color="#e6e6e9"/><stop offset=".72" stop-color="#77777c"/><stop offset=".86" stop-color="#fbfbfb"/><stop offset="1" stop-color="#a3a3a8"/><animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="16s" repeatCount="indefinite"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>`);
+
+/* header */
+const nav = [['school.html', 'Школа', 'school'], ['prices.html', 'Процедуры и цены', 'prices'], ['index.html#works', 'Работы', ''], ['gift.html', 'Сертификат', 'gift'], ['#contacts', 'Контакты', '']];
+const navH = nav.map(n => `<a href="${n[0]}"${n[2] === page ? ' class="on"' : ''}>${n[1]}</a>`).join('');
+document.body.insertAdjacentHTML('afterbegin', `<header class="hdr"><div class="wrap">
+<a class="logo" href="index.html" aria-label="На главную"><span>EVGENIA<br>GAEVAYA<small>PMU SCHOOL · SARATOV</small></span></a>
+<nav class="nav">${navH}</nav>
+<div class="hdr-r"><a class="tel" href="${C.telh}">${C.tel}</a><a class="btn btn-lime btn-sm" href="${C.dk}" target="_blank" rel="noopener">Записаться<span class="ar">${arr}</span></a><button class="burger" aria-label="Меню"><i></i><i></i></button></div>
+</div></header><nav class="mnav">${navH}<a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Онлайн-запись<span class="ar">${arr}</span></a><a href="${C.telh}" style="font-size:18px;border:0">${C.tel}</a></nav>
+<div class="demo"><span>Демо</span><a href="../">← все варианты</a></div>`);
+$('.burger').onclick = () => document.body.classList.toggle('menu-open');
+$$('.mnav a').forEach(a => a.onclick = () => document.body.classList.remove('menu-open'));
+
+/* footer */
+const ic = {
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+  tg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM8.6 13.3l9.6-6c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.3-1.9-4.7z"/></svg>',
+  dk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
+};
+document.body.insertAdjacentHTML('beforeend', `<footer class="ftr" id="contacts"><div class="wrap">
+<div class="ftr-g"><div>
+<span class="eyebrow">Контакты</span><h2 class="h2" style="margin-top:16px">Студия <span class="it" style="color:var(--lime)">Beauty&nbsp;Home</span><br>и школа PMU</h2>
+<div class="addr"><b>ул. Пугачёва, 51Б</b>ЖК «Лазурный», Фрунзенский район, Саратов<br>С 09:00, по&nbsp;предварительной записи<br><a href="${C.telh}" style="color:var(--cream);font-weight:700">${C.tel}</a></div>
+<div class="rounds"><a class="round" href="${C.telh}" aria-label="Позвонить">${ic.tel}</a><a class="round" href="${C.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic.wa}</a><a class="round" href="${C.tg}" target="_blank" rel="noopener" aria-label="Telegram">${ic.tg}</a><a class="round" href="${C.dk}" target="_blank" rel="noopener" aria-label="Онлайн-запись DIKIDI">${ic.dk}</a></div>
+<div class="pills"><a href="${C.ig}" target="_blank" rel="noopener">Instagram*</a><a href="${C.vk}" target="_blank" rel="noopener">ВКонтакте</a><a href="${C.dk}" target="_blank" rel="noopener">DIKIDI · 5,0</a><a href="${C.ya}" target="_blank" rel="noopener">Яндекс Карты</a><a href="${C.gis}" target="_blank" rel="noopener">2ГИС · 5,0</a></div>
+</div>
+<div class="map"><iframe loading="lazy" title="Карта: Beauty Home, Пугачёва 51Б" src="https://yandex.ru/map-widget/v1/?ll=46.002941%2C51.528873&mode=search&oid=12686292951&ol=biz&z=16"></iframe></div></div>
+<div class="giant" aria-hidden="true">Gaevaya</div>
+<div class="ftr-b"><span>ИП Гаевая Евгения Алексеевна · ИНН 645207249299</span><span><a href="school.html">Школа</a> · <a href="prices.html">Цены</a> · <a href="gift.html">Сертификат</a></span><span>*Instagram принадлежит Meta, признанной экстремистской в&nbsp;РФ</span></div>
+</div></footer><div class="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Закрыть">✕</button><button class="pv" aria-label="Назад">←</button><img alt=""><p></p><button class="nx" aria-label="Вперёд">→</button></div>`);
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target) } }), { threshold: .12 });
+$$('.rv-in').forEach(el => io.observe(el));
+
+/* marquee duplicate */
+$$('.mq-t').forEach(t => t.innerHTML += t.innerHTML);
+
+/* lightbox */
+const lb = $('.lb'), items = $$('.gal button'); let li = 0;
+const show = i => { li = (i + items.length) % items.length; const b = items[li]; $('img', lb).src = b.dataset.full; $('p', lb).textContent = b.dataset.c; lb.classList.add('on') };
+items.forEach((b, i) => b.onclick = () => show(i));
+$('.x', lb).onclick = () => lb.classList.remove('on');
+$('.pv', lb).onclick = () => show(li - 1); $('.nx', lb).onclick = () => show(li + 1);
+lb.onclick = e => { if (e.target === lb) lb.classList.remove('on') };
+document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') show(li - 1); if (e.key === 'ArrowRight') show(li + 1) });
+
+/* simple forms */
+$$('form.form').forEach(f => f.onsubmit = e => { e.preventDefault(); f.classList.add('sent') });
+
+/* generic chips (single select within group) */
+$$('.chips').forEach(g => $$('.chip', g).forEach(c => c.onclick = () => { $$('.chip', g).forEach(x => x.classList.remove('sel')); c.classList.add('sel'); g.dataset.v = c.textContent }));
+
+/* ===== QUIZ: course picker ===== */
+const qz = $('#quiz');
+if (qz) {
+  const sc = $$('.scene', qz), n = sc.length, ans = {};
+  let cur = 0;
+  const go = i => {
+    cur = i; sc.forEach((s, k) => s.classList.toggle('on', k === i));
+    $('.q-bar i', qz).style.width = ((i + 1) / n * 100) + '%';
+    $('.q-step', qz).textContent = i < n - 1 ? `Шаг ${i + 1} / ${n - 1}` : 'Готово';
+    $('.back', qz).style.visibility = i > 0 && i < n - 1 ? 'visible' : 'hidden';
+  };
+  const recommend = () => {
+    const t = ans.t || '', e = ans.e || '';
+    if (t.includes('шрам') || t.includes('кож')) return ['Камуфляж шрамов', 'от 45 000 ₽', 'Эстетическое восстановление кожи, работа с разными типами шрамов'];
+    if (t.includes('Губы') && !e.includes('нуля')) return ['Magnum Lips', 'от 35 000 ₽', 'Авторская техника: естественные и объёмные губы'];
+    return ['Базовый курс PMU', 'от 45 000 ₽', 'Брови • губы • межресничка — полный старт в профессии'];
+  };
+  $$('.opt', qz).forEach(o => o.onclick = () => {
+    const s = o.closest('.scene'), k = s.dataset.k;
+    $$('.opt', s).forEach(x => x.classList.remove('sel')); o.classList.add('sel');
+    ans[k] = $('b', o).textContent;
+    const row = $(`.pl li[data-k="${k}"]`, qz);
+    if (row) { row.classList.add('ok'); $('em', row).textContent = ans[k] }
+    if (Object.keys(ans).length >= 3) { const r = recommend(), rec = $('.rec', qz); $('b', rec).textContent = r[0]; $('.price', rec).textContent = r[1]; $('.rd', rec).textContent = r[2]; rec.classList.add('on') }
+    setTimeout(() => go(Math.min(cur + 1, n - 1)), 380);
+  });
+  $('.back', qz).onclick = () => go(Math.max(0, cur - 1));
+  const qf = $('.qform', qz);
+  if (qf) qf.onsubmit = e => {
+    e.preventDefault();
+    const r = $(`.pl li[data-k="c"]`, qz); r.classList.add('ok'); $('em', r).textContent = (qf.nm.value || 'Заявка') + ' · ' + ($('.chips', qf).dataset.v || 'звонок');
+    go(n - 1); $('.done-c', qz).textContent = recommend()[0];
+  };
+  go(0);
+}
+
+/* ===== GIFT DEPARTMENT ===== */
+const gx = $('#gx');
+if (gx) {
+  const sc = $$('.gs', gx), steps = $$('.gp li', gx), card = $('.c3', gx), tilt = $('.tilt', gx), zone = $('.czone', gx);
+  const prev = $('.gx-nav .back', gx), next = $('.gx-nav .next', gx);
+  const st = { am: '10 000 ₽', sv: 'Номинал', to: '', dl: 'Telegram' };
+  let cur = 0;
+  const fly = (sel, t) => $$(sel, gx).forEach(e => { e.textContent = t; if (card.contains(e)) { e.classList.remove('land'); void e.offsetWidth; e.classList.add('land') } });
+  const go = i => {
+    cur = i;
+    sc.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('past', k < i) });
+    steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('ok', k < i) });
+    prev.style.visibility = i > 0 && i < 5 ? 'visible' : 'hidden';
+    next.style.display = i >= 4 ? 'none' : '';
+    card.classList.toggle('flip', i === 5);
+    if (innerWidth < 860 && i) gx.scrollIntoView({ behavior: 'smooth' });
+  };
+  // step 1
+  $$('[data-occ] .chip', gx).forEach(c => c.addEventListener('click', () => fly('.f-occ', c.textContent)));
+  $$('.seg button', gx).forEach(b => b.onclick = () => { $$('.seg button', gx).forEach(x => x.classList.toggle('sel', x === b)); $$('[data-pane]', gx).forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab) });
+  $$('.tl', gx).forEach(t => t.onclick = () => { $$('.tl', gx).forEach(x => x.classList.remove('sel')); t.classList.add('sel'); st.am = t.dataset.am; st.sv = t.dataset.sv; fly('.f-am,.s-am', st.am); fly('.f-sv,.s-sv', st.sv) });
+  // step 2
+  $$('.dz button', gx).forEach(d => d.onclick = () => { $$('.dz button', gx).forEach(x => x.classList.remove('sel')); d.classList.add('sel'); card.classList.remove('d-chrome', 'd-esp', 'd-lime', 'd-pearl'); card.classList.add('d-' + d.dataset.d); const f = $('.front .fc', gx); f.classList.remove('land'); void f.offsetWidth; f.classList.add('land') });
+  // step 3
+  const to = $('#g-to'), fr = $('#g-fr'), ms = $('#g-ms');
+  to.oninput = () => { st.to = to.value; $$('.f-to,.s-to', gx).forEach(e => e.textContent = to.value || 'Для вас') };
+  to.onchange = () => fly('.f-to', to.value || 'Для вас');
+  fr.onchange = fr.oninput = () => $$('.f-fr', gx).forEach(e => e.textContent = fr.value ? 'от ' + fr.value : '');
+  fr.addEventListener('change', () => fly('.f-fr', fr.value ? 'от ' + fr.value : ''));
+  ms.oninput = () => $$('.f-ms', gx).forEach(e => e.textContent = ms.value);
+  ms.onchange = () => fly('.f-ms', ms.value);
+  $$('[data-msg] .chip', gx).forEach(c => c.addEventListener('click', () => { ms.value = c.textContent; fly('.f-ms', ms.value) }));
+  // step 4
+  $$('[data-dl] .chip', gx).forEach(c => c.addEventListener('click', () => { st.dl = c.textContent; fly('.s-dl', st.dl) }));
+  const dw = $('#g-dwrap'), dd = $('#g-date');
+  $$('[data-when] .chip', gx).forEach((c, k) => c.addEventListener('click', () => { dw.hidden = !k; fly('.f-dt', k ? (dd.value ? 'вручить ' + dd.value.split('-').reverse().join('.') : '') : '') }));
+  dd.onchange = () => fly('.f-dt', 'вручить ' + dd.value.split('-').reverse().join('.'));
+  // nav
+  next.onclick = () => {
+    if (cur === 2 && !to.value) { to.value = 'Анна'; to.oninput(); fly('.f-to', 'Анна') }
+    go(cur + 1);
+  };
+  prev.onclick = () => go(Math.max(0, cur - 1));
+  // QR
+  const qr = () => {
+    const n = 21; let h = ''; const fin = (x, y) => { h += `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>` };
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (!inF && Math.random() > .52) h += `<rect x="${x}" y="${y}" width="1" height="1"/>` }
+    fin(0, 0); fin(14, 0); fin(0, 14);
+    $('.qr', gx).innerHTML = `<g fill="#2A1C16">${h}</g>`;
+  };
+  $('.pay', gx).onclick = e => {
+    const b = e.currentTarget; b.classList.add('paying'); b.firstChild.textContent = 'Проводим оплату… ';
+    const code = 'GV-' + (1000 + Math.floor(Math.random() * 9000)) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    $('.bk-no', gx).textContent = code; qr();
+    setTimeout(() => { b.classList.remove('paying'); b.firstChild.textContent = 'Оплатить онлайн'; go(5) }, 1400);
+  };
+  $('.turn', gx).onclick = () => card.classList.toggle('flip');
+  // 3D tilt
+  const setT = (rx, ry, mx, my) => { tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; $$('.glare', gx).forEach(g => { g.style.setProperty('--mx', mx + '%'); g.style.setProperty('--my', my + '%') }) };
+  zone.addEventListener('pointermove', e => { const r = zone.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; setT((.5 - y) * 22, (x - .5) * 28, x * 100, y * 100) });
+  zone.addEventListener('pointerleave', () => setT(0, 0, 30, 20));
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; const ry = Math.max(-20, Math.min(20, e.gamma)), rx = Math.max(-16, Math.min(16, (e.beta || 45) - 45)); setT(-rx * .8, ry, 50 + ry * 2, 50 + rx * 2) });
+  go(0);
+}
+
+/* ===== AI ADMIN WIDGET ===== */
+const bot = document.createElement('div');
+bot.innerHTML = `<button class="ai-fab" aria-label="ИИ-администратор"><span class="ai-orb chrome-fill"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg><i class="ai-dot"></i></button>
+<section class="ai-win" aria-label="Чат с ИИ-администратором"><header><span class="ai-av chrome-fill"></span><div><b>ИИ-администратор</b><small>студия Евгении Гаевой · онлайн</small></div><button class="ai-x" aria-label="Закрыть">✕</button></header>
+<div class="ai-log"></div><div class="ai-qr"></div><form class="ai-in"><input placeholder="Напишите вопрос…" aria-label="Ваш вопрос"><button aria-label="Отправить">${arr}</button></form></section>`;
+document.body.append(bot);
+const fab = $('.ai-fab'), win = $('.ai-win'), log = $('.ai-log'), qr = $('.ai-qr'), inp = $('.ai-in input');
+let started = false, stage = 'chat', lead = {};
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const add = (t, who) => { const d = document.createElement('div'); d.className = 'ai-m ' + who; d.innerHTML = t; log.append(d); log.scrollTop = 1e6 };
+const say = (t, q) => new Promise(r => {
+  qr.innerHTML = ''; const ty = document.createElement('div'); ty.className = 'ai-m bot ty'; ty.innerHTML = '<i></i><i></i><i></i>'; log.append(ty); log.scrollTop = 1e6;
+  setTimeout(() => { ty.remove(); add(t, 'bot'); if (q) quick(q); r() }, 700 + Math.min(t.length * 6, 1300));
+});
+const MAIN = ['Хочу учиться', 'Записаться на процедуру', 'Подарочный сертификат', 'Цены', 'Где вы находитесь'];
+const quick = q => { qr.innerHTML = q.map(x => `<button>${x}</button>`).join(''); $$('button', qr).forEach(b => b.onclick = () => user(b.textContent)) };
+const A = {
+  learn: 'В школе три программы:<br><b>01 · Базовый курс PMU</b> — брови, губы, межресничка, полный старт в профессии — от 45 000 ₽<br><b>02 · Magnum Lips</b> — авторская техника губ — от 35 000 ₽<br><b>03 · Камуфляж шрамов</b> — от 45 000 ₽<br>Подробную программу и даты пришлём лично. Оставить заявку на обучение?',
+  book: 'Записаться можно онлайн в <a href="' + C.dk + '" target="_blank" rel="noopener">DIKIDI</a> или я передам заявку администратору — она перезвонит и подберёт время. Что интересует?',
+  gift: 'Подарочный сертификат можно собрать за минуту: номинал или услуга → дизайн → кому. <a href="gift.html">Открыть конструктор</a>.',
+  price: 'Основные цены студии:<br>ПМ бровей — от 8 000 ₽<br>ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽<br>Межресничка — от 5 500 ₽<br>Камуфляж рубцов — от 5 000 ₽<br>Ареолы — от 15 500 ₽<br>Удаление ремувером — от 2 000 ₽<br><a href="prices.html">Полный прайс</a>',
+  where: 'Саратов, ул. Пугачёва, 51Б, ЖК «Лазурный» (Фрунзенский р-н). Работаем с 09:00 по предварительной записи.<br><a href="' + C.telh + '">' + C.tel + '</a> · <a href="' + C.wa + '" target="_blank" rel="noopener">WhatsApp</a> · <a href="' + C.tg + '" target="_blank" rel="noopener">Telegram</a>',
+  brows: 'Перманентный макияж бровей — от 8 000 ₽ (1 ч 20 мин), коррекция — от 5 500 ₽, рефреш через год — 12 000 ₽. Записать вас?',
+  lips: 'ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽, бьютификация губ — 12 600 ₽. А если хотите научиться — курс Magnum Lips от 35 000 ₽. Записать вас?',
+  camo: 'Камуфляж рубцов — от 5 000 ₽, витилиго — от 5 000 ₽. Обучение камуфляжу шрамов — от 45 000 ₽. Записать на консультацию?',
+  areola: 'Восстановление ареолы — от 15 500 ₽ (около 1 ч 50 мин). Это деликатная работа — Евгения сначала проконсультирует. Записать вас?',
+  lead: 'Оставьте, пожалуйста, имя и телефон — передам Евгении, с вами свяжутся.'
+};
+const kw = t => {
+  t = t.toLowerCase();
+  if (/бров/.test(t)) return ['brows'];
+  if (/губ|lips/.test(t)) return ['lips'];
+  if (/камуф|шрам|рубц|витилиго/.test(t)) return ['camo'];
+  if (/ареол/.test(t)) return ['areola'];
+  if (/учи|обуч|курс|школ/.test(t)) return ['learn'];
+  if (/цен|сколько|стоим|прайс/.test(t)) return ['price'];
+  if (/адрес|где|наход|как добра|телефон/.test(t)) return ['where'];
+  if (/сертиф|подар/.test(t)) return ['gift'];
+  if (/запис/.test(t)) return ['book'];
+  return null;
+};
+const askLead = () => { stage = 'name'; return say('Отлично! ' + A.lead + '<br>Как вас зовут?') };
+const user = async t => {
+  add(esc(t), 'me');
+  if (stage === 'name') { lead.n = t; stage = 'phone'; return say('Спасибо, ' + esc(t) + '! Ваш телефон для связи?') }
+  if (stage === 'phone') {
+    if (t.replace(/\D/g, '').length < 6) return say('Кажется, номер неполный — напишите, пожалуйста, ещё раз.');
+    stage = 'chat'; return say('<b>Готово!</b> Заявка ушла в Telegram-бот студии <span class="ai-tag">демо: ничего не отправлено</span>. Евгения или администратор свяжутся с вами.', MAIN);
+  }
+  if (/^(да|хочу записаться|давайте|записать|оставить заявку)$/i.test(t.trim())) return askLead();
+  const map = { 'Хочу учиться': 'learn', 'Записаться на процедуру': 'book', 'Подарочный сертификат': 'gift', 'Цены': 'price', 'Где вы находитесь': 'where' };
+  let k = map[t] || (kw(t) || [])[0];
+  if (!k) { stage = 'name'; return say('Хороший вопрос — передам его Евгении лично. ' + A.lead + '<br>Как вас зовут?') }
+  const follow = { learn: ['Оставить заявку', 'Цены'], book: ['Брови', 'Губы', 'Камуфляж', 'Ареолы', 'Оставить заявку'], gift: ['Цены', 'Где вы находитесь'], price: ['Записаться на процедуру', 'Хочу учиться'], where: ['Записаться на процедуру'], brows: ['Записать', 'Цены'], lips: ['Записать', 'Хочу учиться'], camo: ['Записать', 'Хочу учиться'], areola: ['Записать'] };
+  say(A[k], follow[k]);
+};
+$('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = ''; user(v) };
+const open = () => {
+  win.classList.add('on'); fab.classList.add('hide');
+  if (!started) { started = true; say('Здравствуйте! Я ИИ-администратор студии и школы Евгении Гаевой. Подскажу по обучению, процедурам, ценам и записи. С чего начнём?', MAIN) }
+  setTimeout(() => inp.focus({ preventScroll: true }), 300);
+};
+fab.onclick = open; $('.ai-x').onclick = () => { win.classList.remove('on'); fab.classList.remove('hide') };
+$$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
+})();

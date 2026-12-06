@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Евгения Гаевая — 3 варианта сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE8;--ink:#1E1612;--mut:#7a6d64}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:56px 20px 64px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+.top img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.top small{display:block;color:var(--mut);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-weight:800;font-size:clamp(30px,5vw,56px);line-height:1.05;letter-spacing:-.02em;max-width:880px}
+h1 em{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.12em}
+.lead{color:var(--mut);max-width:620px;margin:18px 0 44px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(40,20,10,.35);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(40,20,10,.45)}
+.pv{height:260px;position:relative;overflow:hidden}
+.pv span{position:absolute}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.body h2{font-size:24px;line-height:1.15}
+.body p{color:#5a4e46;font-size:15px}
+.sw{display:flex;gap:6px;margin-top:auto;padding-top:10px}
+.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.go{margin-top:12px;font-weight:800;font-size:15px}
+.go::after{content:" →"}
+/* A */
+.pa{background:#F2EDE5}
+.pa .blk{left:18px;top:18px;right:18px;bottom:18px;border-radius:20px;background:#2A1C16}
+.pa .chrome{width:190px;height:190px;right:-30px;top:-40px;border-radius:46% 54% 60% 40%/50% 40% 60% 50%;background:conic-gradient(from 40deg,#fff,#9aa0a6,#f5f5f5,#5d636b,#e9eaec,#fff);filter:blur(.3px);animation:sp 12s linear infinite}
+.pa .t{left:36px;top:44px;color:#F2EDE5;font:800 22px/1 Manrope;z-index:2;letter-spacing:.02em}
+.pa .t b{display:inline-block;margin-top:8px;background:#D6F33B;color:#2A1C16;font:italic 500 24px "Cormorant Garamond",serif;padding:2px 10px}
+.pa .ph{right:34px;bottom:18px;width:110px;height:140px;border-radius:14px 14px 0 0;background:url(ph/ev-black-s.webp) 50% 15%/cover}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* B */
+.pb{background:#F7F3EE}
+.pb .ph{left:50%;top:18px;bottom:0;width:170px;transform:translateX(-50%);background:url(ph/ev-white-s.webp) 50% 10%/cover}
+.pb .mh{left:0;right:0;top:18px;text-align:center;font:500 58px/1 "Cormorant Garamond",serif;letter-spacing:.12em;color:#7A1E2C;mix-blend-mode:multiply}
+.pb .ln{left:18px;bottom:28px;font:800 11px/1.5 Manrope;letter-spacing:.1em;color:#141012;text-transform:uppercase;max-width:110px}
+.pb .ln2{right:18px;left:auto;text-align:right}
+/* C */
+.pc{background:radial-gradient(60% 60% at 20% 20%,#F9E9E1,transparent),radial-gradient(60% 60% at 80% 70%,#EBC8C0,transparent),#F2DCD4}
+.pc .col{top:-20px;width:30%;display:flex;flex-direction:column;gap:8px;animation:up 14s linear infinite}
+.pc .col i{display:block;height:110px;border-radius:16px;background-size:cover;background-position:center}
+.pc .c1{left:5%}.pc .c2{left:35%;animation-direction:reverse}.pc .c3{left:65%}
+.pc .bub{left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border-radius:18px;padding:10px 14px;font:600 13px/1.35 Manrope;color:#3B1F2E}
+@keyframes up{to{transform:translateY(-118px)}}
+.note{margin-top:40px;color:var(--mut);font-size:14px;max-width:760px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.wrap{padding:36px 16px 48px}.pv{height:240px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><img src="ph/ev-white-s.webp" alt="Евгения Гаевая"><div><b>Евгения Гаевая</b><small>Школа и студия PMU · Саратов</small></div></div>
+  <h1>Три варианта сайта — <em>выберите направление</em></h1>
+  <p class="lead">Это рабочие сайты, а не картинки: листайте, нажимайте, пробуйте подбор курса и сертификат. Выбранный вариант доведём до ума: тексты, фото, блоки — всё меняется.</p>
+  <div class="grid">
+    <a class="card" href="a/">
+      <div class="pv pa"><span class="blk"></span><span class="chrome"></span><span class="t">ШКОЛА PMU<br><b>Евгении Гаевой</b></span><span class="ph"></span></div>
+      <div class="body"><span class="tag">Вариант A</span><h2>Liquid Chrome</h2><p>Ваша гамма: крем, эспрессо, неоновый лайм и жидкий хром — но с более сильной структурой и квизом подбора курса.</p><div class="sw"><i style="background:#F2EDE5"></i><i style="background:#2A1C16"></i><i style="background:#D6F33B"></i><i style="background:linear-gradient(135deg,#fff,#8c929a)"></i></div><span class="go">Смотреть</span></div>
+    </a>
+    <a class="card" href="b/">
+      <div class="pv pb"><span class="ph"></span><span class="mh">GAEVAYA</span><span class="ln">Школа PMU: 3 курса</span><span class="ln ln2">12+ лет в профессии</span></div>
+      <div class="body"><span class="tag">Вариант B</span><h2>Журнал</h2><p>Сайт как модный журнал: обложка, главы, развороты с курсами, цитаты клиенток. Винный цвет губ и дидона.</p><div class="sw"><i style="background:#F7F3EE"></i><i style="background:#7A1E2C"></i><i style="background:#141012"></i></div><span class="go">Смотреть</span></div>
+    </a>
+    <a class="card" href="c/">
+      <div class="pv pc">
+        <span class="col c1"><i style="background-image:url(ph/work-lips-3-s.webp)"></i><i style="background-image:url(ph/model-1-s.webp)"></i><i style="background-image:url(ph/work-brows-2-s.webp)"></i><i style="background-image:url(ph/work-lips-3-s.webp)"></i></span>
+        <span class="col c2"><i style="background-image:url(ph/model-3-s.webp)"></i><i style="background-image:url(ph/work-lips-4-s.webp)"></i><i style="background-image:url(ph/model-2-s.webp)"></i><i style="background-image:url(ph/model-3-s.webp)"></i></span>
+        <span class="col c3"><i style="background-image:url(ph/work-brows-1-s.webp)"></i><i style="background-image:url(ph/model-4-s.webp)"></i><i style="background-image:url(ph/work-lips-1-s.webp)"></i><i style="background-image:url(ph/work-brows-1-s.webp)"></i></span>
+        <span class="bub">ИИ-администратор: «Хотите научиться или записаться на процедуру?»</span></div>
+      <div class="body"><span class="tag">Вариант C</span><h2>Skin &amp; Chat</h2><p>Мягкий «телесный» стиль, живая стена работ и запись через чат с ИИ-администратором прямо на сайте.</p><div class="sw"><i style="background:#F6E3DA"></i><i style="background:#3B1F2E"></i><i style="background:#E2725B"></i></div><span class="go">Смотреть</span></div>
+    </a>
+  </div>
+  <p class="note">Демо-версии. Фото и данные — из ваших Instagram, VK, DIKIDI и карт. Оплата сертификатов и отправка заявок здесь показаны для примера и пока не работают по-настоящему.</p>
+</div>
+</body>
+</html>
