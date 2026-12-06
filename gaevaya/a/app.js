@@ -16,15 +16,17 @@ document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" aria-hidden="t
 <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>`);
 
 /* header */
-const nav = [['school.html', 'Школа', 'school'], ['prices.html', 'Процедуры и&nbsp;цены', 'prices'], ['index.html#works', 'Работы', ''], ['gift.html', 'Сертификат', 'gift'], ['#contacts', 'Контакты', '']];
-const navH = nav.map(n => `<a href="${n[0]}"${n[2] === page ? ' class="on"' : ''}>${n[1]}</a>`).join('');
+const nav = [['about.html', 'Об&nbsp;Евгении', 'about'], ['school.html', 'Школа', 'school'], ['prices.html', 'Процедуры и&nbsp;цены', 'prices'], ['works.html', 'Работы', 'works'], ['gift.html', 'Сертификат', 'gift'], ['contacts.html', 'Контакты', 'contacts']];
+const act = page.startsWith('course') ? 'school' : page;
+const navH = nav.map(n => `<a href="${n[0]}"${n[2] === act ? ' class="on" aria-current="page"' : ''}>${n[1]}</a>`).join('');
+const mnavH = nav.map((n, i) => `<a href="${n[0]}"${n[2] === act ? ' class="on" aria-current="page"' : ''}><small>0${i + 1}</small>${n[1]}</a>`).join('');
 document.body.insertAdjacentHTML('afterbegin', `<header class="hdr"><div class="wrap">
 <a class="logo" href="index.html" aria-label="На главную"><span>EVGENIA<br>GAEVAYA<small>PMU SCHOOL · SARATOV</small></span></a>
 <nav class="nav">${navH}</nav>
-<div class="hdr-r"><a class="tel" href="${C.telh}">${C.tel}</a><a class="btn btn-lime btn-sm" href="${C.dk}" target="_blank" rel="noopener">Записаться<span class="ar">${arr}</span></a><button class="burger" aria-label="Меню"><i></i><i></i></button></div>
-</div></header><nav class="mnav">${navH}<a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Онлайн-запись<span class="ar">${arr}</span></a><a href="${C.telh}" style="font-size:18px;border:0">${C.tel}</a></nav>
+<div class="hdr-r"><a class="tel" href="${C.telh}">${C.tel}</a><a class="btn btn-lime btn-sm" href="${C.dk}" target="_blank" rel="noopener">Записаться<span class="ar">${arr}</span></a><button class="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button></div>
+</div></header><nav class="mnav">${mnavH}<a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Онлайн-запись<span class="ar">${arr}</span></a><a href="${C.telh}" style="font-size:18px;border:0">${C.tel}</a></nav>
 <div class="demo"><span>Демо</span><a href="../">← все варианты</a></div>`);
-$('.burger').onclick = () => document.body.classList.toggle('menu-open');
+$('.burger').onclick = () => { const o = document.body.classList.toggle('menu-open'); $('.burger').setAttribute('aria-expanded', o) };
 $$('.mnav a').forEach(a => a.onclick = () => document.body.classList.remove('menu-open'));
 
 /* footer */
@@ -41,10 +43,14 @@ document.body.insertAdjacentHTML('beforeend', `<footer class="ftr" id="contacts"
 <div class="rounds"><a class="round" href="${C.telh}" aria-label="Позвонить">${ic.tel}</a><a class="round" href="${C.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic.wa}</a><a class="round" href="${C.tg}" target="_blank" rel="noopener" aria-label="Telegram">${ic.tg}</a><a class="round" href="${C.dk}" target="_blank" rel="noopener" aria-label="Онлайн-запись DIKIDI">${ic.dk}</a></div>
 <div class="pills"><a href="${C.ig}" target="_blank" rel="noopener">Instagram*</a><a href="${C.vk}" target="_blank" rel="noopener">ВКонтакте</a><a href="${C.dk}" target="_blank" rel="noopener">DIKIDI · 5,0</a><a href="${C.ya}" target="_blank" rel="noopener">Яндекс Карты</a><a href="${C.gis}" target="_blank" rel="noopener">2ГИС · 5,0</a></div>
 </div>
-<div class="map"><iframe loading="lazy" title="Карта: Beauty Home, Пугачёва 51Б" src="https://yandex.ru/map-widget/v1/?ll=46.002941%2C51.528873&mode=search&oid=12686292951&ol=biz&z=16"></iframe></div></div>
+${page === 'contacts' ? '' : `<div class="map"><iframe loading="lazy" title="Карта: Beauty Home, Пугачёва 51Б" src="https://yandex.ru/map-widget/v1/?ll=46.002941%2C51.528873&mode=search&oid=12686292951&ol=biz&z=16"></iframe></div>`}</div>
 <div class="giant" aria-hidden="true">Gaevaya</div>
-<div class="ftr-b"><span>ИП Гаевая Евгения Алексеевна · ИНН 645207249299</span><span><a href="school.html">Школа</a> · <a href="prices.html">Цены</a> · <a href="gift.html">Сертификат</a></span><span>*Instagram принадлежит Meta, признанной экстремистской в&nbsp;РФ</span></div>
+<div class="ftr-b"><span>ИП Гаевая Евгения Алексеевна · ИНН 645207249299</span><span>${nav.map(n => `<a href="${n[0]}">${n[1]}</a>`).join(' · ')}</span><span>*Instagram принадлежит Meta, признанной экстремистской в&nbsp;РФ</span></div>
 </div></footer><div class="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Закрыть">✕</button><button class="pv" aria-label="Назад">←</button><img alt=""><p></p><button class="nx" aria-label="Вперёд">→</button></div>`);
+
+/* reuse messenger rounds & pills on pages */
+$$('[data-rounds]').forEach(e => e.innerHTML = $('.ftr .rounds').innerHTML);
+$$('[data-pills]').forEach(e => e.innerHTML = $('.ftr .pills').innerHTML);
 
 /* reveal */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target) } }), { threshold: .12 });
@@ -54,9 +60,14 @@ $$('.rv-in').forEach(el => io.observe(el));
 $$('.mq-t').forEach(t => t.innerHTML += t.innerHTML);
 
 /* lightbox */
-const lb = $('.lb'), items = $$('.gal button'); let li = 0;
-const show = i => { li = (i + items.length) % items.length; const b = items[li]; $('img', lb).src = b.dataset.full; $('p', lb).textContent = b.dataset.c; lb.classList.add('on') };
-items.forEach((b, i) => b.onclick = () => show(i));
+const lb = $('.lb'), all = $$('.gal button'); let li = 0, items = all;
+const show = i => { items = all.filter(b => !b.hidden); li = (i + items.length) % items.length; const b = items[li]; $('img', lb).src = b.dataset.full; $('p', lb).textContent = b.dataset.c; lb.classList.add('on') };
+all.forEach(b => b.onclick = () => { items = all.filter(x => !x.hidden); show(items.indexOf(b)) });
+$$('.flt').forEach(f => $$('button', f).forEach(btn => btn.onclick = () => {
+  $$('button', f).forEach(x => { x.classList.toggle('sel', x === btn); x.setAttribute('aria-pressed', x === btn) });
+  const c = btn.dataset.f; all.forEach(b => b.hidden = c !== 'all' && !(b.dataset.cat || '').split(' ').includes(c));
+  const n = $('.flt-n'); if (n) n.textContent = all.filter(b => !b.hidden).length;
+}));
 $('.x', lb).onclick = () => lb.classList.remove('on');
 $('.pv', lb).onclick = () => show(li - 1); $('.nx', lb).onclick = () => show(li + 1);
 lb.onclick = e => { if (e.target === lb) lb.classList.remove('on') };
