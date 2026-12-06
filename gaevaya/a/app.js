@@ -16,7 +16,7 @@ document.body.insertAdjacentHTML('afterbegin', `<svg class="defs" aria-hidden="t
 <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>`);
 
 /* header */
-const nav = [['school.html', 'Школа', 'school'], ['prices.html', 'Процедуры и цены', 'prices'], ['index.html#works', 'Работы', ''], ['gift.html', 'Сертификат', 'gift'], ['#contacts', 'Контакты', '']];
+const nav = [['school.html', 'Школа', 'school'], ['prices.html', 'Процедуры и&nbsp;цены', 'prices'], ['index.html#works', 'Работы', ''], ['gift.html', 'Сертификат', 'gift'], ['#contacts', 'Контакты', '']];
 const navH = nav.map(n => `<a href="${n[0]}"${n[2] === page ? ' class="on"' : ''}>${n[1]}</a>`).join('');
 document.body.insertAdjacentHTML('afterbegin', `<header class="hdr"><div class="wrap">
 <a class="logo" href="index.html" aria-label="На главную"><span>EVGENIA<br>GAEVAYA<small>PMU SCHOOL · SARATOV</small></span></a>
@@ -81,9 +81,9 @@ if (qz) {
   };
   const recommend = () => {
     const t = ans.t || '', e = ans.e || '';
-    if (t.includes('шрам') || t.includes('кож')) return ['Камуфляж шрамов', 'от 45 000 ₽', 'Эстетическое восстановление кожи, работа с разными типами шрамов'];
-    if (t.includes('Губы') && !e.includes('нуля')) return ['Magnum Lips', 'от 35 000 ₽', 'Авторская техника: естественные и объёмные губы'];
-    return ['Базовый курс PMU', 'от 45 000 ₽', 'Брови • губы • межресничка — полный старт в профессии'];
+    if (t.includes('шрам') || t.includes('кож')) return ['Камуфляж шрамов', 'от 45 000 ₽', 'Эстетическое восстановление кожи, работа с разными типами шрамов'];
+    if (t.includes('Губы') && !e.includes('нуля')) return ['Magnum Lips', 'от 35 000 ₽', 'Авторская техника: естественные и объёмные губы'];
+    return ['Базовый курс PMU', 'от 45 000 ₽', 'Брови • губы • межресничка — полный старт в профессии'];
   };
   $$('.opt', qz).forEach(o => o.onclick = () => {
     const s = o.closest('.scene'), k = s.dataset.k;
@@ -109,7 +109,7 @@ const gx = $('#gx');
 if (gx) {
   const sc = $$('.gs', gx), steps = $$('.gp li', gx), card = $('.c3', gx), tilt = $('.tilt', gx), zone = $('.czone', gx);
   const prev = $('.gx-nav .back', gx), next = $('.gx-nav .next', gx);
-  const st = { am: '10 000 ₽', sv: 'Номинал', to: '', dl: 'Telegram' };
+  const st = { am: '10 000 ₽', sv: 'Номинал', to: '', dl: 'Telegram' };
   let cur = 0;
   const fly = (sel, t) => $$(sel, gx).forEach(e => { e.textContent = t; if (card.contains(e)) { e.classList.remove('land'); void e.offsetWidth; e.classList.add('land') } });
   const go = i => {
@@ -186,16 +186,16 @@ const say = (t, q) => new Promise(r => {
 const MAIN = ['Хочу учиться', 'Записаться на процедуру', 'Подарочный сертификат', 'Цены', 'Где вы находитесь'];
 const quick = q => { qr.innerHTML = q.map(x => `<button>${x}</button>`).join(''); $$('button', qr).forEach(b => b.onclick = () => user(b.textContent)) };
 const A = {
-  learn: 'В школе три программы:<br><b>01 · Базовый курс PMU</b> — брови, губы, межресничка, полный старт в профессии — от 45 000 ₽<br><b>02 · Magnum Lips</b> — авторская техника губ — от 35 000 ₽<br><b>03 · Камуфляж шрамов</b> — от 45 000 ₽<br>Подробную программу и даты пришлём лично. Оставить заявку на обучение?',
-  book: 'Записаться можно онлайн в <a href="' + C.dk + '" target="_blank" rel="noopener">DIKIDI</a> или я передам заявку администратору — она перезвонит и подберёт время. Что интересует?',
-  gift: 'Подарочный сертификат можно собрать за минуту: номинал или услуга → дизайн → кому. <a href="gift.html">Открыть конструктор</a>.',
-  price: 'Основные цены студии:<br>ПМ бровей — от 8 000 ₽<br>ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽<br>Межресничка — от 5 500 ₽<br>Камуфляж рубцов — от 5 000 ₽<br>Ареолы — от 15 500 ₽<br>Удаление ремувером — от 2 000 ₽<br><a href="prices.html">Полный прайс</a>',
-  where: 'Саратов, ул. Пугачёва, 51Б, ЖК «Лазурный» (Фрунзенский р-н). Работаем с 09:00 по предварительной записи.<br><a href="' + C.telh + '">' + C.tel + '</a> · <a href="' + C.wa + '" target="_blank" rel="noopener">WhatsApp</a> · <a href="' + C.tg + '" target="_blank" rel="noopener">Telegram</a>',
-  brows: 'Перманентный макияж бровей — от 8 000 ₽ (1 ч 20 мин), коррекция — от 5 500 ₽, рефреш через год — 12 000 ₽. Записать вас?',
-  lips: 'ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽, бьютификация губ — 12 600 ₽. А если хотите научиться — курс Magnum Lips от 35 000 ₽. Записать вас?',
-  camo: 'Камуфляж рубцов — от 5 000 ₽, витилиго — от 5 000 ₽. Обучение камуфляжу шрамов — от 45 000 ₽. Записать на консультацию?',
-  areola: 'Восстановление ареолы — от 15 500 ₽ (около 1 ч 50 мин). Это деликатная работа — Евгения сначала проконсультирует. Записать вас?',
-  lead: 'Оставьте, пожалуйста, имя и телефон — передам Евгении, с вами свяжутся.'
+  learn: 'В школе три программы:<br><b>01 · Базовый курс PMU</b> — брови, губы, межресничка, полный старт в профессии — от 45 000 ₽<br><b>02 · Magnum Lips</b> — авторская техника губ — от 35 000 ₽<br><b>03 · Камуфляж шрамов</b> — от 45 000 ₽<br>Подробную программу и даты пришлём лично. Оставить заявку на обучение?',
+  book: 'Записаться можно онлайн в <a href="' + C.dk + '" target="_blank" rel="noopener">DIKIDI</a> или я передам заявку администратору — она перезвонит и подберёт время. Что интересует?',
+  gift: 'Подарочный сертификат можно собрать за минуту: номинал или услуга → дизайн → кому. <a href="gift.html">Открыть конструктор</a>.',
+  price: 'Основные цены студии:<br>ПМ бровей — от 8 000 ₽<br>ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽<br>Межресничка — от 5 500 ₽<br>Камуфляж рубцов — от 5 000 ₽<br>Ареолы — от 15 500 ₽<br>Удаление ремувером — от 2 000 ₽<br><a href="prices.html">Полный прайс</a>',
+  where: 'Саратов, ул. Пугачёва, 51Б, ЖК «Лазурный» (Фрунзенский р-н). Работаем с 09:00 по предварительной записи.<br><a href="' + C.telh + '">' + C.tel + '</a> · <a href="' + C.wa + '" target="_blank" rel="noopener">WhatsApp</a> · <a href="' + C.tg + '" target="_blank" rel="noopener">Telegram</a>',
+  brows: 'Перманентный макияж бровей — от 8 000 ₽ (1 ч 20 мин), коррекция — от 5 500 ₽, рефреш через год — 12 000 ₽. Записать вас?',
+  lips: 'ПМ губ — от 8 000 ₽, губы 3D — 15 000 ₽, бьютификация губ — 12 600 ₽. А если хотите научиться — курс Magnum Lips от 35 000 ₽. Записать вас?',
+  camo: 'Камуфляж рубцов — от 5 000 ₽, витилиго — от 5 000 ₽. Обучение камуфляжу шрамов — от 45 000 ₽. Записать на консультацию?',
+  areola: 'Восстановление ареолы — от 15 500 ₽ (около 1 ч 50 мин). Это деликатная работа — Евгения сначала проконсультирует. Записать вас?',
+  lead: 'Оставьте, пожалуйста, имя и телефон — передам Евгении, с вами свяжутся.'
 };
 const kw = t => {
   t = t.toLowerCase();
@@ -210,25 +210,25 @@ const kw = t => {
   if (/запис/.test(t)) return ['book'];
   return null;
 };
-const askLead = () => { stage = 'name'; return say('Отлично! ' + A.lead + '<br>Как вас зовут?') };
+const askLead = () => { stage = 'name'; return say('Отлично! ' + A.lead + '<br>Как вас зовут?') };
 const user = async t => {
   add(esc(t), 'me');
-  if (stage === 'name') { lead.n = t; stage = 'phone'; return say('Спасибо, ' + esc(t) + '! Ваш телефон для связи?') }
+  if (stage === 'name') { lead.n = t; stage = 'phone'; return say('Спасибо, ' + esc(t) + '! Ваш телефон для связи?') }
   if (stage === 'phone') {
     if (t.replace(/\D/g, '').length < 6) return say('Кажется, номер неполный — напишите, пожалуйста, ещё раз.');
-    stage = 'chat'; return say('<b>Готово!</b> Заявка ушла в Telegram-бот студии <span class="ai-tag">демо: ничего не отправлено</span>. Евгения или администратор свяжутся с вами.', MAIN);
+    stage = 'chat'; return say('<b>Готово!</b> Заявка ушла в Telegram-бот студии <span class="ai-tag">демо: ничего не отправлено</span>. Евгения или администратор свяжутся с вами.', MAIN);
   }
   if (/^(да|хочу записаться|давайте|записать|оставить заявку)$/i.test(t.trim())) return askLead();
   const map = { 'Хочу учиться': 'learn', 'Записаться на процедуру': 'book', 'Подарочный сертификат': 'gift', 'Цены': 'price', 'Где вы находитесь': 'where' };
   let k = map[t] || (kw(t) || [])[0];
-  if (!k) { stage = 'name'; return say('Хороший вопрос — передам его Евгении лично. ' + A.lead + '<br>Как вас зовут?') }
+  if (!k) { stage = 'name'; return say('Хороший вопрос — передам его Евгении лично. ' + A.lead + '<br>Как вас зовут?') }
   const follow = { learn: ['Оставить заявку', 'Цены'], book: ['Брови', 'Губы', 'Камуфляж', 'Ареолы', 'Оставить заявку'], gift: ['Цены', 'Где вы находитесь'], price: ['Записаться на процедуру', 'Хочу учиться'], where: ['Записаться на процедуру'], brows: ['Записать', 'Цены'], lips: ['Записать', 'Хочу учиться'], camo: ['Записать', 'Хочу учиться'], areola: ['Записать'] };
   say(A[k], follow[k]);
 };
 $('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = ''; user(v) };
 const open = () => {
   win.classList.add('on'); fab.classList.add('hide');
-  if (!started) { started = true; say('Здравствуйте! Я ИИ-администратор студии и школы Евгении Гаевой. Подскажу по обучению, процедурам, ценам и записи. С чего начнём?', MAIN) }
+  if (!started) { started = true; say('Здравствуйте! Я ИИ-администратор студии и школы Евгении Гаевой. Подскажу по обучению, процедурам, ценам и записи. С чего начнём?', MAIN) }
   setTimeout(() => inp.focus({ preventScroll: true }), 300);
 };
 fab.onclick = open; $('.ai-x').onclick = () => { win.classList.remove('on'); fab.classList.remove('hide') };

@@ -565,3 +565,20 @@ input,select,textarea{font:inherit;color:inherit}
 .c3.d-esp .surf .chrome-fill,.dz .d-esp .chrome-fill{filter:url(#liq) sepia(1) brightness(.4) contrast(1.4)}
 .c3.d-lime .surf .chrome-fill,.dz .d-lime .chrome-fill{filter:url(#liq) sepia(1) hue-rotate(28deg) saturate(5) brightness(1.15)}
 .c3.d-pearl .surf .chrome-fill,.dz .d-pearl .chrome-fill{filter:url(#liq) sepia(.5) hue-rotate(-25deg) saturate(1.6) brightness(1.08)}
+
+/* polish 2026-12-06: mobile gallery 2 cols, tap targets, lightbox fit, focus */
+.lb img{max-width:100%;object-fit:contain}
+.mnav:not(.x){visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s}
+.menu-open .mnav{visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s}
+.ai-x:focus-visible,.ai-qr button:focus-visible,.back:focus-visible,.pcard .more:focus-visible,.gal button:focus-visible,.lb button:focus-visible,.burger:focus-visible{outline:2px solid var(--esp);outline-offset:3px}
+.lb button:focus-visible{outline-color:var(--cream)}
+@media (max-width:860px){
+  .gal{columns:2;column-gap:10px}
+  .gal button{margin-bottom:10px;border-radius:16px}
+  .back,.pcard .more{min-height:44px}
+  .ai-x{width:44px;height:44px}
+  .ai-qr button{min-height:40px}
+  .demo a{padding:12px 12px}.demo span{padding:12px}
+  .mnav a[href^="tel"]{min-height:44px}
+}
+@media (max-width:860px){.ftr-b a,.addr a{display:inline-block;padding:11px 3px}}
