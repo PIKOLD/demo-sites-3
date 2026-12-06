@@ -120,7 +120,7 @@ const gx = $('#gx');
 if (gx) {
   const sc = $$('.gs', gx), steps = $$('.gp li', gx), card = $('.c3', gx), tilt = $('.tilt', gx), zone = $('.czone', gx);
   const prev = $('.gx-nav .back', gx), next = $('.gx-nav .next', gx);
-  const st = { am: '10 000 ₽', sv: 'Номинал', to: '', dl: 'Telegram' };
+  const st = { am: '10\u00a0000\u00a0₽', sv: 'Номинал', to: '', dl: 'Telegram', occ: 'День рождения' };
   let cur = 0;
   const fly = (sel, t) => $$(sel, gx).forEach(e => { e.textContent = t; if (card.contains(e)) { e.classList.remove('land'); void e.offsetWidth; e.classList.add('land') } });
   const go = i => {
@@ -133,7 +133,9 @@ if (gx) {
     if (innerWidth < 860 && i) gx.scrollIntoView({ behavior: 'smooth' });
   };
   // step 1
-  $$('[data-occ] .chip', gx).forEach(c => c.addEventListener('click', () => fly('.f-occ', c.textContent)));
+  const occChips = $$('[data-occ] .chip', gx);
+  const setOcc = t => { st.occ = t; fly('.f-occ,.s-occ', t) };
+  occChips.forEach(c => c.addEventListener('click', () => { occChips.forEach(x => x.classList.toggle('sel', x === c)); setOcc(c.textContent) }));
   $$('.seg button', gx).forEach(b => b.onclick = () => { $$('.seg button', gx).forEach(x => x.classList.toggle('sel', x === b)); $$('[data-pane]', gx).forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab) });
   $$('.tl', gx).forEach(t => t.onclick = () => { $$('.tl', gx).forEach(x => x.classList.remove('sel')); t.classList.add('sel'); st.am = t.dataset.am; st.sv = t.dataset.sv; fly('.f-am,.s-am', st.am); fly('.f-sv,.s-sv', st.sv) });
   // step 2
@@ -146,12 +148,23 @@ if (gx) {
   fr.addEventListener('change', () => fly('.f-fr', fr.value ? 'от ' + fr.value : ''));
   ms.oninput = () => $$('.f-ms', gx).forEach(e => e.textContent = ms.value);
   ms.onchange = () => fly('.f-ms', ms.value);
-  $$('[data-msg] .chip', gx).forEach(c => c.addEventListener('click', () => { ms.value = c.textContent; fly('.f-ms', ms.value) }));
+  const msgChips = $$('[data-msg] .chip', gx);
+  msgChips.forEach(c => c.addEventListener('click', () => { msgChips.forEach(x => x.classList.toggle('sel', x === c)); ms.value = c.textContent; fly('.f-ms', ms.value) }));
   // step 4
-  $$('[data-dl] .chip', gx).forEach(c => c.addEventListener('click', () => { st.dl = c.textContent; fly('.s-dl', st.dl) }));
+  const dlChips = $$('[data-dl] .chip', gx);
+  dlChips.forEach(c => c.addEventListener('click', () => { dlChips.forEach(x => x.classList.toggle('sel', x === c)); st.dl = c.textContent; fly('.s-dl', st.dl) }));
   const dw = $('#g-dwrap'), dd = $('#g-date');
-  $$('[data-when] .chip', gx).forEach((c, k) => c.addEventListener('click', () => { dw.hidden = !k; fly('.f-dt', k ? (dd.value ? 'вручить ' + dd.value.split('-').reverse().join('.') : '') : '') }));
+  const whenChips = $$('[data-when] .chip', gx);
+  whenChips.forEach((c, k) => c.addEventListener('click', () => { whenChips.forEach(x => x.classList.toggle('sel', x === c)); dw.hidden = !k; fly('.f-dt', k ? (dd.value ? 'вручить ' + dd.value.split('-').reverse().join('.') : '') : '') }));
   dd.onchange = () => fly('.f-dt', 'вручить ' + dd.value.split('-').reverse().join('.'));
+  // payment methods
+  const payChips = $$('[data-pay] .chip', gx);
+  payChips.forEach(c => c.addEventListener('click', () => payChips.forEach(x => x.classList.toggle('sel', x === c))));
+  // initial selected states
+  if (occChips[0]) setOcc(occChips[0].textContent);
+  if (dlChips[0]) st.dl = dlChips[0].textContent;
+  if (whenChips[0]) whenChips[0].classList.add('sel');
+  if (payChips[0]) payChips[0].classList.add('sel');
   // nav
   next.onclick = () => {
     if (cur === 2 && !to.value) { to.value = 'Анна'; to.oninput(); fly('.f-to', 'Анна') }
