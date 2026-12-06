@@ -1,311 +1,348 @@
 (() => {
+'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const page = document.body.dataset.page || 'home';
-const TEL = '+7 (927) 118-00-03', TELH = 'tel:+79271180003';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P = n => `../ph/${n}`;
 const DIKIDI = 'https://dikidi.net/1615054';
-const WA = 'https://wa.me/79271180003', TG = 'https://t.me/+79271180003';
-const IG = 'https://www.instagram.com/evgenia_gaevaya', VK = 'https://vk.ru/evgeniagaevaya';
-const YA = 'https://yandex.ru/maps/org/beauty_home/12686292951/', GIS = 'https://2gis.ru/saratov/geo/70000001055308323';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* mesh background */
-document.body.insertAdjacentHTML('afterbegin', '<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
-
-/* header */
-const nav = [['school.html','Школа','school'],['prices.html','Цены','prices'],['index.html#works','Работы','works'],['gift.html','Сертификат','gift'],['#contacts','Контакты','c']];
-const hdr = $('#hdr');
-if (hdr) {
-  hdr.className = 'hdr wrap';
-  hdr.innerHTML = `<div class="bar">
-    <a class="logo" href="index.html"><b>EG</b><span>Евгения Гаевая<small>PMU School · Beauty Home</small></span></a>
-    <nav class="nav">${nav.map(n => `<a href="${n[0]}"${n[2] === page ? ' class="on"' : ''}>${n[1]}</a>`).join('')}</nav>
-    <a class="btn btn-c" href="${DIKIDI}" target="_blank" rel="noopener">Записаться <span class="ar">↗</span></a>
-    <button class="burger" aria-label="Меню"><span></span></button>
-  </div>
-  <nav class="mnav">${nav.map(n => `<a href="${n[0]}">${n[1]}</a>`).join('')}<a href="${DIKIDI}" target="_blank" rel="noopener" style="background:var(--coral);color:#fff">Записаться онлайн</a></nav>`;
-  $('.burger', hdr).onclick = () => $('.mnav', hdr).classList.toggle('on');
-  $$('.mnav a', hdr).forEach(a => a.onclick = () => $('.mnav', hdr).classList.remove('on'));
-}
-
-/* footer */
-const ico = {
-  tg: '<svg viewBox="0 0 24 24"><path d="M21.4 4.2 2.9 11.3c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.5 14.6l-.4 4 -1.4-4.6L18 7.6l-8.5 7Z"/></svg>',
-  wa: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',
-  ph: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>',
-  vk: '<svg viewBox="0 0 24 24"><path d="M12.8 17.5C6.6 17.5 3.1 13.3 3 6.3h3.1c.1 5.1 2.4 7.3 4.2 7.7V6.3h2.9v4.4c1.8-.2 3.7-2.2 4.3-4.4h2.9a8.6 8.6 0 0 1-3.9 5.6 9 9 0 0 1 4.6 5.6h-3.2a5.6 5.6 0 0 0-4.7-4v4h-.4Z"/></svg>'
+/* ---------------- stories data ---------------- */
+// v: vertical full-bleed photo; sq: square photo card on blurred bg; no photo: gradient text slide
+const HERO = [
+  {v:'ev-studio', t:'Евгения Гаевая', p:'Мастер-тренер перманентного макияжа · 12+ лет. Школа PMU и студия Beauty Home, Саратов.', st:['Учиться у Евгении','school.html']},
+  {sq:'ev-black', t:'Дорого!', p:'Амбассадор A.Sivak · участник и судья профессиональных чемпионатов · автор обучающих программ.', st:['О Евгении','about.html']},
+  {sq:'school-manual', t:'БАЗА · от 45 000 ₽', p:'Базовый курс PMU: брови, губы, межресничка. Обучение с нуля и PRO.', st:['Курсы','school.html']},
+  {v:'work-lips-3', t:'Magnum Lips', p:'Авторская техника: естественные и объёмные губы. Курс от 35 000 ₽.', st:['Подробнее','school.html#lips']},
+  {sq:'model-1', t:'Брови и губы', p:'ПМ бровей и губ — от 8 000 ₽ · 1 ч 20 мин. Онлайн-запись в DIKIDI.', st:['Записаться', DIKIDI]},
+  {sq:'press-magazine', t:'О ней пишут', p:'Статья с Евгенией Гаевой в журнале.', st:['Читать о Евгении','about.html']},
+  {sq:'work-brows-2', t:'Лента работ', p:'Брови, губы, камуфляж — без фильтров.', st:['Смотреть работы','works.html']},
+  {v:'entrance', t:'Пугачёва, 51Б', p:'ЖК Лазурный · студия Beauty Home. С 09:00, по предварительной записи.', st:['Маршрут','https://yandex.ru/maps/org/beauty_home/12686292951/']},
+];
+const HL = {
+  baza:[
+    {sq:'school-manual', t:'БАЗА', p:'Базовый курс PMU — брови • губы • межресничка. Полный старт в профессии.', st:['Курс подробно','school.html#base']},
+    {big:'от 45 000 ₽', t:'Как попасть', list:[['Программа и даты','по запросу'],['Оплата','100% картой / СБП'],['Или','по договору']], st:['Запросить программу','#dm:Хочу учиться']},
+  ],
+  camo:[
+    {sq:'camo-scalp', t:'Здоровая кожа и камуфляж', p:'Камуфляж рубцов и шрамов, работа с витилиго.', st:['Цены','prices.html#camo']},
+    {t:'Процедуры', list:[['Рубцы и шрамы','от 5 000 ₽'],['Витилиго','от 5 000 ₽'],['Курс камуфляжа','от 45 000 ₽']], st:['Записаться', DIKIDI]},
+    {sq:'skin-ba-1', t:'Здоровая кожа', p:'Косметология в студии: чистки, пилинги, уход — чистка лица от 4 000 ₽.', st:['Прайс','prices.html#cos']},
+  ],
+  areola:[
+    {big:'Ареолы', t:'Эстетическая реконструкция', p:'Восстановление и цветокоррекция ареолы груди.', list:[['Восстановление ареолы','от 15 500 ₽'],['Длительность','1 ч 50 мин']], st:['Записаться', DIKIDI]},
+    {sq:'studio-cabinet', t:'Деликатно', p:'Кабинет перманента в студии Beauty Home. Вопросы можно задать в Директ.', st:['Написать','#dm:Процедура']},
+  ],
+  remove:[
+    {sq:'work-brows-1', t:'Удаление', p:'Удаление старого перманента и тату ремувером.', st:['Прайс','prices.html#rm']},
+    {t:'Цены DIKIDI', list:[['Ремувер: брови, губы','от 2 000 ₽'],['Удаление тату','от 3 500 ₽'],['Тату (стрелки)','5 000 ₽']], st:['Записаться', DIKIDI]},
+  ],
+  reviews:[
+    {big:'5,0', t:'DIKIDI · 18 оценок', quotes:[['Шикарный мастер! Работает со знанием своего дела на отлично! Таких сейчас трудно найти.','Bocharova Darya · ПМ губ']], st:['Все отзывы','works.html#reviews']},
+    {t:'Отзывы', quotes:[['Евгения, спасибо большое. Вы волшебница. Бровки просто огонь.','Виктория · ПМ бровей'],['Женечка, как мастер, просто супер! Безболезненно, быстро, красиво и качественно все сделала!','Марина · коррекция и окрашивание']], st:['Все отзывы','works.html#reviews']},
+  ],
+  dorogo:[
+    {sq:'ev-black', t:'Дорого!', p:'12+ лет практики. Амбассадор бренда A.Sivak.', st:['О Евгении','about.html']},
+    {t:'Регалии', list:[['Судья','проф. чемпионатов'],['Автор','обучающих программ'],['Опыт','международный'],['Обучений','200+']], st:['Учиться','school.html']},
+  ],
+  insight:[
+    {sq:'press-magazine', t:'ИНСАЙТ', p:'Совместный «Практикум по татуажу» с @asivak_insait — пост от 04.11.2026.', st:['Instagram','https://www.instagram.com/evgenia_gaevaya']},
+  ],
 };
-const ftr = $('#ftr');
-if (ftr) {
-  ftr.className = 'ftr wrap'; ftr.id = 'contacts';
-  const feed = ['work-lips-3','work-brows-2','model-1','work-lips-1','model-3','work-brows-lips','model-4','work-lips-4','model-5','work-brows-1','camo-scalp','model-2'];
-  const f2 = feed.concat(feed).map(n => `<img src="../ph/${n}-s.webp" alt="" loading="lazy" width="120" height="120">`).join('');
-  ftr.innerHTML = `<div class="fbox">
-    <div>
-      <span class="eyebrow">Контакты</span>
-      <h2>Приходите учиться и&nbsp;за&nbsp;<em>красотой</em></h2>
-      <p style="opacity:.75">Студия Beauty Home · Саратов, ЖК «Лазурный», ул.&nbsp;Пугачёва,&nbsp;51Б, Фрунзенский район</p>
-      <a class="ph-big" href="${TELH}">${TEL}</a>
-      <div class="rounds">
-        <a href="${TG}" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">${ico.tg}</a>
-        <a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">${ico.wa}</a>
-        <a href="${TELH}" aria-label="Позвонить" title="Позвонить">${ico.ph}</a>
-        <a href="${VK}" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте">${ico.vk}</a>
-      </div>
-      <div class="socp">
-        <a href="${IG}" target="_blank" rel="noopener">Instagram · 8,7&nbsp;тыс.</a>
-        <a href="${VK}" target="_blank" rel="noopener">ВКонтакте</a>
-        <a href="${DIKIDI}" target="_blank" rel="noopener">DIKIDI · 5,0</a>
-        <a href="${YA}" target="_blank" rel="noopener">Яндекс Карты</a>
-        <a href="${GIS}" target="_blank" rel="noopener">2ГИС · 5,0</a>
-      </div>
-    </div>
-    <div class="fmap">
-      <iframe data-src="https://yandex.ru/map-widget/v1/?ll=46.002941%2C51.528873&mode=search&oid=12686292951&ol=biz&z=16" title="Карта: Beauty Home" loading="lazy"></iframe>
-      <div class="addr"><b>ул. Пугачёва, 51Б</b>С&nbsp;09:00, по&nbsp;предварительной записи</div>
-    </div>
-    <div class="ph-col">
-      <div class="phone"><div class="screen"><div class="igh"><i></i>evgenia_gaevaya</div><div class="feed">${f2}</div></div></div>
-    </div>
-  </div>
-  <div class="fbot"><span>© Евгения Гаевая · PMU School &amp; Beauty Home · ИП Гаевая Е.&nbsp;А., ИНН 645207249299</span><span><a href="../">← все варианты</a></span></div>`;
-  const ifr = $('iframe', ftr);
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { ifr.src = ifr.dataset.src; o.disconnect(); } }, { rootMargin: '400px' }).observe(ifr);
+
+function slideHTML(s){
+  let h = '';
+  if (s.v) h += `<img class="bgfill" src="${P(s.v)}.webp" alt="" draggable="false">`;
+  if (s.sq) h += `<div class="blur" style="background-image:url(${P(s.sq)}-s.webp)"></div><div class="sq"><img src="${P(s.sq)}-s.webp" alt="" draggable="false"></div>`;
+  h += '<div class="shade"></div><div class="txt">';
+  if (s.big) h += `<div class="big gtx">${s.big}</div>`;
+  if (s.t) h += `<div class="h">${s.t}</div>`;
+  if (s.p) h += `<p>${s.p}</p>`;
+  if (s.list) h += '<ul class="mini">' + s.list.map(([a,b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('') + '</ul>';
+  if (s.quotes) h += s.quotes.map(([q,w]) => `<div class="quote">«${q}»<small>${w}</small></div>`).join('');
+  if (s.st){ const [l,href] = s.st; const ext = /^https?:/.test(href);
+    h += href.startsWith('#dm:') ? `<button class="sticker" data-dm data-dm-say="${href.slice(4)}">${l}</button>` : `<a class="sticker" href="${href}"${ext?' target="_blank" rel="noopener"':''}>${l}</a>`; }
+  h += '</div>';
+  return `<div class="slide${(!s.v && !s.sq) ? ' textonly' : ''}">${h}</div>`;
 }
-document.body.insertAdjacentHTML('beforeend', '<div class="demo"><span>Демо · C</span><a href="../">← все варианты</a></div>');
 
-/* reveal */
-const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), { threshold: .12 });
-$$('.reveal').forEach(el => ro.observe(el));
+class Story {
+  constructor(el, slides, {loop = true, onEnd, label = 'evgenia_gaevaya', sub = '', close} = {}){
+    this.el = el; this.n = slides.length; this.i = 0; this.loop = loop; this.onEnd = onEnd; this.dur = 5200; this.t = 0; this.paused = false;
+    el.innerHTML = `<div class="sp-bars">${'<i><b></b></i>'.repeat(this.n)}</div><div class="sp-head"><span class="av"></span>${label} <small>${sub}</small><span class="sp-pause">пауза</span>${close ? '<button class="x" aria-label="Закрыть">×</button>' : ''}</div>${slides.map(slideHTML).join('')}<div class="tapzone l"></div><div class="tapzone r"></div>`;
+    this.bars = $$('.sp-bars i', el); this.sl = $$('.slide', el);
+    if (close) $('.sp-head .x', el).onclick = close;
+    const tl = $('.tapzone.l', el), tr = $('.tapzone.r', el);
+    let down = 0, held = false;
+    const start = () => { down = Date.now(); held = false; this.hold = setTimeout(() => { held = true; this.pause(true); }, 220); };
+    const end = dir => { clearTimeout(this.hold); if (held) { this.pause(false); return; } dir < 0 ? this.go(this.i - 1) : this.go(this.i + 1); };
+    [[tl,-1],[tr,1]].forEach(([z,d]) => {
+      z.addEventListener('pointerdown', start);
+      z.addEventListener('pointerup', () => end(d));
+      z.addEventListener('pointerleave', () => { clearTimeout(this.hold); if (held) { held = false; this.pause(false); } });
+      z.addEventListener('contextmenu', e => e.preventDefault());
+    });
+    this.show(0);
+    this.raf = this.raf.bind(this); this.last = performance.now(); requestAnimationFrame(this.raf);
+    if (!loop) document.addEventListener('keydown', this.key = e => { if (e.key === 'ArrowRight') this.go(this.i+1); if (e.key === 'ArrowLeft') this.go(this.i-1); });
+  }
+  show(i){
+    this.i = i; this.t = 0;
+    this.sl.forEach((s,k) => s.classList.toggle('on', k === i));
+    this.bars.forEach((b,k) => { b.classList.toggle('done', k < i); b.firstChild.style.width = k < i ? '100%' : '0'; });
+  }
+  go(i){
+    if (i < 0) i = 0;
+    if (i >= this.n){ if (this.loop) i = 0; else { this.onEnd && this.onEnd(); return; } }
+    this.show(i);
+  }
+  pause(p){ this.paused = p; this.el.classList.toggle('paused', p); }
+  raf(now){
+    if (this.dead) return;
+    const dt = now - this.last; this.last = now;
+    if (!this.paused && !this.hidden){
+      this.t += dt;
+      const b = this.bars[this.i]; if (b) b.firstChild.style.width = Math.min(100, this.t / this.dur * 100) + '%';
+      if (this.t >= this.dur) this.go(this.i + 1);
+    }
+    requestAnimationFrame(this.raf);
+  }
+  destroy(){ this.dead = true; if (this.key) document.removeEventListener('keydown', this.key); }
+}
 
-/* tabs */
-$$('[data-tabs]').forEach(t => {
-  const box = $(t.dataset.tabs);
-  $$('button', t).forEach((b, i) => b.onclick = () => {
-    $$('button', t).forEach(x => x.classList.toggle('on', x === b));
-    $$(':scope > .course', box).forEach((c, j) => c.classList.toggle('on', i === j));
+const hero = $('#hero-story');
+if (hero){
+  const s = new Story(hero, HERO, {sub:'· сторис'});
+  if (RM) s.pause(true);
+  new IntersectionObserver(([e]) => { s.hidden = !e.isIntersecting; }).observe(hero);
+  document.addEventListener('visibilitychange', () => { s.hidden = document.hidden; });
+}
+
+/* highlight viewer */
+const viewer = $('#viewer'); let vs = null;
+const LBL = {baza:'БАЗА',camo:'Здоровая кожа и камуфляж',areola:'Ареолы',remove:'Удаление',reviews:'Отзывы',dorogo:'Дорого!',insight:'ИНСАЙТ'};
+function closeViewer(){ if (vs) vs.destroy(); vs = null; viewer.classList.remove('open'); viewer.innerHTML = ''; document.body.style.overflow = ''; }
+$$('[data-hl]').forEach(b => b.addEventListener('click', () => {
+  const k = b.dataset.hl; if (!HL[k]) return;
+  b.classList.add('seen');
+  viewer.innerHTML = '<div class="phone"></div>'; viewer.classList.add('open'); document.body.style.overflow = 'hidden';
+  vs = new Story($('.phone', viewer), HL[k], {loop:false, sub:'· ' + LBL[k], close: closeViewer, onEnd: () => {
+    const keys = Object.keys(HL); const nx = $$('[data-hl]').find(x => x.dataset.hl === keys[keys.indexOf(k)+1]);
+    closeViewer(); if (nx) nx.click(); }});
+}));
+viewer && viewer.addEventListener('click', e => { if (e.target === viewer) closeViewer(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeViewer(); closeLb(); toggleDm(false); menu(false); } });
+
+/* ---------------- posts: lightbox + double tap ---------------- */
+const lb = $('#lb'); let lbList = [], lbI = 0;
+function openLb(list, i){ lbList = list; lbI = i; renderLb(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+function renderLb(){ const f = lbList[lbI]; const im = $('img', lb); im.src = f.dataset.full; im.alt = f.dataset.cap || ''; im.width = f.dataset.w; im.height = f.dataset.h; lb.style.setProperty('--mw', f.dataset.w + 'px'); $('figcaption', lb).textContent = f.dataset.cap || ''; }
+function closeLb(){ if (lb) { lb.classList.remove('open'); if (!$('.viewer.open')) document.body.style.overflow = ''; } }
+if (lb){
+  $('.x', lb).onclick = closeLb;
+  $('.nv.p', lb).onclick = () => { lbI = (lbI - 1 + lbList.length) % lbList.length; renderLb(); };
+  $('.nv.n', lb).onclick = () => { lbI = (lbI + 1) % lbList.length; renderLb(); };
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+}
+$$('.post[data-full]').forEach(p => {
+  let tm = null;
+  p.addEventListener('click', () => {
+    if (tm){ clearTimeout(tm); tm = null; p.classList.remove('liked'); void p.offsetWidth; p.classList.add('liked','has-like'); return; }
+    tm = setTimeout(() => { tm = null; const list = $$('.post[data-full]', p.parentElement).filter(x => x.style.display !== 'none'); openLb(list, list.indexOf(p)); }, 260);
   });
 });
 
-/* before / after (top/bottom composites) */
-const ba = $('.ba');
-if (ba) {
-  const set = (src, w, h) => {
-    ba.style.aspectRatio = `${w} / ${h / 2}`;
-    $$('.l', ba).forEach(l => l.style.backgroundImage = `url(${src})`);
+/* works filter */
+$$('#wfilter [data-f]').forEach(b => b.addEventListener('click', () => {
+  $$('#wfilter .hl').forEach(x => x.classList.toggle('seen', x !== b));
+  const f = b.dataset.f;
+  $$('#wgrid .post').forEach(p => { p.style.display = (f === 'all' || p.dataset.cat.split(' ').includes(f)) ? '' : 'none'; });
+}));
+
+/* ---------------- carousel ---------------- */
+const car = $('#car');
+if (car){
+  $$('[data-car]').forEach(b => b.onclick = () => car.scrollBy({left: +b.dataset.car * (car.firstElementChild.offsetWidth + 18), behavior: RM ? 'auto' : 'smooth'}));
+  let sx = 0, sl = 0, drag = false;
+  car.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = true; sx = e.clientX; sl = car.scrollLeft; car.style.scrollSnapType = 'none'; });
+  addEventListener('pointermove', e => { if (drag) car.scrollLeft = sl - (e.clientX - sx); });
+  addEventListener('pointerup', () => { if (drag){ drag = false; car.style.scrollSnapType = ''; } });
+}
+
+/* ---------------- quiz ---------------- */
+const qz = $('#qz');
+if (qz){
+  const data = {}; const bars = $$('.sp-bars i', qz);
+  const order = {'1':0,'2a':1,'2b':1,'3a':2,'3b':2,'4':3,'5':4};
+  const go = id => {
+    const cur = $('.qs.on', qz), nx = $(`.qs[data-s="${id}"]`, qz);
+    if (cur){ cur.classList.remove('on'); cur.classList.add('out'); setTimeout(() => cur.classList.remove('out'), 500); }
+    nx.classList.add('on');
+    bars.forEach((b,k) => b.firstChild.style.width = k < order[id] ? '100%' : (k === order[id] ? '35%' : '0'));
+    if (id === '1'){ for (const k in data) delete data[k]; $$('.chip').forEach(c => { c.classList.remove('set'); $('span', c).textContent = {goal:'Цель',pick:'Выбор',det:'Детали',ok:'Контакт'}[c.dataset.c]; }); }
   };
-  const inp = $('input', ba);
-  inp.oninput = () => ba.style.setProperty('--x', inp.value + '%');
-  $$('.ba-pick button').forEach(b => b.onclick = () => {
-    $$('.ba-pick button').forEach(x => x.classList.toggle('on', x === b));
-    set(b.dataset.src, +b.dataset.w, +b.dataset.h);
-    inp.value = 50; ba.style.setProperty('--x', '50%');
+  $$('.poll button', qz).forEach(b => b.onclick = () => {
+    if (b.dataset.href){ location.href = b.dataset.href; return; }
+    data[b.dataset.k] = b.dataset.v;
+    const c = $(`.chip[data-c="${b.dataset.k}"]`); if (c){ c.classList.add('set'); $('span', c).textContent = b.dataset.v; }
+    go(b.dataset.go);
   });
-  const f = $('.ba-pick button.on'); if (f) set(f.dataset.src, +f.dataset.w, +f.dataset.h);
+  $$('[data-go]', qz).forEach(b => { if (!b.closest('.poll')) b.onclick = () => go(b.dataset.go); });
+  $('#qzf').addEventListener('submit', e => {
+    e.preventDefault(); const n = e.target.n.value.trim();
+    const c = $('.chip[data-c="ok"]'); if (c){ c.classList.add('set'); $('span', c).textContent = n; }
+    $('#qzsum').textContent = [data.goal, data.pick, data.det].filter(Boolean).join(' · ') + ' — ' + n;
+    e.target.reset(); go('5'); bars.forEach(b => b.firstChild.style.width = '100%');
+  });
 }
 
-/* lightbox */
-const items = $$('.works button');
-if (items.length) {
-  document.body.insertAdjacentHTML('beforeend', '<div class="lb-x" role="dialog"><button class="x" aria-label="Закрыть">×</button><button class="nv pv" aria-label="Назад">‹</button><div><img alt=""><p></p></div><button class="nv nx" aria-label="Вперёд">›</button></div>');
-  const lb = $('.lb-x'); let k = 0;
-  const show = i => { k = (i + items.length) % items.length; const b = items[k]; $('img', lb).src = b.dataset.full; $('p', lb).textContent = b.dataset.cap || ''; lb.classList.add('on'); };
-  items.forEach((b, i) => b.onclick = () => show(i));
-  $('.x', lb).onclick = () => lb.classList.remove('on');
-  lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
-  $('.pv', lb).onclick = () => show(k - 1); $('.nx', lb).onclick = () => show(k + 1);
-  addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') show(k - 1); if (e.key === 'ArrowRight') show(k + 1); });
-}
+/* ---------------- FAQ ---------------- */
+$$('.qa-q').forEach(q => { const t = () => q.parentElement.classList.toggle('open'); q.onclick = t; q.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); t(); } }; });
 
-/* reviews nav */
-const rv = $('.revs');
-if (rv) $$('.rv-nav button').forEach(b => b.onclick = () => rv.scrollBy({ left: (+b.dataset.d) * 380, behavior: 'smooth' }));
+/* ---------------- demo forms ---------------- */
+$$('[data-demo-form]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.style.display = 'none'; f.nextElementSibling.classList.add('on'); }));
 
-/* ===== AI chat ===== */
+/* ---------------- menu ---------------- */
+const mm = $('#mmenu');
+function menu(o){ if (!mm) return; mm.classList.toggle('open', o); mm.setAttribute('aria-hidden', !o); document.body.style.overflow = o ? 'hidden' : ''; $$('nav a', mm).forEach((a,i) => a.style.transitionDelay = o ? (60 + i * 45) + 'ms' : '0ms'); }
+$$('[data-menu]').forEach(b => b.onclick = () => menu(true));
+$$('[data-menu-close]').forEach(b => b.onclick = () => menu(false));
+mm && $$('a', mm).forEach(a => a.addEventListener('click', () => menu(false)));
+
+/* ---------------- reveal ---------------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el => io.observe(el));
+
+/* ---------------- Direct (AI admin demo) ---------------- */
+const dm = $('#dm'), dmb = $('#dmb'), dmq = $('#dmq');
+let dmStarted = false, stage = null, lead = {};
+const QUICK = ['Хочу учиться','Процедура','Сертификат','Цены','Адрес'];
 const KB = [
-  [/бров/, 'ПМ бровей — от 8&nbsp;000&nbsp;₽, около 1&nbsp;ч 20&nbsp;мин. Коррекция — от 5&nbsp;500&nbsp;₽, рефреш через год — 12&nbsp;000&nbsp;₽.'],
-  [/губ/, 'ПМ губ — от 8&nbsp;000&nbsp;₽, губы 3D — 15&nbsp;000&nbsp;₽, бьютификация губ — 12&nbsp;600&nbsp;₽. А&nbsp;если хотите учиться — авторская техника Magnum Lips, от 35&nbsp;000&nbsp;₽.'],
-  [/межрес|стрел|век|глаз/, 'Межресничка — от 5&nbsp;500&nbsp;₽, стрелка с&nbsp;растушёвкой — 10&nbsp;000&nbsp;₽, коррекция межреснички — от 4&nbsp;500&nbsp;₽.'],
-  [/камуф|шрам|рубц|рубец|витилиго/, 'Камуфляж рубцов и&nbsp;шрамов — от 5&nbsp;000&nbsp;₽, витилиго — от 5&nbsp;000&nbsp;₽. Обучение камуфляжу — от 45&nbsp;000&nbsp;₽.'],
-  [/ареол|груд/, 'Эстетическое восстановление ареолы — от 15&nbsp;500&nbsp;₽, около 1&nbsp;ч 50&nbsp;мин. Евгения бережно подбирает цвет и&nbsp;форму.'],
-  [/удал|ремув|тату|перекр/, 'Удаление ремувером (брови/губы) — от 2&nbsp;000&nbsp;₽, удаление тату — от 3&nbsp;500&nbsp;₽. Сложные перекрытия старого ПМ — после консультации (1&nbsp;000&nbsp;₽).'],
-  [/обуч|курс|школ|учит|учеб|научит|ученик/, 'В школе три программы: Базовый курс PMU (брови, губы, межресничка) — от 45&nbsp;000&nbsp;₽, Magnum Lips — от 35&nbsp;000&nbsp;₽, Камуфляж шрамов — от 45&nbsp;000&nbsp;₽. Обучение с&nbsp;нуля и&nbsp;PRO.'],
-  [/сертиф|подар|подруг|маме/, 'Подарочный сертификат собирается за 4&nbsp;шага: номинал или услуга → дизайн → кому → оплата онлайн. <a href="gift.html" style="color:var(--coral);font-weight:600">Открыть конструктор →</a>'],
-  [/оплат|предоплат|возврат|договор|рассроч/, 'Место подтверждается 100% предоплатой картой или по СБП; для обучения можно по договору до начала занятий. Предоплата возвращается при отмене не позднее чем за 24&nbsp;часа.'],
-  [/лазер|эпиляц|волос/, 'Лазерная эпиляция — от 990&nbsp;₽ (подмышки). Акция: бикини + подмышки + ноги полностью — 3&nbsp;000&nbsp;₽.'],
-  [/космет|чистк|пилинг|кож|лиц/, 'Косметология: чистка лица — от 4&nbsp;500&nbsp;₽, пилинги — от 2&nbsp;000&nbsp;₽, уходы — от 2&nbsp;500&nbsp;₽. Ведёт косметик-эстетист с&nbsp;медицинским образованием.'],
-  [/плазм|омолож|морщ/, 'Плазменное омоложение: верхние или нижние веки — 13&nbsp;500&nbsp;₽, носогубные — 9&nbsp;000&nbsp;₽, растяжки и&nbsp;шрамы — от 2&nbsp;500&nbsp;₽.'],
-  [/адрес|где|наход|доех|добрат|карт|парков/, 'Мы в&nbsp;Саратове: ЖК «Лазурный», ул.&nbsp;Пугачёва, 51Б (Фрунзенский район). Работаем с&nbsp;09:00, по&nbsp;предварительной записи.'],
-  [/врем|час|режим|когда|выходн|график/, 'Студия работает с&nbsp;09:00, по&nbsp;предварительной записи. Свободные окна — в&nbsp;онлайн-записи DIKIDI.'],
-  [/цен|стоим|сколько|прайс|руб|₽/, 'Ориентиры: брови и&nbsp;губы — от 8&nbsp;000&nbsp;₽, межресничка — от 5&nbsp;500&nbsp;₽, камуфляж — от 5&nbsp;000&nbsp;₽, ареолы — от 15&nbsp;500&nbsp;₽. <a href="prices.html" style="color:var(--coral);font-weight:600">Весь прайс →</a>'],
-  [/телеф|позвон|связ|номер|whats|ватс|телег/, `Телефон студии: <a href="${TELH}" style="color:var(--coral);font-weight:600">${TEL}</a>, также пишите в&nbsp;WhatsApp или Telegram.`],
-  [/больн|боль|анестез/, 'Процедуры проходят с&nbsp;анестезией — отзывы клиенток: «Безболезненно, быстро, красиво». Детали Евгения расскажет на&nbsp;консультации.'],
-  [/привет|здравств|добрый/, 'Здравствуйте! Чем могу помочь?']
+  [/учи|курс|обуч|школ|база|баз/i, 'Курсы школы PMU:<br>• Базовый курс PMU — брови, губы, межресничка, с нуля — <b>от 45 000 ₽</b><br>• Magnum Lips — авторская техника губ — <b>от 35 000 ₽</b><br>• Камуфляж шрамов — <b>от 45 000 ₽</b><br>Программу и даты пришлём по запросу. Оставить заявку?', 'lead'],
+  [/magnum|губ/i, 'ПМ губ — от 8 000 ₽ (1 ч 20 мин), губы 3D — 15 000 ₽. Для мастеров — курс Magnum Lips от 35 000 ₽. Записать вас?', 'lead'],
+  [/бров/i, 'ПМ бровей — от 8 000 ₽, 1 ч 20 мин. Коррекция — от 5 500 ₽, рефреш через год — 12 000 ₽. Записать?', 'lead'],
+  [/шрам|рубц|камуф|витил/i, 'Камуфляж: рубцы и шрамы — от 5 000 ₽ (45 мин), витилиго — от 5 000 ₽. Курс камуфляжа для мастеров — от 45 000 ₽.', 'lead'],
+  [/ареол|груд/i, 'Эстетическая реконструкция и цветокоррекция ареолы — от 15 500 ₽, около 1 ч 50 мин. Можно сначала на консультацию (1 000 ₽).', 'lead'],
+  [/удал|ремув|тату/i, 'Удаление ремувером (брови, губы) — от 2 000 ₽, удаление тату — от 3 500 ₽, стрелки — 5 000 ₽.', 'lead'],
+  [/процед|запис|услуг/i, 'Что интересует? Перманент (брови/губы от 8 000 ₽, межресничка от 5 500 ₽), рубцы и шрамы от 5 000 ₽, ареолы от 15 500 ₽, удаление от 2 000 ₽, косметология, лазер. Можно записаться самим в <a href="'+DIKIDI+'" target="_blank" rel="noopener">DIKIDI</a> или оставить заявку здесь.', 'lead'],
+  [/сертиф|подар/i, 'Сертификат можно собрать на номинал, процедуру или курс — <a href="gift.html">в конструкторе</a>: упаковка, бирка, доставка. Или оставьте заявку — поможем выбрать.', 'lead'],
+  [/цен|сколько|стоим|прайс/i, 'Коротко: ПМ бровей и губ — от 8 000 ₽, межресничка — от 5 500 ₽, рубцы и шрамы — от 5 000 ₽, ареола — от 15 500 ₽, чистка лица — от 4 000 ₽, лазер — от 990 ₽. Полный прайс — <a href="prices.html">здесь</a>.'],
+  [/адрес|где|наход|как добр|карт|маршрут/i, 'Саратов, ул. Пугачёва, 51Б, ЖК Лазурный — студия Beauty Home. <a href="https://yandex.ru/maps/org/beauty_home/12686292951/" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>.'],
+  [/врем|час|график|работ|открыв/i, 'Открываемся в 09:00, работаем по предварительной записи. Точное время подберём под вас.'],
+  [/оплат|предоп|сбп|договор/i, 'Запись подтверждается 100% предоплатой — картой или СБП. Обучение можно оплатить и по договору до начала занятий.'],
+  [/возврат|отмен/i, 'Предоплата возвращается при отмене не менее чем за 24 часа. Подробно — на странице <a href="contacts.html">«Контакты»</a>.'],
+  [/лазер|эпил/i, 'Лазерная эпиляция — от 990 ₽ (подмышки). Акция: бикини + подмышки + ноги полностью — 3 000 ₽.'],
+  [/чистк|косметол|пилинг|лиц/i, 'Косметология у косметика-эстетиста с медицинским образованием: чистка лица — от 4 000 ₽, пилинги — от 2 000 ₽.'],
+  [/плазм|век|омолож/i, 'Плазменное омоложение: блефаропластика век — 13 500 ₽, растяжки и шрамы — от 2 500 ₽.'],
+  [/евгени|кто|опыт|регали|sivak|сивак/i, 'Евгения Гаевая — мастер-тренер с опытом 12+ лет, амбассадор A.Sivak, участник и судья профессиональных чемпионатов, автор обучающих программ.'],
+  [/привет|здрав|добр/i, 'Здравствуйте! Чем помочь — учёба, процедура или сертификат?'],
 ];
-function mountChat(root) {
-  root.innerHTML = `<div class="chat glass">
-    <div class="chat-top"><div class="ava">AI</div><div><b>Ассистент Евгении</b><span>ИИ-администратор · отвечает сразу</span></div><button class="rst" type="button">Заново</button></div>
-    <div class="msgs" aria-live="polite"></div>
-    <form class="chat-in"><input placeholder="Напишите вопрос…" aria-label="Сообщение"><button aria-label="Отправить">➤</button></form>
-  </div>`;
-  const box = $('.msgs', root), form = $('form', root), inp = $('input', form);
-  let q = Promise.resolve(), D = {}, expect = null, cur = null, gen = 0;
-  const scroll = () => box.scrollTop = box.scrollHeight;
-  const add = (cls, html) => { const d = document.createElement('div'); d.className = 'm ' + cls; d.innerHTML = html; box.append(d); scroll(); return d; };
-  const bot = (...msgs) => { const g = gen; msgs.forEach(t => { q = q.then(() => new Promise(r => {
-    if (g !== gen) return r();
-    const ty = add('bot typing', '<i></i><i></i><i></i>');
-    setTimeout(() => { ty.remove(); if (g === gen) add('bot', t); r(); }, 500 + Math.min(t.length * 9, 900));
-  })); }); return q; };
-  const clearOpts = () => $$('.opts', box).forEach(o => o.remove());
-  const ask = (opts, fn) => { cur = { opts, fn }; const g = gen; q = q.then(() => { if (g !== gen) return; clearOpts();
-    const w = document.createElement('div'); w.className = 'opts';
-    opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.animationDelay = i * 60 + 'ms';
-      b.innerHTML = o[0] + (o[1] ? `<small>${o[1]}</small>` : '');
-      b.onclick = () => { clearOpts(); cur = null; add('me', o[0]); fn(o); }; w.append(b); });
-    box.append(w); scroll(); }); };
-  const input = (kind, ph) => { q = q.then(() => { expect = kind; inp.placeholder = ph; inp.focus({ preventScroll: true }); }); };
-
-  const start = () => {
-    gen++; box.innerHTML = ''; D = {}; expect = null; cur = null; q = Promise.resolve(); inp.placeholder = 'Напишите вопрос…';
-    bot('Здравствуйте! Я ИИ-администратор школы и&nbsp;студии Евгении Гаевой.', 'Помогу выбрать курс или процедуру и&nbsp;соберу заявку за минуту. Жмите кнопки — или просто напишите свой вопрос.');
-    goal();
-  };
-  const goal = () => ask([['Хочу учиться'], ['Хочу на процедуру'], ['Сертификат в подарок']], o => {
-    if (o[0] === 'Хочу учиться') { D.goal = 'Обучение'; course(); }
-    else if (o[0] === 'Хочу на процедуру') { D.goal = 'Процедура'; zone(); }
-    else { D.goal = 'Сертификат'; D.item = 'Подарочный сертификат'; bot('Отличная идея! Сертификат можно собрать самой в&nbsp;конструкторе — с&nbsp;дизайном и&nbsp;оплатой онлайн. <a href="gift.html" style="color:var(--coral);font-weight:600">Открыть конструктор →</a>', 'Или оставьте контакты — администратор поможет подобрать номинал.'); contact(); }
-  });
-  const course = () => { bot('Какой курс вам интересен?');
-    ask([['Базовый курс PMU', 'от 45 000 ₽'], ['Magnum Lips', 'от 35 000 ₽'], ['Камуфляж шрамов', 'от 45 000 ₽'], ['Помогите выбрать']], o => {
-      D.item = o[0];
-      const r = { 'Базовый курс PMU': 'Базовый курс — брови, губы и&nbsp;межресничка: полный старт в&nbsp;профессии, к&nbsp;курсу есть авторская методичка.', 'Magnum Lips': 'Magnum Lips — авторская техника Евгении: естественные и&nbsp;объёмные губы.', 'Камуфляж шрамов': 'Камуфляж — эстетическое восстановление кожи и&nbsp;работа с&nbsp;разными типами шрамов.', 'Помогите выбрать': 'Без проблем — Евгения подберёт программу под ваш опыт и&nbsp;цели.' }[o[0]];
-      bot(r, 'Какой у&nbsp;вас опыт в&nbsp;перманенте?');
-      ask([['С нуля'], ['Уже работаю — хочу PRO']], e => { D.exp = e[0]; bot('Понятно! Подробную программу пришлём в&nbsp;мессенджер.'); contact(); });
-    });
-  };
-  const zone = () => { bot('Какая зона или процедура?');
-    ask([['Брови', 'от 8 000 ₽'], ['Губы', 'от 8 000 ₽'], ['Межресничка', 'от 5 500 ₽'], ['Камуфляж шрамов', 'от 5 000 ₽'], ['Ареолы', 'от 15 500 ₽'], ['Удаление', 'от 2 000 ₽'], ['Косметология / лазер']], o => {
-      D.item = o[0];
-      bot('Делали перманент в&nbsp;этой зоне раньше?');
-      ask([['Впервые'], ['Нужна коррекция'], ['Перекрыть старую работу']], e => { D.exp = e[0]; bot(e[0] === 'Перекрыть старую работу' ? 'Сложные перекрытия — одно из&nbsp;направлений Евгении. Начнём с&nbsp;консультации.' : 'Отлично, подберём удобное время.'); contact(); });
-    });
-  };
-  const contact = () => { bot('Как вам удобнее получить ответ?');
-    ask([['Telegram'], ['WhatsApp'], ['Звонок']], o => { D.via = o[0]; bot('Как к&nbsp;вам обращаться?'); input('name', 'Ваше имя'); });
-  };
-  const ticket = () => {
-    const t = document.createElement('div'); t.className = 'ticket';
-    t.innerHTML = `<h4>Заявка готова <span>→ Telegram-бот студии</span></h4><dl>
-      <dt>Цель</dt><dd>${D.goal || '—'}</dd><dt>Выбор</dt><dd>${D.item || '—'}</dd>${D.exp ? `<dt>Детали</dt><dd>${D.exp}</dd>` : ''}
-      <dt>Связь</dt><dd>${D.via || '—'}</dd><dt>Имя</dt><dd>${esc(D.name)}</dd><dt>Телефон</dt><dd>${esc(D.phone)}</dd></dl>
-      <button class="btn btn-c" type="button">Отправить заявку</button>`;
-    q = q.then(() => { box.append(t); scroll();
-      $('button', t).onclick = () => { $('button', t).remove(); $('h4 span', t).textContent = '✓ отправлено (демо)';
-        bot(`${esc(D.name)}, спасибо! Заявка ушла администратору в&nbsp;Telegram-бот студии — свяжемся через ${D.via === 'Звонок' ? 'звонок' : D.via} в&nbsp;ближайшее время.`, '<span style="color:var(--muted);font-size:13px">Демо-режим: на самом деле ничего не отправлено.</span>');
-        ask([['Начать заново']], () => start()); };
-    });
-  };
-  const esc = s => String(s || '').replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  form.onsubmit = e => {
-    e.preventDefault(); const v = inp.value.trim(); if (!v) return; inp.value = '';
-    add('me', esc(v));
-    if (expect === 'name') { D.name = v.slice(0, 40); expect = null; bot(`Приятно познакомиться, ${esc(D.name)}! Оставьте номер телефона — по&nbsp;нему найдём вас в&nbsp;${D.via === 'Звонок' ? 'звонке' : D.via}.`); input('phone', '+7 (___) ___-__-__'); return; }
-    if (expect === 'phone') {
-      if (v.replace(/\D/g, '').length < 10) { bot('Кажется, в&nbsp;номере не&nbsp;хватает цифр. Попробуйте ещё раз, например +7 927 000-00-00.'); return; }
-      D.phone = v.slice(0, 24); expect = null; inp.placeholder = 'Напишите вопрос…'; bot('Спасибо! Проверьте заявку:'); ticket(); return;
-    }
-    const low = v.toLowerCase(); const hit = KB.filter(k => k[0].test(low)).slice(0, 2);
-    const pend = cur; clearOpts();
-    if (hit.length) { bot(...hit.map(h => h[1])); if (pend) { bot('Продолжим?'); ask(pend.opts, pend.fn); } else if (!D.phone) { ask([['Записаться'], ['Хочу учиться']], o => { D.goal = o[0] === 'Записаться' ? 'Процедура' : 'Обучение'; o[0] === 'Записаться' ? zone() : course(); }); } }
-    else { D.goal = D.goal || 'Вопрос'; D.item = D.item || v.slice(0, 80);
-      bot('Хороший вопрос — передам его Евгении лично. Оставьте телефон, и&nbsp;она ответит.');
-      ask([['Оставить телефон'], ...(pend ? [['Вернуться к выбору']] : [])], o => { if (o[0] === 'Оставить телефон') contact(); else ask(pend.opts, pend.fn); });
-    }
-  };
-  $('.rst', root).onclick = start;
-  let started = false;
-  return { start: () => { if (!started) { started = true; start(); } } };
+function bubble(html, who = 'bot'){ const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; dmb.appendChild(d); dmb.scrollTop = dmb.scrollHeight; return d; }
+function botSay(html, then){
+  const t = bubble('<span class="typing"><i></i><i></i><i></i></span>'); t.style.padding = '0';
+  setTimeout(() => { t.remove(); bubble(html); then && then(); }, RM ? 100 : 700 + Math.min(900, html.length * 6));
 }
-const inline = $('#chat-inline');
-if (inline) { const c = mountChat(inline); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { c.start(); o.disconnect(); } }, { threshold: .3 }).observe(inline); }
-/* floating chat on every page */
-document.body.insertAdjacentHTML('beforeend', `<div class="cpanel" id="cpanel"></div><button class="fab" aria-label="Открыть чат с ИИ-администратором"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4.3 21l3.6-1.6c1.3.4 2.7.7 4.1.7 5.5 0 10-3.9 10-8.7S17.5 3 12 3Zm-4 10a1.3 1.3 0 1 1 0-2.6A1.3 1.3 0 0 1 8 13Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg><span class="bd">AI</span></button>`);
-const panel = $('#cpanel'), fab = $('.fab'), fc = mountChat(panel);
-fab.onclick = () => { const on = panel.classList.toggle('on'); if (on) { fc.start(); $('.fab-tip')?.remove(); } };
-setTimeout(() => { if (!panel.classList.contains('on') && innerWidth > 520) { document.body.insertAdjacentHTML('beforeend', '<div class="fab-tip">Подсказать курс или процедуру? Спросите меня</div>'); setTimeout(() => $('.fab-tip')?.remove(), 7000); } }, 6000);
+function quick(list){ dmq.innerHTML = list.map(q => `<button type="button">${q}</button>`).join(''); $$('button', dmq).forEach(b => b.onclick = () => user(b.textContent)); }
+function startLead(topic){ lead = {topic}; stage = 'name'; botSay('Как к вам обращаться?'); quick([]); }
+function user(txt){
+  txt = txt.trim(); if (!txt) return;
+  bubble(esc(txt), 'me');
+  if (stage === 'name'){ lead.name = txt; stage = 'phone'; botSay(`Приятно познакомиться, ${esc(txt)}! Оставьте телефон — администратор свяжется в мессенджере.`); return; }
+  if (stage === 'phone'){
+    if ((txt.match(/\d/g) || []).length < 10){ botSay('Похоже, в номере не хватает цифр. Напишите, пожалуйста, полностью — например, +7 900 000-00-00.'); return; }
+    stage = null; lead.phone = txt;
+    botSay(`Готово ✓ Заявка ушла в Telegram-бот студии (демо).<br><small style="opacity:.7">${esc(lead.topic || 'Вопрос')} · ${esc(lead.name)} · ${esc(txt)}</small><br>На самом деле ничего не отправлено — это демонстрация.`, () => quick(QUICK)); return;
+  }
+  if (/^да|давай|хочу|оставить|запиш/i.test(txt) && lead.pending){ startLead(lead.pending); return; }
+  const hit = KB.find(([re]) => re.test(txt));
+  if (hit){
+    botSay(hit[1], () => { if (hit[2]){ lead.pending = txt; quick(['Да, оставить заявку','Цены','Адрес']); } else quick(QUICK); });
+  } else botSay('Передам вопрос Евгении. Пока могу рассказать про курсы, процедуры, цены, адрес и сертификаты — или оставьте заявку.', () => { lead.pending = txt; quick(['Да, оставить заявку', ...QUICK.slice(0,3)]); });
+}
+function toggleDm(o, say){
+  if (!dm) return;
+  o = o ?? !dm.classList.contains('open');
+  dm.classList.toggle('open', o);
+  const dot = $('.dm-fab .dot'); if (dot) dot.remove();
+  if (o && !dmStarted){ dmStarted = true; botSay('Привет! Я онлайн-администратор Евгении Гаевой. Помогу с курсами, записью на процедуру, сертификатом и ценами.', () => { quick(QUICK); if (say) user(say); }); }
+  else if (o && say) user(say);
+  if (o && matchMedia('(min-width:721px)').matches) setTimeout(() => $('#dmi').focus(), 350);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-dm]'); if (b){ e.preventDefault(); if (vs) closeViewer(); toggleDm(b.classList.contains('dm-fab') ? undefined : true, b.dataset.dmSay); }
+  if (e.target.closest('[data-dm-close]')) toggleDm(false);
+});
+$('#dmf') && $('#dmf').addEventListener('submit', e => { e.preventDefault(); const i = $('#dmi'); user(i.value); i.value = ''; });
+// quick reply "Да, оставить заявку"
+const _user = user;
+user = function(t){ if (/^Да, оставить заявку$/.test(t)){ bubble(esc(t),'me'); startLead(lead.pending || 'Заявка'); return; } _user(t); };
 
-/* ===== gift studio ===== */
-const st = $('#stage');
-if (st) {
-  const c3 = $('#c3'), tilt = $('#tilt'), scenes = $$('.scene'), prog = $$('#gprog div');
-  const S = { occ: 'Просто так', kind: 'sum', val: 5000, label: '5 000 ₽', design: 'nude', finish: 'gloss', to: '', from: '', msg: '', via: 'Telegram', date: '', pay: 'Банковская карта' };
-  const fmt = n => n.toLocaleString('ru-RU').replace(/\s|,/g, ' ') + ' ₽';
-  const glow = { nude: 'rgba(233,165,143,.7)', coral: 'rgba(226,114,91,.65)', plum: 'rgba(122,70,100,.6)', pearl: 'rgba(255,255,255,.9)', holo: 'rgba(205,200,246,.75)' };
-  const fly = el => { el.classList.remove('fly'); void el.offsetWidth; el.classList.add('fly'); c3.classList.remove('pulse'); void c3.offsetWidth; c3.classList.add('pulse'); };
-  const dfmt = v => { if (!v) return 'по готовности'; const [y, m, d] = v.split('-'); return `${d}.${m}.${y}`; };
-  const set = (id, txt, anim = true) => { const el = $('#' + id); if (el.textContent === txt) return; el.textContent = txt; if (anim) fly(el); };
-  const render = anim => {
-    c3.className = 'c3 d-' + S.design + (S.finish === 'matte' ? ' matte' : '') + (c3.classList.contains('flip') ? ' flip' : '');
-    st.style.setProperty('--glow', glow[S.design]);
-    set('c-occ', S.occ, anim); set('c-amt', S.label, anim); $('#c-amt').classList.toggle('sm', S.kind === 'service');
-    set('c-to', S.to || 'Имя', anim); set('c-from', S.from || '—', anim); set('c-msg', S.msg ? '«' + S.msg + '»' : '', anim);
-    set('c-del', (S.via === 'В студии' ? 'В студии · ' : S.via === 'Мне' ? 'Вручение · ' : S.via + ' · ') + dfmt(S.date), anim);
-    $('#s-what').textContent = S.label; $('#s-occ').textContent = S.occ; $('#s-to').textContent = S.to || '—'; $('#s-del').textContent = S.via + ', ' + dfmt(S.date); $('#s-sum').textContent = fmt(S.val);
-  };
-  let step = 0;
-  const go = n => {
-    step = Math.max(0, Math.min(5, n));
-    scenes.forEach((s, i) => { s.classList.toggle('on', i === step); s.classList.toggle('past', i < step); });
-    prog.forEach((p, i) => p.classList.toggle('on', i <= step));
-    $('#g-back').style.visibility = step && step < 5 ? 'visible' : 'hidden';
-    $('#gnav').style.display = step === 5 ? 'none' : '';
-    $('#g-next').textContent = step === 4 ? 'Оплатить ' + fmt(S.val) : 'Далее →';
-    $('#g-next').className = 'btn ' + (step === 4 ? 'btn-c' : 'btn-p');
-  };
-  const pick = (f, fn) => $$(`[data-f="${f}"] button`).forEach(b => b.onclick = () => { $$('button', b.parentNode).forEach(x => x.classList.toggle('on', x === b)); fn(b); render(true); });
-  pick('occ', b => S.occ = b.textContent);
-  pick('kind', b => { $$('[data-f="val"]').forEach(v => v.hidden = v.dataset.kind !== b.dataset.k); const g = `[data-f="val"][data-kind="${b.dataset.k}"]`; ($(g + ' button.on') || $(g + ' button')).click(); });
-  $$('[data-f="val"]').forEach(g => $$('button', g).forEach(b => b.onclick = () => { $$('[data-f="val"] button').forEach(x => x.classList.toggle('on', x === b)); S.kind = g.dataset.kind; S.val = +b.dataset.v; S.label = S.kind === 'sum' ? fmt(S.val) : b.dataset.l; render(true); }));
-  pick('design', b => S.design = b.dataset.d);
-  pick('finish', b => S.finish = b.dataset.x);
-  pick('via', b => S.via = b.firstChild.textContent.trim());
-  pick('pay', b => S.pay = b.textContent);
-  pick('msgq', b => { S.msg = b.textContent; $('#g-msg').value = S.msg; });
-  [['to', 22], ['from', 22], ['msg', 60]].forEach(([k, m]) => $('#g-' + k).oninput = e => { S[k] = e.target.value.slice(0, m); render(false); });
-  ['to', 'from', 'msg'].forEach(k => $('#g-' + k).onchange = () => fly($('#c-' + k)));
-  const dt = $('#g-date'); dt.min = new Date().toISOString().slice(0, 10); dt.value = dt.min; S.date = dt.value;
-  dt.onchange = () => { S.date = dt.value; render(true); };
-  $('#g-back').onclick = () => go(step - 1);
-  $('#g-next').onclick = () => {
-    if (step < 4) return go(step + 1);
-    const b = $('#g-next'); b.classList.add('paying'); b.textContent = 'Оплата… ';
-    setTimeout(() => {
-      b.classList.remove('paying');
-      const N = 25, cells = []; let seed = S.val + S.to.length * 97 + S.design.length * 13 + Date.now() % 1000;
-      const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-      const finder = (x, y) => { for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) if (i % 6 === 0 || j % 6 === 0 || (i > 1 && i < 5 && j > 1 && j < 5)) cells.push([x + i, y + j]); };
-      finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
-      for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) { const inF = (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9); if (!inF && rnd() > .52) cells.push([x, y]); }
-      $('#c-qr').innerHTML = `<svg viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges">${cells.map(c => `<rect x="${c[0]}" y="${c[1]}" width="1" height="1" fill="#3B1F2E"/>`).join('')}</svg>`;
-      $('#c-num').textContent = 'EG-' + Math.floor(rnd() * 900000 + 100000);
-      const who = S.to ? ' для&nbsp;<b>' + S.to.replace(/[<>&]/g, '') + '</b>' : '';
-      const where = S.via === 'В студии' ? 'будет ждать в&nbsp;студии' : S.via === 'Мне' ? 'отправлен вам' : 'уйдёт в&nbsp;' + S.via;
-      $('#done-txt').innerHTML = `Сертификат на&nbsp;<b>${S.label}</b>${who} оплачен и&nbsp;${where} ${dfmt(S.date)}. Демо-режим: деньги не&nbsp;списаны, ничего не&nbsp;отправлено.`;
-      c3.classList.add('flip'); $('#cap').textContent = 'Покажите QR администратору студии';
-      const cf = document.createElement('div'); cf.className = 'confetti';
-      for (let i = 0; i < 40; i++) cf.insertAdjacentHTML('beforeend', `<i style="left:${Math.random() * 100}%;background:${['#E2725B', '#3B1F2E', '#F6B9A6', '#fff'][i % 4]};--dx:${(Math.random() - .5) * 200}px;--r:${Math.random() * 720}deg;animation-delay:${Math.random() * .5}s"></i>`);
-      st.append(cf); setTimeout(() => cf.replaceChildren(), 3200);
-      go(5);
-    }, 1300);
-  };
-  /* 3D tilt: cursor + gyroscope */
-  let tx = 0, ty = 0;
-  const apply = () => { tilt.style.transform = `rotateX(${ty}deg) rotateY(${tx}deg)`; };
-  const glare = (x, y) => $$('.glare', c3).forEach(g => { g.style.setProperty('--gx', x + '%'); g.style.setProperty('--gy', y + '%'); });
-  st.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    tx = (x - .5) * 30; ty = -(y - .5) * 22; apply(); glare(c3.classList.contains('flip') ? 100 - x * 100 : x * 100, y * 100); });
-  st.addEventListener('pointerleave', () => { tx = 0; ty = 0; apply(); });
-  addEventListener('deviceorientation', e => { if (e.gamma == null) return; tx = Math.max(-18, Math.min(18, e.gamma * .6)); ty = Math.max(-14, Math.min(14, (e.beta - 45) * -.4)); apply(); glare(50 + tx * 2.5, 50 - ty * 2.5); });
-  render(false); go(0);
+
+/* ---------------- GIFT ---------------- */
+const g = $('#gift');
+if (g){
+  const scenes = $$('.g-scene', g), prog = $$('.g-prog i', g), cube = $('#cube'), bw = $('#bw');
+  const st = {occ:'День рождения', val:'Номинал 5 000 ₽', price:5000, dl:'Электронно', to:'', from:'', wish:''};
+  const fmt = n => n.toLocaleString('ru-RU').replace(/ /g,' ') + ' ₽';
+  const clean = s => s.replace(/\s*от\s[\d\s]+₽|\s[\d\s]+₽$/,'').replace(/^Номинал\s/,'').trim();
+  function upd(){
+    const valLbl = st.val.startsWith('Номинал') ? fmt(st.price) : clean(st.val);
+    $('#tOcc').textContent = st.occ; $('#tTo').textContent = st.to ? 'Кому: ' + st.to : 'Для тебя'; $('#tVal').textContent = valLbl;
+    $('#cVal').textContent = valLbl; $('#cTo').textContent = (st.to ? 'Кому: ' + st.to : 'Для тебя') + (st.from ? ' · от ' + st.from : '');
+    $('#cWish').textContent = st.wish ? '«' + st.wish + '»' : '';
+    $('#pVal').textContent = valLbl; $('#pOcc').textContent = st.occ; $('#pTo').textContent = st.to || '—'; $('#pDl').textContent = st.dl + ($('#gDate').value ? ', ' + $('#gDate').value.split('-').reverse().join('.') : '');
+    $('#pSum').textContent = (st.val.startsWith('Номинал') ? '' : 'от ') + fmt(st.price);
+  }
+  $$('.opts', g).forEach(o => $$('.opt', o).forEach(b => b.onclick = () => {
+    $$('.opt', o).forEach(x => x.classList.toggle('on', x === b));
+    const k = o.dataset.k, t = b.textContent.trim();
+    if (k === 'occ') st.occ = t;
+    if (k === 'val'){ st.val = t; st.price = +b.dataset.p; }
+    if (k === 'rib') cube.style.setProperty('--rib', b.dataset.r);
+    if (k === 'dl') st.dl = t.startsWith('Электрон') ? 'Электронно' : 'В коробке, в студии';
+    bump(); upd();
+  }));
+  $$('.sw', g).forEach(b => b.onclick = () => { $$('.sw', g).forEach(x => x.classList.toggle('on', x === b)); const [a, c] = b.dataset.c.split(','); cube.style.setProperty('--c1', a); cube.style.setProperty('--c2', c); $('.mono', cube).style.color = a.startsWith('#e') ? 'rgba(23,18,28,.6)' : ''; bump(); });
+  [['gTo','to'],['gFrom','from'],['gWish','wish']].forEach(([id,k]) => $('#' + id).addEventListener('input', e => { st[k] = e.target.value.trim(); upd(); }));
+  $('#gDate').addEventListener('change', upd);
+  function bump(){ if (RM) return; cube.animate([{scale:1},{scale:1.06},{scale:1}], {duration:500, easing:'cubic-bezier(.2,.9,.3,1.4)', composite:'add'}); }
+  let cur = 0;
+  function go(n){
+    scenes[cur].classList.remove('on'); scenes[cur].classList.add('out'); const prev = scenes[cur]; setTimeout(() => prev.classList.remove('out'), 800);
+    cur = n; scenes[n].classList.add('on');
+    prog.forEach((p,i) => p.classList.toggle('done', i <= n));
+    bw.classList.toggle('done', n === 5);
+    if (n === 5){
+      $('#cNo').textContent = 'GV-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+      qr(); if (!RM) confetti();
+    }
+    if (innerWidth < 1100) scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'});
+  }
+  $$('[data-gn]', g).forEach(b => b.onclick = () => { if (b.hasAttribute('data-reset')){ $$('.g-in', g).forEach(i => i.value = ''); st.to = st.from = st.wish = ''; upd(); } go(+b.dataset.gn); });
+  prog[0].classList.add('done');
+  function qr(){
+    const s = $('#cQr'); let h = ''; const seed = $('#cNo').textContent; let r = [...seed].reduce((a,c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+    const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 4294967296;
+    const fin = (x,y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#17121C"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#17121C"/>`;
+    for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++){ if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue; if (rnd() > .52) h += `<rect x="${x}" y="${y}" width="1" height="1" fill="#17121C"/>`; }
+    s.innerHTML = h + fin(0,0) + fin(14,0) + fin(0,14);
+  }
+  function confetti(){
+    const c = document.createElement('div'); c.className = 'confetti'; bw.appendChild(c);
+    const cols = ['#8E7CFF','#E0457B','#FFB38A','#F4F1F7'];
+    for (let i = 0; i < 46; i++){
+      const p = document.createElement('i'); const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
+      p.style.cssText = `position:absolute;left:50%;top:45%;width:${6 + Math.random()*6}px;height:${4 + Math.random()*4}px;border-radius:2px;background:${cols[i % 4]}`;
+      c.appendChild(p);
+      p.animate([{transform:'translate(0,0) rotate(0)', opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d - 80}px) rotate(${Math.random()*720}deg)`, opacity:0}], {duration:1600 + Math.random()*900, delay:900, easing:'cubic-bezier(.1,.7,.3,1)', fill:'forwards'});
+    }
+    setTimeout(() => c.remove(), 3800);
+  }
+  // rotation by pointer / gyro
+  let rx = -18, ry = -32, tx = -18, ty = -32;
+  addEventListener('pointermove', e => { const r = bw.getBoundingClientRect(); const cx = (e.clientX - (r.left + r.width/2)) / innerWidth, cy = (e.clientY - (r.top + r.height/2)) / innerHeight; ty = -32 + cx * 70; tx = -18 - cy * 30; });
+  addEventListener('deviceorientation', e => { if (e.gamma == null) return; ty = -32 + Math.max(-30, Math.min(30, e.gamma)) * 1.3; tx = -18 - Math.max(-20, Math.min(20, (e.beta || 45) - 45)) * .6; });
+  if (!RM){ (function loop(){ rx += (tx - rx) * .08; ry += (ty - ry) * .08; cube.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; requestAnimationFrame(loop); })(); }
+  upd();
 }
 })();
