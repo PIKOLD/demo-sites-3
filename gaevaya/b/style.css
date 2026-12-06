@@ -550,3 +550,44 @@ textarea.ginp{height:90px;padding-top:14px;resize:none}
 @media(max-width:460px){.fact b{font-size:16.5px}}
 .ticker .live{position:relative;z-index:2}.ticker .run{position:relative;z-index:1}
 @media(max-width:860px){.quiz-stage{min-height:0}.scene{position:relative;inset:auto;display:none;transform:none}.scene.on{display:flex;animation:swap .5s}}
+
+/* 2026-12-06 · дизайн-проход: мобильный первый экран, подарок, мелочи */
+.hero-ev{display:none}
+@media(max-width:980px){
+  .hero-ev{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .hero-ev img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 20%;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--blue)}
+  .hero-ev b{display:block;font-size:17px;letter-spacing:-.03em;line-height:1.15}
+  .hero-ev span{display:block;margin-top:4px;font-family:var(--m);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+}
+.hero-kpi span{display:block;line-height:1.4}
+/* отзывы: буква в аватаре была перекрыта правилом .who span */
+.rcard .who span.av{color:#fff;font-family:inherit;font-size:15px;text-transform:uppercase}
+/* факты: слова не рвутся посреди */
+.fact b{overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
+@media(max-width:460px){.fact{padding:16px 12px}.fact b{font-size:15px;letter-spacing:-.03em}}
+/* подарок: шаги в одной ячейке сетки — высота по самому длинному, кнопки не обрезаются */
+.g-scenes{display:grid}
+.gs{position:relative;inset:auto;grid-area:1/1;visibility:hidden}
+.gs.on{visibility:visible}
+@media(max-width:980px){.g-scenes{min-height:0}.g-stage{padding-bottom:32px}}
+/* команда: третья карточка на всю ширину на телефоне */
+@media(max-width:600px){.team figure:last-child:nth-child(odd){grid-column:1/-1;max-width:none}.team figure:last-child:nth-child(odd) img{aspect-ratio:16/11;object-position:50% 18%}}
+/* тапы не меньше 44px на телефоне */
+@media(max-width:700px){
+  .logo{min-height:44px}
+  .pills a{display:inline-flex;align-items:center;min-height:44px}
+  .filters button,.seg button{min-height:44px}
+  .tix .seg a,.tix-tabs button{min-height:44px}
+  .crumbs a{display:inline-block;padding:14px 0;margin:-14px 0}
+  .brow a{display:block;padding:10px 0;margin:-10px 0}
+  .ai-h .x{width:44px;height:44px}
+  .tstub .mono{display:inline-flex;align-items:center;min-height:44px}
+}
+/* подарок: финал без наездов (2026-12-06) */
+.g-panel{padding-bottom:max(72px,clamp(24px,4vw,56px))}
+.g-done{bottom:14%}
+@media(max-width:980px){
+  .g-done{display:none}
+  .g-view:has(.tk.torn){padding-bottom:64px}
+  .tk.torn .stub{transform:translate(12%,18%) rotate(8deg) translateZ(40px)}
+}
