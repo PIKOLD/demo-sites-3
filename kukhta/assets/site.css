@@ -828,3 +828,14 @@ p{text-wrap:pretty}
 .hlogo small{font:600 max(10px,.22em)/1 var(--fd);letter-spacing:.32em;text-transform:uppercase;color:var(--o2)}
 .js .hlogo i,.js .hlogo small{opacity:0;animation:ldF .8s ease .7s forwards}
 @media (prefers-reduced-motion:reduce){.js .hlogo span,.js .hlogo i,.js .hlogo small{opacity:1;transform:none;filter:none;animation:none}}
+/* лого крупнее, лозунг меньше */
+.hlogo{font-size:clamp(58px,7.6vw,112px);margin:clamp(18px,2.6vw,30px) 0 clamp(18px,2.4vw,30px)}
+.hero .h1{font-size:clamp(32px,4.4vw,64px);line-height:1.02}
+@media (max-width:700px){
+ .hlogo{position:relative;font-size:min(15.2vw,76px);gap:.18em;margin-bottom:calc(.5em + 18px)}
+ .hlogo small{position:absolute;left:.06em;top:100%;margin-top:.32em;font-size:max(11px,.17em)}
+ .hero .h1{font-size:min(9.4vw,40px)}
+}
+.hlogo{position:relative;gap:.18em;font-size:clamp(58px,6.6vw,100px);margin-bottom:calc(.36em + 22px)}
+.hlogo small{position:absolute;left:.06em;top:100%;margin-top:.3em;font-size:max(11px,.15em)}
+@media (max-width:700px){.hlogo{font-size:min(15.2vw,76px);margin-bottom:calc(.5em + 18px)}.hlogo small{font-size:max(11px,.17em)}}
