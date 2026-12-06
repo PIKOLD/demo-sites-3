@@ -2,121 +2,55 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Подарочный сертификат — студия Евгении Гаевой, Саратов</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Подарочный сертификат — Gaevaya PMU Academy</title>
+<meta name="description" content="Подарочный сертификат школы и студии Евгении Гаевой: на сумму, процедуру или курс.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400&family=Oswald:wght@500&family=Inter+Tight:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-page="gift">
-<div id="hdr"></div>
+<body data-page="gift" class="gift">
 
-<div class="gx-prog" id="gxprog"><span>01 Повод</span><span>02 Дизайн</span><span>03 Кому</span><span>04 Доставка</span><span>05 Оплата</span><span>06 Готово</span><i></i></div>
-
-<main class="gx" id="gx">
-  <div class="gx-stage" id="gxstage">
-    <span class="gx-lbl cap">Отдел подарков · стр. 62</span>
-    <span class="gx-hint cap">Наведите курсор — конверт повернётся</span>
-    <div class="cam" id="cam"><div class="floaty"><div class="rig" id="rig">
-      <div class="e-back"></div>
-      <div class="e-card emb-gold" id="ecard">
-        <div class="k-top"><span>Подарочный сертификат</span><span>№ 0012</span></div>
-        <div class="k-occ imp ph" id="k-occ">Повод</div>
-        <div class="k-amt imp" id="k-amt">5 000 ₽</div>
-        <div class="k-svc imp" id="k-svc">на любые услуги студии</div>
-        <div class="k-to imp ph" id="k-to">Кому · — — —</div>
-        <div class="k-msg imp ph" id="k-msg">Здесь появится ваше пожелание</div>
-        <div class="k-bot"><span class="imp ph" id="k-from">от: — — —</span><span class="imp ph" id="k-date">дата вручения</span></div>
-        <div class="k-mark">GAEVAYA · Beauty Home · Саратов</div>
-      </div>
-      <div class="e-pocket"><span class="e-addr" id="eaddr"></span></div>
-      <div class="e-flap"></div>
-      <div class="e-seal">G</div>
-    </div></div></div>
-    <div class="gx-shadow"></div>
+<section class="g-stage" id="gift" data-d="blue">
+ <div class="g-panel">
+  <div class="g-prog"></div>
+  <div class="g-scenes">
+   <div class="gs on"><span class="mono">ШАГ 01 · ПОВОД И НОМИНАЛ</span><h2>Именной пропуск в&nbsp;мир красоты</h2>
+    <div class="glabel">Повод</div><div class="gchips" data-k="occ"><button type="button" class="on">День рождения</button><button type="button">Новый год</button><button type="button">8 Марта</button><button type="button">Старт в профессии</button><button type="button">Просто так</button></div>
+    <div class="glabel">Что дарим</div><div class="gchips" data-k="type"><button type="button" class="on">Сумма</button><button type="button">Процедура</button><button type="button">Курс</button></div>
+    <div class="glabel">Номинал / услуга</div><div class="gchips" id="gvals"></div>
+    <div class="gnav"><button type="button" class="btn btn-white" data-next>Дальше →</button></div></div>
+   <div class="gs"><span class="mono">ШАГ 02 · ДИЗАЙН</span><h2>Выберите оформление</h2><p class="sub">Наклоните телефон или поведите курсором — на пропуске переливается голографическая фольга.</p>
+    <div class="designs"><button type="button" class="on" data-v="blue">Ультрамарин</button><button type="button" data-v="red">Сигнал</button><button type="button" data-v="paper">Белый лист</button></div>
+    <div class="gnav"><button type="button" class="btn btn-line" data-prev>←</button><button type="button" class="btn btn-white" data-next>Дальше →</button></div></div>
+   <div class="gs"><span class="mono">ШАГ 03 · КОМУ</span><h2>Кому и&nbsp;от&nbsp;кого</h2>
+    <input class="ginp" data-in="to" maxlength="28" placeholder="Имя получательницы" aria-label="Кому"><input class="ginp" data-in="from" maxlength="28" placeholder="От кого" aria-label="От кого"><textarea class="ginp" data-in="wish" maxlength="90" placeholder="Пожелание (до 90 символов)" aria-label="Пожелание"></textarea>
+    <div class="gnav"><button type="button" class="btn btn-line" data-prev>←</button><button type="button" class="btn btn-white" data-next>Дальше →</button></div></div>
+   <div class="gs"><span class="mono">ШАГ 04 · ДОСТАВКА</span><h2>Как и&nbsp;когда вручить</h2>
+    <div class="glabel">Способ</div><div class="gchips" data-k="del"><button type="button" class="on">Telegram / WhatsApp</button><button type="button">E-mail</button><button type="button">Печатный — в студии</button></div>
+    <div class="glabel">Дата вручения</div><input class="ginp" type="date" id="gdate" aria-label="Дата вручения">
+    <div class="gnav"><button type="button" class="btn btn-line" data-prev>←</button><button type="button" class="btn btn-white" data-next>К оплате →</button></div></div>
+   <div class="gs"><span class="mono">ШАГ 05 · ОПЛАТА</span><h2>Проверьте и&nbsp;оплатите</h2><div class="gsum" id="gsum"></div>
+    <div class="paycard"><span>КАРТА</span><span>СБП</span><span>ДЕМО: ОПЛАТА НЕ ПРОВОДИТСЯ</span></div><p class="sub" style="font-size:13px">* Для процедур и курсов указана цена «от» — итог подтвердит администратор.</p>
+    <div class="gnav"><button type="button" class="btn btn-line" data-prev>←</button><button type="button" class="btn btn-white" id="gpay">Оплатить онлайн (демо)</button></div></div>
+   <div class="gs"><span class="mono">ШАГ 06 · ГОТОВО</span><h2>Сертификат отправлен</h2><p class="sub">Пропуск № <b id="gno"></b> оторван по перфорации и отправлен получательнице. Корешок с QR-кодом — для администратора студии. Это демо: оплата не проводилась, ничего не отправлено.</p>
+    <div class="gnav"><button type="button" class="btn btn-white" id="gagain">Собрать ещё один</button><a class="btn btn-line" href="index.html">На главную</a></div></div>
   </div>
-
-  <div class="gx-scenes" id="gxs">
-    <section class="gs">
-      <span class="gs-n">Шаг 01 / 05</span>
-      <h2>Повод и&nbsp;<i>подарок</i></h2>
-      <span class="kicker">Повод</span>
-      <div class="chips" data-k="occ"><button class="chip">День рождения</button><button class="chip">8 Марта</button><button class="chip">Новый год</button><button class="chip">Просто так</button><button class="chip">Спасибо</button></div>
-      <span class="kicker" style="margin-top:26px">Номинал или услуга</span>
-      <div class="choices" data-k="amt">
-        <button class="choice" data-a="3 000 ₽" data-w="на любые услуги студии"><b>3 000 ₽</b><small>Любые услуги</small></button>
-        <button class="choice sel" data-a="5 000 ₽" data-w="на любые услуги студии"><b>5 000 ₽</b><small>Любые услуги</small></button>
-        <button class="choice" data-a="10 000 ₽" data-w="на любые услуги студии"><b>10 000 ₽</b><small>Любые услуги</small></button>
-        <button class="choice" data-a="8 000 ₽" data-w="перманентный макияж бровей"><b>ПМ бровей</b><small>от 8 000 ₽</small></button>
-        <button class="choice" data-a="8 000 ₽" data-w="перманентный макияж губ"><b>ПМ губ</b><small>от 8 000 ₽</small></button>
-        <button class="choice" data-a="6 500 ₽" data-w="чистка лица и пилинг"><b>Чистка + пилинг</b><small>6 500 ₽</small></button>
-      </div>
-      <div class="gnav"><span></span><button class="btn fill" data-go="1">Далее →</button></div>
-    </section>
-
-    <section class="gs">
-      <span class="gs-n">Шаг 02 / 05</span>
-      <h2>Конверт и&nbsp;<i>тиснение</i></h2>
-      <span class="kicker">Бумага конверта</span>
-      <div class="swatches" data-k="col">
-        <button class="sw sel" data-v="wine" style="background:#7A1E2C"><span>Винный</span></button>
-        <button class="sw" data-v="ink" style="background:#1d1719"><span>Чернила</span></button>
-        <button class="sw" data-v="milk" style="background:#e6dccd"><span>Молоко</span></button>
-      </div>
-      <span class="kicker" style="margin-top:34px">Тиснение на&nbsp;карточке</span>
-      <div class="chips" data-k="emb"><button class="chip sel" data-v="gold">Золото</button><button class="chip" data-v="wine">Вино</button><button class="chip" data-v="blind">Блинт — без цвета</button></div>
-      <div class="gnav"><button class="btn" data-go="0">← Назад</button><button class="btn fill" data-go="2">Далее →</button></div>
-    </section>
-
-    <section class="gs">
-      <span class="gs-n">Шаг 03 / 05</span>
-      <h2>Кому и&nbsp;<i>что пожелать</i></h2>
-      <div class="form">
-        <label for="g-to">Имя получательницы</label><input id="g-to" maxlength="24" placeholder="Анна" autocomplete="off">
-        <label for="g-from">От кого</label><input id="g-from" maxlength="24" placeholder="Мама" autocomplete="off">
-        <label for="g-msg">Пожелание</label><input id="g-msg" maxlength="70" placeholder="Пусть красота будет с тобой каждый день" autocomplete="off">
-      </div>
-      <div class="chips" id="msgs" style="margin-top:14px"><button class="chip">С днём рождения!</button><button class="chip">Ты прекрасна</button><button class="chip">Время для себя</button></div>
-      <div class="gnav"><button class="btn" data-go="1">← Назад</button><button class="btn fill" data-go="3">Далее →</button></div>
-    </section>
-
-    <section class="gs">
-      <span class="gs-n">Шаг 04 / 05</span>
-      <h2>Доставка и&nbsp;<i>дата</i></h2>
-      <span class="kicker">Как вручить</span>
-      <div class="choices" data-k="deliv">
-        <button class="choice sel" data-a="Telegram"><b>В Telegram</b><small>Электронный сертификат</small></button>
-        <button class="choice" data-a="WhatsApp"><b>В WhatsApp</b><small>Электронный сертификат</small></button>
-        <button class="choice" data-a="в студии"><b>Забрать в студии</b><small>Пугачёва, 51Б · по согласованию</small></button>
-      </div>
-      <div class="form" style="margin-top:22px">
-        <label for="g-date">Когда вручить</label><input id="g-date" type="date">
-        <label for="g-phone">Ваш телефон</label><input id="g-phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__">
-      </div>
-      <div class="gnav"><button class="btn" data-go="2">← Назад</button><button class="btn fill" data-go="4">К оплате →</button></div>
-    </section>
-
-    <section class="gs">
-      <span class="gs-n">Шаг 05 / 05</span>
-      <h2>Оплата <i>онлайн</i></h2>
-      <dl class="sum" id="gsum"></dl>
-      <div class="pills" style="margin:18px 0"><span class="pill">Карта</span><span class="pill">СБП</span></div>
-      <p class="note">Демо: оплата не&nbsp;проводится, деньги не&nbsp;списываются.</p>
-      <div class="gnav"><button class="btn" data-go="3">← Назад</button><button class="btn fill" id="gpay">Оплатить</button></div>
-    </section>
-
-    <section class="gs">
-      <span class="gs-n">Готово</span>
-      <h2>Сертификат <i>отправлен</i></h2>
-      <p class="lead" id="gfin">Карточка вложена в&nbsp;конверт, печать поставлена.</p>
-      <p class="note" style="margin-top:14px">Это демо: ничего не&nbsp;отправлено и&nbsp;не&nbsp;оплачено. На&nbsp;реальном сайте сертификат придёт в&nbsp;выбранный мессенджер, а&nbsp;заявка&nbsp;— в&nbsp;Telegram-бот студии.</p>
-      <div class="gnav"><button class="btn" data-go="0">Собрать ещё один</button><a class="btn fill" href="index.html">На главную</a></div>
-    </section>
-  </div>
-</main>
-
-<div id="ftr"></div>
-<script src="app.js?v=2"></script>
+ </div>
+ <div class="g-view">
+  <div class="tk-wrap"><div class="tk" id="tk3" data-d="blue">
+   <i class="thick"></i>
+   <div class="half main"><div class="row1"><div class="brand">GAEVAYA<small>PMU ACADEMY · BEAUTY HOME</small></div><span class="kind" data-p="kind" data-ph="НОМИНАЛ">НОМИНАЛ</span></div>
+    <div><div class="occ" data-p="occ" data-ph="Повод">День рождения</div><div class="val" data-p="val" data-ph="—">10 000 ₽</div></div>
+    <div class="who"><div><span>Кому</span><b data-p="to" data-ph="Имя">Имя</b></div><div><span>От кого</span><b data-p="from" data-ph="—">—</b></div></div>
+    <div class="wish" data-p="wish" data-ph="Ваше пожелание появится здесь">Ваше пожелание появится здесь</div>
+    <i class="holo"></i><i class="gl"></i></div>
+   <div class="half stub"><span class="no">GA-000000</span><div class="qr"></div><span class="no" data-p="date" data-ph="ДАТА">ДАТА</span><i class="holo"></i><i class="gl"></i></div>
+  </div></div>
+  <div class="g-done"><span>● ДЕМО</span><b>Сертификат отправлен</b></div>
+ </div>
+</section>
+<script src="app.js"></script>
 </body>
 </html>
