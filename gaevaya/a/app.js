@@ -257,4 +257,141 @@ const open = () => {
 };
 fab.onclick = open; $('.ai-x').onclick = () => { win.classList.remove('on'); fab.classList.remove('hide') };
 $$('[data-ai]').forEach(b => b.onclick = e => { e.preventDefault(); open() });
+/* ===== PRIVILEGE CARD OFFER ===== */
+(() => {
+  if (page === 'gift' || /gift\.html$/.test(location.pathname)) return;
+
+  const KEY = 'bh_privilege_v1';
+  const SEEN = 'bh_privilege_seen';
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  let state = (() => {
+    try { return JSON.parse(localStorage.getItem(KEY) || 'null') } catch { return null }
+  })();
+  const seen = (() => {
+    try { return Number(localStorage.getItem(SEEN) || 0) } catch { return 0 }
+  })();
+
+  const html = `
+  <div class="pvl" id="pvl" aria-hidden="true">
+    <div class="pvl-bg" data-pvl-close></div>
+    <div class="pvl-dialog" role="dialog" aria-modal="true" aria-labelledby="pvlTitle">
+      <button class="pvl-x" type="button" data-pvl-close aria-label="Закрыть">×</button>
+      <div class="pvl-visual">
+        <span class="pvl-seal">BH</span>
+        <div class="pvl-card">
+          <div class="pvl-card-top"><span>BEAUTY HOME</span><span>PRIVILEGE CARD</span></div>
+          <span class="pvl-chip"></span>
+          <div class="pvl-card-mid">
+            <div class="pvl-card-val">4 000 ₽</div>
+            <div class="pvl-card-sub">на первый визит</div>
+          </div>
+          <div class="pvl-card-bot"><span>№ <b>2026 / 0001</b></span><span>EVGENIA GAEVAYA · SARATOV</span></div>
+        </div>
+        <p class="pvl-guarantee">Персональная карта гостя · <b>6 месяцев</b><br>на услуги студии от 5 000 ₽</p>
+      </div>
+      <div class="pvl-body">
+        <span class="pvl-k">Подарок для новых гостей</span>
+        <h3 class="pvl-title" id="pvlTitle">Ваша карта <span class="it">привилегий</span></h3>
+        <p class="pvl-lead">Дарим <b>4 000 ₽</b> на первый визит и три привилегии, которые делают заботу о себе ещё приятнее.</p>
+        <ul class="pvl-perks">
+          <li><b>4 000 ₽</b><span>на услуги студии</span></li>
+          <li><b>Приоритет</b><span>запись вне очереди</span></li>
+          <li><b>Подарок</b><span>на день рождения</span></li>
+        </ul>
+        <form class="pvl-form" id="pvlForm" novalidate>
+          <div class="pvl-fields">
+            <label class="pvl-field"><span>Ваше имя</span><input id="pvlName" name="name" autocomplete="name" placeholder="Анна" required></label>
+            <label class="pvl-field"><span>Телефон</span><input id="pvlPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+          </div>
+          <p class="pvl-error" id="pvlErr"></p>
+          <button class="btn btn-lime" type="submit">Забрать карту <span class="ar">${arr}</span></button>
+          <p class="pvl-note">Демо-условия: карта 4 000 ₽, действует 6 месяцев, списывается на услуги от 5 000 ₽, не суммируется с акциями. Оставляя номер, вы соглашаетесь на обработку данных.</p>
+        </form>
+        <div class="pvl-done" id="pvlDone" hidden>
+          <span class="pvl-done-k">Карта закреплена за вами</span>
+          <h4>Покажите код администратору</h4>
+          <div class="pvl-code"><span>Ваш код</span><b id="pvlCode">BH-0000</b><button type="button" data-copy>Скопировать</button></div>
+          <a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Записаться со скидкой <span class="ar">${arr}</span></a>
+          <a class="pvl-link" href="gift.html">Или подарить сертификат →</a>
+          <p>Код действует 6 месяцев. В демо-версии номер никуда не отправляется — карта уже «закреплена» за вами в этом браузере.</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  document.body.insertAdjacentHTML('beforeend', html);
+  const root = $('#pvl'), dialog = $('.pvl-dialog', root), form = $('#pvlForm'), done = $('#pvlDone');
+  const nameI = $('#pvlName'), phoneI = $('#pvlPhone'), err = $('#pvlErr'), codeEl = $('#pvlCode');
+
+  const setCode = code => { codeEl.textContent = code; };
+  const showDone = (data, animate) => {
+    form.hidden = true; done.hidden = false;
+    setCode(data.code);
+    if (animate) confetti();
+  };
+  const open = (manual) => {
+    root.classList.add('on'); root.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('pvl-open');
+    if (state && state.code) showDone(state, false);
+    setTimeout(() => { if (!state) nameI.focus({ preventScroll: true }) }, 320);
+    if (!manual) try { localStorage.setItem(SEEN, String(Date.now())) } catch {}
+  };
+  const close = () => {
+    root.classList.remove('on'); root.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('pvl-open');
+    try { localStorage.setItem(SEEN, String(Date.now())) } catch {}
+  };
+  const confetti = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#D6F33B', '#F2EDE5', '#2A1C16', '#FFB38A'];
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement('i');
+      const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
+      p.style.cssText = `left:50%;top:38%;background:${cols[i % 4]};transform:rotate(${Math.random()*180}deg)`;
+      p.className = 'pvl-confetti-i';
+      dialog.appendChild(p);
+      p.animate([
+        { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+        { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 60}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+      ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' });
+      setTimeout(() => p.remove(), 2300);
+    }
+  };
+
+  $$('[data-pvl-close]', root).forEach(b => b.onclick = close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('on')) close() });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = nameI.value.trim(), phone = phoneI.value.replace(/\D/g, '');
+    nameI.classList.remove('err'); phoneI.classList.remove('err'); err.classList.remove('on');
+    if (name.length < 2) { nameI.classList.add('err'); err.textContent = 'Напишите, как вас зовут'; err.classList.add('on'); nameI.focus(); return; }
+    if (phone.length < 10) { phoneI.classList.add('err'); err.textContent = 'Проверьте номер телефона'; err.classList.add('on'); phoneI.focus(); return; }
+    const data = { name, phone: phoneI.value.trim(), code: 'BH-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000)), ts: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(data)) } catch {}; state = data;
+    showDone(data, true);
+    const foot = $('[data-pvl-open]'); if (foot) foot.textContent = 'Моя карта';
+  });
+  $('[data-copy]', root).onclick = async (e) => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(codeEl.textContent); btn.textContent = 'Скопировано ✓'; setTimeout(() => btn.textContent = 'Скопировать', 1800); }
+    catch { btn.textContent = 'Выделите код'; }
+  };
+
+  // reopen link in footer
+  const pills = $('.ftr .pills');
+  if (pills) {
+    const a = document.createElement('a');
+    a.href = '#'; a.textContent = state && state.code ? 'Моя карта' : 'Карта привилегий'; a.dataset.pvlOpen = '';
+    a.onclick = e => { e.preventDefault(); open(true) };
+    pills.appendChild(a);
+  }
+
+  // auto show after 5 seconds, once per week
+  if (!state && Date.now() - seen > WEEK) {
+    setTimeout(() => {
+    let recent = 0; try { recent = Number(localStorage.getItem(SEEN) || 0) } catch {}
+    if (!root.classList.contains('on') && !document.hidden && Date.now() - recent > WEEK) open(false)
+  }, 5000);
+  }
+})();
 })();
