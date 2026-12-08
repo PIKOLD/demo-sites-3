@@ -1,6 +1,79 @@
 /* Gaevaya · подключение сайта к боту и системе сертификатов.
    Адрес сервера: window.GV_API (или <html data-api="...">). Пусто — сайт остаётся в демо-режиме.
    Подключение: <script src="gv-api.js"></script> ПОСЛЕ app.js и extras.js. */
+/* ---------- 0. Спецпредложение (карта привилегий): после формы — готовое сообщение в WhatsApp/Telegram + заявка в отчётность ---------- */
+(() => {
+  const API = (window.GV_API || document.documentElement.dataset.api || '').replace(/\/$/, '');
+  const STUDIO = { wa: '79271180003', tg: 'https://t.me/+79271180003' };
+  const KEY = 'bh_privilege_v1', SENT = 'bh_privilege_lead';
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch (e) { return null } };
+  const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).then(r => r.json());
+  const css = `.gv-send{margin:16px 0 6px;padding:16px;border-radius:18px;background:rgba(214,243,59,.12);border:1px solid rgba(214,243,59,.45)}
+.gv-send b.t{display:block;font:800 15px/1.25 Unbounded,Manrope,sans-serif;margin-bottom:4px}
+.gv-send p{margin:0 0 12px;font-size:13px;opacity:.8}
+.gv-send .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gv-send a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;font:800 14px Manrope,sans-serif;text-decoration:none;color:#fff;transition:transform .2s}
+.gv-send a:hover{transform:translateY(-2px)}
+.gv-send .wa{background:#25D366}.gv-send .tg{background:#2AABEE}
+.gv-send a.ok::after{content:" ✓"}
+.gv-send small{display:block;margin-top:8px;font-size:12px;opacity:.7;min-height:1em}`;
+
+  let lead = read(SENT);                       // {code, id, k}
+  const ensureLead = s => {
+    if (!API || (lead && lead.code === s.code)) return Promise.resolve(lead);
+    const offer = (document.querySelector('.pvl-card-val') || {}).textContent || '';
+    lead = { code: s.code };                    // не дублируем заявку при повторном открытии
+    return post('/api/lead', { type: 'offer', name: s.name, phone: s.phone, page: location.pathname.split('/').pop() || 'index.html',
+      data: { 'Предложение': ('Карта привилегий ' + offer).trim(), 'Код карты': s.code, 'Дата рождения': s.birth ? s.birth.split('-').reverse().join('.') : '' } })
+      .then(r => { if (r && r.ok) { lead = { code: s.code, id: r.id, k: r.k }; save(SENT, lead) } return lead }).catch(() => lead);
+  };
+  const mark = ch => ensureLead(read(KEY) || {}).then(l => { if (API && l && l.id) post('/api/lead/mark', { id: l.id, k: l.k, channel: ch }).catch(() => {}) });
+
+  const message = s => {
+    const offer = ((document.querySelector('.pvl-card-val') || {}).textContent || '').trim();
+    return ['Здравствуйте! Хочу воспользоваться спецпредложением — картой привилегий' + (offer ? ' ' + offer : '') + ' на первый визит.',
+      'Имя: ' + s.name, 'Телефон: ' + s.phone, 'Код карты: ' + s.code, s.birth ? 'Дата рождения: ' + s.birth.split('-').reverse().join('.') : '',
+      'Подскажите, пожалуйста, свободное время для записи.'].filter(Boolean).join('\n');
+  };
+
+  const inject = () => {
+    const done = document.getElementById('pvlDone'), s = read(KEY);
+    if (!done || done.hidden || !s || !s.code) return;
+    ensureLead(s);
+    let box = done.querySelector('.gv-send');
+    if (!box) {
+      if (!document.getElementById('gv-send-css')) { const st = document.createElement('style'); st.id = 'gv-send-css'; st.textContent = css; document.head.append(st) }
+      box = document.createElement('div'); box.className = 'gv-send';
+      const anchor = done.querySelector('.pvl-balance') || done.querySelector('.pvl-code');
+      (anchor || done.firstElementChild).insertAdjacentElement('afterend', box);
+      // в демо-тексте «номер никуда не отправляется» — заменяем, если сервер подключён
+      if (API) done.querySelectorAll('p').forEach(p => { if (/никуда не отправляется/.test(p.textContent)) p.textContent = 'Код действует 6 месяцев. Заявка уже у администратора — она свяжется с вами.' });
+    }
+    const text = message(s);
+    box.innerHTML = `<b class="t">Отправьте заявку администратору</b><p>Сообщение уже готово — выберите, где вам удобнее переписываться:</p>
+      <div class="row"><a class="wa" href="https://wa.me/${STUDIO.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" data-ch="whatsapp">WhatsApp</a>
+      <a class="tg" href="${STUDIO.tg}" target="_blank" rel="noopener" data-ch="telegram">Telegram</a></div><small></small>`;
+    box.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      a.classList.add('ok'); mark(a.dataset.ch);
+      if (a.dataset.ch === 'telegram') {
+        const note = box.querySelector('small');
+        (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { note.textContent = 'Текст скопирован — вставьте его в чат Telegram.' })
+          .catch(() => { note.innerHTML = 'Скопируйте текст: <br>' + esc(text).replace(/\n/g, '<br>') });
+      }
+    }));
+  };
+  const start = () => {
+    const done = document.getElementById('pvlDone');
+    if (!done) return false;
+    new MutationObserver(inject).observe(done, { attributes: true, attributeFilter: ['hidden'] });
+    inject();
+    return true;
+  };
+  if (!start()) { let n = 0; const t = setInterval(() => { if (start() || ++n > 20) clearInterval(t) }, 300) }
+})();
+
 (() => {
   const API = (window.GV_API || document.documentElement.dataset.api || '').replace(/\/$/, '');
   if (!API) return;
@@ -23,7 +96,7 @@
   };
   document.addEventListener('submit', e => {
     const f = e.target;
-    if (!(f instanceof HTMLFormElement) || f.closest('#gx') || f.classList.contains('ai-in')) return;
+    if (!(f instanceof HTMLFormElement) || f.closest('#gx') || f.closest('#pvl') || f.classList.contains('ai-in')) return;
     const tel = $('input[type=tel]', f);
     if (!tel || digits(tel.value).length < 10) return;
     const nameEl = $('input[autocomplete=name]', f) || $('input[name=nm]', f) || $$('input:not([type=tel]):not([type=hidden])', f).find(i => /имя|name/i.test(labelOf(i) + i.id));

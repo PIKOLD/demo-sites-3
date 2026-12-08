@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Beauty Home · Евгения Гаевая</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#1b1310;--bg2:#251a15;--card:#2d201a;--line:rgba(242,237,229,.1);--cream:#F2EDE5;--mut:#a8998c;--lime:#D6F33B;--esp:#2A1C16;--r:22px;
+  --chrome:conic-gradient(from 210deg at 70% 40%,#fdfdfd,#9aa0a6,#eef0f2,#5d636b,#e4e6e9,#b9bdc2,#fdfdfd);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--cream);font:15px/1.45 Manrope,system-ui,sans-serif;overscroll-behavior:none}
+body{min-height:100vh;padding-bottom:calc(86px + var(--bot))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.u{font-family:Unbounded,sans-serif;font-weight:800;letter-spacing:-.01em}
+.it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + var(--top)) 16px 0}
+/* header */
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.hd img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 2px var(--lime)}
+.hd b{display:block;font:800 14px/1.15 Unbounded}
+.hd small{color:var(--mut);font-size:12px}
+.hd .rt{margin-left:auto;font:800 12px Manrope;background:rgba(214,243,59,.12);color:var(--lime);padding:7px 11px;border-radius:99px;white-space:nowrap}
+/* tabs */
+.tab{display:none;animation:in .35s cubic-bezier(.2,.7,.2,1)}
+.tab.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 10px calc(8px + var(--bot));background:rgba(27,19,16,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;font-weight:700;color:var(--mut);transition:color .2s}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.nav button.on{color:var(--lime)}
+.nav button.on svg{transform:translateY(-2px) scale(1.08)}
+/* blocks */
+h2.t{font:800 22px/1.1 Unbounded;margin:26px 0 12px}
+h2.t .it{font-size:1.15em;color:var(--lime)}
+.sub{color:var(--mut);font-size:13px;margin:-6px 0 14px}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:#000}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08) translateY(-8px)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,9,.05) 0%,rgba(20,12,9,.5) 38%,rgba(20,12,9,.96) 82%)}
+.hero>*:not(img){position:relative;z-index:1}
+.hero .k{font:800 10px Unbounded;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:8px}
+.hero h1{font:800 25px/1.05 Unbounded;text-shadow:0 2px 18px rgba(0,0,0,.4);letter-spacing:-.02em}
+.hero h1 .it{display:inline-block;font-size:1.12em;background:var(--lime);color:var(--esp);padding:0 8px;margin-top:6px}
+.hero p{color:#e3d9cd;font-size:14px;margin:10px 0 16px;max-width:330px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hero .btns .btn{flex:1 1 auto;padding:0 16px}
+[data-ov]{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:99px;font:800 14px Manrope;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn-l{background:var(--lime);color:var(--esp)}
+.btn-g{box-shadow:inset 0 0 0 1.5px rgba(242,237,229,.35)}
+.btn-w{width:100%}
+/* offer */
+.offer{position:relative;margin-top:14px;border-radius:var(--r);padding:18px;background:linear-gradient(135deg,#33251e,#1f1612);overflow:hidden;display:grid;grid-template-columns:1fr 118px;gap:12px;align-items:center;border:1px solid rgba(214,243,59,.25)}
+.offer .k{font:800 10px Unbounded;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.offer b{display:block;font:800 18px/1.15 Unbounded;margin:6px 0}
+.offer p{font-size:12.5px;color:var(--mut)}
+.offer .go{margin-top:10px;font-weight:800;font-size:13px;color:var(--lime)}
+.mini{aspect-ratio:1.586;border-radius:12px;background:var(--chrome);color:#1b1512;padding:9px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-8deg);box-shadow:0 18px 30px -12px rgba(0,0,0,.7);position:relative;overflow:hidden;animation:fl 5s ease-in-out infinite}
+.mini::after,.gcard .f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:sh 4s linear infinite;mix-blend-mode:overlay}
+@keyframes sh{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes fl{50%{transform:rotate(-5deg) translateY(-5px)}}
+.mini span{font:800 6.5px Unbounded;letter-spacing:.14em}
+.mini i{font:800 15px Unbounded;font-style:normal}
+/* quick grid */
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.qg button,.qg a{background:var(--card);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font-weight:700;font-size:13px;border:1px solid var(--line);transition:transform .15s}
+.qg :active{transform:scale(.95)}
+.qg em{font-style:normal;font-size:22px;line-height:1}
+/* team */
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.tm{flex:0 0 46%;scroll-snap-align:start;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.tm img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.tm div{padding:10px 12px 12px}
+.tm b{display:block;font-size:13.5px}
+.tm small{color:var(--mut);font-size:12px;line-height:1.3;display:block;margin-top:2px}
+.info{background:var(--card);border-radius:var(--r);padding:16px;border:1px solid var(--line)}
+.info .ln{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info .ln:last-of-type{border:0}
+.info .ln span{color:var(--mut);min-width:74px}
+/* services */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-bottom:10px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--cream);font:600 15px Manrope;padding:14px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;white-space:nowrap;transition:all .2s}
+.chip.on{background:var(--lime);color:var(--esp);border-color:var(--lime)}
+.cat{font:800 11px Unbounded;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 0 6px}
+.sv{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.sv .n{flex:1;font-weight:600;font-size:14.5px}
+.sv .n small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.sv .p{font:800 14px Manrope;white-space:nowrap}
+.sv:active{background:rgba(255,255,255,.03)}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+/* school */
+.course{position:relative;border-radius:var(--r);overflow:hidden;margin-bottom:12px;background:var(--card);border:1px solid var(--line)}
+.course .ph{height:190px;position:relative}
+.course .ph img{width:100%;height:100%;object-fit:cover}
+.course .ph b{position:absolute;left:14px;top:14px;font:800 10px Unbounded;letter-spacing:.14em;background:var(--lime);color:var(--esp);padding:6px 10px;border-radius:99px}
+.course .bd{padding:16px}
+.course h3{font:800 19px/1.15 Unbounded}
+.course p{color:var(--mut);font-size:13.5px;margin:6px 0 12px}
+.course .pr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.course .pr i{font:800 17px Manrope;font-style:normal}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.facts div{background:var(--card);border-radius:16px;padding:12px;border:1px solid var(--line)}
+.facts b{display:block;font:800 18px Unbounded;color:var(--lime)}
+.facts small{font-size:11.5px;color:var(--mut);line-height:1.25;display:block;margin-top:4px}
+/* works */
+.wg{columns:2;column-gap:8px}
+.wg button{display:block;width:100%;margin-bottom:8px;border-radius:16px;overflow:hidden;break-inside:avoid;position:relative}
+.wg img{width:100%;height:auto;transition:transform .4s}
+.wg button:active img{transform:scale(.97)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,6,5,.96);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .tr{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .tr::-webkit-scrollbar{display:none}
+.lb figure{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(50px + var(--top)) 12px 20px}
+.lb figure img{max-height:76vh;border-radius:16px;object-fit:contain}
+.lb figcaption{color:var(--mut);font-size:13px;margin-top:10px;text-align:center}
+.lb .x{position:absolute;right:14px;top:calc(12px + var(--top));width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);font-size:22px;z-index:2}
+/* gift */
+.stage{perspective:1100px;display:flex;justify-content:center;padding:8px 0 18px}
+.gcard{width:min(340px,100%);aspect-ratio:1.586;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gcard .f{position:absolute;inset:0;border-radius:20px;padding:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 34px 60px -26px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.25);transition:background .5s,color .5s}
+.d-chrome .f{background:var(--chrome);color:#1b1512}
+.d-esp .f{background:radial-gradient(120% 90% at 80% 10%,#6a4a3a,#2a1c16 60%);color:var(--cream)}
+.d-lime .f{background:radial-gradient(120% 90% at 80% 10%,#f1ff9a,#d6f33b 50%,#a9c21e);color:#1b1512}
+.d-pearl .f{background:conic-gradient(from 120deg at 30% 60%,#fff,#f3e6ef,#e2ecf5,#fbf4e6,#fff);color:#1b1512}
+.gcard .top{display:flex;justify-content:space-between;font:800 8.5px Unbounded;letter-spacing:.16em;opacity:.75}
+.gcard .am{margin-top:auto;font:800 34px/1 Unbounded;letter-spacing:-.02em}
+.gcard .to{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;margin-top:6px;min-height:1.1em}
+.gcard .ms{font-size:11.5px;opacity:.8;min-height:1em;max-width:85%}
+.lbl{font:800 10px Unbounded;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.sw{display:flex;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:transform .2s}
+.sw button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lime);transform:scale(1.06)}
+.fld{display:block;margin-bottom:10px}
+.fld span{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 6px 4px}
+.fld input,.fld textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--cream);font:600 15px Manrope;padding:14px;outline:0;transition:border-color .2s}
+.fld input:focus,.fld textarea:focus{border-color:var(--lime)}
+.fld textarea{resize:none;height:76px}
+.fld .err{border-color:#ff8a75}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+/* sheet */
+.sh{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;pointer-events:none}
+.sh .bg{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s}
+.sh .pn{position:relative;width:100%;max-width:560px;margin:0 auto;background:var(--bg2);border-radius:26px 26px 0 0;padding:10px 18px calc(22px + var(--bot));transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1);max-height:92vh;overflow-y:auto}
+.sh.on{pointer-events:auto}
+.sh.on .bg{opacity:1}
+.sh.on .pn{transform:none}
+.sh .grab{width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:0 auto 14px}
+.sh h3{font:800 20px/1.15 Unbounded;margin-bottom:6px}
+.sh .lead{color:var(--mut);font-size:13.5px;margin-bottom:16px}
+.ok{text-align:center;padding:10px 0}
+.ok .ic{width:70px;height:70px;border-radius:50%;background:var(--lime);color:var(--esp);display:grid;place-items:center;font-size:34px;margin:0 auto 14px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.code{display:inline-block;font:800 22px Unbounded;letter-spacing:.06em;background:var(--chrome);color:#1b1512;padding:10px 18px;border-radius:14px;margin:8px 0 14px}
+.send2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.send2 a{min-height:48px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.send2 .wa{background:#25D366}.send2 .tgb{background:#2AABEE}
+.toast{position:fixed;left:50%;bottom:calc(96px + var(--bot));transform:translate(-50%,20px);background:var(--cream);color:var(--esp);font-weight:800;font-size:13px;padding:10px 16px;border-radius:99px;opacity:0;transition:all .3s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{font-size:11px;color:var(--mut);text-align:center;margin:26px 0 8px;opacity:.7}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd"><img src="../ph/ev-white-s.webp" alt=""><div><b>Евгения Гаевая</b><small>PMU School · Beauty Home</small></div><span class="rt">★ 5,0</span></header>
+
+  <!-- ГЛАВНАЯ -->
+  <section class="tab on" id="t-home">
+    <div class="hero">
+      <img src="../ph/ev-studio.webp" alt="Евгения Гаевая в студии Beauty Home">
+      <span class="k">Саратов · Пугачёва, 51Б</span>
+      <h1>Перманентный макияж<br><span class="it">и забота о себе</span></h1>
+      <p>Мастер-тренер, более 12 лет в PMU. Брови, губы, межресничка, камуфляж и обучение с нуля.</p>
+      <div class="btns"><button class="btn btn-l" data-dk>Записаться онлайн</button><button class="btn btn-g" data-ask>Задать вопрос</button></div>
+    </div>
+
+    <button class="offer" data-offer style="width:100%;text-align:left">
+      <div><span class="k">Спецпредложение</span><b>Карта привилегий <span data-ov>4 000 ₽</span></b><p>На первый визит для новых гостей, приоритетная запись и подарок на день рождения.</p><div class="go">Забрать карту →</div></div>
+      <div class="mini"><span>BEAUTY HOME</span><i data-ov>4 000 ₽</i><span>PRIVILEGE</span></div>
+    </button>
+
+    <div class="qg">
+      <button data-go="svc"><em>💳</em>Цены</button>
+      <button data-go="school"><em>🎓</em>Обучение</button>
+      <button data-go="gift"><em>🎁</em>Сертификат</button>
+      <button data-go="works"><em>✨</em>Работы</button>
+      <button data-map><em>📍</em>Маршрут</button>
+      <button data-wa><em>💬</em>WhatsApp</button>
+    </div>
+
+    <h2 class="t">Команда <span class="it">студии</span></h2>
+    <div class="hs">
+      <div class="tm"><img src="../ph/ev-black-s.webp" alt=""><div><b>Евгения Гаевая</b><small>Мастер-тренер PMU, амбассадор A.Sivak</small></div></div>
+      <div class="tm"><img src="../ph/studio-procedure-s.webp" alt=""><div><b>Евангелина Крючкова</b><small>Косметик-эстетист: чистки, пилинги, лазер</small></div></div>
+      <div class="tm"><img src="../ph/studio-cabinet-s.webp" alt=""><div><b>Татьяна Федотова</b><small>Мастер перманентного макияжа</small></div></div>
+    </div>
+
+    <h2 class="t">Как <span class="it">добраться</span></h2>
+    <div class="info">
+      <div class="ln"><span>Адрес</span><b>ул. Пугачёва, 51Б, ЖК «Лазурный»</b></div>
+      <div class="ln"><span>Время</span><b>с 09:00, по записи</b></div>
+      <div class="ln"><span>Телефон</span><a href="tel:+79271180003"><b>+7 927 118-00-03</b></a></div>
+      <div class="btns" style="margin-top:12px"><button class="btn btn-l" data-map style="flex:1">Маршрут</button><button class="btn btn-g" data-call style="flex:1">Позвонить</button></div>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="tab" id="t-svc">
+    <h2 class="t" style="margin-top:6px">Услуги <span class="it">и цены</span></h2>
+    <p class="sub">Цены из онлайн-записи. «от» — точную стоимость назовёт мастер.</p>
+    <label class="search"><span>🔍</span><input id="q" type="search" placeholder="Брови, губы, чистка…" autocomplete="off"></label>
+    <div class="chips" id="cats"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- ШКОЛА -->
+  <section class="tab" id="t-school">
+    <h2 class="t" style="margin-top:6px">Школа <span class="it">PMU</span></h2>
+    <p class="sub">Обучение с нуля и PRO у мастера-тренера.</p>
+    <div class="facts"><div><b>12+</b><small>лет в перманентном макияже</small></div><div><b>A.Sivak</b><small>амбассадор бренда</small></div><div><b>Судья</b><small>проф. чемпионатов</small></div></div>
+    <div class="course"><div class="ph"><img src="../ph/school-manual-s.webp" alt=""><b>С НУЛЯ</b></div><div class="bd"><h3>Базовый курс PMU</h3><p>Брови, губы, межресничка — полный старт в профессии.</p><div class="pr"><i>от 45 000 ₽</i><button class="btn btn-l" data-course="Базовый курс PMU">Хочу на курс</button></div></div></div>
+    <div class="course"><div class="ph"><img src="../ph/work-lips-1-s.webp" alt=""><b>АВТОРСКАЯ</b></div><div class="bd"><h3>Magnum Lips</h3><p>Авторская техника: естественные и объёмные губы.</p><div class="pr"><i>от 35 000 ₽</i><button class="btn btn-l" data-course="Magnum Lips">Хочу на курс</button></div></div></div>
+    <div class="course"><div class="ph"><img src="../ph/camo-scalp-s.webp" alt=""><b>PRO</b></div><div class="bd"><h3>Камуфляж шрамов</h3><p>Эстетическое восстановление кожи, работа с разными типами шрамов.</p><div class="pr"><i>от 45 000 ₽</i><button class="btn btn-l" data-course="Камуфляж шрамов">Хочу на курс</button></div></div></div>
+    <p class="note">Даты ближайших групп и программу по дням сообщает Евгения — оставьте заявку.</p>
+  </section>
+
+  <!-- РАБОТЫ -->
+  <section class="tab" id="t-works">
+    <h2 class="t" style="margin-top:6px">Работы <span class="it">и студия</span></h2>
+    <div class="chips" id="wcats"></div>
+    <div class="wg" id="wg"></div>
+  </section>
+
+  <!-- ПОДАРОК -->
+  <section class="tab" id="t-gift">
+    <h2 class="t" style="margin-top:6px">Подарочный <span class="it">сертификат</span></h2>
+    <p class="sub">Соберите карту — она меняется на глазах. Наклоните телефон ✨</p>
+    <div class="stage"><div class="gcard d-chrome" id="gc"><div class="f"><div class="top"><span>ПОДАРОЧНЫЙ СЕРТИФИКАТ</span><span>BEAUTY HOME</span></div><div class="am" id="gAm">5 000 ₽</div><div class="to" id="gTo">Для вас</div><div class="ms" id="gMs"></div></div></div></div>
+    <div class="lbl">Номинал</div>
+    <div class="chips" id="gAmts" style="margin-bottom:0"></div>
+    <div class="lbl">Дизайн</div>
+    <div class="sw" id="gDs"><button class="on" data-d="chrome" style="background:var(--chrome)" aria-label="Хром"></button><button data-d="esp" style="background:#3b2a22" aria-label="Эспрессо"></button><button data-d="lime" style="background:var(--lime)" aria-label="Лайм"></button><button data-d="pearl" style="background:conic-gradient(#fff,#f3e6ef,#e2ecf5,#fbf4e6,#fff)" aria-label="Жемчуг"></button></div>
+    <div class="lbl">Кому и пожелание</div>
+    <label class="fld"><input id="gTo_i" maxlength="30" placeholder="Имя получателя"></label>
+    <label class="fld"><textarea id="gMs_i" maxlength="90" placeholder="Пожелание (необязательно)"></textarea></label>
+    <button class="btn btn-l btn-w" id="gReq">Оформить через администратора</button>
+    <button class="btn btn-g btn-w" id="gSite" style="margin-top:8px">Оплатить онлайн на сайте</button>
+  </section>
+
+  <p class="demo">Демо-версия приложения · данные из Instagram, VK, DIKIDI и 2ГИС</p>
+</div>
+
+<nav class="nav"><div class="in">
+  <button class="on" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
+  <button data-tab="svc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Цены</button>
+  <button data-tab="school"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg>Школа</button>
+  <button data-tab="works"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Работы</button>
+  <button data-tab="gift"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8c3 0 6-.5 6-1.5S14 4 12 8z"/></svg>Подарок</button>
+</div></nav>
+
+<div class="sh" id="sh"><div class="bg" data-close></div><div class="pn"><div class="grab"></div><div id="shc"></div></div></div>
+<div class="lb" id="lb"><button class="x" data-lbx aria-label="Закрыть">×</button><div class="tr" id="lbt"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../a/gv-config.js"></script>
+<script>
+(() => {
+'use strict';
+const TG = window.Telegram && Telegram.WebApp, inTG = !!(TG && TG.initData);
+const API = (window.GV_API || '').replace(/\/$/, '');
+const BOT = 'gaevaya_admin_bot';
+const S = { dk: 'https://dikidi.net/1615054', wa: '79271180003', tg: 'https://t.me/+79271180003', phone: '+79271180003',
+  map: 'https://yandex.ru/maps/?text=' + encodeURIComponent('Саратов, улица Пугачёва, 51Б'), site: 'https://pikold.github.io/demo-sites-3/gaevaya/a/' };
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]));
+const hap = (t = 'light') => { try { TG && TG.HapticFeedback.impactOccurred(t) } catch (e) {} };
+const ok = () => { try { TG && TG.HapticFeedback.notificationOccurred('success') } catch (e) {} };
+const open = url => { if (inTG && /^https:\/\/t\.me\//.test(url)) TG.openTelegramLink(url); else if (inTG) TG.openLink(url); else window.open(url, '_blank', 'noopener') };
+const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2200) };
+const user = (TG && TG.initDataUnsafe && TG.initDataUnsafe.user) || {};
+
+if (TG) { try { TG.ready(); TG.expand(); TG.setHeaderColor('#1b1310'); TG.setBackgroundColor('#1b1310'); TG.setBottomBarColor && TG.setBottomBarColor('#1b1310'); TG.disableVerticalSwipes && TG.disableVerticalSwipes() } catch (e) {} }
+
+/* ---------- данные ---------- */
+const PRICES = [["Перманентный макияж", "ПМ бровей", "от 8 000 ₽", "1 ч 20 мин"], ["Перманентный макияж", "ПМ губ", "от 8 000 ₽", "1 ч 20 мин"], ["Перманентный макияж", "Губы 3Д", "15 000 ₽", "1 ч 45 мин"], ["Перманентный макияж", "Межресничка", "от 5 500 ₽", "1 ч 20 мин"], ["Перманентный макияж", "Стрелка с растушевкой", "10 000 ₽", "2 ч"], ["Перманентный макияж", "Коррекция ПМ бровей", "от 5 500 ₽", ""], ["Перманентный макияж", "Коррекция ПМ губ", "от 5 500 ₽", ""], ["Перманентный макияж", "Коррекция губ 3Д", "7 500 ₽", ""], ["Перманентный макияж", "Коррекция межреснички", "от 4 500 ₽", ""], ["Перманентный макияж", "Рефреш бровей спустя 1 год", "12 000 ₽", ""], ["Перманентный макияж", "Рефреш губ спустя 1 год", "12 000 ₽", ""], ["Камуфляж и ареолы", "Камуфляж рубцов", "от 5 000 ₽", "45 мин"], ["Камуфляж и ареолы", "Камуфляж витилиго", "от 5 000 ₽", "1 ч"], ["Камуфляж и ареолы", "Восстановление ареолы", "от 15 500 ₽", "1 ч 50 мин"], ["Удаление перманента и тату", "Удаление ремувером (брови/губы)", "от 2 000 ₽", ""], ["Удаление перманента и тату", "Удаление тату", "от 3 500 ₽", ""], ["Удаление перманента и тату", "Удаление тату (стрелки)", "5 000 ₽", ""], ["Губы", "Бьютификация губ", "12 600 ₽", "1 ч 30 мин"], ["Губы", "Консультация", "1 000 ₽", "20 мин"], ["Плазменное омоложение", "Плазменная блефаропластика верхних век", "13 500 ₽", ""], ["Плазменное омоложение", "Плазменная блефаропластика нижних век", "13 500 ₽", ""], ["Плазменное омоложение", "Плазменная коррекция лба", "13 500 ₽", ""], ["Плазменное омоложение", "Плазменная коррекция овала лица", "13 500 ₽", ""], ["Плазменное омоложение", "Плазменная коррекция носогубных складок", "9 000 ₽", ""], ["Плазменное омоложение", "Плазменная подтяжка декольте", "от 11 500 ₽", ""], ["Плазменное омоложение", "Плазма: растяжки, шрамы", "от 2 500 ₽", ""], ["Косметология", "Чистка лица классическая", "от 4 500 ₽", ""], ["Косметология", "Вакуумная чистка", "4 500 ₽", ""], ["Косметология", "Комбинированная чистка + альгинатная маска", "от 4 000 ₽", ""], ["Косметология", "Комбинированная чистка с тыквенным пилингом", "6 500 ₽", ""], ["Косметология", "Чистка + пилинг", "6 500 ₽", ""], ["Косметология", "Комбинированная чистка + протеиновый уход", "4 500 ₽", ""], ["Косметология", "Протеиновый уход", "2 500 ₽", ""], ["Косметология", "Энзимно-протеиновый уход", "2 500 ₽", ""], ["Косметология", "Салициловый пилинг", "2 000 ₽", ""], ["Косметология", "Тыквенный пилинг", "3 000 ₽", ""], ["Косметология", "Tsar Peel", "3 500 ₽", ""], ["Косметология", "Карбоновый пилинг", "3 000 ₽", ""], ["Косметология", "Ретиноидный пилинг 5%", "3 000 ₽", ""], ["Косметология", "GSIS+ Retinoid", "5 500 ₽", ""], ["Косметология", "Bio Cell Corrector", "3 200 ₽", ""], ["Косметология", "Pumpkin Pulp Corrector", "3 200 ₽", ""], ["Косметология", "Hair+ биоревитализация кожи головы", "3 500 ₽", ""], ["Косметология", "Валькири", "от 7 500 ₽", ""], ["Косметология", "Коллагениум", "от 10 000 ₽", ""], ["Косметология", "Липолитик", "15 000 ₽", ""], ["Косметология", "Монако", "15 000 ₽", ""], ["Брови и ресницы", "Коррекция бровей", "1 000 ₽", ""], ["Брови и ресницы", "Коррекция и окрашивание бровей", "1 200 ₽", ""], ["Брови и ресницы", "Окрашивание ресниц", "1 200 ₽", ""], ["Брови и ресницы", "Ламинирование ресниц", "1 800 ₽", ""], ["Брови и ресницы", "LED-наращивание ресниц, классика", "2 000 ₽", ""], ["Брови и ресницы", "LED-наращивание ресниц 1,5–2D", "2 300 ₽", ""], ["Лазерная эпиляция", "Подмышки", "990 ₽", ""], ["Лазерная эпиляция", "Межгрудная зона", "1 000 ₽", ""], ["Лазерная эпиляция", "Ягодицы", "1 000 ₽", ""], ["Лазерная эпиляция", "Колени", "1 250 ₽", ""], ["Лазерная эпиляция", "Руки до локтя", "1 550 ₽", ""], ["Лазерная эпиляция", "Голени", "2 000 ₽", ""], ["Лазерная эпиляция", "Живот", "2 000 ₽", ""], ["Лазерная эпиляция", "Руки полностью", "2 450 ₽", ""], ["Лазерная эпиляция", "Бёдра", "2 500 ₽", ""], ["Лазерная эпиляция", "Глубокое бикини", "2 500 ₽", ""], ["Лазерная эпиляция", "Спина", "3 450 ₽", ""], ["Лазерная эпиляция", "Акция: глубокое бикини + подмышки + ноги полностью", "3 000 ₽", ""]];
+const WORKS = [
+  ['work-brows-lips', 'Брови и губы', 'Брови и губы — работа Евгении'], ['work-lips-1', 'Губы', 'Губы — работа Евгении'], ['work-brows-1', 'Брови', 'Брови — работа Евгении'],
+  ['work-lips-2', 'Губы', 'Губы до/после'], ['work-brows-2', 'Брови', 'Брови крупным планом'], ['work-lips-3', 'Губы', 'Губы, нежный оттенок'], ['work-lips-4', 'Губы', 'Губы, насыщенный оттенок'],
+  ['model-1', 'Брови и губы', 'Модель: брови и губы'], ['model-2', 'Брови и губы', 'Модель: брови и губы'], ['model-3', 'Брови и губы', 'Модель: брови и губы'], ['model-4', 'Губы', 'Модель: губы'], ['model-5', 'Брови', 'Модель: брови'],
+  ['skin-ba-1', 'Кожа', 'Кожа до/после (косметология)'], ['skin-ba-2', 'Кожа', 'Кожа до/после (косметология)'], ['lash-tint-ba', 'Кожа', 'Окрашивание ресниц до/после'], ['camo-scalp', 'Кожа', 'Камуфляж на коже головы'],
+  ['studio-cabinet', 'Студия', 'Кабинет студии'], ['studio-procedure', 'Студия', 'Процедура в студии'], ['studio-led', 'Студия', 'LED-лампа'], ['studio-shelf', 'Студия', 'Профессиональная космецевтика'], ['laser', 'Студия', 'Лазерная эпиляция'], ['entrance', 'Студия', 'Вход в студию, Пугачёва 51Б']];
+
+/* ---------- вкладки ---------- */
+const stack = [];
+const go = (t, push = true) => {
+  const cur = $('.tab.on').id.slice(2);
+  if (cur === t) return;
+  if (push) stack.push(cur);
+  $$('.tab').forEach(s => s.classList.toggle('on', s.id === 't-' + t));
+  $$('.nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+  syncBack(); hap();
+};
+$$('.nav button').forEach(b => b.onclick = () => { stack.length = 0; go(b.dataset.tab, false) });
+$$('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+const syncBack = () => { if (!TG || !TG.BackButton) return; (stack.length || $('#sh').classList.contains('on') || $('#lb').classList.contains('on')) ? TG.BackButton.show() : TG.BackButton.hide() };
+const back = () => { if ($('#lb').classList.contains('on')) return closeLb(); if ($('#sh').classList.contains('on')) return closeSheet(); if (stack.length) go(stack.pop(), false) };
+if (TG && TG.BackButton) TG.BackButton.onClick(back);
+
+$$('[data-dk]').forEach(b => b.onclick = () => { hap('medium'); open(S.dk) });
+$$('[data-map]').forEach(b => b.onclick = () => open(S.map));
+$$('[data-wa]').forEach(b => b.onclick = () => open('https://wa.me/' + S.wa));
+$$('[data-call]').forEach(b => b.onclick = () => { location.href = 'tel:' + S.phone });
+$$('[data-ask]').forEach(b => b.onclick = () => { if (inTG) TG.close(); else open('https://t.me/' + BOT) });
+
+/* ---------- услуги ---------- */
+const cats = ['Все', ...new Set(PRICES.map(p => p[0]))];
+let cat = 'Все';
+$('#cats').innerHTML = cats.map(c => `<button class="chip${c === cat ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+$('#cats').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; $$('#cats .chip').forEach(x => x.classList.toggle('on', x === b)); hap(); renderList() };
+const renderList = () => {
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = PRICES.map((p, i) => [p, i]).filter(([p]) => (cat === 'Все' || p[0] === cat) && (!q || (p[1] + ' ' + p[0]).toLowerCase().includes(q)));
+  if (!rows.length) { $('#list').innerHTML = '<p class="empty">Ничего не нашли. Спросите администратора — подскажем.</p>'; return }
+  let last = '', h = '';
+  rows.forEach(([p, i]) => { if (p[0] !== last) { last = p[0]; h += `<div class="cat">${esc(p[0])}</div>` } h += `<button class="sv" data-i="${i}"><span class="n">${esc(p[1])}${p[3] ? `<small>${esc(p[3])}</small>` : ''}</span><span class="p">${esc(p[2])}</span></button>` });
+  $('#list').innerHTML = h;
+};
+$('#q').oninput = renderList;
+$('#list').onclick = e => { const b = e.target.closest('.sv'); if (!b) return; hap(); const p = PRICES[+b.dataset.i];
+  sheet(`<h3>${esc(p[1])}</h3><p class="lead">${esc(p[2])}${p[3] ? ' · ' + esc(p[3]) : ''} · ${esc(p[0])}</p>
+    <button class="btn btn-l btn-w" data-dk2>Записаться онлайн в DIKIDI</button>
+    <button class="btn btn-g btn-w" style="margin-top:8px" data-req>Оставить заявку — перезвоним</button>`);
+  $('[data-dk2]').onclick = () => open(S.dk);
+  $('[data-req]').onclick = () => form({ t: 'booking', title: 'Заявка на запись', lead: p[1] + ' · ' + p[2], data: { 'Услуга': p[1], 'Цена': p[2] }, comment: true });
+};
+renderList();
+
+/* ---------- школа ---------- */
+$$('[data-course]').forEach(b => b.onclick = () => form({ t: 'course', title: b.dataset.course, lead: 'Евгения напишет о датах ближайшей группы и программе.', data: { 'Курс': b.dataset.course }, comment: true, ph: 'Есть ли опыт? Удобные даты?' }));
+
+/* ---------- работы ---------- */
+const wcats = ['Все', 'Брови', 'Губы', 'Кожа', 'Студия'];
+let wcat = 'Все';
+$('#wcats').innerHTML = wcats.map(c => `<button class="chip${c === wcat ? ' on' : ''}" data-c="${c}">${c}</button>`).join('');
+const wlist = () => WORKS.filter(w => wcat === 'Все' || w[1].includes(wcat));
+const renderWorks = () => { $('#wg').innerHTML = wlist().map((w, i) => `<button data-w="${i}"><img loading="lazy" src="../ph/${w[0]}-s.webp" alt="${esc(w[2])}"></button>`).join('') };
+$('#wcats').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; wcat = b.dataset.c; $$('#wcats .chip').forEach(x => x.classList.toggle('on', x === b)); hap(); renderWorks() };
+$('#wg').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; hap();
+  const L = wlist(), t = $('#lbt'); t.innerHTML = L.map(w => `<figure><img src="../ph/${w[0]}.webp" alt=""><figcaption>${esc(w[2])}</figcaption></figure>`).join('');
+  $('#lb').classList.add('on'); document.body.style.overflow = 'hidden'; t.scrollLeft = t.clientWidth * +b.dataset.w; syncBack() };
+const closeLb = () => { $('#lb').classList.remove('on'); document.body.style.overflow = ''; syncBack() };
+$('[data-lbx]').onclick = closeLb;
+renderWorks();
+
+/* ---------- сертификат ---------- */
+const AM = [3000, 5000, 10000, 15000, 20000];
+const G = { amount: 5000, design: 'chrome' };
+const rub = n => n.toLocaleString('ru-RU').replace(/ |,/g, ' ') + ' ₽';
+$('#gAmts').innerHTML = AM.map(a => `<button class="chip${a === G.amount ? ' on' : ''}" data-a="${a}">${rub(a)}</button>`).join('');
+$('#gAmts').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; G.amount = +b.dataset.a; $$('#gAmts .chip').forEach(x => x.classList.toggle('on', x === b)); bump(); $('#gAm').textContent = rub(G.amount) };
+$('#gDs').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; G.design = b.dataset.d; $$('#gDs button').forEach(x => x.classList.toggle('on', x === b)); $('#gc').className = 'gcard d-' + G.design; bump() };
+$('#gTo_i').oninput = e => { $('#gTo').textContent = e.target.value.trim() || 'Для вас' };
+$('#gMs_i').oninput = e => { $('#gMs').textContent = e.target.value.trim() };
+const gc = $('#gc');
+const bump = () => { hap(); gc.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(14deg) scale(1.03)' }, { transform: 'rotateY(0)' }], { duration: 500, easing: 'cubic-bezier(.2,.7,.2,1)' }) };
+const tilt = (x, y) => { gc.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)` };
+$('.stage').addEventListener('pointermove', e => { const r = gc.getBoundingClientRect(); tilt(((e.clientX - r.left) / r.width - .5) * 22, ((e.clientY - r.top) / r.height - .5) * 18) });
+$('.stage').addEventListener('pointerleave', () => tilt(0, 0));
+window.addEventListener('deviceorientation', e => { if (!$('#t-gift').classList.contains('on') || e.gamma == null) return; tilt(Math.max(-18, Math.min(18, e.gamma * .6)), Math.max(-14, Math.min(14, (e.beta - 45) * .4))) });
+$('#gReq').onclick = () => form({ t: 'cert_req', title: 'Сертификат ' + rub(G.amount), lead: 'Администратор свяжется с вами, чтобы оформить и оплатить сертификат.',
+  data: { 'Номинал': rub(G.amount), 'Дизайн': { chrome: 'Хром', esp: 'Эспрессо', lime: 'Лайм', pearl: 'Жемчуг' }[G.design], 'Кому': $('#gTo_i').value.trim(), 'Пожелание': $('#gMs_i').value.trim() } });
+$('#gSite').onclick = () => open(S.site + 'gift.html');
+
+/* ---------- спецпредложение ---------- */
+$$('[data-offer]').forEach(b => b.onclick = () => form({ t: 'offer', title: 'Карта привилегий', lead: 'Для новых гостей: сумма на первый визит, приоритетная запись и подарок на день рождения. Демо-условия: 6 месяцев, на услуги от 5 000 ₽.', birth: true, btn: 'Забрать карту' }));
+
+/* ---------- шторка и формы ---------- */
+const sheet = html => { $('#shc').innerHTML = html; $('#sh').classList.add('on'); syncBack() };
+const closeSheet = () => { $('#sh').classList.remove('on'); mainBtn(null); syncBack() };
+$('[data-close]').onclick = closeSheet;
+let mbHandler = null;
+const mainBtn = (text, fn) => {
+  if (!inTG || !TG.MainButton) return;
+  if (mbHandler) TG.MainButton.offClick(mbHandler);
+  mbHandler = fn || null;
+  if (!text) return TG.MainButton.hide();
+  TG.MainButton.setParams({ text, color: '#D6F33B', text_color: '#2A1C16', is_visible: true, is_active: true });
+  TG.MainButton.onClick(fn);
+};
+
+const form = o => {
+  hap('medium');
+  sheet(`<h3>${esc(o.title)}</h3><p class="lead">${esc(o.lead || '')}</p>
+    <label class="fld"><span>Имя</span><input id="fN" autocomplete="name" value="${esc(user.first_name || '')}" placeholder="Как к вам обращаться"></label>
+    <label class="fld"><span>Телефон</span><input id="fP" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" inputmode="tel"></label>
+    ${o.birth ? '<label class="fld"><span>Дата рождения — подарим подарок</span><input id="fB" type="date"></label>' : ''}
+    ${o.comment ? `<label class="fld"><span>Комментарий</span><textarea id="fC" maxlength="300" placeholder="${esc(o.ph || 'Удобное время, вопросы')}"></textarea></label>` : ''}
+    ${inTG ? '' : `<button class="btn btn-l btn-w" id="fS">${esc(o.btn || 'Отправить')}</button>`}
+    <p class="note">Оставляя номер, вы соглашаетесь на обработку данных. Мы не передаём их третьим лицам.</p>`);
+  const submit = () => {
+    const n = $('#fN').value.trim(), p = $('#fP').value.trim(), d = p.replace(/\D/g, '');
+    $('#fN').classList.toggle('err', n.length < 2); $('#fP').classList.toggle('err', d.length < 10);
+    if (n.length < 2 || d.length < 10) { try { TG && TG.HapticFeedback.notificationOccurred('error') } catch (e) {} return toast(n.length < 2 ? 'Напишите имя' : 'Проверьте телефон') }
+    const data = Object.assign({}, o.data || {});
+    if ($('#fB') && $('#fB').value) data['Дата рождения'] = $('#fB').value.split('-').reverse().join('.');
+    if ($('#fC') && $('#fC').value.trim()) data['Комментарий'] = $('#fC').value.trim();
+    Object.keys(data).forEach(k => { if (!data[k]) delete data[k] });
+    deliver({ t: o.t, name: n, phone: p, data }, o);
+  };
+  mainBtn(o.btn || 'Отправить заявку', submit);
+  if (!inTG) $('#fS').onclick = submit;
+  setTimeout(() => { const f = $('#fP'); if (f && !inTG) f.focus() }, 400);
+};
+
+const plainText = (pl, o) => [o.t === 'offer' ? 'Здравствуйте! Хочу забрать карту привилегий (спецпредложение для новых гостей).' : 'Здравствуйте! ' + o.title + '.',
+  'Имя: ' + pl.name, 'Телефон: ' + pl.phone, ...Object.entries(pl.data).map(([k, v]) => k + ': ' + v)].join('\n');
+
+const done = (pl, o, reply) => {
+  ok(); mainBtn(null);
+  const text = plainText(pl, o);
+  const code = (reply || '').match(/BH-\d{4}-\d{4}/);
+  $('#shc').innerHTML = `<div class="ok"><div class="ic">✓</div><h3>${o.t === 'offer' ? 'Карта ваша!' : 'Заявка отправлена'}</h3>
+    ${code ? `<div class="code">${code[0]}</div>` : ''}
+    <p class="lead">${o.t === 'offer' ? 'Назовите код при записи. Хотите — сразу напишите администратору, сообщение уже готово:' : 'Мы свяжемся с вами в ближайшее время. Можно написать и самим:'}</p>
+    <div class="send2"><a class="wa" href="https://wa.me/${S.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener" data-x>WhatsApp</a><a class="tgb" href="${S.tg}" target="_blank" rel="noopener" data-x data-copy>Telegram</a></div>
+    <button class="btn btn-g btn-w" style="margin-top:10px" data-close2>Готово</button></div>`;
+  $$('[data-x]').forEach(a => a.onclick = e => { e.preventDefault(); if (a.dataset.copy && navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('Текст скопирован — вставьте в чат')).catch(() => {}); open(a.href) });
+  $('[data-close2]').onclick = closeSheet;
+};
+
+const deliver = (pl, o) => {
+  const body = JSON.stringify(pl);
+  // 1) открыто кнопкой «Приложение студии» внизу чата → данные уходят боту напрямую
+  if (inTG && !TG.initDataUnsafe.query_id && TG.sendData) { try { ok(); TG.sendData(body); return } catch (e) {} }
+  // 2) есть сервер → проверенная отправка с подписью Telegram
+  if (API && inTG) {
+    TG.MainButton && TG.MainButton.showProgress();
+    return fetch(API + '/api/miniapp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: TG.initData, payload: pl }) })
+      .then(r => r.json()).then(r => { TG.MainButton.hideProgress(); if (!r.ok) throw r; done(pl, o, r.reply) })
+      .catch(err => { TG.MainButton.hideProgress(); toast((err && err.error) || 'Не отправилось — попробуйте ещё раз') });
+  }
+  // 3) в Telegram без сервера → бот попросит контакт
+  if (inTG) { TG.openTelegramLink(`https://t.me/${BOT}?start=lead_${pl.t === 'offer' ? 'privilege' : pl.t}`); return TG.close() }
+  // 4) обычный браузер → готовое сообщение в WhatsApp/Telegram
+  done(pl, o, '');
+};
+
+/* значение спецпредложения — как на сайте */
+syncBack();
+})();
+</script>
+</body>
+</html>
