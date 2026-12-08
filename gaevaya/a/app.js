@@ -341,6 +341,9 @@ $('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if
   const KEY = 'bh_privilege_v1';
   const SEEN = 'bh_privilege_seen';
   const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const SESSION = 'bh_privilege_session';
+  const shownThisSession = () => { try { return sessionStorage.getItem(SESSION) === '1' } catch { return false } };
+  const markShown = () => { try { sessionStorage.setItem(SESSION, '1') } catch {} };
   let state = (() => {
     try { return JSON.parse(localStorage.getItem(KEY) || 'null') } catch { return null }
   })();
@@ -418,6 +421,7 @@ $('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if
     if (state && state.code) showDone(state, false);
     setTimeout(() => { if (!state) nameI.focus({ preventScroll: true }) }, 320);
     if (!manual) try { localStorage.setItem(SEEN, String(Date.now())) } catch {}
+    markShown();
   };
   window.bhOpenPrivilege = () => open(true);
   const close = () => {
@@ -470,12 +474,18 @@ $('.ai-in').onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if
     pills.appendChild(a);
   }
 
-  // auto show after 5 seconds, once per week
-  if (!state && Date.now() - seen > WEEK) {
-    setTimeout(() => {
-    let recent = 0; try { recent = Number(localStorage.getItem(SEEN) || 0) } catch {}
-    if (!root.classList.contains('on') && !document.hidden && Date.now() - recent > WEEK) open(false)
-  }, 5000);
+  // always-visible entry point so the offer never gets lost
+  const offerFab = document.createElement('button');
+  offerFab.type = 'button';
+  offerFab.className = 'pvl-fab';
+  offerFab.setAttribute('aria-label', 'Спецпредложение — карта привилегий на 4 000 ₽');
+  offerFab.innerHTML = '<span class="pvl-fab-ic">✦</span><span><b>' + (state && state.code ? 'Моя карта' : 'Спецпредложение') + '</b><small>' + (state && state.code ? '4 000 ₽ на визит' : 'карта на 4 000 ₽') + '</small></span>';
+  offerFab.onclick = () => open(true);
+  document.body.appendChild(offerFab);
+
+  // auto show after 5 seconds, once per browser session (always reachable via the floating button)
+  if (!shownThisSession()) {
+    setTimeout(() => { if (!root.classList.contains('on') && !document.hidden) open(false) }, 5000);
   }
 })();
 })();
