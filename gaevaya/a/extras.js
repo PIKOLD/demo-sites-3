@@ -98,12 +98,18 @@
       <div class="xpa-cta"><a class="btn btn-lime" href="${C.dk}" target="_blank" rel="noopener">Записаться в DIKIDI ${arrow}</a><button class="btn btn-ghost" type="button" data-ai>Задать вопрос</button></div>
     </div>
   </div>`;
-  const reelInner = `<div class="xpr"><video id="xprVideo" src="../ph/studio-reel.mp4" poster="../ph/studio-cabinet-s.webp" controls playsinline loop muted preload="metadata"></video><div class="xpr-cap"><b>Beauty Home</b>15 секунд атмосферы студии · Саратов, Пугачёва 51Б</div></div>`;
+  const REEL = ['studio-cabinet', 'studio-2', 'studio-5', 'studio-4', 'studio-3', 'studio-led', 'studio-6', 'studio-shelf', 'studio-7'];
+  const reelInner = `<div class="xpr xpr-ph"><img id="xprImg" src="../ph/${REEL[0]}.webp" alt="Студия Beauty Home"><button class="xpr-nav pv" type="button" aria-label="Назад">←</button><button class="xpr-nav nx" type="button" aria-label="Дальше">→</button><div class="xpr-dots">${REEL.map(() => '<i></i>').join('')}</div><div class="xpr-cap"><b>Beauty Home</b>Атмосфера студии · Саратов, Пугачёва 51Б</div></div>`;
 
   if (!isGift) document.body.insertAdjacentHTML('beforeend', shell('xpmArticle', articleInner, 'xpa') + shell('xpmReel', reelInner, 'xpr'));
 
   const modal = id => $('#' + id);
   const openModal = m => { if (!m) return; m.classList.add('on'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('xpm-open'); const v = $('video', m); if (v) { v.currentTime = 0; v.play().catch(() => {}) } };
+  let ri = 0, rt = null;
+  const reelShow = i => { const img = $('#xprImg'); if (!img) return; ri = (i + REEL.length) % REEL.length; img.src = '../ph/' + REEL[ri] + '.webp'; $$('.xpr-dots i').forEach((d, k) => d.classList.toggle('on', k === ri)) };
+  const reelRun = () => { clearInterval(rt); rt = setInterval(() => reelShow(ri + 1), 3500) };
+  { const r = $('#xpmReel'); if (r) { $('.xpr-nav.pv', r).onclick = () => { reelShow(ri - 1); reelRun() }; $('.xpr-nav.nx', r).onclick = () => { reelShow(ri + 1); reelRun() };
+    new MutationObserver(() => { if (r.classList.contains('on')) { reelShow(0); reelRun() } else clearInterval(rt) }).observe(r, { attributes: true, attributeFilter: ['class'] }) } }
   const closeModal = m => { if (!m) return; m.classList.remove('on'); m.setAttribute('aria-hidden', 'true'); if (!document.querySelector('.xpm.on')) document.body.classList.remove('xpm-open'); const v = $('video', m); if (v) v.pause() };
   $$('[data-xpm-close]').forEach(b => b.onclick = () => closeModal(b.closest('.xpm')));
   $$('.xpm').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m) }));
@@ -203,15 +209,15 @@
   <section class="xp-reel"><div class="wrap">
     <div class="xp-reel-photo">
       <img src="../ph/studio-cabinet-s.webp" width="576" height="1024" loading="lazy" alt="Атмосфера студии Beauty Home">
-      <button class="xp-play" type="button" data-reel aria-label="Смотреть видео студии"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
-      <span class="xp-reel-tag"><i></i>15 секунд · атмосфера</span>
+      <button class="xp-play" type="button" data-reel aria-label="Смотреть фото студии"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <span class="xp-reel-tag"><i></i>фото · атмосфера</span>
     </div>
     <div class="xp-reel-copy">
-      <span class="eyebrow">Видео-визитка</span>
+      <span class="eyebrow">Студия изнутри</span>
       <h2>Сначала <span class="it">атмосфера</span>, потом решение</h2>
-      <p>Небольшое видео о студии: свет, кабинеты, руки мастера и спокойный ритм. Посмотрите 15 секунд — и станет понятнее, хотите ли вы сюда.</p>
+      <p>Светлые кабинеты, удобные кресла и спокойная обстановка. Полистайте фото студии — и станет понятнее, хотите ли вы сюда.</p>
       <div class="xp-reel-facts"><span>кабинет ПМ</span><span>косметология</span><span>школа PMU</span></div>
-      <button class="btn" type="button" data-reel>Смотреть видео ${arrow}</button>
+      <button class="btn" type="button" data-reel>Смотреть фото ${arrow}</button>
     </div>
   </div></section>`;
   const book = `
