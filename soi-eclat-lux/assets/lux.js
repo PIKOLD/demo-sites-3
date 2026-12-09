@@ -147,6 +147,10 @@ function scrollFx(){
       gsap.to('.path__bar i',{scaleX:1,ease:'none',scrollTrigger:{trigger:pin,start:'center center',end:function(){return '+='+dist()},scrub:.8,invalidateOnRefresh:true}});
     }
   });
+  // layered parallax (collage, doctor)
+  $$('[data-par]').forEach(function(el){var v=+el.dataset.par;gsap.fromTo(el,{yPercent:-v},{yPercent:v,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}})});
+  // quick tiles rise
+  gsap.from('.qt',{y:40,opacity:0,duration:1.1,ease:'expo.out',stagger:.08,scrollTrigger:{trigger:'.quick',start:'top 90%',once:true}});
   // closing parallax
   gsap.fromTo('.close__bg',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:'.close',start:'top bottom',end:'bottom top',scrub:true}});
   // gentle parallax on tall clinic photo

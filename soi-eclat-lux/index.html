@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..400;1,62.5..100,300..400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero.webp">
-<link rel="stylesheet" href="assets/lux.css?v=6">
+<link rel="stylesheet" href="assets/lux.css?v=11">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('se_pre'))document.documentElement.classList.add('pre-short')}catch(e){}</script>
 </head>
 <body>
@@ -84,18 +84,33 @@
   </div>
 </section>
 
+<!-- QUICK -->
+<nav class="quick" aria-label="Быстрые разделы">
+  <a href="#match" class="qt"><img src="img/eye.webp" alt="" loading="lazy"><span class="qt__n">01</span><b>Подобрать уход</b><small>по зоне лица или задаче</small><i class="qt__ar"><svg><use href="#ar"/></svg></i></a>
+  <a href="#prices" class="qt"><img src="img/ampoules.webp" alt="" loading="lazy"><span class="qt__n">02</span><b>Цены</b><small>15 процедур, план визита</small><i class="qt__ar"><svg><use href="#ar"/></svg></i></a>
+  <a href="#gift" class="qt"><img src="img/gift.webp" alt="" loading="lazy"><span class="qt__n">03</span><b>Сертификат</b><small>от 5 000 ₽, в коробке</small><i class="qt__ar"><svg><use href="#ar"/></svg></i></a>
+  <a href="#clinic" class="qt"><img src="img/lounge.webp" alt="" loading="lazy"><span class="qt__n">04</span><b>Клиника</b><small>пространство и документы</small><i class="qt__ar"><svg><use href="#ar"/></svg></i></a>
+</nav>
+
 <!-- MANIFESTO -->
-<section class="sec" id="about">
+<section class="sec bg-mocha" id="about">
   <div class="wrap">
-    <span class="eyebrow" style="margin-bottom:40px">Философия</span>
     <div class="mf">
-      <p class="mf__t" data-words>Мы не меняем лицо и не продаём процедуры. Мы ищем причину, лечим кожу и возвращаем ей *здоровье* и *свет,* который всегда был вашим.</p>
-      <div class="mf__img" data-reveal><img src="img/skin.webp" alt="Кожа скулы в тёплом свете крупным планом" loading="lazy"></div>
+      <div>
+        <span class="eyebrow" style="margin-bottom:36px;color:var(--gold-l)">Философия</span>
+        <p class="mf__t" data-words>Мы не меняем лицо и не продаём процедуры. Мы ищем причину, лечим кожу и возвращаем ей *здоровье* и *свет,* который всегда был вашим.</p>
+        <div class="mf__sig"><svg><use href="#mono"/></svg><span>Команда Soi Éclat<br><small>работаем с кожей пациентов Саратова с 2020 года</small></span></div>
+      </div>
+      <div class="collage">
+        <div class="ph c1" data-reveal><img src="img/skin.webp" alt="Кожа скулы в тёплом свете крупным планом" loading="lazy"></div>
+        <div class="ph c2" data-par="-12"><img src="img/cream.webp" alt="Текстура крема и капля масла на травертине" loading="lazy"></div>
+        <div class="ph c3" data-par="10"><img src="img/young.webp" alt="Смеющаяся девушка с чистой кожей" loading="lazy"></div>
+      </div>
     </div>
     <div class="pillars">
-      <div data-up><span>01</span><h3>Красота</h3><p>Естественный результат: вас спрашивают «ты отдохнула?», а не «где ты это сделала?».</p></div>
-      <div data-up><span>02</span><h3>Здоровье</h3><p>Сначала врач и диагностика. Ни одной процедуры без осмотра и разговора о противопоказаниях.</p></div>
-      <div data-up><span>03</span><h3>Долголетие</h3><p>Профилактика вместо «исправления»: кожа дольше остаётся молодой, если о ней заботиться заранее.</p></div>
+      <article class="pc" data-up><div class="pc__img"><img src="img/young.webp" alt="" loading="lazy"></div><div class="pc__c"><span>01</span><h3>Красота</h3><p>Естественный результат: вас спрашивают «ты отдохнула?», а не «где ты это сделала?».</p></div></article>
+      <article class="pc" data-up><div class="pc__img"><img src="img/exam.webp" alt="" loading="lazy"></div><div class="pc__c"><span>02</span><h3>Здоровье</h3><p>Сначала врач и диагностика. Ни одной процедуры без осмотра и разговора о противопоказаниях.</p></div></article>
+      <article class="pc" data-up><div class="pc__img"><img src="img/mature.webp" alt="" loading="lazy"></div><div class="pc__c"><span>03</span><h3>Долголетие</h3><p>Профилактика вместо «исправления»: кожа дольше остаётся молодой, если о ней заботиться заранее.</p></div></article>
     </div>
   </div>
 </section>
@@ -103,7 +118,7 @@
 <div class="mq" aria-hidden="true"><div class="mq__t"><span>Биоревитализация</span><span>Ботулинотерапия</span><span>Биостимуляторы</span><span>Пилинги</span><span>Skin Fitness 25+</span><span>Лечение акне</span><span>Аппаратный уход</span></div></div>
 
 <!-- DIRECTIONS -->
-<section class="sec" id="directions">
+<section class="sec bg-sand wm" id="directions" data-wm="Éclat">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="eyebrow">Направления</span><h2 class="h2" data-split>Четыре направления <em>заботы</em></h2></div>
@@ -146,7 +161,7 @@
 </section>
 
 <!-- MATCH -->
-<section class="sec dark" id="match">
+<section class="sec dark silk" id="match">
   <div class="wrap match">
     <div class="face" data-reveal>
       <img src="img/face.webp" alt="Портрет женщины анфас для выбора зоны лица" loading="lazy">
@@ -170,64 +185,91 @@
 </section>
 
 <!-- PATH -->
-<section class="sec path" id="path">
+<section class="sec path bg-ivory" id="path">
   <div class="wrap"><div class="sec-head">
     <div><span class="eyebrow">Путь пациента</span><h2 class="h2" data-split>Пять шагов <em>к сиянию</em></h2></div>
     <p class="lead">Вы всегда знаете, что происходит, зачем и сколько это стоит. Без навязанных курсов.</p>
   </div></div>
   <div class="path__pin">
     <div class="path__track">
-      <div class="step"><span class="step__n">01</span><h3>Консультация</h3><p>Говорим о целях, образе жизни и здоровье. Врач смотрит кожу при дневном свете, а не под фильтром.</p></div>
-      <div class="step"><span class="step__n">02</span><h3>Диагностика</h3><p>Оцениваем тип и состояние кожи, исключаем противопоказания. Если что-то смущает — направим к профильному врачу.</p></div>
-      <div class="step--img" data-cursor="Soi Éclat"><img src="img/window.webp" alt="Женщина у окна в тёплом свете" loading="lazy"></div>
-      <div class="step"><span class="step__n">03</span><h3>Ваш план</h3><p>Протокол и смета — письменно. Можно забрать домой и подумать, мы не торопим.</p></div>
-      <div class="step"><span class="step__n">04</span><h3>Процедуры</h3><p>Проводит только врач, в стерильном кабинете, с препаратами, зарегистрированными в России.</p></div>
-      <div class="step--img"><img src="img/mature.webp" alt="Женщина с серебристыми волосами и сияющей кожей" loading="lazy"></div>
-      <div class="step"><span class="step__n">05</span><h3>Поддержка</h3><p>Календарь восстановления по дням, домашний уход и связь с врачом в мессенджере.</p></div>
+      <article class="step"><div class="step__img"><img src="img/consult.webp" alt="Врач беседует с пациенткой за столом"></div><div class="step__c"><span class="step__n">01</span><h3>Консультация</h3><p>Говорим о целях, образе жизни и здоровье. Врач смотрит кожу при дневном свете, а не под фильтром.</p><span class="step__t">30–40 минут</span></div></article>
+      <article class="step"><div class="step__img"><img src="img/exam.webp" alt="Врач осматривает кожу под лампой-лупой"></div><div class="step__c"><span class="step__n">02</span><h3>Диагностика</h3><p>Оцениваем тип и состояние кожи, исключаем противопоказания. Если что-то смущает — направим к профильному врачу.</p><span class="step__t">в тот же визит</span></div></article>
+      <article class="step"><div class="step__img"><img src="img/towels.webp" alt="Полотенца и керамическая чаша на травертиновой полке"></div><div class="step__c"><span class="step__n">03</span><h3>Ваш план</h3><p>Протокол и смета — письменно. Можно забрать домой и подумать, мы не торопим.</p><span class="step__t">на бумаге и в мессенджере</span></div></article>
+      <article class="step"><div class="step__img"><img src="img/massage.webp" alt="Косметолог делает массаж лица"></div><div class="step__c"><span class="step__n">04</span><h3>Процедуры</h3><p>Проводит только врач, в стерильном кабинете, с препаратами, зарегистрированными в России.</p><span class="step__t">по графику из плана</span></div></article>
+      <article class="step"><div class="step__img"><img src="img/mirror.webp" alt="Девушка наносит крем у зеркала утром"></div><div class="step__c"><span class="step__n">05</span><h3>Поддержка</h3><p>Календарь восстановления по дням, домашний уход и связь с врачом в мессенджере.</p><span class="step__t">между визитами</span></div></article>
     </div>
     <div class="path__bar" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
 <!-- CLINIC -->
-<section class="sec" id="clinic" style="background:var(--bone)">
+<section class="sec bg-sand" id="clinic">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">Клиника</span><h2 class="h2" data-split>Тишина, свет <em>и травертин</em></h2></div></div>
-    <div class="cl">
-      <div class="ph cl__a" data-reveal data-cursor="Клиника"><img src="img/reception.webp" alt="Ресепшен клиники: травертиновая стойка и латунная монограмма S+É" loading="lazy"></div>
-      <div class="ph cl__b" data-reveal><img src="img/entrance.webp" alt="Вход в клинику: арочная дверь и латунная табличка с монограммой" loading="lazy"></div>
-      <div class="cl__txt" data-up><p class="lead" style="max-width:none">Пространство, где не хочется торопиться: тёплый свет, мягкие арки, ни одного резкого звука. Кабинеты медицинские по стандартам и спокойные по ощущениям.</p></div>
-      <div class="cl__facts" data-up>
+    <div class="sec-head"><div><span class="eyebrow">Клиника</span><h2 class="h2" data-split>Тишина, свет <em>и травертин</em></h2></div>
+      <p class="lead">Пространство, где не хочется торопиться: тёплый свет, мягкие арки, ни одного резкого звука. Кабинеты медицинские по стандартам и спокойные по ощущениям.</p></div>
+    <div class="bento">
+      <div class="ph b1" data-reveal data-cursor="Клиника"><img src="img/reception.webp" alt="Ресепшен: травертиновая стойка и латунная монограмма S+É" loading="lazy"></div>
+      <div class="ph b2" data-reveal><img src="img/entrance.webp" alt="Вход в клинику: арочная дверь и латунная табличка" loading="lazy"></div>
+      <div class="ph b3" data-reveal><img src="img/lounge.webp" alt="Зона ожидания с креслом и чаем" loading="lazy"></div>
+      <div class="ph b4" data-reveal><img src="img/room.webp" alt="Кабинет с аркой и кушеткой" loading="lazy"></div>
+      <div class="b5 facts">
         <div><span>Адрес</span><p>Саратов — точный адрес объявим к открытию</p></div>
         <div><span>Часы</span><p>Пн–Сб, 10:00–20:00</p></div>
         <div><span>Запись</span><p>Чат на сайте, Telegram, звонок</p></div>
         <div><span>Документы</span><p><a class="link" href="../soi-eclat/docs.html">Лицензия и сведения о врачах</a></p></div>
       </div>
+      <div class="ph b6" data-reveal><img src="img/towels.webp" alt="Стопка полотенец и чаша с эвкалиптом" loading="lazy"></div>
     </div>
   </div>
 </section>
 
 <!-- DOCTOR -->
-<section class="sec" id="doctor">
+<section class="sec bg-mocha" id="doctor">
   <div class="wrap doc">
-    <div class="ph doc__img" data-reveal><img src="img/doctor.webp" alt="Врач-косметолог в белом халате" loading="lazy"></div>
+    <div class="doc__media">
+      <div class="ph doc__img" data-reveal><img src="img/doctor.webp" alt="Врач-косметолог в белом халате" loading="lazy"></div>
+      <div class="ph doc__sm" data-par="-10"><img src="img/consult.webp" alt="Консультация за столом" loading="lazy"></div>
+    </div>
     <div>
-      <span class="eyebrow" style="margin-bottom:32px">Врач</span>
+      <span class="eyebrow" style="margin-bottom:32px;color:var(--gold-l)">Врач</span>
       <blockquote data-split>Лучший комплимент моей работе — когда вас спрашивают «ты отдохнула?»</blockquote>
       <p class="doc__by">Врач-косметолог Soi Éclat</p>
       <ol>
         <li data-up><div><b>Осмотр перед каждой процедурой</b><span>Даже если вы пришли «просто освежиться».</span></div></li>
         <li data-up><div><b>План и смета на бумаге</b><span>Стоимость курса известна до первой процедуры.</span></div></li>
         <li data-up><div><b>Меньше — значит лучше</b><span>Микродозы и паузы: результат растёт постепенно и выглядит вашим.</span></div></li>
+        <li data-up><div><b>На связи после визита</b><span>Ответим в мессенджере, если кожа ведёт себя не так, как ожидали.</span></div></li>
       </ol>
     </div>
   </div>
 </section>
 
+<!-- HOME -->
+<section class="sec bg-bone" id="home">
+  <div class="wrap home">
+    <div class="home__media">
+      <div class="ph h1i" data-reveal><img src="img/mirror.webp" alt="Девушка наносит крем у зеркала" loading="lazy"></div>
+      <div class="ph h2i" data-reveal><img src="img/cream.webp" alt="Текстура крема" loading="lazy"></div>
+      <div class="ph h3i" data-reveal><img src="img/ampoules.webp" alt="Ампулы с сывороткой в латунном лотке" loading="lazy"></div>
+    </div>
+    <div>
+      <span class="eyebrow">Между визитами</span>
+      <h2 class="h2" style="margin-top:24px" data-split>Уход дома — <em>по плану врача</em></h2>
+      <p class="lead" style="margin-top:22px">Половина результата — то, что вы делаете утром и вечером. Врач соберёт короткий ритуал под вашу кожу, без полки из двадцати баночек.</p>
+      <div class="rit">
+        <div data-up><b>Утро</b><span>Очищение, сыворотка, SPF — три шага, пять минут.</span></div>
+        <div data-up><b>Вечер</b><span>Мягкое очищение и активы по плану: не всё сразу.</span></div>
+        <div data-up><b>После процедуры</b><span>Календарь по дням: что можно, чего нельзя и когда — снова.</span></div>
+      </div>
+      <a class="btn" href="#" data-book="Подбор домашнего ухода" style="margin-top:36px"><span class="t"><i>Подобрать домашний уход</i><i>Подобрать домашний уход</i></span><span class="ic"><svg><use href="#ar"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
 <!-- PRICES -->
-<section class="sec" id="prices" style="background:var(--paper);border-top:1px solid var(--line)">
+<section class="sec bg-ivory" id="prices">
   <div class="wrap pr">
-    <div class="pr__side">
+    <div class="pr__side"><div class="pr__img"><img src="img/still.webp" alt="Флаконы сывороток на травертине" loading="lazy"></div>
       <span class="eyebrow">Цены</span>
       <h2 class="h2" style="margin-top:24px;font-size:clamp(40px,4.6vw,76px)" data-split>Прайс без <em>звёздочек</em></h2>
       <p class="lead" style="margin-top:22px">Нажмите «+», чтобы собрать план визита, — администратор подготовится к звонку.</p>
@@ -240,7 +282,7 @@
 </section>
 
 <!-- GIFT -->
-<section class="sec" id="gift" style="background:var(--bone)">
+<section class="sec dark silk" id="gift">
   <div class="wrap gift">
     <div class="card-wrap" data-reveal>
       <img src="img/gift.webp" alt="Подарочный сертификат с золотой монограммой в коробке с лентой" loading="lazy">
@@ -263,16 +305,19 @@
 </section>
 
 <!-- FAQ -->
-<section class="sec" id="faq">
+<section class="sec bg-bone" id="faq">
   <div class="wrap faq">
     <div><span class="eyebrow">Вопросы</span><h2 class="h2" style="margin-top:24px" data-split>Перед первым <em>визитом</em></h2>
-      <p class="lead" style="margin-top:22px">Не нашли ответ? Спросите администратора в чате — ответим сразу.</p></div>
+      <p class="lead" style="margin-top:22px">Не нашли ответ? Спросите администратора в чате — ответим сразу.</p><div class="ph faq__img" data-reveal><img src="img/window.webp" alt="Женщина у окна в тёплом свете" loading="lazy"></div></div>
     <div class="qa">
       <details><summary>С чего начать, если не знаю, что мне нужно?<i></i></summary><div class="a"><div><p>С консультации врача. Она нужна, чтобы оценить кожу и исключить противопоказания. Без консультации процедуры не проводим.</p></div></div></details>
       <details><summary>Будет ли заметно, что я «что-то сделала»?<i></i></summary><div class="a"><div><p>Наш подход — естественный результат. Цель — чтобы вас спросили «ты хорошо отдохнула?», а не «где ты это сделала?».</p></div></div></details>
       <details><summary>Это больно?<i></i></summary><div class="a"><div><p>Большинство процедур проходят комфортно, при необходимости — с местной анестезией. Врач заранее расскажет об ощущениях.</p></div></div></details>
       <details><summary>Можно ли при беременности?<i></i></summary><div class="a"><div><p>Большинство инъекционных и аппаратных процедур при беременности и грудном вскармливании противопоказаны. Врач подберёт безопасный уход.</p></div></div></details>
       <details><summary>Можно получить налоговый вычет?<i></i></summary><div class="a"><div><p>Да. По запросу выдаём справку об оплате медицинских услуг для налогового вычета.</p></div></div></details>
+      <details><summary>Как подготовиться к первой консультации?<i></i></summary><div class="a"><div><p>Приходите без макияжа или будьте готовы его снять. Возьмите список препаратов, которые принимаете, и средств, которыми ухаживаете за кожей дома.</p></div></div></details>
+      <details><summary>Как часто нужно приходить?<i></i></summary><div class="a"><div><p>Зависит от задачи: у курса биоревитализации свой ритм, у уходовой программы — свой. Врач распишет график в плане, а администратор напомнит о визите.</p></div></div></details>
+      <details><summary>Можно ли сделать процедуру в день консультации?<i></i></summary><div class="a"><div><p>Иногда — да, если нет противопоказаний и процедура не требует подготовки. Чаще врач предложит подумать и прийти в другой день: спешка красоте не помогает.</p></div></div></details>
     </div>
   </div>
 </section>
@@ -313,6 +358,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/lux.js?v=5"></script>
+<script src="assets/lux.js?v=10"></script>
 </body>
 </html>
