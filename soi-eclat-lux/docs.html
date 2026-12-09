@@ -81,7 +81,7 @@ body{background:#F1EADF var(--noise)}
 .gftr{background:var(--esp);color:rgba(245,240,232,.55);padding:36px var(--pad) 90px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
 .gftr nav{display:flex;gap:18px;flex-wrap:wrap}.gftr a:hover{color:var(--ivory)}
 @media (max-width:1000px){.dl{grid-template-columns:1fr}.toc{position:relative;top:0}.toc nav{columns:2;column-gap:20px}.drs,.org{grid-template-columns:1fr}}
-@media (max-width:640px){.kv{grid-template-columns:1fr;padding:6px 20px}.kv div:nth-last-child(2){border-bottom:1px solid var(--line)}.toc nav{columns:1}.dr{grid-template-columns:110px 1fr}.lic{grid-template-columns:1fr;padding:24px}.lic svg{width:60px;height:60px}.dh{padding-top:140px}.gtop{top:24px;height:60px}.gtop .logo small{display:none}}
+@media (max-width:640px){.kv{grid-template-columns:1fr;padding:6px 20px}.kv div:nth-last-child(2){border-bottom:1px solid var(--line)}.toc nav{columns:1}.dr{grid-template-columns:110px 1fr}.lic{grid-template-columns:1fr;padding:24px}.lic svg{width:60px;height:60px}.dh{padding-top:140px}.gtop{top:24px;height:60px}.gtop .logo small{display:none}.gtop .logo b{font-size:14px;letter-spacing:.16em}.gtop nav a:not(:last-child){display:none}.gtop nav{gap:12px}.gtop .link{font-size:12px}}
 </style>
 </head>
 <body>
@@ -93,7 +93,12 @@ body{background:#F1EADF var(--noise)}
 <div class="legal">Имеются противопоказания. Необходима консультация специалиста</div>
 <header class="gtop">
   <a class="logo" href="index.html" aria-label="Soi Éclat — на главную"><svg><use href="#mono"/></svg><span><b>SOI ÉCLAT</b><small>Документы клиники</small></span></a>
-  <a class="link" href="index.html">← На главную</a>
+  <nav style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px;align-items:center;justify-content:flex-end">
+    <a class="link" href="services.html">Услуги</a>
+    <a class="link" href="prices.html">Цены</a>
+    <a class="link" href="contacts.html">Контакты</a>
+    <a class="link" href="index.html">← На главную</a>
+  </nav>
 </header>
 
 <section class="dh">
@@ -172,7 +177,7 @@ body{background:#F1EADF var(--noise)}
       <span class="n">04</span><h2>Услуги и цены</h2>
       <p>Перечень платных медицинских услуг с ценами утверждён приказом генерального директора и действует с 01.12.2026. Цены на сайте указаны в рублях, включают все обязательные расходные материалы и не являются публичной офертой — точная стоимость фиксируется в плане лечения после консультации врача.</p>
       <div class="files">
-        <a class="file" href="index.html#prices">Прайс-лист платных медицинских услуг<small>на сайте →</small></a>
+        <a class="file" href="prices.html">Прайс-лист платных медицинских услуг<small>на сайте →</small></a>
         <a class="file" href="#services">Приказ об утверждении прейскуранта<small>PDF · 180 КБ</small></a>
         <a class="file" href="#services">Образец договора на оказание платных медицинских услуг<small>PDF · 420 КБ</small></a>
         <a class="file" href="#services">Формы информированного добровольного согласия<small>PDF · 260 КБ</small></a>

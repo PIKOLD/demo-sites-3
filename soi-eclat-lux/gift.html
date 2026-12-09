@@ -134,7 +134,7 @@ textarea.in{height:96px;font-size:20px;resize:none;padding-top:10px;line-height:
   .info__g{grid-template-columns:1fr 1fr}
   .check{grid-template-columns:1fr}
 }
-@media (max-width:820px){.gtop{top:24px;height:60px}.stage{padding-top:84px}.gtop .logo small{display:none}}
+@media (max-width:820px){.gtop{top:24px;height:60px}.stage{padding-top:84px}.gtop .logo small{display:none}.gtop .logo b{font-size:14px;letter-spacing:.16em}.gtop nav a:not(:last-child){display:none}.gtop nav{gap:12px}.gtop .link{font-size:12px}}
 @media (max-width:560px){
   .sw{grid-template-columns:1fr 1fr}
   .buyer{grid-template-columns:1fr!important}
@@ -160,10 +160,15 @@ textarea.in{height:96px;font-size:20px;resize:none;padding-top:10px;line-height:
 <div class="legal">Имеются противопоказания. Необходима консультация специалиста</div>
 <header class="gtop">
   <a class="logo" href="index.html" aria-label="Soi Éclat — на главную"><svg><use href="#mono"/></svg><span><b>SOI ÉCLAT</b><small>Подарочный сертификат</small></span></a>
-  <a class="link" href="index.html">← На главную</a>
+  <nav style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px;align-items:center;justify-content:flex-end">
+    <a class="link" href="services.html">Услуги</a>
+    <a class="link" href="prices.html">Цены</a>
+    <a class="link" href="club.html">Éclat Club</a>
+    <a class="link" href="index.html">← На главную</a>
+  </nav>
 </header>
 
-<main class="stage">
+<main class="stage" id="main">
   <div class="show" id="show">
     <div class="scene">
       <div class="gc" id="gc" data-f="ivory">
