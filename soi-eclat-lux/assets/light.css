@@ -3,8 +3,8 @@
    Жемчуг, шампань, золото. Тёмные блоки → светлые.
    ============================================================ */
 :root{
-  --pearl:#FCFAF6;--champ:#F4EDE2;--champ2:#EDE3D3;--blush:#F3E7E0;
-  --gold:#A27B47;--gold-d:#8A6535;--gold-l:#B58E55;
+  --pearl:#FFFFFF;--champ:#F7F2EF;--champ2:#EFE7E2;--blush:#F3E7E0;
+  --gold:#86622F;--gold-d:#6F4F22;--gold-l:#86622F;
   --line-d:rgba(42,33,26,.13);
 }
 body{background-color:var(--pearl)!important}
@@ -16,9 +16,9 @@ body{background-color:var(--pearl)!important}
 .dark,.bg-mocha,.phead,.band,.cta-band,.close,.ft,.mq,.facts,.pr__side,.toc,.lic,.dh,
 .art--dark,.mega__promo,.qz__face,.bk__sum,.stage,.info,.gft,.gftr,.tier--gold,.quick{
   background-color:var(--champ)!important;color:var(--ink)!important}
-.bg-mocha,.facts,.pr__side,.toc,.lic,.tier--gold,.bk__sum,.mega__promo{background:linear-gradient(160deg,#FBF6EE,#F1E7D8)!important;color:var(--ink)!important}
-.dark{background:radial-gradient(120% 90% at 80% 0%,#FFFDF9 0%,#F6EEE3 55%,#EFE4D4 100%)!important}
-.ft{background:linear-gradient(180deg,#F4EDE2,#EBDFCD)!important}
+.bg-mocha,.facts,.pr__side,.toc,.lic,.tier--gold,.bk__sum,.mega__promo{background:linear-gradient(160deg,#FBF8F6,#EFE6E1)!important;color:var(--ink)!important}
+.dark{background:radial-gradient(120% 90% at 80% 0%,#FFFFFF 0%,#F8F3F0 55%,#F1E9E4 100%)!important}
+.ft{background:linear-gradient(180deg,#F4EDE2,#EFE6E1)!important}
 .quick{background:var(--pearl)!important;gap:10px;padding:10px}
 .quick .qt{border-radius:var(--r)}
 
@@ -57,13 +57,13 @@ body{background-color:var(--pearl)!important}
 /* ---------- шапка: всегда тёмный текст ---------- */
 .hd,.hd.on-dark:not(.is-solid){color:var(--ink)!important}
 .hd.on-dark:not(.is-solid) .btn{--bg:var(--ink);--fg:var(--pearl)}
-.hd.is-solid{background:rgba(252,250,246,.88)!important}
+.hd.is-solid{background:rgba(255,255,255,.88)!important}
 .legal{background:var(--champ2)!important;color:var(--ink2)!important}
 .gtop,.gtop .logo,.gtop .link{color:var(--ink)!important}
 
 /* ---------- главный экран: светлый ---------- */
 .hero{background:var(--pearl)!important;color:var(--ink)!important}
-.hero__media::after{background:linear-gradient(90deg,rgba(252,250,246,.92) 0%,rgba(252,250,246,.7) 34%,rgba(252,250,246,0) 62%),linear-gradient(0deg,rgba(252,250,246,.55) 0%,rgba(252,250,246,0) 30%)!important}
+.hero__media::after{background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.7) 34%,rgba(255,255,255,0) 62%),linear-gradient(0deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 30%)!important}
 .hero .h1,.hero h1{color:var(--ink)!important}
 .hero h1 em{color:var(--gold)!important}
 .hero__lead{color:var(--ink2)!important}
@@ -73,19 +73,19 @@ body{background-color:var(--pearl)!important}
 .badge{color:var(--gold)!important}
 @media (max-width:820px){
   .hd{color:var(--ink)!important}
-  .hero__media::after{background:linear-gradient(0deg,rgba(252,250,246,.97) 0%,rgba(252,250,246,.86) 40%,rgba(252,250,246,.15) 75%,rgba(252,250,246,0) 100%)!important}
+  .hero__media::after{background:linear-gradient(0deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.86) 40%,rgba(255,255,255,.15) 75%,rgba(255,255,255,0) 100%)!important}
 }
 
 /* ---------- страницы: шапка страницы ---------- */
-.phead{background:linear-gradient(160deg,#FFFDF9,#F2E9DC)!important}
-.phead::after{background:linear-gradient(90deg,rgba(252,250,246,.97) 0%,rgba(252,250,246,.86) 46%,rgba(252,250,246,.35) 100%)!important}
+.phead{background:linear-gradient(160deg,#FFFFFF,#F4EDE9)!important}
+.phead::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.86) 46%,rgba(255,255,255,.35) 100%)!important}
 .phead__bg img{opacity:.55!important}
 .phead__fact b{color:var(--ink)!important}
-.cta-band::after{background:linear-gradient(90deg,rgba(252,250,246,.95),rgba(252,250,246,.6))!important}
+.cta-band::after{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.6))!important}
 .close__bg{opacity:.5}
-.close__bg::after{background:linear-gradient(180deg,rgba(252,250,246,.75),rgba(244,237,226,.88))!important}
+.close__bg::after{background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(247,242,239,.88))!important}
 .silk::before{opacity:.22!important;mix-blend-mode:multiply!important}
-.ct__map .cap{background:rgba(252,250,246,.92)!important;color:var(--ink)!important}
+.ct__map .cap{background:rgba(255,255,255,.92)!important;color:var(--ink)!important}
 
 /* подвал */
 .ft__word{color:var(--ink)!important}
@@ -96,7 +96,7 @@ body{background-color:var(--pearl)!important}
 .show::before{opacity:.45!important;mix-blend-mode:multiply}
 .show::after{background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.6),transparent 70%),linear-gradient(90deg,transparent 60%,var(--champ))!important}
 .dh::before{opacity:.35!important}
-.dh::after{background:linear-gradient(90deg,rgba(252,250,246,.97) 30%,rgba(252,250,246,.55))!important}
+.dh::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 30%,rgba(255,255,255,.55))!important}
 .dh__facts div{border-color:var(--line)!important}
 .demo-note{background:var(--champ2)!important}
 .md__b{box-shadow:0 40px 80px -30px rgba(60,45,30,.4)}
@@ -109,4 +109,102 @@ body{background-color:var(--pearl)!important}
 .wm::after{-webkit-text-stroke:1px rgba(162,123,71,.28)!important}
 @media (max-width:1000px){.show::after{background:radial-gradient(60% 55% at 50% 45%,rgba(255,255,255,.6),transparent 70%),linear-gradient(180deg,transparent 70%,var(--champ))!important}}
 .pr__note,.pr__side .pr__note{color:var(--ink2)!important}
-@media (max-width:820px){.hd:not(.is-solid){background:rgba(252,250,246,.72)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+@media (max-width:820px){.hd:not(.is-solid){background:rgba(255,255,255,.72)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+
+/* ============ v3: читаемость и спокойствие (UX-аудит) ============ */
+:root{--ink:#2A2224;--ink2:#564B48;--mut:#6F6461;--line:rgba(42,34,36,.10);--line-d:rgba(42,34,36,.10);--serif:"Noto Serif Display",Georgia,serif}
+html{-webkit-font-smoothing:antialiased}
+body{font-size:16px;line-height:1.6;color:var(--ink)}
+p,li{line-height:1.6}
+h1,h2,h3,h4,.h1,.h2,blockquote{font-weight:400!important;letter-spacing:-.01em!important;line-height:1.12!important}
+.h1,.hero h1{font-size:clamp(44px,5.6vw,84px)!important;line-height:1.04!important}
+.h2,.phead h1{font-size:clamp(34px,4vw,60px)!important;line-height:1.08!important}
+/* один акцент в заголовках — без курсивного «выделенного слова» */
+:is(h1,h2,h3,.h1,.h2,blockquote) em{font-style:normal!important;color:inherit!important}
+/* подписи над заголовками: спокойные, без линий и капса */
+.eyebrow,.kicker{font:500 14px/1.4 var(--sans)!important;letter-spacing:0!important;color:var(--gold)!important}
+.eyebrow::before,.eyebrow::after{display:none!important}
+.lead,.phead__lead,.hero__lead{font-size:clamp(17px,1.3vw,19px)!important;line-height:1.6!important;color:var(--ink2)!important;max-width:60ch}
+.legal{font-size:12px!important;letter-spacing:0!important}
+.nav a,.nav button,.nav__more{font-size:15px!important}
+.btn{font-size:15px!important}
+.hd .btn{font-size:14px!important}
+/* нумерация только там, где это шаги */
+.qt__n,.pc__c>span,.dir__n>span:first-child,.pcard__n,.ic4>span,.tier__n{display:none!important}
+/* поверхности: тонкая рамка, мягкая тень */
+.pc,.ic4,.dir,.step,.pcard,.jcard,.tcard,.note-box,.kv,.long,.file,.org>div,.dr,#pl,.tier,.box,.refbox{border:1px solid var(--line)!important;box-shadow:0 2px 14px rgba(42,34,36,.05)!important}
+.ph{box-shadow:none!important}
+/* цены и мелкий текст — читаемо */
+.dir li span,.row .p,.p{color:var(--ink)!important}
+small{font-size:14px}
+.f-bot,.cert__top span,.bk__day small{font-size:12px!important}
+/* ссылки и фокус */
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold)!important;outline-offset:3px}
+.cur{display:none!important}
+html,body{cursor:auto!important}
+/* путь пациента — обычная сетка вместо захвата прокрутки */
+.path__pin{height:auto!important}
+.path__track{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;transform:none!important;padding:0 var(--pad);max-width:1440px;margin:0 auto;width:auto!important}
+.path__track .step{width:auto!important}
+.path__bar{display:none!important}
+@media (max-width:1100px){.path__track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.path__track{grid-template-columns:1fr}}
+.dir{position:relative!important;top:auto!important;transform:none!important}
+.dir__dim{display:none!important}
+.mq{display:none!important}
+/* меньше «плавающего» мусора */
+.demo{font-size:12px!important;letter-spacing:0!important;opacity:.85}
+
+/* ============ v3: первый экран — текст на белом, фото отдельной панелью ============ */
+.hero{height:auto!important;min-height:0!important;overflow:visible!important}
+.hero .badge{display:none!important}
+.hero__media::after{display:none!important}
+.hero h1 em{color:inherit!important}
+@media (min-width:821px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,4vw,72px);align-items:center;
+        padding:calc(var(--hd-h,96px) + 32px) var(--pad) 56px;max-width:1520px;margin:0 auto;min-height:min(100svh,920px)!important}
+  .hero__media{position:relative!important;inset:auto!important;order:2;height:min(74svh,720px);border-radius:28px;overflow:hidden;transform:none!important}
+  .hero__media img{object-position:70% 35%!important;transform:none!important}
+  .hero__c{order:1;padding:0!important;height:auto!important;max-width:none!important;width:auto!important;margin:0!important;opacity:1}
+  .hero .h1{max-width:12ch;font-size:clamp(46px,5vw,80px)!important}
+  .hero__row{flex-direction:column;align-items:flex-start;gap:36px;margin-top:28px}
+  .hero__facts{gap:40px;padding-top:28px;border-top:1px solid var(--line)}
+}
+@media (max-width:820px){
+  .hero{display:flex;flex-direction:column;padding-top:var(--hd-h,72px)}
+  .hero__media{position:relative!important;inset:auto!important;height:40svh;margin:8px 12px 0;border-radius:20px;overflow:hidden;transform:none!important}
+  .hero__media img{object-position:50% 12%!important;transform:none!important}
+  .hero__c{height:auto!important;padding:28px var(--pad) 40px!important}
+  .hero .h1{font-size:clamp(40px,11vw,56px)!important}
+  .hero__facts{padding-top:20px;border-top:1px solid var(--line)}
+}
+
+/* ============ v3: плитки, манифест, шаги ============ */
+.wm::after{display:none!important}
+.mf__t .w{opacity:1!important}
+.mf__t .w.g{color:inherit!important}
+/* быстрые разделы: фото сверху, подпись на белом — всегда читается */
+.quick{gap:16px!important;padding:24px var(--pad)!important;max-width:1520px;margin:0 auto}
+.quick .qt{height:auto!important;padding:0!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:20px!important;justify-content:flex-start!important;box-shadow:0 2px 14px rgba(42,34,36,.05)}
+.quick .qt::before{display:none!important}
+.quick .qt img{position:relative!important;inset:auto!important;height:clamp(150px,15vw,210px)!important;z-index:0!important}
+.quick .qt b{color:var(--ink)!important;padding:18px 64px 0 20px;font-size:clamp(22px,1.8vw,28px)!important;line-height:1.15!important}
+.quick .qt small{color:var(--ink2)!important;padding:6px 64px 20px 20px;margin:0!important;font-size:15px!important}
+.quick .qt__ar{border-color:var(--line)!important;color:var(--ink)!important;bottom:22px!important;right:18px!important}
+/* путь пациента: номер шага — маленькая подпись, не наложение на фото */
+.step__n{position:static!important;font:500 14px/1.4 var(--sans)!important;color:var(--gold)!important;text-shadow:none!important;-webkit-text-stroke:0!important;margin-bottom:8px;opacity:1!important}
+.step__n::before{content:"Шаг\00a0"}
+.step h3{font-size:clamp(22px,1.7vw,26px)!important;overflow-wrap:anywhere}
+.step p{font-size:15px!important}
+.step__t{font-size:14px!important;letter-spacing:0!important}
+@media (max-width:820px){.quick{padding:16px var(--pad)!important;gap:12px!important}.quick .qt img{height:120px!important}.quick .qt b{padding:14px 14px 0;font-size:20px!important}.quick .qt small{padding:4px 14px 16px;font-size:14px!important}.quick .qt__ar{display:none!important}}
+
+/* ============ v3: шапка всегда читается, без тёмных карточек ============ */
+.hd{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)!important}
+.dir:nth-child(4){background:#F3ECE7!important;color:var(--ink)!important}
+.dir:nth-child(4) :is(h3,b,li,span,a):not(.btn *){color:var(--ink)!important}
+.dir:nth-child(4) p,.dir:nth-child(4) li span{color:var(--ink2)!important}
+.dir:nth-child(4) .dir__n,.dir:nth-child(4) .dir__n span{color:var(--gold)!important}
+.dir:nth-child(4) :is(ul,li){border-color:var(--line)!important}
+.dir:nth-child(4) .btn{--bg:var(--ink)!important;--fg:#fff!important}
+.refbox code{color:var(--ink)!important}

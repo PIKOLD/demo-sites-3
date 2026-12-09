@@ -15,7 +15,7 @@
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
-  if (hasG && window.Lenis && !reduce) {
+  if (false) { // нативная прокрутка — быстрее и привычнее
     lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -140,12 +140,12 @@
   }
 
   /* ---------- home intro ---------- */
-  const pre = $('.pre');
+  const pre0 = $('.pre'); if (pre0) pre0.style.display = 'none'; // без заставки
+  const pre = null;
   function intro() {
     const h1 = $('.hero .h1');
     if (!hasG || reduce || !h1) { if (pre) pre.remove(); return; }
     const short = document.documentElement.classList.contains('pre-short');
-    const lines = splitLines(h1);
     const tl = gsap.timeline();
     if (pre) {
       const ring = $('.ring', pre), mono = $$('.mono', pre), n = $('.pre__n', pre), o = { v: 0 };
@@ -157,14 +157,14 @@
       try { sessionStorage.setItem('se_pre', '1'); } catch (e) {}
     }
     const at = pre ? (short ? 1 : 1.85) : 0;
-    tl.fromTo('.hero__media img', { scale: 1.2 }, { scale: 1, duration: 2.2, ease: 'expo.out' }, at - .4)
-      .from(lines, { yPercent: 115, duration: 1.2, ease: 'expo.out', stagger: .08 }, at - .1)
-      .from('.h-in', { y: 24, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07 }, at + .2);
+    tl.from('.hero__c', { opacity: 0, y: 12, duration: .8, ease: 'power2.out' }, 0);
   }
 
   /* ---------- scroll effects ---------- */
   function scrollFx() {
-    if (!hasG || reduce) return;
+    // спокойная страница: без масок строк, параллакса и «проявления» слов
+    $$('[data-words] .w').forEach(w => w.style.opacity = 1);
+    if (true) return;
     $$('[data-split]').forEach(el => {
       if (el.closest('.hero')) return;
       const l = splitLines(el);
@@ -198,7 +198,7 @@
       ScrollTrigger.create({ onUpdate: s => { dir = s.direction === 1 ? -1 : 1; boost = Math.min(Math.abs(s.getVelocity()) / 180, 8); } });
       gsap.ticker.add(() => { x += dir * (.5 + boost); boost *= .92; if (x < -w) x += w; if (x > 0) x -= w; mq.style.transform = 'translate3d(' + x + 'px,0,0)'; });
     }
-    if (!mobile()) {
+    if (false) { // без захвата прокрутки и налезающих карточек
       const cards = $$('.dir');
       cards.forEach((c, i) => {
         const next = cards[i + 1]; if (!next) return;
@@ -217,7 +217,7 @@
   }
 
   /* ---------- cursor & magnetic ---------- */
-  if (fine && hasG && !reduce) {
+  if (false) { // без «магнитных» кнопок и своего курсора
     $$('[data-mag]').forEach(b => {
       const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3.out' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3.out' });
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .16); qy((e.clientY - r.top - r.height / 2) * .24); });

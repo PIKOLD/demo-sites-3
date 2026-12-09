@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%2317110D'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23D4BB90' font-family='Georgia' font-style='italic'%3E%C3%89%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..400;1,62.5..100,300..400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Noto+Serif+Display:ital,wght@0,400..500;1,400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lux.css?v=12">
 <style>
 body{background:#F1EADF var(--noise)}
@@ -19,26 +19,26 @@ body{background:#F1EADF var(--noise)}
 .dh{position:relative;background:var(--esp);color:var(--ivory);padding:170px 0 clamp(56px,8vh,96px);overflow:hidden;isolation:isolate}
 .dh::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/reception.webp?v=2) center 40%/cover;opacity:.28}
 .dh::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--esp) 30%,rgba(23,17,13,.4))}
-.dh h1{font:300 clamp(48px,6.4vw,104px)/.95 var(--serif);letter-spacing:-.025em;font-stretch:86%;max-width:900px}
+.dh h1{font:400 clamp(48px,6.4vw,104px)/.95 var(--serif);letter-spacing:-.025em;max-width:900px}
 .dh h1 em{color:var(--gold-l)}
 .dh p{color:rgba(245,240,232,.7);max-width:560px;margin-top:22px;font-size:17px}
 .dh__facts{display:flex;gap:clamp(24px,4vw,64px);margin-top:44px;flex-wrap:wrap}
 .dh__facts div{border-top:1px solid var(--line-d);padding-top:12px;min-width:150px}
-.dh__facts span{display:block;font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l)}
+.dh__facts span{display:block;font:500 12px var(--sans);letter-spacing:.01em;color:var(--gold-l)}
 .dh__facts b{display:block;font:400 19px/1.3 var(--serif);margin-top:6px}
-.demo-note{background:var(--gold-l);color:var(--ink);font-size:13.5px;padding:12px var(--pad);text-align:center}
+.demo-note{background:var(--gold-l);color:var(--ink);font-size:14px;padding:12px var(--pad);text-align:center}
 .dl{display:grid;grid-template-columns:300px 1fr;gap:clamp(32px,5vw,90px);padding:clamp(48px,7vh,90px) 0 120px;align-items:start}
 .toc{position:sticky;top:30px;background:var(--mocha) var(--noise);color:var(--ivory);border-radius:var(--r);padding:26px 22px}
-.toc b{display:block;font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:12px}
+.toc b{display:block;font:500 12px var(--sans);letter-spacing:.01em;color:var(--gold-l);margin-bottom:12px}
 .toc a{display:flex;gap:12px;padding:8px 0;font-size:14px;color:rgba(245,240,232,.72);border-bottom:1px solid rgba(245,240,232,.08);transition:color .25s}
-.toc a span{color:var(--gold-l);font-size:11px;min-width:20px;padding-top:2px}
+.toc a span{color:var(--gold-l);font-size:14px;min-width:20px;padding-top:2px}
 .toc a:hover,.toc a.on{color:var(--ivory)}
 .doc-s{scroll-margin-top:24px;padding-bottom:clamp(48px,6vh,72px);margin-bottom:clamp(48px,6vh,72px);border-bottom:1px solid var(--line)}
 .doc-s:last-child{border:0}
-.doc-s .n{font:500 11px var(--sans);letter-spacing:.22em;color:var(--gold)}
-.doc-s h2{font:300 clamp(34px,3.4vw,52px)/1.02 var(--serif);letter-spacing:-.015em;font-stretch:90%;margin:10px 0 18px}
+.doc-s .n{font:500 14px var(--sans);letter-spacing:.01em;color:var(--gold)}
+.doc-s h2{font:400 clamp(34px,3.4vw,52px)/1.02 var(--serif);letter-spacing:-.015em;margin:10px 0 18px}
 .doc-s h3{font:400 22px/1.25 var(--serif);margin:28px 0 10px}
-.doc-s p,.doc-s li{color:var(--ink2);font-size:15.5px;line-height:1.65}
+.doc-s p,.doc-s li{color:var(--ink2);font-size:16px;line-height:1.65}
 .doc-s p+p{margin-top:10px}
 .doc-s ol,.doc-s ul{padding-left:20px;margin:10px 0}
 .doc-s li{margin:6px 0}
@@ -47,43 +47,43 @@ body{background:#F1EADF var(--noise)}
 .kv{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;background:var(--paper);border-radius:var(--r);padding:8px 28px;box-shadow:0 30px 60px -50px rgba(34,26,20,.6)}
 .kv div{padding:16px 0;border-bottom:1px solid var(--line)}
 .kv div:nth-last-child(-n+2){border-bottom:0}
-.kv span{display:block;font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
-.kv b{display:block;font-weight:500;font-size:15.5px;margin-top:4px;color:var(--ink)}
+.kv span{display:block;font:500 12px var(--sans);letter-spacing:.01em;color:var(--mut)}
+.kv b{display:block;font-weight:500;font-size:16px;margin-top:4px;color:var(--ink)}
 .lic{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--mocha) var(--noise);color:var(--ivory);border-radius:var(--r);padding:28px 32px;margin-bottom:18px}
 .lic svg{width:84px;height:84px;color:var(--gold-l)}
-.lic h3{font:300 28px/1.15 var(--serif);margin:0 0 6px;color:var(--ivory)}
-.lic p{color:rgba(245,240,232,.7)!important;font-size:14.5px}
+.lic h3{font:400 28px/1.15 var(--serif);margin:0 0 6px;color:var(--ivory)}
+.lic p{color:rgba(245,240,232,.7)!important;font-size:16px}
 .lic a{color:var(--gold-l)!important}
 .drs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .dr{background:var(--paper);border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:150px 1fr}
 .dr img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .dr div{padding:20px 22px}
 .dr b{display:block;font:400 22px/1.2 var(--serif)}
-.dr small{display:block;color:var(--gold);font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:6px 0 10px}
-.dr p{font-size:13.5px!important;line-height:1.55!important}
+.dr small{display:block;color:var(--gold);font:500 14px var(--sans);letter-spacing:.01em;margin:6px 0 10px}
+.dr p{font-size:14px!important;line-height:1.55!important}
 .files{display:grid;gap:8px;margin-top:16px}
-.file{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper);border-radius:10px;padding:16px 20px;font-size:15px;transition:transform .3s var(--ease),box-shadow .3s}
+.file{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper);border-radius:10px;padding:16px 20px;font-size:16px;transition:transform .3s var(--ease),box-shadow .3s}
 .file small{color:var(--mut);font-size:12px;letter-spacing:.08em;white-space:nowrap}
 @media (hover:hover){.file:hover{transform:translateY(-2px);box-shadow:0 18px 30px -24px rgba(34,26,20,.5)}}
 .org{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .org div{background:var(--paper);border-radius:10px;padding:18px 20px}
-.org b{display:block;font-weight:500;font-size:14.5px;line-height:1.4;color:var(--ink)}
-.org a{font-size:13px}
+.org b{display:block;font-weight:500;font-size:16px;line-height:1.4;color:var(--ink)}
+.org a{font-size:14px}
 .long{background:var(--paper);border-radius:var(--r);padding:clamp(22px,3vw,40px)}
 .long details{border-bottom:1px solid var(--line)}
 .long details:last-child{border:0}
 .long summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font:400 19px/1.3 var(--serif);color:var(--ink)}
 .long summary::-webkit-details-marker{display:none}
-.long summary::after{content:"+";color:var(--gold);font:300 24px/1 var(--sans);transition:transform .3s}
+.long summary::after{content:"+";color:var(--gold);font:400 24px/1 var(--sans);transition:transform .3s}
 .long details[open] summary::after{transform:rotate(45deg)}
 .long details>div{padding:0 0 18px}
-.upd{font-size:12.5px!important;color:var(--mut)!important;margin-top:16px}
-.gftr{background:var(--esp);color:rgba(245,240,232,.55);padding:36px var(--pad) 90px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12.5px}
+.upd{font-size:13px!important;color:var(--mut)!important;margin-top:16px}
+.gftr{background:var(--esp);color:rgba(245,240,232,.55);padding:36px var(--pad) 90px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
 .gftr nav{display:flex;gap:18px;flex-wrap:wrap}.gftr a:hover{color:var(--ivory)}
 @media (max-width:1000px){.dl{grid-template-columns:1fr}.toc{position:relative;top:0}.toc nav{columns:2;column-gap:20px}.drs,.org{grid-template-columns:1fr}}
-@media (max-width:640px){.kv{grid-template-columns:1fr;padding:6px 20px}.kv div:nth-last-child(2){border-bottom:1px solid var(--line)}.toc nav{columns:1}.dr{grid-template-columns:110px 1fr}.lic{grid-template-columns:1fr;padding:24px}.lic svg{width:60px;height:60px}.dh{padding-top:140px}.gtop{top:24px;height:60px}.gtop .logo small{display:none}.gtop .logo b{font-size:14px;letter-spacing:.16em}.gtop nav a:not(:last-child){display:none}.gtop nav{gap:12px}.gtop .link{font-size:12px}}
+@media (max-width:640px){.kv{grid-template-columns:1fr;padding:6px 20px}.kv div:nth-last-child(2){border-bottom:1px solid var(--line)}.toc nav{columns:1}.dr{grid-template-columns:110px 1fr}.lic{grid-template-columns:1fr;padding:24px}.lic svg{width:60px;height:60px}.dh{padding-top:140px}.gtop{top:24px;height:60px}.gtop .logo small{display:none}.gtop .logo b{font-size:14px;letter-spacing:.01em}.gtop nav a:not(:last-child){display:none}.gtop nav{gap:12px}.gtop .link{font-size:12px}}
 </style>
-<link rel="stylesheet" href="assets/light.css?v=2">
+<link rel="stylesheet" href="assets/light.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Перейти к документам</a>
@@ -94,7 +94,7 @@ body{background:#F1EADF var(--noise)}
 <div class="legal">Имеются противопоказания. Необходима консультация специалиста</div>
 <header class="gtop">
   <a class="logo" href="index.html" aria-label="Soi Éclat — на главную"><svg><use href="#mono"/></svg><span><b>SOI ÉCLAT</b><small>Документы клиники</small></span></a>
-  <nav style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px;align-items:center;justify-content:flex-end">
+  <nav style="display:flex;gap:20px;flex-wrap:wrap;font-size:14px;align-items:center;justify-content:flex-end">
     <a class="link" href="services.html">Услуги</a>
     <a class="link" href="prices.html">Цены</a>
     <a class="link" href="contacts.html">Контакты</a>
