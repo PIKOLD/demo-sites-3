@@ -211,7 +211,7 @@ $$('.opts button').forEach(function(b){b.onclick=function(){$$('.opts button').f
   if(hasG&&!reduce)gsap.to(o,{v:gv,duration:.6,ease:'power3.out',onUpdate:function(){$('#csum').textContent=rub(Math.round(o.v/100)*100)}});else $('#csum').textContent=rub(gv)}});
 gname.addEventListener('input',function(){var v=gname.value.trim();$('#cfor').textContent=v?(/^для\s/i.test(v)?v:'для '+v):'для самого близкого человека'});
 if(fine)cert.parentNode.addEventListener('pointermove',function(e){var r=cert.getBoundingClientRect();cert.style.setProperty('--mx',(e.clientX-r.left)+'px');cert.style.setProperty('--my',(e.clientY-r.top)+'px')});
-$('#gbuy').onclick=function(e){e.preventDefault();openChat('Сертификат на '+rub(gv)+(gname.value.trim()?' '+$('#cfor').textContent:''))};
+$('#gbuy').onclick=function(e){e.preventDefault();var q='?sum='+gv+(gname.value.trim()?'&to='+encodeURIComponent(gname.value.trim().slice(0,24)):'');location.href='gift.html'+q};
 
 /* ---------- faq (smooth) ---------- */
 $$('.qa details').forEach(function(d){var s=$('summary',d);
@@ -250,7 +250,7 @@ function exp(){bot('Поняла. Вы раньше были у косметол
   var t=o[0]==='Н'?'Тогда начнём с консультации: врач осмотрит кожу и расскажет о вариантах и противопоказаниях. 30–40 минут, без спешки.':'Хорошо. Врач учтёт прошлые процедуры и составит план с их учётом.';
   bot(t,function(){bot('Когда вам удобно прийти?',function(){choose(['Утром','Днём','Вечером','В субботу'],function(w){st.when=w;nm()})})})})})}
 function nm(){bot('Как к вам обращаться?',function(){ask('Ваше имя','text',function(v){me(v);st.name=v;form.hidden=true;ph()})})}
-function ph(){bot('Приятно познакомиться, '+esc(st.name)+'! Оставьте номер — перезвоню и подберу точное время.',function(){ask('+7 (___) ___-__-__','tel',function(v){if(v.replace(/\D/g,'').length<10){inp.value='';inp.placeholder='Нужно 10–11 цифр';return}me(v);form.hidden=true;done()})})}
+function ph(){bot('Приятно познакомиться, '+esc(st.name)+'! Чтобы перезвонить, мне нужен ваш номер. Подтвердите <a href="docs.html#consent" target="_blank">согласие на обработку персональных данных</a> — имя и телефон, только для записи.',function(){choose(['Даю согласие','Не сейчас'],function(c){if(c==='Не сейчас')return bot('Хорошо! Тогда позвоните нам сами: Пн–Сб, 10:00–20:00. Будем рады.',function(){choose(['Начать заново'],function(){started=false;start()})});bot('Спасибо! Оставьте номер — перезвоню и подберу точное время.',function(){ask('+7 (___) ___-__-__','tel',function(v){if(v.replace(/\D/g,'').length<10){inp.value='';inp.placeholder='Нужно 10–11 цифр';return}me(v);form.hidden=true;done()})})})})}
 function done(){bot('Готово, записала:<br>• '+esc(st.topic)+'<br>• '+esc(st.when.toLowerCase())+'<br>Перезвоним в рабочее время. До встречи в Soi Éclat!',function(){
   bot('<span style="color:var(--mut);font-size:13px">Это демо: заявка никуда не уходит. На рабочем сайте она сразу придёт администратору в Telegram, а ИИ-администратор сам предложит свободное время.</span>',function(){choose(['Начать заново'],function(){started=false;start()})})})}
 var lastFocus=null;
