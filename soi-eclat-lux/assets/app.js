@@ -9,6 +9,7 @@
   const mobile = () => innerWidth <= 820;
   const AR = '<svg><use href="#ar"/></svg>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  { const mf0 = document.querySelector('[data-words]'); if (mf0) mf0.innerHTML = mf0.textContent.trim().split(/\s+/).map(w => '<span class="w' + (w.includes('*') ? ' g' : '') + '">' + esc(w.replace(/\*/g, '')) + '</span>').join(' '); }
   const rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ₽';
   if (hasG) gsap.registerPlugin(ScrollTrigger);
 

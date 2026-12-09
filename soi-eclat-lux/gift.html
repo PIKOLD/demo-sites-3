@@ -6,7 +6,7 @@
 <title>Подарочный сертификат — Soi Éclat · Саратов</title>
 <meta name="description" content="Соберите подарочный сертификат Soi Éclat за 2 минуты: сумма или процедура, отделка, пожелание, вручение. Демо-концепт.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#17110D">
+<meta name="theme-color" content="#FCFAF6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='50' fill='%2317110D'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%23D4BB90' font-family='Georgia' font-style='italic'%3E%C3%89%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +19,7 @@ body{background:var(--esp) var(--noise);color:var(--ivory)}
 .gtop .link{color:rgba(245,240,232,.8)}
 .stage{min-height:100svh;display:grid;grid-template-columns:1.15fr 1fr;padding-top:98px}
 .show{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;padding:40px var(--pad)}
-.show::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/silk.webp) center/cover;opacity:.35}
+.show::before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/silk.webp?v=2) center/cover;opacity:.35}
 .show::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 45%,rgba(212,187,144,.22),transparent 70%),linear-gradient(90deg,transparent 60%,var(--esp))}
 .scene{width:min(560px,100%);perspective:1600px}
 .gc{position:relative;width:100%;aspect-ratio:1.6;transform-style:preserve-3d;transition:transform 1s var(--ease-io)}
@@ -40,7 +40,7 @@ body{background:var(--esp) var(--noise);color:var(--ivory)}
 /* finishes */
 .gc[data-f=ivory] .cf{background:linear-gradient(135deg,#FBF7F0,#EADFCC);color:#221A14}
 .gc[data-f=noir] .cf{background:linear-gradient(135deg,#241B15,#0F0B08);color:#F5F0E8}
-.gc[data-f=silk] .cf{background:linear-gradient(135deg,rgba(236,218,186,.86),rgba(196,160,112,.9)),url(img/silk.webp) center/cover;color:#2A1F18}
+.gc[data-f=silk] .cf{background:linear-gradient(135deg,rgba(236,218,186,.86),rgba(196,160,112,.9)),url(img/silk.webp?v=2) center/cover;color:#2A1F18}
 .gc[data-f=blush] .cf{background:linear-gradient(135deg,#F6E8E0,#E0C3B4);color:#3A2A24}
 .gc[data-f=noir] svg,.gc[data-f=ivory] svg,.gc[data-f=blush] svg{color:#B58E55}
 .gc[data-f=silk] svg{color:#5A4128}
@@ -145,6 +145,7 @@ textarea.in{height:96px;font-size:20px;resize:none;padding-top:10px;line-height:
   .opt .pr{grid-column:2}
 }
 </style>
+<link rel="stylesheet" href="assets/light.css?v=2">
 </head>
 <body>
 <a class="skip" href="#panel">Перейти к конструктору</a>
@@ -228,7 +229,7 @@ textarea.in{height:96px;font-size:20px;resize:none;padding-top:10px;line-height:
       <div class="sw" id="fin">
         <button class="swc" data-f="ivory" aria-pressed="true"><i style="background:linear-gradient(135deg,#FBF7F0,#EADFCC)"></i><b>Ivory</b><small>Слоновая кость</small></button>
         <button class="swc" data-f="noir" aria-pressed="false"><i style="background:linear-gradient(135deg,#241B15,#0F0B08)"></i><b>Noir</b><small>Чёрный бархат</small></button>
-        <button class="swc" data-f="silk" aria-pressed="false"><i style="background:linear-gradient(135deg,rgba(236,218,186,.9),rgba(196,160,112,.95)),url(img/silk.webp) center/cover"></i><b>Silk</b><small>Шампань-шёлк</small></button>
+        <button class="swc" data-f="silk" aria-pressed="false"><i style="background:linear-gradient(135deg,rgba(236,218,186,.9),rgba(196,160,112,.95)),url(img/silk.webp?v=2) center/cover"></i><b>Silk</b><small>Шампань-шёлк</small></button>
         <button class="swc" data-f="blush" aria-pressed="false"><i style="background:linear-gradient(135deg,#F6E8E0,#E0C3B4)"></i><b>Blush</b><small>Пудровый</small></button>
       </div>
       <div class="nav2"><button class="btn btn--light" data-go="4"><span class="t"><i>Дальше</i><i>Дальше</i></span><span class="ic"><svg><use href="#ar"/></svg></span></button><button class="back2" data-go="2">Назад</button></div>

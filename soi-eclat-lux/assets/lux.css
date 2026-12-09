@@ -309,7 +309,7 @@ html.no-pre .pre{display:none}
 
 /* closing */
 .close{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center}
-.close__bg{position:absolute;inset:-8% 0;background:url(../img/silk.webp) center/cover}
+.close__bg{position:absolute;inset:-8% 0;background:url(../img/silk.webp?v=2) center/cover}
 .close__bg::after{content:"";position:absolute;inset:0;background:rgba(23,17,13,.7)}
 .close .wrap{position:relative;width:100%}
 .close .h2{font-size:clamp(52px,9vw,168px);max-width:12ch}
@@ -450,7 +450,7 @@ body{background:var(--ivory) var(--noise)}
 .bg-mocha .h2 em,.bg-mocha em{color:var(--gold-l)}
 .dark .btn:not(.btn--light):not(.btn--line),.bg-mocha .btn:not(.btn--light){--bg:var(--ivory);--fg:var(--ink)}
 .silk{position:relative;isolation:isolate}
-.silk::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/silk.webp) center/cover;opacity:.16;mix-blend-mode:screen}
+.silk::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/silk.webp?v=2) center/cover;opacity:.16;mix-blend-mode:screen}
 /* watermark */
 .wm{position:relative;overflow:hidden;isolation:isolate}
 .wm::after{content:attr(data-wm);position:absolute;z-index:-1;right:-2vw;top:clamp(20px,4vh,60px);font:300 italic clamp(160px,26vw,440px)/.8 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(169,130,80,.32);pointer-events:none}
