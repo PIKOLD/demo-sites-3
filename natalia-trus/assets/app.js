@@ -186,7 +186,8 @@
   /* Duplicate ticker smoothly */
   $$('.ticker-t').forEach(t => { t.innerHTML += t.innerHTML; });
 
-  /* Reveal on scroll (with immediate viewport check) */
+  /* Reveal on scroll (progressive enhancement) */
+  document.documentElement.classList.add('js-rv');
   const rvEls = $$('.rv');
   const io = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });

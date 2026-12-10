@@ -142,6 +142,7 @@
     });
   });
 
+  document.documentElement.classList.add('js-rv');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
   $$('.rv').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight + 80) el.classList.add('vis');

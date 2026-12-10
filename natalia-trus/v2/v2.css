@@ -507,8 +507,8 @@ body.v2-dark .gf-chip:hover{border-color:var(--champ)}
 .mdock a{min-height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:700 12.5px var(--f-sans);color:#fff}
 .mdock a.main{background:var(--champ);color:#0B0B0D}
 
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
-.rv.vis{opacity:1;transform:none}
+html.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+html.js-rv .rv.vis{opacity:1;transform:none}
 
 @media (max-width:1120px){
   .nav,.hdr-tel{display:none}.burger{display:block}
