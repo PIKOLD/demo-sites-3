@@ -1,0 +1,281 @@
+{
+  "iryna-portrait": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 35.0,
+    "skb": 11.8,
+    "alpha": false
+  },
+  "studio-01": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 98.8,
+    "skb": 27.7,
+    "alpha": false
+  },
+  "studio-02": {
+    "w": 952,
+    "h": 1280,
+    "sw": 476,
+    "sh": 640,
+    "kb": 63.4,
+    "skb": 24.7,
+    "alpha": false
+  },
+  "studio-03": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 82.3,
+    "skb": 23.8,
+    "alpha": false
+  },
+  "studio-04": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 56.3,
+    "skb": 17.8,
+    "alpha": false
+  },
+  "laser-device": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 82.6,
+    "skb": 15.9,
+    "alpha": false
+  },
+  "laser-back-01": {
+    "w": 720,
+    "h": 1280,
+    "sw": 360,
+    "sh": 640,
+    "kb": 26.8,
+    "skb": 9.1,
+    "alpha": false
+  },
+  "laser-ear-01": {
+    "w": 720,
+    "h": 1280,
+    "sw": 360,
+    "sh": 640,
+    "kb": 67.3,
+    "skb": 22.4,
+    "alpha": false
+  },
+  "laser-back-02": {
+    "w": 853,
+    "h": 1280,
+    "sw": 427,
+    "sh": 640,
+    "kb": 28.6,
+    "skb": 8.7,
+    "alpha": false
+  },
+  "laser-underarm": {
+    "w": 853,
+    "h": 1280,
+    "sw": 427,
+    "sh": 640,
+    "kb": 45.8,
+    "skb": 13.1,
+    "alpha": false
+  },
+  "laser-ear-02": {
+    "w": 853,
+    "h": 1280,
+    "sw": 427,
+    "sh": 640,
+    "kb": 41.2,
+    "skb": 15.4,
+    "alpha": false
+  },
+  "pmu-lips-01": {
+    "w": 720,
+    "h": 1280,
+    "sw": 360,
+    "sh": 640,
+    "kb": 48.7,
+    "skb": 12.3,
+    "alpha": false
+  },
+  "pmu-lips-02": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 64.7,
+    "skb": 17.1,
+    "alpha": false
+  },
+  "pmu-powder-01": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 55.6,
+    "skb": 16.7,
+    "alpha": false
+  },
+  "pmu-powder-02": {
+    "w": 1280,
+    "h": 959,
+    "sw": 640,
+    "sh": 479,
+    "kb": 61.7,
+    "skb": 18.3,
+    "alpha": false
+  },
+  "pmu-powder-03": {
+    "w": 1280,
+    "h": 1280,
+    "sw": 640,
+    "sh": 640,
+    "kb": 77.0,
+    "skb": 25.4,
+    "alpha": false
+  },
+  "pmu-nano-01": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 135.7,
+    "skb": 31.6,
+    "alpha": false
+  },
+  "pmu-nano-02": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 51.2,
+    "skb": 15.1,
+    "alpha": false
+  },
+  "pmu-nano-03": {
+    "w": 1264,
+    "h": 1264,
+    "sw": 640,
+    "sh": 640,
+    "kb": 55.7,
+    "skb": 17.7,
+    "alpha": false
+  },
+  "pmu-eyes-01": {
+    "w": 720,
+    "h": 1280,
+    "sw": 360,
+    "sh": 640,
+    "kb": 62.1,
+    "skb": 19.8,
+    "alpha": false
+  },
+  "pmu-eyes-02": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 66.1,
+    "skb": 21.3,
+    "alpha": false
+  },
+  "pmu-eyes-03": {
+    "w": 1280,
+    "h": 1280,
+    "sw": 640,
+    "sh": 640,
+    "kb": 80.3,
+    "skb": 27.7,
+    "alpha": false
+  },
+  "pmu-removal-01": {
+    "w": 1280,
+    "h": 720,
+    "sw": 640,
+    "sh": 360,
+    "kb": 53.1,
+    "skb": 15.9,
+    "alpha": false
+  },
+  "pmu-removal-02": {
+    "w": 806,
+    "h": 806,
+    "sw": 640,
+    "sh": 640,
+    "kb": 54.8,
+    "skb": 32.4,
+    "alpha": false
+  },
+  "brow-organic": {
+    "w": 733,
+    "h": 1280,
+    "sw": 367,
+    "sh": 640,
+    "kb": 49.9,
+    "skb": 17.6,
+    "alpha": false
+  },
+  "brow-lamination": {
+    "w": 1280,
+    "h": 1280,
+    "sw": 640,
+    "sh": 640,
+    "kb": 91.0,
+    "skb": 26.0,
+    "alpha": false
+  },
+  "lashes-01": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 85.7,
+    "skb": 22.6,
+    "alpha": false
+  },
+  "lashes-02": {
+    "w": 768,
+    "h": 1024,
+    "sw": 480,
+    "sh": 640,
+    "kb": 51.5,
+    "skb": 19.2,
+    "alpha": false
+  },
+  "makeup-01": {
+    "w": 960,
+    "h": 1280,
+    "sw": 480,
+    "sh": 640,
+    "kb": 51.1,
+    "skb": 15.0,
+    "alpha": false
+  },
+  "makeup-lesson": {
+    "w": 720,
+    "h": 1280,
+    "sw": 360,
+    "sh": 640,
+    "kb": 29.1,
+    "skb": 11.2,
+    "alpha": false
+  },
+  "sugaring-01": {
+    "w": 853,
+    "h": 1280,
+    "sw": 427,
+    "sh": 640,
+    "kb": 24.9,
+    "skb": 8.7,
+    "alpha": false
+  }
+}

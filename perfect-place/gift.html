@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>3D Gift Card Atelier — Perfect Place Studio, Southampton PA</title>
+  <meta name="description" content="Design a luxury digital or wax-sealed studio gift certificate for laser hair removal, permanent makeup, lashes, or makeup lessons at Perfect Place Studio in Southampton, PA.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-original.svg">
+  <link rel="stylesheet" href="assets/fonts.css?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <link rel="stylesheet" href="assets/gift.css?v=2">
+</head>
+<body class="gift-page">
+  <a class="skip-link" href="#atelierMain">Skip to Gift Atelier</a>
+
+  <header class="gift-bar">
+    <a class="brand" href="index.html" aria-label="Back to Perfect Place Studio">
+      <img class="brand__mark" src="assets/logo-original.svg" width="40" height="28" alt="">
+      <span class="brand__text">
+        <span class="brand__name">Perfect Place</span>
+        <span class="brand__sub">Gift Atelier</span>
+      </span>
+    </a>
+    <div class="gift-bar__prog" aria-hidden="true"><i id="gProg"></i></div>
+    <span class="gift-bar__step" id="gStepLbl" aria-live="polite">Step 01 / 06</span>
+    <a class="btn btn--secondary btn--sm" href="index.html">Back to Site</a>
+  </header>
+
+  <main class="gift-main" id="atelierMain">
+    <!-- PERSISTENT 3D CARD STAGE -->
+    <section class="gift-left" aria-label="Live 3D Gift Card Preview">
+      <div class="gift-stage3d">
+        <div class="gift-card-wrap" id="atelierTilt">
+          <div class="gift-card-3d" id="atelierCard3d">
+            <div class="gface gface--silk">
+              <div class="gface__top">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <img src="assets/logo-original.svg" width="36" height="25" alt="">
+                  <span class="gface__brand">Perfect Place</span>
+                </div>
+                <span class="gface__kind">Gift Certificate</span>
+              </div>
+              <div class="gface__val">
+                <small id="cSub">Redeemable for Laser, PMU &amp; Studio Care</small>
+                <span id="cVal">$250</span>
+              </div>
+              <div class="gface__bot">
+                <span id="cTo">Perfect Place Guest</span>
+                <span>Southampton, PA</span>
+              </div>
+            </div>
+
+            <div class="gface gface--back gface--silk">
+              <div class="gface__top">
+                <span class="gface__brand">Personal Note</span>
+                <span class="gface__kind">No. PP-2026</span>
+              </div>
+              <p class="gface__msg" id="cMsg">“Time set aside just for you — calm care, natural beauty, and effortless mornings.”</p>
+              <div class="gface__bot">
+                <span id="cFrom">Perfect Place Studio</span>
+                <span>(445) 214-7232</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;margin-top:14px">
+          <button type="button" class="text-link" id="atelierFlip">Flip Card 3D</button>
+        </div>
+
+        <div class="gift-env" id="atelierEnv">
+          <div>
+            <span class="ui-label" style="display:block;color:var(--ink)">Presentation</span>
+            <span id="atelierEnvText" style="font-size:13.5px;color:var(--muted)">Instant digital certificate delivered via GlossGenius</span>
+          </div>
+          <div class="gift-seal" aria-hidden="true">PP</div>
+        </div>
+      </div>
+
+      <ol class="gift-recap-strip" id="recapStrip" aria-label="Gift configuration summary">
+        <li data-ri="1"><span>01 · To</span><b>Guest</b></li>
+        <li data-ri="2"><span>02 · Gift</span><b>$250</b></li>
+        <li data-ri="3"><span>03 · Finish</span><b>White Silk</b></li>
+        <li data-ri="4"><span>04 · Note</span><b>Custom</b></li>
+        <li data-ri="5"><span>05 · Mode</span><b>Digital</b></li>
+      </ol>
+    </section>
+
+    <!-- 6-STEP CONFIGURATOR -->
+    <section class="gift-right" aria-label="Gift Certificate Steps">
+      <!-- Step 1 -->
+      <div class="gscene is-active" data-step="1">
+        <span class="eyebrow eyebrow--accent">Step 01 of 06</span>
+        <h1 class="h2">Who Is This Gift For?</h1>
+        <p class="gscene__lead">Their name appears live on the front of the certificate.</p>
+        <label class="sr-only" for="inpTo">Recipient Name</label>
+        <input class="g-input" id="inpTo" maxlength="28" placeholder="e.g. Elena or Mom" autocomplete="off">
+        <div class="g-chips">
+          <button type="button" class="g-chip" data-qto="Mom">For Mom</button>
+          <button type="button" class="g-chip" data-qto="My Wife">For My Wife</button>
+          <button type="button" class="g-chip" data-qto="My Sister">For My Sister</button>
+          <button type="button" class="g-chip" data-qto="Best Friend">For Best Friend</button>
+          <button type="button" class="g-chip" data-qto="Someone Special">Someone Special</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" data-next>Continue to Value</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="gscene" data-step="2">
+        <span class="eyebrow eyebrow--accent">Step 02 of 06</span>
+        <h2 class="h2">Choose Value or Experience</h2>
+        <p class="gscene__lead">Select a flexible dollar credit, a signature PMU session, or a 20%-off diode laser course.</p>
+        <div class="g-chips" role="group" aria-label="Gift category">
+          <button type="button" class="g-chip" data-vkind="amount" aria-pressed="true">Dollar Amount</button>
+          <button type="button" class="g-chip" data-vkind="pmu" aria-pressed="false">PMU &amp; Beauty</button>
+          <button type="button" class="g-chip" data-vkind="laser" aria-pressed="false">Laser Courses (20% Off)</button>
+        </div>
+        <div class="g-opts" id="valueOpts"></div>
+        <div style="margin-bottom:22px">
+          <label class="ui-label" for="inpCustomAmt" style="display:block;color:var(--muted);margin-bottom:6px">Or enter custom dollar amount</label>
+          <input class="g-input" id="inpCustomAmt" inputmode="numeric" placeholder="e.g. 175">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" data-prev>Back</button>
+          <button type="button" class="btn btn--primary" data-next>Continue to Material</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="gscene" data-step="3">
+        <span class="eyebrow eyebrow--accent">Step 03 of 06</span>
+        <h2 class="h2">Select Card Material</h2>
+        <p class="gscene__lead">Inspired by our bright Southampton studio, espresso ink, burgundy wax, and fine gold foil.</p>
+        <div class="g-materials">
+          <button type="button" class="g-mat" data-mat="silk" data-mat-lbl="White Silk" aria-pressed="true">
+            <i class="sw-silk"></i><span><b>White Silk</b><span>Pure studio white &amp; gold line</span></span>
+          </button>
+          <button type="button" class="g-mat" data-mat="espresso" data-mat-lbl="Espresso Noir" aria-pressed="false">
+            <i class="sw-espresso"></i><span><b>Espresso Noir</b><span>Deep #211917 &amp; gold foil</span></span>
+          </button>
+          <button type="button" class="g-mat" data-mat="burgundy" data-mat-lbl="Burgundy Velvet" aria-pressed="false">
+            <i class="sw-burgundy"></i><span><b>Burgundy Velvet</b><span>Signature #980808 edition</span></span>
+          </button>
+          <button type="button" class="g-mat" data-mat="champagne" data-mat-lbl="Champagne Gold" aria-pressed="false">
+            <i class="sw-champagne"></i><span><b>Champagne Gold</b><span>Brushed warm gold foil</span></span>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" data-prev>Back</button>
+          <button type="button" class="btn btn--primary" data-next>Write Personal Note</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="gscene" data-step="4">
+        <span class="eyebrow eyebrow--accent">Step 04 of 06</span>
+        <h2 class="h2">Add a Personal Note</h2>
+        <p class="gscene__lead">The card flips in 3D so you can preview your message on the reverse side.</p>
+        <label class="sr-only" for="inpMsg">Personal gift note</label>
+        <textarea class="g-input" id="inpMsg" rows="3" maxlength="120" placeholder="Write a warm note for the back of the card…"></textarea>
+        <div class="g-chips">
+          <button type="button" class="g-chip" data-qmsg>Time set aside just for you — calm care and effortless mornings.</button>
+          <button type="button" class="g-chip" data-qmsg>Happy Birthday! Treat yourself to something timeless.</button>
+          <button type="button" class="g-chip" data-qmsg>Thank you for everything you do — enjoy a quiet afternoon at Perfect Place.</button>
+        </div>
+        <div style="margin-bottom:22px">
+          <label class="ui-label" for="inpFrom" style="display:block;color:var(--muted);margin-bottom:6px">From (optional)</label>
+          <input class="g-input" id="inpFrom" maxlength="32" placeholder="e.g. With love, Alex">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" data-prev>Back</button>
+          <button type="button" class="btn btn--primary" data-next>Choose Delivery</button>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="gscene" data-step="5">
+        <span class="eyebrow eyebrow--accent">Step 05 of 06</span>
+        <h2 class="h2">How Should We Deliver It?</h2>
+        <p class="gscene__lead">Send immediately by email/text via GlossGenius or pick up a wax-sealed studio envelope in Southampton.</p>
+        <div class="g-opts">
+          <button type="button" class="g-opt" data-del="digital" data-del-lbl="Instant Digital Card (GlossGenius)" aria-pressed="true">
+            <span><b>Instant Digital Gift Card</b><span>Purchased &amp; delivered instantly through our official GlossGenius portal</span></span>
+            <em>Instant</em>
+          </button>
+          <button type="button" class="g-opt" data-del="studio" data-del-lbl="Wax-Sealed Studio Envelope Pickup" aria-pressed="false">
+            <span><b>Wax-Sealed Studio Envelope</b><span>Printed card in white silk envelope · pickup at 260 Knowles Ave, Unit 116</span></span>
+            <em>Free</em>
+          </button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--secondary" data-prev>Back</button>
+          <button type="button" class="btn btn--primary" data-next>Review Certificate</button>
+        </div>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="gscene" data-step="6">
+        <span class="eyebrow eyebrow--accent">Step 06 of 06</span>
+        <h2 class="h2">Ready to Present</h2>
+        <p class="gscene__lead">Review every detail below. Gift card sales are final and never expire for scheduled studio treatments.</p>
+        <dl class="g-recap-dl" id="finalRecap"></dl>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/shop/gift-cards" target="_blank" rel="noopener">
+            Buy Official Gift Card on GlossGenius
+            <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <button type="button" class="btn btn--secondary" id="reserveEnvBtn">Save &amp; Reserve Studio Envelope</button>
+        </div>
+        <div class="form-status" id="reserveStatus" role="status" hidden></div>
+        <div style="margin-top:18px">
+          <button type="button" class="btn btn--secondary btn--sm" data-prev>← Edit Details</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/gift.js?v=1"></script>
+</body>
+</html>
