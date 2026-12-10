@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  --wrap-max: 1520px;
+  --gut: clamp(20px, 3vw, 48px);
   --r-sm: 10px;
   --r-md: 20px;
   --r-lg: 28px;
@@ -353,260 +355,370 @@
 }
 
 /* ==========================================================================
-   1. CINEMATIC KINETIC PHOTO-WALL HERO (WHITE LUXURY + ESPRESSO + BURGUNDY + GOLD)
+   1. FULL-BLEED 100vw 3-COLUMN ARCHITECTURAL ATELIER HERO (0% EMPTY MARGINS)
+   Col 1: Pure Studio White #FFFFFF (Typography + Interactive Goal Switcher + CTA)
+   Col 2: Full-Height Real Studio Photography (100% bleed top-to-bottom)
+   Col 3: Deep Espresso #211917 (Founder + Live Quick-Pricing + 3D Gift Shortcut)
    ========================================================================== */
-.hero-cine {
-  position: relative;
-  padding: calc(var(--hdr-h) + 18px) 0 28px;
+.hero-tri {
+  padding-top: var(--hdr-h);
   min-height: 100svh;
-  display: flex;
-  align-items: center;
-  background: radial-gradient(760px 520px at 8% 18%, rgba(194, 160, 85, 0.12), transparent 62%),
-              radial-gradient(620px 440px at 88% 82%, rgba(152, 8, 8, 0.06), transparent 62%),
-              #ffffff;
-  overflow: hidden;
-}
-
-.hero-cine__grid {
+  width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: clamp(28px, 4.2vw, 56px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.96fr) minmax(0, 0.84fr);
+  border-bottom: 1px solid var(--gold-line);
+  background: #ffffff;
 }
 
-.hero-cine__copy {
-  position: relative;
-  z-index: 2;
+/* Col 1 — Pure Studio White */
+.htri-left {
+  padding: clamp(28px, 3.6vw, 56px) clamp(24px, 3.5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: radial-gradient(560px 420px at 0% 100%, rgba(194, 160, 85, 0.1), transparent 65%), #ffffff;
+  border-right: 1px solid var(--gold-line);
 }
 
-.hero-cine__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 14px;
+.htri-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
   border-radius: var(--r-pill);
   background: var(--surface);
-  border: 1px solid var(--gold-line);
+  border: 1px solid var(--line-strong);
+  width: min(100%, 400px);
+}
+
+.htri-switch button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink);
-  margin-bottom: 18px;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
 
-.hero-cine__badge i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2c6e49;
+.htri-switch button.is-on {
+  background: var(--ink);
+  color: #ffffff;
 }
 
-.hero-cine__h1 {
+.htri-h1 {
   font-family: var(--f-serif);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -0.025em;
-  font-size: clamp(32px, 3.55vw, 48px);
+  font-size: clamp(32px, 3.2vw, 54px);
   line-height: 1.04;
   color: var(--ink);
-  margin: 0;
+  margin: 18px 0 0;
 }
 
-.hero-cine__h1 .it {
-  display: inline-block;
+.htri-h1 .it {
   color: var(--accent);
 }
 
-.hero-cine__lead {
-  margin: 14px 0 0;
-  font-size: clamp(15.5px, 1.12vw, 17px);
-  line-height: 1.6;
+.htri-lead {
+  margin: 16px 0 0;
+  font-size: clamp(15.5px, 1.05vw, 17.5px);
+  line-height: 1.65;
   color: var(--ink-2);
-  max-width: 50ch;
+  max-width: 48ch;
 }
 
-.hero-cine__pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 16px 0 20px;
-}
-
-.hero-cine__pills a {
-  padding: 8px 14px;
-  border-radius: var(--r-pill);
-  background: #ffffff;
-  border: 1px solid var(--line-strong);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  transition: border-color 180ms, background-color 180ms, color 180ms, transform 180ms;
-}
-
-.hero-cine__pills a:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  transform: translateY(-1px);
-}
-
-.hero-cine__stats {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+.htri-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
-.hero-cine__stats b {
+.htri-facts b {
   display: block;
   font-family: var(--f-serif);
-  font-size: clamp(22px, 2vw, 28px);
+  font-size: clamp(20px, 1.6vw, 26px);
   font-weight: 600;
   color: var(--ink);
   line-height: 1.1;
 }
 
-.hero-cine__stats b .star {
+.htri-facts b .star {
   color: var(--gold-deep);
-  font-size: 16px;
+  font-size: 15px;
 }
 
-.hero-cine__stats span {
+.htri-facts span {
   display: block;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
 }
 
-/* 3-Column Kinetic Photo Wall (Real Studio Works, Soft Vertical Motion) */
-.kwall {
+/* Col 2 — Full-Height Editorial Photo Bleed */
+.htri-mid {
   position: relative;
-  height: clamp(480px, 74svh, 660px);
-  border-radius: var(--r-lg);
+  min-height: 540px;
   overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--gold-line);
-  padding: 10px;
-  box-shadow: var(--shadow-lift);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  background: var(--ink);
+  border-right: 1px solid var(--gold-line);
 }
 
-.kwall__cols {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  height: 100%;
-}
-
-.kwall__col {
-  overflow: hidden;
-  position: relative;
-}
-
-.kwall__track {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  will-change: transform;
-  animation: kScrollUp 34s linear infinite;
-}
-
-.kwall__col.is-rev .kwall__track {
-  animation: kScrollDown 38s linear infinite;
-}
-
-.kwall__col.is-slow .kwall__track {
-  animation-duration: 42s;
-}
-
-.kwall:hover .kwall__track {
-  animation-play-state: paused;
-}
-
-@keyframes kScrollUp {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-
-@keyframes kScrollDown {
-  from { transform: translateY(-50%); }
-  to { transform: translateY(0); }
-}
-
-.kwall__track figure {
-  margin: 0;
-  border-radius: 14px;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
-  background: var(--surface-2);
-  flex-shrink: 0;
-}
-
-.kwall__track img {
+.htri-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 24%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 650ms var(--ease), transform 1000ms var(--ease-enter);
 }
 
-/* Floating Glass Consult Card over Wall */
-.kwall-wrap {
-  position: relative;
+.htri-photo.is-on {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.kwall__float {
+.htri-mid::after {
+  content: '';
   position: absolute;
-  left: -24px;
-  bottom: 24px;
-  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(33, 25, 23, 0.14) 0%, transparent 45%, rgba(33, 25, 23, 0.84) 100%);
+}
+
+.htri-mid__tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(33, 25, 23, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(194, 160, 85, 0.5);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.htri-mid__tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.htri-mid__cap {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 3;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(33, 25, 23, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(194, 160, 85, 0.42);
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.htri-mid__cap b {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.htri-mid__cap span {
+  display: block;
+  font-size: 13px;
+  color: #d8cdc6;
+  margin-top: 2px;
+}
+
+/* Col 3 — Deep Espresso Interactive Atelier Rail */
+.htri-right {
+  background: radial-gradient(480px 420px at 80% 15%, rgba(194, 160, 85, 0.16), transparent 65%),
+              radial-gradient(420px 360px at 15% 88%, rgba(152, 8, 8, 0.18), transparent 65%),
+              #211917;
+  color: #f3ece7;
+  padding: clamp(26px, 3vw, 44px) clamp(22px, 2.8vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.htri-founder {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 18px;
-  border-radius: 18px;
-  background: rgba(33, 25, 23, 0.92);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(194, 160, 85, 0.55);
-  color: #ffffff;
-  box-shadow: 0 24px 56px -14px rgba(33, 25, 23, 0.55);
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(194, 160, 85, 0.25);
 }
 
-.kwall__float-ico {
-  width: 42px;
-  height: 42px;
+.htri-founder img {
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
-  background: var(--accent);
-  border: 1px solid var(--gold);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-  font-family: var(--f-serif);
-  font-size: 14px;
-  font-weight: 600;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1.5px solid var(--gold);
   flex-shrink: 0;
 }
 
-.kwall__float b {
+.htri-founder b {
   display: block;
-  font-size: 13.5px;
-  font-weight: 600;
+  font-family: var(--f-serif);
+  font-size: 16px;
   color: #ffffff;
-  line-height: 1.2;
 }
 
-.kwall__float span {
+.htri-founder span {
   display: block;
   font-size: 12px;
-  color: #d8cdc6;
+  color: var(--gold);
   margin-top: 2px;
+}
+
+.htri-rail-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+
+.htri-offers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.htri-offer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 180ms, background-color 180ms, transform 180ms;
+}
+
+.htri-offer:hover {
+  border-color: var(--gold);
+  background: rgba(194, 160, 85, 0.12);
+  transform: translateX(3px);
+}
+
+.htri-offer b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.htri-offer small {
+  display: block;
+  font-size: 12px;
+  color: #bfb2aa;
+  margin-top: 2px;
+}
+
+.htri-offer em {
+  font-style: normal;
+  font-family: var(--f-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.htri-gift-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(244, 236, 224, 0.96));
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  transition: transform 200ms var(--ease);
+}
+
+.htri-gift-mini:hover {
+  transform: translateY(-2px);
+}
+
+.htri-gift-mini small {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.htri-gift-mini b {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.htri-gift-mini span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+@media (max-width: 1120px) {
+  .hero-tri {
+    grid-template-columns: 1fr 1fr;
+    min-height: auto;
+  }
+  .htri-right {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 780px) {
+  .hero-tri {
+    grid-template-columns: 1fr;
+  }
+  .htri-left,
+  .htri-mid {
+    border-right: 0;
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .htri-mid {
+    min-height: 360px;
+  }
 }
 
 /* Gold Editorial Ticker Ribbon */

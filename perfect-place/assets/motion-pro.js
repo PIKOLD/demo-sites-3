@@ -260,8 +260,76 @@
     });
   }
 
+  /* 1B. Full-Bleed 3-Column Hero Goal Switcher (Laser vs PMU) */
+  function initTriHero() {
+    const btns = Array.from(document.querySelectorAll('[data-htri-mode]'));
+    const photos = Array.from(document.querySelectorAll('.htri-photo'));
+    const tag = document.getElementById('htriTag');
+    const capT = document.getElementById('htriCapT');
+    const capS = document.getElementById('htriCapS');
+    const capBtn = document.getElementById('htriCapBtn');
+    const railTitle = document.getElementById('htriRailTitle');
+    const offersEl = document.getElementById('htriOffers');
+    if (!btns.length || !offersEl) return;
+
+    const DATA = {
+      laser: {
+        tag: 'FDA-Cleared · MED808 Max 1200W',
+        capT: 'Integrated Contact Cooling',
+        capS: 'Women’s 6-session & Men’s 8-session courses · 20% off',
+        capBtnTxt: 'Open Laser Calculator',
+        capBtnHref: 'laser.html#laser-builder',
+        rail: 'Top Laser Courses (20% Off)',
+        items: [
+          ['Brazilian + Underarms (6-Pkg)', 'Save $216 vs single visits', '$864', 'laser.html#laser-builder'],
+          ['Essential Package (6-Pkg)', 'Full Legs + Brazilian + Underarms · Save $384', '$1,536', 'laser.html#laser-builder'],
+          ['Men’s Back + Shoulders (8-Pkg)', 'Save $398.40 · Free Consult + Patch ($0)', '$1,593.60', 'laser.html#laser-builder'],
+          ['Underarms Single / 6-Pkg', '20 min · Cooled diode tip', '$66 / $317', 'laser.html#laser-builder']
+        ]
+      },
+      pmu: {
+        tag: 'Machine-Only · Zero Microblading',
+        capT: 'Natural Healed Precision',
+        capS: 'Custom brow & lip mapping approved by you · $0 Consult',
+        capBtnTxt: 'Take PMU Matcher Quiz',
+        capBtnHref: 'pmu.html#pmu-quiz',
+        rail: 'Signature PMU & Bundles',
+        items: [
+          ['Nano Brows (Hair Strokes)', 'Gentle digital machine · 120 min', '$600', 'pmu.html'],
+          ['Ombré Powder Brows', 'Airbrushed finish for all skin types · 90 min', '$500', 'pmu.html'],
+          ['Lip Blush Enhancement', 'Sheer watercolor custom tint · 120 min', '$500', 'pmu.html'],
+          ['Powder Brows + Lip Blush Duo', 'Save $150 vs booking separately', '$850', 'prices.html']
+        ]
+      }
+    };
+
+    function setMode(m) {
+      const d = DATA[m] || DATA.laser;
+      btns.forEach((b) => {
+        const on = b.dataset.htriMode === m;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      photos.forEach((p) => p.classList.toggle('is-on', p.dataset.htriPhoto === m));
+      if (tag) tag.innerHTML = `<i></i>${d.tag}`;
+      if (capT) capT.textContent = d.capT;
+      if (capS) capS.textContent = d.capS;
+      if (capBtn) { capBtn.textContent = d.capBtnTxt; capBtn.href = d.capBtnHref; }
+      if (railTitle) railTitle.textContent = d.rail;
+      offersEl.innerHTML = d.items.map((it) => `
+        <a class="htri-offer" href="${it[3]}">
+          <span><b>${it[0]}</b><small>${it[1]}</small></span>
+          <em>${it[2]}</em>
+        </a>`).join('');
+    }
+
+    btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.htriMode)));
+    setMode('laser');
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initMegaMenu();
+    initTriHero();
     initScrollChoreography();
     initHeroV2();
     initHotspots();
