@@ -694,3 +694,13 @@ input,select,textarea{font:inherit;color:inherit}
 .camo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:340px}
 .camo-grid img{margin-top:0;max-width:none;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
 .camo-grid img.wide{grid-column:1/-1;aspect-ratio:1/1}
+/* 2026-12-10: выравнивание воздуха в hero и единые пропорции фото в прайсе */
+.hero{padding:52px 0 64px}
+.hero-ph{margin:0}
+.hero-facts{margin-top:32px}
+.pgroup aside>img{width:100%;max-width:340px;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%;border-radius:22px;margin-top:22px}
+@media (max-width:860px){
+  .hero{padding:28px 0 44px}
+  .hero-ph{margin:16px auto 12px}
+  .pgroup aside>img,.camo-grid{max-width:100%}
+}
