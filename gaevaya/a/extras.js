@@ -254,8 +254,9 @@
   </div></section>`;
 
   if (page === 'home') {
-    const hero = $('.hero'); if (hero) hero.insertAdjacentHTML('afterend', strip + reel);
+    const hero = $('.hero'); if (hero) hero.insertAdjacentHTML('afterend', strip);
     const reviews = $('#reviews'); if (reviews) reviews.insertAdjacentHTML('beforebegin', journal + book);
+    const cert = $('#certificate'); if (cert) cert.insertAdjacentHTML('beforebegin', reel);
   }
   if (page === 'prices') {
     const ph = $('.phero'); if (ph) ph.insertAdjacentHTML('afterend', levels);

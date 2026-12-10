@@ -688,3 +688,7 @@ input,select,textarea{font:inherit;color:inherit}
 .mnav a.btn{display:inline-flex;align-self:flex-start;padding:0 10px 0 26px;font-size:14px;line-height:1;border:0}
 /* mobile hero: позднее правило .hero-g не должно перебивать медиа-ветку (390/768: фото сжималось до 105px) */
 @media (max-width:860px){.hero-g{grid-template-columns:1fr}}
+/* 2026-12-10: коллаж 3 фото в блоке камуфляжа и ареол (prices.html) */
+.camo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:340px}
+.camo-grid img{margin-top:0;max-width:none;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
+.camo-grid img.wide{grid-column:1/-1;aspect-ratio:1/1}
