@@ -398,6 +398,15 @@ body.v2-dark .gf-chip:hover{border-color:var(--champ)}
 /* ---------- Footer ---------- */
 .ftr{background:#050507;border-top:1px solid var(--line);padding:64px 0 32px;margin-top:40px}
 .ftr-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr);gap:36px}
+.ftr-clean{display:grid;grid-template-columns:1.35fr .85fr .9fr 1fr;gap:36px;align-items:start}
+.ftr-clean h4{font:700 10px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--champ);margin-bottom:16px}
+.ftr-clean ul{list-style:none;display:grid;gap:9px;font-size:14px;color:#B5AFA6}
+.ftr-clean ul a:hover{color:#fff}
+.ftr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ftr-links a{padding:8px 13px;border-radius:999px;border:1px solid var(--line);font:700 11.5px/1 var(--f-sans);color:#E5E0D8;transition:.2s}
+.ftr-links a:hover{background:var(--champ);color:#0B0B0D;border-color:var(--champ)}
+@media (max-width:960px){.ftr-clean{grid-template-columns:1fr 1fr;gap:28px}}
+@media (max-width:600px){.ftr-clean{grid-template-columns:1fr}}
 .ftr-col-h{font:700 10px/1 var(--f-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--champ);margin-bottom:16px;display:block}
 .ftr-nav{list-style:none;display:grid;gap:10px;font-size:14px;color:#B5AFA6}
 .ftr-nav a:hover{color:#fff}

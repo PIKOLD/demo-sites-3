@@ -98,47 +98,49 @@
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="ftr" id="footer">
     <div class="wrap">
-      <div class="ftr-cols">
+      <div class="ftr-clean">
         <div>
-          <div class="logo" style="margin-bottom:18px">
+          <div class="logo" style="margin-bottom:16px">
             <span class="logo-mark" style="background:var(--obs2);border:1px solid rgba(228,215,200,.28)">NT</span>
             <span class="logo-t"><b style="color:#fff">Natalia Trus</b><small style="color:var(--champ)">Studio · Долгопрудный</small></span>
           </div>
-          <p style="font-size:14px;color:#B9B3AA;max-width:36ch;line-height:1.6">Студия гладкости и&nbsp;аппаратной эстетики: лазер ENIGMA&nbsp;2000W («5&nbsp;сеансов» и&nbsp;классика), Morpheus&nbsp;8, полимерная депиляция, удаление тату, косметология и&nbsp;обучение.</p>
+          <p style="font-size:14px;color:#B9B3AA;max-width:34ch;line-height:1.6">Студия гладкости и&nbsp;аппаратной эстетики: ENIGMA&nbsp;2000W («5&nbsp;сеансов»), Morpheus&nbsp;8, депиляция от&nbsp;Чемпиона Мира, удаление тату и&nbsp;обучение.</p>
           <p style="margin-top:16px;font:700 20px/1.2 var(--f-sans)"><a href="${D.telHref}">${D.phone}</a></p>
-          <div class="ftr-links">
-            <a href="${D.yclients}" target="_blank" rel="noopener">YCLIENTS</a>
-            <a href="${D.tgChat}" target="_blank" rel="noopener">Telegram</a>
-            <a href="${D.tgChannel}" target="_blank" rel="noopener">Канал студии</a>
-            <a href="${D.vk}" target="_blank" rel="noopener">ВКонтакте</a>
-          </div>
         </div>
 
         <div>
-          <span class="ftr-col-h">Разделы сайта</span>
-          <ul class="ftr-nav">
-            <li><a href="prices.html">Полный прайс-лист (11&nbsp;разделов)</a></li>
-            <li><a href="laser.html">Лазер ENIGMA&nbsp;2000W и&nbsp;Morpheus&nbsp;8</a></li>
-            <li><a href="gift.html">3D-конструктор онлайн-сертификатов</a></li>
-            <li><a href="school.html">Обучение у&nbsp;Чемпиона Мира</a></li>
-            <li><a href="about.html">О&nbsp;студии и&nbsp;стерилизации</a></li>
-            <li><a href="contacts.html">Контакты и&nbsp;карта проезда</a></li>
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="prices.html">Полный прайс (11&nbsp;разделов)</a></li>
+            <li><a href="laser.html">Лазер ENIGMA&nbsp;2000W</a></li>
+            <li><a href="gift.html">3D-конструктор сертификатов</a></li>
+            <li><a href="school.html">Обучение у&nbsp;Натальи Трус</a></li>
+            <li><a href="about.html">О&nbsp;студии и&nbsp;команде</a></li>
+            <li><a href="contacts.html">Контакты и&nbsp;маршрут</a></li>
           </ul>
         </div>
 
         <div>
-          <span class="ftr-col-h">Студия на&nbsp;карте</span>
-          <div class="ftr-loc">
-            <img src="ph/studio-cups-s.webp" loading="lazy" alt="Кабинет Natalia Trus Studio">
-            <div class="ftr-loc-b">
-              <b>Первомайская ул., 17</b>
-              <span>мкр.&nbsp;Старый Город · 249&nbsp;м от&nbsp;ост.&nbsp;«Нарсуд»<br>${D.hoursFull}</span>
-              <span style="color:var(--champ-l);font-weight:700">★ ${D.rating} · ${D.reviewsCount}&nbsp;отзывов · Хорошее место 2026</span>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
-                <a class="btn btn-champ btn-sm" style="min-height:36px;padding:0 14px;font-size:11.5px" href="${D.yaRoute}" target="_blank" rel="noopener">Маршрут</a>
-                <a class="btn btn-ghost btn-sm" style="min-height:36px;padding:0 14px;font-size:11.5px" href="${D.yaUrl}" target="_blank" rel="noopener">Яндекс Карты</a>
-              </div>
-            </div>
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="prices.html#cat-laser5">Лазер «5&nbsp;сеансов» (−50%)</a></li>
+            <li><a href="prices.html#cat-morpheus">RF-лифтинг Morpheus&nbsp;8 (−20%)</a></li>
+            <li><a href="prices.html#cat-wax-w">Полимерная депиляция</a></li>
+            <li><a href="prices.html#cat-tattoo">Удаление тату LASTIK M-PRO</a></li>
+            <li><a href="prices.html#cat-cosmo">Косметология EVASION / ISOV</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Студия</h4>
+          <p style="font-size:14px;color:#E5E0D8;line-height:1.55">г.&nbsp;Долгопрудный,<br>Первомайская ул., 17</p>
+          <p style="font-size:12.5px;color:#9F9990;margin-top:4px;line-height:1.5">249&nbsp;м от&nbsp;ост.&nbsp;«Нарсуд»<br>${D.hoursFull}</p>
+          <p style="margin-top:10px;font-size:12.5px;color:var(--champ-l);font-weight:700">★ ${D.rating} · ${D.reviewsCount}&nbsp;отзывов · Хорошее место 2026</p>
+          <div class="ftr-links">
+            <a href="${D.yclients}" target="_blank" rel="noopener">YCLIENTS</a>
+            <a href="${D.tgChat}" target="_blank" rel="noopener">Telegram</a>
+            <a href="${D.yaRoute}" target="_blank" rel="noopener">Маршрут</a>
+            <a href="${D.vk}" target="_blank" rel="noopener">ВК</a>
           </div>
         </div>
       </div>
@@ -184,11 +186,15 @@
   /* Duplicate ticker smoothly */
   $$('.ticker-t').forEach(t => { t.innerHTML += t.innerHTML; });
 
-  /* Reveal on scroll */
+  /* Reveal on scroll (with immediate viewport check) */
+  const rvEls = $$('.rv');
   const io = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  $$('.rv').forEach(el => io.observe(el));
+  }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+  rvEls.forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight + 80) el.classList.add('vis');
+    else io.observe(el);
+  });
 
   /* ---------- Lightbox & Gallery Filter ---------- */
   const lb = $('#ntLb');
