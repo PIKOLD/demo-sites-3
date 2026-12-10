@@ -333,7 +333,9 @@ input,select,textarea{font:inherit;color:inherit}
 .pills a:hover{background:var(--cream);color:var(--esp)}
 .addr{display:grid;gap:4px;margin-top:22px;font-size:15px;color:#c9bcae}
 .addr b{color:var(--cream);font-size:22px;font-family:var(--g1)}
-.giant{font:500 italic clamp(110px,24vw,380px)/.8 var(--g2);letter-spacing:-.03em;text-align:center;margin:80px 0 10px;background:linear-gradient(100deg,#8e8e93,#fdfdfd 25%,#55555a 45%,#f2f2f2 60%,#8e8e93 80%,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 9s linear infinite;user-select:none}
+.giant{font:700 clamp(24px,6.2vw,98px)/1 var(--g1);letter-spacing:.06em;text-transform:uppercase;text-align:center;margin:64px 0 18px;background:linear-gradient(100deg,#8e8e93,#fdfdfd 25%,#55555a 45%,#f2f2f2 60%,#8e8e93 80%,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 9s linear infinite;user-select:none}
+.ftr-logo{color:var(--cream)}
+.ftr-logo small{color:#c9bcae}
 @keyframes gl{to{background-position:-200% 0}}
 .ftr-b{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:#9c8f84;border-top:1px solid rgba(255,255,255,.1);padding-top:22px}
 

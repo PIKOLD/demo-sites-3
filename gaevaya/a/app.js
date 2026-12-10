@@ -38,13 +38,14 @@ const ic = {
 };
 document.body.insertAdjacentHTML('beforeend', `<footer class="ftr" id="contacts"><div class="wrap">
 <div class="ftr-g"><div>
-<span class="eyebrow">Контакты</span><h2 class="h2" style="margin-top:16px">Студия <span class="it" style="color:var(--lime)">Beauty&nbsp;Home</span><br>и школа PMU</h2>
+<div class="logo ftr-logo"><span>EVGENIA<br>GAEVAYA<small>BEAUTY HOME · PMU SCHOOL · SARATOV</small></span></div>
+<span class="eyebrow" style="margin-top:24px">Контакты</span><h2 class="h2" style="margin-top:16px">Студия <span class="it" style="color:var(--lime)">Beauty&nbsp;Home</span><br>и школа PMU</h2>
 <div class="addr"><b>ул. Пугачёва, 51Б</b>ЖК «Лазурный», Фрунзенский район, Саратов<br>С 09:00, по&nbsp;предварительной записи<br><a href="${C.telh}" style="color:var(--cream);font-weight:700">${C.tel}</a></div>
 <div class="rounds"><a class="round" href="${C.telh}" aria-label="Позвонить">${ic.tel}</a><a class="round" href="${C.wa}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic.wa}</a><a class="round" href="${C.tg}" target="_blank" rel="noopener" aria-label="Telegram">${ic.tg}</a><a class="round" href="${C.dk}" target="_blank" rel="noopener" aria-label="Онлайн-запись DIKIDI">${ic.dk}</a></div>
 <div class="pills"><a href="${C.ig}" target="_blank" rel="noopener">Instagram*</a><a href="${C.vk}" target="_blank" rel="noopener">ВКонтакте</a><a href="${C.dk}" target="_blank" rel="noopener">DIKIDI · 5,0</a><a href="${C.ya}" target="_blank" rel="noopener">Яндекс Карты</a><a href="${C.gis}" target="_blank" rel="noopener">2ГИС · 5,0</a></div>
 </div>
 ${page === 'contacts' ? '' : `<div class="map"><iframe loading="lazy" title="Карта: Beauty Home, Пугачёва 51Б" src="https://yandex.ru/map-widget/v1/?ll=46.002941%2C51.528873&mode=search&oid=12686292951&ol=biz&z=16"></iframe></div>`}</div>
-<div class="giant" aria-hidden="true">Gaevaya</div>
+<div class="giant" aria-hidden="true">EVGENIA GAEVAYA</div>
 <div class="ftr-b"><span>ИП Гаевая Евгения Алексеевна · ИНН 645207249299</span><span>${nav.map(n => `<a href="${n[0]}">${n[1]}</a>`).join(' · ')}</span><span>*Instagram принадлежит Meta, признанной экстремистской в&nbsp;РФ</span></div>
 </div></footer><div class="lb" role="dialog" aria-modal="true"><button class="x" aria-label="Закрыть">✕</button><button class="pv" aria-label="Назад">←</button><img alt=""><p></p><button class="nx" aria-label="Вперёд">→</button></div>`);
 
