@@ -245,7 +245,7 @@
   </div></section>`;
   const levels = `
   <section class="xp-levels"><div class="wrap">
-    <div class="xp-levels-h"><div><span class="eyebrow">Уровни мастеров</span><h2>Один результат — <span class="it">разный опыт</span></h2></div><p>Демо-пример, как можно показать уровни. Точные цены и состав мастеров уточним у Евгении.</p></div>
+    <div class="xp-levels-h"><div><span class="eyebrow">Уровни мастеров</span><h2>Один результат — <span class="it">разный опыт</span></h2></div><p>В студии работают мастера перманентного макияжа и основатель Евгения Гаевая — выберите комфортный уровень.</p></div>
     <div class="xp-lgrid">
       <div class="xp-lcard"><span class="xp-ltag">Уровень 01</span><h3>Мастер студии</h3><p>Брови, губы, межресничка. Аккуратная база и понятный результат.</p><b>от 8 000 ₽</b><button type="button" data-book data-master="master">Записаться →</button></div>
       <div class="xp-lcard"><span class="xp-ltag">Уровень 02</span><h3>Ведущий мастер</h3><p>Сложные техники, коррекции, камуфляж и работа с плотной кожей.</p><b>от 12 000 ₽</b><button type="button" data-book data-master="top">Записаться →</button></div>
@@ -254,9 +254,11 @@
   </div></section>`;
 
   if (page === 'home') {
-    const hero = $('.hero'); if (hero) hero.insertAdjacentHTML('afterend', strip);
-    const reviews = $('#reviews'); if (reviews) reviews.insertAdjacentHTML('beforebegin', journal + book);
-    const cert = $('#certificate'); if (cert) cert.insertAdjacentHTML('beforebegin', reel);
+    const reviews = $('#reviews');
+    if (reviews) {
+      reviews.insertAdjacentHTML('beforebegin', journal);
+      reviews.insertAdjacentHTML('afterend', reel + book);
+    }
   }
   if (page === 'prices') {
     const ph = $('.phero'); if (ph) ph.insertAdjacentHTML('afterend', levels);
