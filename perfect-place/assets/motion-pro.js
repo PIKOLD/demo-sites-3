@@ -207,7 +207,61 @@
     sync();
   }
 
+  /* 0. Premium Mega Menu & Scroll Shadow */
+  function initMegaMenu() {
+    const nav = document.querySelector('header.nav');
+    if (nav) {
+      const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+
+    const trigger = document.getElementById('megaTrigger');
+    const wrap = document.getElementById('megaWrap');
+    const panel = document.getElementById('megaPanel');
+    if (!trigger || !panel) return;
+
+    let timer = null;
+    const open = () => {
+      clearTimeout(timer);
+      panel.classList.add('is-open');
+      panel.setAttribute('aria-hidden', 'false');
+      if (wrap) wrap.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    };
+    const close = (delay = 140) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        panel.classList.remove('is-open');
+        panel.setAttribute('aria-hidden', 'true');
+        if (wrap) wrap.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }, delay);
+    };
+
+    if (FINE_PTR) {
+      if (wrap) {
+        wrap.addEventListener('mouseenter', open);
+        wrap.addEventListener('mouseleave', () => close(160));
+      }
+      panel.addEventListener('mouseenter', open);
+      panel.addEventListener('mouseleave', () => close(160));
+    }
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (panel.classList.contains('is-open')) close(0);
+      else open();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close(0);
+    });
+    document.addEventListener('click', (e) => {
+      if (!panel.contains(e.target) && (!wrap || !wrap.contains(e.target))) close(0);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    initMegaMenu();
     initScrollChoreography();
     initHeroV2();
     initHotspots();

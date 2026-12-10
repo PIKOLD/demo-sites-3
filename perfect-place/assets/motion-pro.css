@@ -29,23 +29,316 @@
   padding: 0 20px;
 }
 
-/* Frosted floating header */
-.nav {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+/* ==========================================================================
+   0. PREMIUM 2-TIER LUXURY NAVIGATION + FLOATING CAPSULE + MEGA MENU
+   ========================================================================== */
+:root {
+  --top-h: 34px;
+  --nav-h: 74px;
+  --hdr-h: calc(var(--top-h) + var(--nav-h));
 }
 
-/* Scroll progress hairline under header */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--top-h);
+  z-index: 92;
+  background: var(--ink);
+  color: #e6dcd5;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(194, 160, 85, 0.25);
+}
+
+.topbar__in {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar__left,
+.topbar__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.topbar__sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(194, 160, 85, 0.45);
+}
+
+.topbar b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.nav {
+  top: var(--top-h);
+  height: var(--nav-h);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 240ms var(--ease);
+}
+
+.nav.is-scrolled {
+  box-shadow: 0 14px 40px -22px rgba(33, 25, 23, 0.22);
+}
+
+/* Floating capsule around primary nav links */
+.nav__capsule {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  list-style: none;
+  margin: 0;
+}
+
+.nav__capsule > li {
+  position: relative;
+}
+
+.nav__capsule .nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 15px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.nav__capsule .nav__link::after {
+  display: none;
+}
+
+.nav__capsule .nav__link:hover {
+  background: #ffffff;
+  color: var(--accent);
+}
+
+.nav__capsule .nav__link[aria-current="page"] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.nav__chev {
+  width: 11px;
+  height: 11px;
+  transition: transform 200ms var(--ease);
+}
+
+.has-mega:hover .nav__chev,
+.has-mega.is-open .nav__chev {
+  transform: rotate(180deg);
+}
+
+/* Full-width Luxury Mega Menu Dropdown */
+.mega {
+  position: fixed;
+  top: var(--hdr-h);
+  left: 0;
+  right: 0;
+  z-index: 88;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--gold-line);
+  box-shadow: 0 32px 72px -24px rgba(33, 25, 23, 0.25);
+  padding: 28px 0 32px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease), visibility 220ms;
+}
+
+.mega.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mega__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.mega__col h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 12px;
+}
+
+.mega__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mega__col a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.mega__col a span {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.mega__col a:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.mega__card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  transition: transform 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.mega__card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.mega__card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62);
+  transition: transform 600ms var(--ease-enter);
+}
+
+.mega__card:hover img {
+  transform: scale(1.04);
+}
+
+.mega__card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 20%, rgba(33, 25, 23, 0.9) 100%);
+}
+
+.mega__card > div {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.mega__card small {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.mega__card b {
+  display: block;
+  font-family: var(--f-serif);
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.mega__card span {
+  display: block;
+  font-size: 12.5px;
+  color: #e0d5ce;
+  margin-top: 4px;
+}
+
 .scroll-line {
   position: fixed;
-  top: var(--nav-h);
+  top: var(--hdr-h);
   left: 0;
   height: 2px;
   width: 0%;
   background: linear-gradient(90deg, var(--gold), var(--accent));
   z-index: 95;
   pointer-events: none;
+}
+
+.hero-v2 {
+  padding-top: calc(var(--hdr-h) + clamp(20px, 2.8vh, 34px));
+}
+
+.sub-hero {
+  padding: calc(var(--hdr-h) + clamp(36px, 5vh, 60px)) 0 clamp(36px, 4.5vh, 56px);
+  background: radial-gradient(840px 420px at 88% 12%, rgba(194, 160, 85, 0.12), transparent 62%),
+              var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.msheet {
+  inset: var(--hdr-h) 0 0 0;
+}
+
+@media (max-width: 1120px) {
+  .nav__capsule .nav__link {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    display: none;
+  }
+  :root {
+    --top-h: 0px;
+    --hdr-h: var(--nav-h);
+  }
+  .nav__capsule,
+  .mega {
+    display: none !important;
+  }
 }
 
 /* Gentle editorial reveal */
@@ -671,6 +964,10 @@
 /* ==========================================================================
    4. ANIMATED SAVINGS METER IN LASER BUILDER
    ========================================================================== */
+.builder {
+  max-width: 100%;
+  overflow-x: clip;
+}
 .builder__controls,
 .builder__summary,
 .quiz-card,
