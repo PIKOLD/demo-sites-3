@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 <body data-page="prices">
 
@@ -19,7 +19,7 @@
     <div class="crumbs"><a href="index.html">Главная</a> / Прайс-лист</div>
     <span class="eyebrow">Актуальный прайс из&nbsp;YCLIENTS · 11&nbsp;разделов</span>
     <h1 class="h1" style="margin-top:14px">Услуги и&nbsp;<em>стоимость</em></h1>
-    <p class="lead" style="margin-top:16px">Открытые цены и&nbsp;длительность каждой процедуры. Переключайте режим ниже, чтобы сразу увидеть цену с&nbsp;учётом первого визита, скидки до&nbsp;12:00 или&nbsp;мужского прайса.</p>
+    <p class="lead" style="margin-top:16px">Открытые цены и&nbsp;длительность каждой процедуры. Переключайте скидку сверху и&nbsp;добавляйте услуги в&nbsp;расчёт справа — сразу покажем итог и&nbsp;сформируем запись в&nbsp;Telegram.</p>
   </div>
 </section>
 
@@ -34,13 +34,27 @@
         <button type="button" class="calc-mod" data-pmode="men">Мужской ЛЭ (+20%)</button>
       </div>
     </div>
-    <nav class="ptabs" id="pTabs" aria-label="Разделы прайса"></nav>
   </div>
 </div>
 
-<main class="wrap" id="ntPrices" style="padding-bottom:64px"></main>
+<div class="wrap p1-layout">
+  <aside class="p1-side" id="pSideNav" aria-label="Разделы прайса"></aside>
+  <main id="ntPrices"></main>
+  <aside class="p1-basket">
+    <span class="eyebrow" style="color:var(--champ-l)">Ваш визит</span>
+    <h3>Расчёт стоимости</h3>
+    <ul class="p1-bitems" id="p1BagItems"></ul>
+    <div style="padding-top:12px;border-top:1px solid var(--line-d)">
+      <div id="p1BagSum" style="font:600 40px/1 var(--f-serif);color:var(--champ-l)">0&nbsp;₽</div>
+      <div id="p1BagSave" style="font-size:12.5px;color:#8FE3B0;margin-top:6px;font-weight:600">Скидки −50% / −20% на&nbsp;первый визит</div>
+    </div>
+    <a class="btn btn-champ btn-sm" id="p1BagTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener" style="width:100%">Отправить в&nbsp;Telegram</a>
+    <a class="btn btn-ghost btn-sm" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener" style="width:100%;color:#F7F5F1;border-color:rgba(255,255,255,.22)">Выбрать окно в&nbsp;YCLIENTS</a>
+    <button type="button" id="p1BagClear" style="font-size:12px;color:#9E988E;text-decoration:underline">Сбросить выбор</button>
+  </aside>
+</div>
 
-<script src="assets/data.js?v=1"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/data.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
 </body>
 </html>

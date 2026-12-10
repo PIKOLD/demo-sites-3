@@ -4,147 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Онлайн-сертификаты — Natalia Trus Studio, Долгопрудный</title>
-<meta name="description" content="Конструктор подарочных онлайн-сертификатов Natalia Trus Studio: выберите номинал или процедуру, дизайн карты, подпись и способ доставки.">
+<title>Онлайн-сертификаты 3D — Natalia Trus Studio, Долгопрудный</title>
+<meta name="description" content="Интерактивный 3D-конструктор подарочных сертификатов Natalia Trus Studio: выберите повод, номинал или процедуру, отделку карты, подпись и способ вручения.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=2">
+<link rel="stylesheet" href="assets/gift3d.css?v=2">
 </head>
 <body data-page="gift">
 
-<section class="phero">
+<main class="g3-shell" id="ntGift3D">
   <div class="wrap">
-    <div class="crumbs"><a href="index.html">Главная</a> / Подарочные сертификаты</div>
-    <span class="eyebrow">Онлайн-конструктор подарка</span>
-    <h1 class="h1" style="margin-top:14px">Подарочный <em>сертификат</em></h1>
-    <p class="lead" style="margin-top:16px">Соберите персональную карту за&nbsp;минуту — в&nbsp;электронном виде в&nbsp;Telegram или&nbsp;в&nbsp;фирменном чёрном конверте в&nbsp;студии на&nbsp;Первомайской, 17.</p>
-  </div>
-</section>
-
-<section class="sec" style="padding-top:10px" id="ntGift">
-  <div class="wrap gift-grid">
-    <div class="gift-stage">
-      <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
-        <span class="eyebrow">Живой 3D-превью</span>
-        <button class="btn btn-ghost btn-sm" type="button" id="gFlip">Повернуть карту ↻</button>
+    <div class="g3-head">
+      <div>
+        <div class="crumbs"><a href="index.html">Главная</a> / Подарочные сертификаты</div>
+        <span class="eyebrow">Gift Atelier · 3D-конструктор</span>
+        <h1 class="h1" style="margin-top:12px">Подарочный <em>сертификат</em></h1>
       </div>
+      <ol class="g3-steps" id="g3Steps" aria-label="Шаги создания сертификата">
+        <li class="on"><span>01</span><b>Повод</b></li>
+        <li><span>02</span><b>Подарок</b></li>
+        <li><span>03</span><b>Отделка</b></li>
+        <li><span>04</span><b>Подпись</b></li>
+        <li><span>05</span><b>Вручение</b></li>
+        <li><span>06</span><b>Готово</b></li>
+      </ol>
+    </div>
 
-      <div class="c3-wrap" id="c3Wrap">
-        <div class="c3-tilt" id="c3Tilt">
-          <div class="c3-card d-obs" id="c3Card">
-            <div class="c3-face front">
-              <span class="c3-glare"></span>
-              <div class="c3-top"><span>NATALIA TRUS STUDIO</span><span>GIFT CERTIFICATE</span></div>
-              <div class="c3-mid">
-                <div class="c3-to g-to">Для вас</div>
-                <div class="c3-msg g-ms"></div>
-              </div>
-              <div class="c3-bot">
-                <div><div class="c3-srv g-sv">Номинал на любые услуги</div><div class="c3-amt g-am">10&nbsp;000&nbsp;₽</div></div>
-                <div style="font-size:11.5px;opacity:.78" class="g-fr"></div>
-              </div>
-            </div>
-            <div class="c3-face back">
-              <span class="c3-glare"></span>
-              <div class="c3-top"><span>NATALIA TRUS STUDIO</span><span class="g-am">10&nbsp;000&nbsp;₽</span></div>
-              <div class="c3-qr-row">
-                <svg class="c3-qr" id="c3Qr" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg>
-                <div>
-                  <div class="c3-code" id="c3Code">NT-GIFT-2026</div>
-                  <div class="c3-meta">г.&nbsp;Долгопрудный, Первомайская ул., 17<br>+7&nbsp;(967)&nbsp;125-25-08 · @trusnatalya</div>
+    <div class="g3-stage-grid">
+      <!-- LEFT: LIVE 3D MOTION STAGE -->
+      <div class="g3-scene" id="g3Scene">
+        <canvas class="g3-particles" id="g3Particles" aria-hidden="true"></canvas>
+        <div class="g3-scene-top">
+          <span class="g3-live-badge"><i></i>3D LIVE PREVIEW</span>
+          <button class="g3-flip-btn" type="button" id="g3Flip">Повернуть карту ↻</button>
+        </div>
+
+        <div class="g3-viewport" id="g3Viewport">
+          <div class="g3-env" id="g3Env" aria-hidden="true">
+            <div class="g3-env-back"></div>
+            <div class="g3-env-flap"></div>
+            <div class="g3-env-front"></div>
+            <div class="g3-seal">NT</div>
+          </div>
+
+          <div class="g3-float">
+            <div class="g3-tilt" id="g3Tilt">
+              <div class="g3-card m-obs" id="g3Card">
+                <i class="g3-edge" style="transform:translateZ(-1px)"></i>
+                <i class="g3-edge" style="transform:translateZ(-2px)"></i>
+                <i class="g3-edge" style="transform:translateZ(-3px)"></i>
+                <i class="g3-edge" style="transform:translateZ(-4px)"></i>
+                <i class="g3-edge" style="transform:translateZ(-5px)"></i>
+
+                <div class="g3-face front">
+                  <span class="g3-silk-sheen"></span>
+                  <span class="g3-glare"></span>
+                  <div class="g3-f-top">
+                    <div class="g3-brand">
+                      <svg width="24" height="16" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M18 2C14 8 14 14 18 20C22 14 22 8 18 2Z"/><path d="M18 20C11 17 7 12 6 6C11 8 15 12 18 20Z"/><path d="M18 20C25 17 29 12 30 6C25 8 21 12 18 20Z"/><path d="M18 20C9 19 3 16 1 12C6 12 12 15 18 20Z"/><path d="M18 20C27 19 33 16 35 12C30 12 24 15 18 20Z"/></svg>
+                      <span>NATALIA TRUS<em>STUDIO</em></span>
+                    </div>
+                    <span class="g3-occ-tag" data-g="occ">День рождения</span>
+                  </div>
+                  <div class="g3-f-mid">
+                    <div class="g3-for" data-g="to">Для особенной</div>
+                    <div class="g3-srv-line" data-g="srv">Номинал на любые услуги студии</div>
+                  </div>
+                  <div class="g3-f-bot">
+                    <div class="g3-amt" data-g="am">10&nbsp;000&nbsp;₽</div>
+                    <div class="g3-sign"><span data-g="from"></span><small>ДОЛГОПРУДНЫЙ · ПЕРВОМАЙСКАЯ, 17</small></div>
+                  </div>
                 </div>
-              </div>
-              <div class="c3-bot">
-                <span class="c3-srv g-dl">В Telegram</span>
-                <span class="c3-srv g-to">Для вас</span>
+
+                <div class="g3-face back">
+                  <span class="g3-silk-sheen"></span>
+                  <span class="g3-glare"></span>
+                  <div class="g3-f-top">
+                    <span class="g3-occ-tag">NATALIA TRUS STUDIO</span>
+                    <span class="g3-occ-tag" data-g="am">10&nbsp;000&nbsp;₽</span>
+                  </div>
+                  <div class="g3-b-mid">
+                    <svg class="g3-qr" id="g3Qr" viewBox="0 0 21 21" shape-rendering="crispEdges"></svg>
+                    <div class="g3-b-copy">
+                      <div class="g3-b-msg" data-g="msg">Пусть каждый день дарит ощущение лёгкости, гладкости и уверенности.</div>
+                      <div class="g3-b-code" id="g3Code">NT-2026-8410</div>
+                      <div class="g3-b-adr">Первомайская ул., 17 · +7&nbsp;(967)&nbsp;125-25-08</div>
+                    </div>
+                  </div>
+                  <div class="g3-f-bot">
+                    <span class="g3-occ-tag" data-g="dl">В Telegram</span>
+                    <span class="g3-occ-tag" data-g="from">Natalia Trus</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+
+        <div class="g3-summary-bar">
+          <div><span>Подарок</span><b data-g="am">10&nbsp;000&nbsp;₽</b></div>
+          <div><span>Отделка</span><b data-g="mat">Чёрный бархат</b></div>
+          <div><span>Вручение</span><b data-g="dl">В Telegram</b></div>
+        </div>
       </div>
 
-      <p style="font-size:12.5px;color:#B8B2A9;text-align:center">Наклоните карту курсором — в&nbsp;рабочей версии после онлайн-оплаты сертификат приходит с&nbsp;уникальным QR-кодом и&nbsp;учётом баланса в&nbsp;боте студии.</p>
-      <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px">
-        <img src="ph/cert-black-s.webp" loading="lazy" alt="Фирменный сертификат Natalia Trus Studio" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%">
-        <img src="ph/cert-close-s.webp" loading="lazy" alt="Чёрный конверт сертификата" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%">
+      <!-- RIGHT: STEP-BY-STEP INTERACTIVE WIZARD (ONE STEP AT A TIME) -->
+      <div class="g3-wizard">
+        <!-- STEP 1: OCCASION -->
+        <div class="g3-pane on" data-step="0">
+          <span class="eyebrow">Шаг 1 из&nbsp;5 · Повод</span>
+          <h2 class="h2">Для&nbsp;кого и&nbsp;по&nbsp;<em>какому поводу</em>?</h2>
+          <p class="lead">Выберите повод — он красиво появится на&nbsp;лицевой стороне карты, а&nbsp;мы подскажем тёплые слова для&nbsp;пожелания.</p>
+          <div class="g3-occ-grid">
+            <button type="button" class="g3-tile on" data-occ="День рождения"><b>День рождения</b><span>Именной подарок с&nbsp;вашим пожеланием</span></button>
+            <button type="button" class="g3-tile" data-occ="Для любимой"><b>Для&nbsp;любимой</b><span>Забота и&nbsp;эстетика без&nbsp;повода</span></button>
+            <button type="button" class="g3-tile" data-occ="8 Марта / Праздник"><b>Праздник</b><span>К&nbsp;особенной дате или&nbsp;юбилею</span></button>
+            <button type="button" class="g3-tile" data-occ="Для мамы / подруги"><b>Маме или&nbsp;подруге</b><span>Тёплый жест внимания и&nbsp;отдыха</span></button>
+            <button type="button" class="g3-tile" data-occ="Для мужчины"><b>Для&nbsp;мужчины</b><span>Мужская депиляция, лазер, косметология</span></button>
+            <button type="button" class="g3-tile" data-occ="Просто так"><b>Просто так</b><span>Когда хочется порадовать сегодня</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 2: AMOUNT OR SERVICE -->
+        <div class="g3-pane" data-step="1">
+          <span class="eyebrow">Шаг 2 из&nbsp;5 · Наполнение</span>
+          <h2 class="h2">Сумма или&nbsp;<em>конкретная процедура</em>?</h2>
+          <div class="g3-seg">
+            <button type="button" class="on" data-mode="sum">Номинал (сумма)</button>
+            <button type="button" data-mode="srv">Услуга из&nbsp;прайса</button>
+          </div>
+
+          <div class="g3-am-grid" id="g3PaneSum">
+            <button type="button" class="g3-am" data-am="3 000 ₽" data-srv="Номинал на любые услуги студии"><b>3&nbsp;000&nbsp;₽</b><span>депиляция или&nbsp;уход</span></button>
+            <button type="button" class="g3-am" data-am="5 000 ₽" data-srv="Номинал на любые услуги студии"><b>5&nbsp;000&nbsp;₽</b><span>лазер или&nbsp;чистка</span></button>
+            <button type="button" class="g3-am on" data-am="10 000 ₽" data-srv="Номинал на любые услуги студии"><i>хит</i><b>10&nbsp;000&nbsp;₽</b><span>на&nbsp;любые процедуры</span></button>
+            <button type="button" class="g3-am" data-am="15 000 ₽" data-srv="Номинал на любые услуги студии"><b>15&nbsp;000&nbsp;₽</b><span>курс лазера / уход</span></button>
+            <button type="button" class="g3-am" data-am="22 000 ₽" data-srv="Номинал на любые услуги студии"><b>22&nbsp;000&nbsp;₽</b><span>RF-лифтинг Morpheus&nbsp;8</span></button>
+            <button type="button" class="g3-am" data-am="35 000 ₽" data-srv="Номинал на любые услуги студии"><b>35&nbsp;000&nbsp;₽</b><span>VIP-комплекс / курс</span></button>
+          </div>
+
+          <div class="g3-am-grid" id="g3PaneSrv" hidden>
+            <button type="button" class="g3-am" data-am="5 000 ₽" data-srv="Лазер «5 сеансов» · Подмышки"><b>5&nbsp;000&nbsp;₽</b><span>Лазер «5&nbsp;сеансов» подмышки</span></button>
+            <button type="button" class="g3-am" data-am="8 000 ₽" data-srv="Лазер «5 сеансов» · Голени"><b>8&nbsp;000&nbsp;₽</b><span>Лазер «5&nbsp;сеансов» голени</span></button>
+            <button type="button" class="g3-am" data-am="6 000 ₽" data-srv="Флэш-уход за лицом"><b>6&nbsp;000&nbsp;₽</b><span>Флэш-уход (процедура на&nbsp;выход)</span></button>
+            <button type="button" class="g3-am" data-am="7 000 ₽" data-srv="Фотоомоложение лица"><b>7&nbsp;000&nbsp;₽</b><span>Фотоомоложение лица</span></button>
+            <button type="button" class="g3-am" data-am="18 000 ₽" data-srv="Абонемент: 3 сеанса фотоомоложения"><b>18&nbsp;000&nbsp;₽</b><span>3&nbsp;сеанса фотоомоложения (−14%)</span></button>
+            <button type="button" class="g3-am" data-am="22 000 ₽" data-srv="RF-лифтинг Morpheus 8 · Лицо + веки"><b>22&nbsp;000&nbsp;₽</b><span>Morpheus&nbsp;8 лицо + веки</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: MATERIAL / DESIGN -->
+        <div class="g3-pane" data-step="2">
+          <span class="eyebrow">Шаг 3 из&nbsp;5 · Отделка</span>
+          <h2 class="h2">Выберите <em>фактуру карты</em></h2>
+          <p class="lead">Наклоните карту слева курсором — перелив реагирует на&nbsp;движение как&nbsp;настоящее шёлковое тиснение.</p>
+          <div class="g3-mat-grid">
+            <button type="button" class="g3-mat on" data-mat="obs" data-mname="Чёрный бархат">
+              <span class="g3-sw sw-obs"></span>
+              <div><b>Чёрный бархат</b><span>Как&nbsp;наш фирменный чёрный конверт с&nbsp;золотым тиснением</span></div>
+            </button>
+            <button type="button" class="g3-mat" data-mat="silk" data-mname="Серебристый шёлк">
+              <span class="g3-sw sw-silk"></span>
+              <div><b>Серебристый шёлк</b><span>Жемчужно-серебристый перелив в&nbsp;стиле студии</span></div>
+            </button>
+            <button type="button" class="g3-mat" data-mat="champ" data-mname="Шёлковый шампань">
+              <span class="g3-sw sw-champ"></span>
+              <div><b>Шёлковый шампань</b><span>Тёплый золотисто-бежевый шёлк</span></div>
+            </button>
+            <button type="button" class="g3-mat" data-mat="noir" data-mname="Графит и серебро">
+              <span class="g3-sw sw-noir"></span>
+              <div><b>Графит и&nbsp;серебро</b><span>Строгий монохром — идеален для&nbsp;мужского подарка</span></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: PERSONAL MESSAGE (AUTO FLIPS CARD!) -->
+        <div class="g3-pane" data-step="3">
+          <span class="eyebrow">Шаг 4 из&nbsp;5 · Подпись</span>
+          <h2 class="h2">Кому дарим и&nbsp;<em>тёплые слова</em></h2>
+          <p class="lead">Карта перевернулась на&nbsp;оборот — смотрите, как&nbsp;ваше пожелание появляется прямо на&nbsp;сертификате.</p>
+          <div style="display:grid;gap:14px">
+            <div class="gf-2">
+              <div class="fld"><label for="g3To">Имя получателя</label><input id="g3To" maxlength="26" placeholder="Например, Екатерине"></div>
+              <div class="fld"><label for="g3From">От&nbsp;кого</label><input id="g3From" maxlength="26" placeholder="Ваше имя"></div>
+            </div>
+            <div class="fld"><label for="g3Msg">Пожелание на&nbsp;обороте</label><textarea id="g3Msg" maxlength="110" placeholder="Пара тёплых слов..."></textarea></div>
+            <div class="gf-chips">
+              <button type="button" class="gf-chip" data-preset>Пусть каждый день дарит ощущение лёгкости, гладкости и уверенности.</button>
+              <button type="button" class="gf-chip" data-preset>Время для себя, красоты и заботы — с любовью!</button>
+              <button type="button" class="gf-chip" data-preset>Подарок для твоей сияющей кожи и отличного настроения.</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: DELIVERY & CONTACT -->
+        <div class="g3-pane" data-step="4">
+          <span class="eyebrow">Шаг 5 из&nbsp;5 · Вручение</span>
+          <h2 class="h2">Как&nbsp;удобно <em>вручить подарок</em>?</h2>
+          <div class="g3-occ-grid" style="grid-template-columns:1fr">
+            <button type="button" class="g3-tile on" data-dl="В Telegram"><b>Электронный в&nbsp;Telegram (мгновенно)</b><span>Красивая персональная открытка + QR-код — идеально, если подарок нужен сегодня</span></button>
+            <button type="button" class="g3-tile" data-dl="В чёрном конверте"><b>Печатный в&nbsp;фирменном чёрном конверте</b><span>Забрать в&nbsp;студии на&nbsp;Первомайской, 17 — плотная бумага и&nbsp;брендированный конверт</span></button>
+            <button type="button" class="g3-tile" data-dl="Отложенная отправка"><b>Отправить точно в&nbsp;день праздника</b><span>Укажите дату — администратор или&nbsp;бот доставит сертификат в&nbsp;нужное утро</span></button>
+          </div>
+          <div class="gf-2" style="margin-top:6px">
+            <div class="fld"><label for="g3Phone">Ваш телефон</label><input id="g3Phone" type="tel" placeholder="+7 (999) 000-00-00"></div>
+            <div class="fld"><label for="g3Date">Дата вручения (если к&nbsp;дате)</label><input id="g3Date" type="date"></div>
+          </div>
+          <button class="btn btn-dark" type="button" id="g3Finish" style="width:100%;margin-top:6px">Запечатать сертификат и&nbsp;оформить</button>
+        </div>
+
+        <!-- STEP 6: PACKED IN ENVELOPE + TELEGRAM -->
+        <div class="g3-pane" data-step="5">
+          <span class="eyebrow" style="color:var(--ok)">✓ Готово · Сертификат упакован</span>
+          <h2 class="h2">Ваш подарок <em>запечатан</em> в&nbsp;конверт</h2>
+          <p class="lead">Уникальный код <b id="g3FinalCode">NT-2026-8410</b> закреплён. Нажмите кнопку ниже — откроется Telegram с&nbsp;полным описанием сертификата для&nbsp;администратора.</p>
+          <div style="display:grid;gap:10px">
+            <a class="btn ov-tg-btn" id="g3TgBtn" href="https://t.me/trusnatalya" target="_blank" rel="noopener" style="width:100%">Отправить заказ в&nbsp;Telegram @trusnatalya</a>
+            <button class="btn btn-silk" type="button" id="g3Reset" style="width:100%">Собрать ещё&nbsp;один сертификат</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
+            <img src="ph/cert-black-s.webp" loading="lazy" alt="Фирменный сертификат Natalia Trus Studio" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%">
+            <img src="ph/cert-close-s.webp" loading="lazy" alt="Чёрный конверт Natalia Trus Studio" style="border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%">
+          </div>
+        </div>
+
+        <!-- WIZARD NAV -->
+        <div class="g3-nav" id="g3Nav">
+          <button type="button" class="btn btn-silk btn-sm" id="g3Prev" style="visibility:hidden">← Назад</button>
+          <span id="g3StepCount" style="font:700 12px var(--f-sans);color:var(--mut);letter-spacing:.1em;text-transform:uppercase">Шаг 1 / 5</span>
+          <button type="button" class="btn btn-dark btn-sm" id="g3Next">Далее →</button>
+        </div>
       </div>
     </div>
-
-    <form class="gift-form" id="gOrderForm">
-      <div class="gf-block">
-        <span class="eyebrow">Шаг 1</span>
-        <h3>Что&nbsp;дарим</h3>
-        <div class="gf-chips" style="margin-bottom:14px">
-          <button type="button" class="gf-chip on" data-gtab="sum">Номинал</button>
-          <button type="button" class="gf-chip" data-gtab="srv">Конкретная процедура</button>
-        </div>
-        <div class="gf-chips" id="gPaneSum">
-          <button type="button" class="gf-chip" data-gam="3 000 ₽" data-gsv="Номинал на любые услуги">3&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="5 000 ₽" data-gsv="Номинал на любые услуги">5&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip on" data-gam="10 000 ₽" data-gsv="Номинал на любые услуги">10&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="15 000 ₽" data-gsv="Номинал на любые услуги">15&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="20 000 ₽" data-gsv="Номинал на любые услуги">20&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="30 000 ₽" data-gsv="Номинал на любые услуги">30&nbsp;000&nbsp;₽</button>
-        </div>
-        <div class="gf-chips" id="gPaneSrv" hidden>
-          <button type="button" class="gf-chip" data-gam="5 000 ₽" data-gsv="Лазер «5 сеансов» · Подмышки">Лазер «5&nbsp;сеансов» подмышки · 5&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="8 000 ₽" data-gsv="Лазер «5 сеансов» · Голени">Лазер «5&nbsp;сеансов» голени · 8&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="6 000 ₽" data-gsv="Флэш-уход за лицом">Флэш-уход за&nbsp;лицом · 6&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="7 000 ₽" data-gsv="Фотоомоложение лица">Фотоомоложение лица · 7&nbsp;000&nbsp;₽</button>
-          <button type="button" class="gf-chip" data-gam="22 000 ₽" data-gsv="RF-лифтинг Morpheus 8 · Лицо + веки">Morpheus&nbsp;8 лицо + веки · 22&nbsp;000&nbsp;₽</button>
-        </div>
-      </div>
-
-      <div class="gf-block">
-        <span class="eyebrow">Шаг 2</span>
-        <h3>Отделка карты</h3>
-        <div class="gf-sw">
-          <button type="button" class="on" data-gdes="obs"><i style="background:#141416"></i>Обсидиан</button>
-          <button type="button" data-gdes="silk"><i style="background:linear-gradient(135deg,#fff,#e5e0d7)"></i>Шёлк</button>
-          <button type="button" data-gdes="champ"><i style="background:linear-gradient(135deg,#e6d8c8,#a78b6e)"></i>Шампань</button>
-          <button type="button" data-gdes="graph"><i style="background:#343339"></i>Графит</button>
-        </div>
-      </div>
-
-      <div class="gf-block">
-        <span class="eyebrow">Шаг 3</span>
-        <h3>Подпись и&nbsp;пожелание</h3>
-        <div class="gf-2" style="margin-bottom:12px">
-          <div class="fld"><label for="gTo">Кому</label><input id="gTo" maxlength="26" placeholder="Например, Марии"></div>
-          <div class="fld"><label for="gFrom">От&nbsp;кого</label><input id="gFrom" maxlength="26" placeholder="Ваше имя"></div>
-        </div>
-        <div class="fld" style="margin-bottom:10px"><label for="gMsg">Пожелание</label><textarea id="gMsg" maxlength="90" placeholder="Пара тёплых слов"></textarea></div>
-        <div class="gf-chips">
-          <button type="button" class="gf-chip" data-gmsg>Время для себя и красоты</button>
-          <button type="button" class="gf-chip" data-gmsg>С любовью и заботой</button>
-          <button type="button" class="gf-chip" data-gmsg>Пусть каждый день радует</button>
-        </div>
-      </div>
-
-      <div class="gf-block">
-        <span class="eyebrow">Шаг 4</span>
-        <h3>Доставка и&nbsp;оформление</h3>
-        <div class="gf-chips" style="margin-bottom:14px">
-          <button type="button" class="gf-chip on" data-gdl>В Telegram (электронный)</button>
-          <button type="button" class="gf-chip" data-gdl>В студии (в чёрном конверте)</button>
-          <button type="button" class="gf-chip" data-gdl>Ссылка на открытку</button>
-        </div>
-        <div class="fld" style="margin-bottom:16px"><label for="gPhone">Ваш телефон для&nbsp;связи</label><input id="gPhone" type="tel" placeholder="+7 (999) 000-00-00"></div>
-        <button class="btn btn-dark" type="submit" style="width:100%">Оформить сертификат</button>
-      </div>
-
-      <div id="gDone" hidden style="padding:20px;border-radius:20px;background:var(--bg);border:1.5px solid var(--champ-d);display:grid;gap:12px">
-        <b style="font:700 15px var(--f-sans)">Сертификат сформирован · код <span id="gDoneCode"></span></b>
-        <p style="font-size:13.5px;color:var(--mut)">Нажмите кнопку ниже — откроется Telegram с&nbsp;готовым заказом для&nbsp;администратора (а&nbsp;в&nbsp;боевой версии здесь также подключается онлайн-оплата и&nbsp;автоматическая выдача).</p>
-        <a class="btn ov-tg-btn" id="gTgSend" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Отправить заказ в&nbsp;Telegram</a>
-      </div>
-    </form>
   </div>
-</section>
+</main>
 
-<script src="assets/data.js?v=1"></script>
-<script src="assets/app.js?v=1"></script>
+<script src="assets/data.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
+<script src="assets/gift3d.js?v=2"></script>
 </body>
 </html>
