@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="ru"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/demo-sites-3/natalia-trus/sertifikat/assets/photo/enigma.jpg"/><link rel="preload" as="image" href="/demo-sites-3/natalia-trus/sertifikat/assets/photo/cert.jpg"/><link rel="preload" as="image" href="/demo-sites-3/natalia-trus/sertifikat/assets/qr-telegram.svg"/><link rel="preload" as="image" href="/demo-sites-3/natalia-trus/sertifikat/assets/plate-gold.jpg"/><link rel="stylesheet" href="/demo-sites-3/natalia-trus/sertifikat/assets/styles-Cmh9Vp5v.css" data-precedence="default"/><link rel="stylesheet" href="/demo-sites-3/natalia-trus/sertifikat/assets/index-DikekZj7.css" data-precedence="default"/><title>Подарочный сертификат · Natalia Trus Studio</title><meta name="theme-color" content="#08090C" media="(prefers-color-scheme: dark)"/><meta property="og:title" content="Natalia Trus Studio · лазерная эпиляция в Долгопрудном"/><meta property="og:description" content="Студия чемпиона мира Натальи Трус: ENIGMA 808 нм, Morpheus 8, LASTIK M-PRO. Первый визит −50%, тест-зона 10×10 см за 0 ₽. Оценка 5.0 по 56 отзывам."/><meta property="og:type" content="website"/><meta property="og:url" content="https://natalia-trus-studio.higgsfield.app"/><meta property="og:locale" content="ru_RU"/><meta name="twitter:card" content="summary_large_image"/><meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3Kgnro5grLnhpYoVnejJG2RkA3n/4fdc9a34-3849-477b-b04c-6e8ecbc3633e.png"/><meta name="twitter:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3Kgnro5grLnhpYoVnejJG2RkA3n/4fdc9a34-3849-477b-b04c-6e8ecbc3633e.png"/><meta name="description" content="Сертификат студии на 3 000, 5 000, 10 000 или 15 000 ₽: бархат, алебастр, фольга или шёлк, QR на чат с Натальей и конверт."/><link rel="modulepreload" href="/demo-sites-3/natalia-trus/sertifikat/assets/index-D4yBP2WQ.js"/><link rel="modulepreload" href="/demo-sites-3/natalia-trus/sertifikat/assets/jsx-runtime-bzQ4Vb5N.js"/><link rel="modulepreload" href="/demo-sites-3/natalia-trus/sertifikat/assets/sertifikat-FKfaTFAW.js"/><link rel="modulepreload" href="/demo-sites-3/natalia-trus/sertifikat/assets/pages-CQipWxap.js"/><link rel="icon" href="https://natalia-trus-studio.higgsfield.app/favicon.ico" sizes="32x32"/><link rel="icon" type="image/png" sizes="32x32" href="https://natalia-trus-studio.higgsfield.app/favicon-32.png"/><link rel="icon" type="image/png" sizes="16x16" href="https://natalia-trus-studio.higgsfield.app/favicon-16.png"/><link rel="apple-touch-icon" href="https://natalia-trus-studio.higgsfield.app/apple-touch-icon.png"/><link rel="manifest" href="https://natalia-trus-studio.higgsfield.app/site.webmanifest"/><link rel="preload" as="font" type="font/woff2" href="/demo-sites-3/natalia-trus/sertifikat/fonts/spectral-cyrillic-300-italic.woff2" crossorigin="anonymous"/><script>window.__hfAuthOrigin="https://auth.higgsfield.app";// Notifications only: browser permissions and iframe policies enforce access.
+(function () {
+  try {
+    if (window.__hfAccessPatched || window.parent === window) return;
+    window.__hfAccessPatched = true;
+    var viewerOrigin = null;
+    var pending = [];
+    var reported = {};
+    function flush() {
+      if (!viewerOrigin || !pending.length) return;
+      window.parent.postMessage({
+        source: "hf-app-permissions",
+        type: "permission-request",
+        capabilities: pending.slice()
+      }, viewerOrigin);
+      pending = [];
+    }
+    function report(capabilities) {
+      capabilities.forEach(function (capability) {
+        if (!reported[capability]) {
+          reported[capability] = true;
+          pending.push(capability);
+        }
+      });
+      flush();
+    }
+    window.addEventListener("message", function (event) {
+      if (event.source !== window.parent || !/^https?:\/\//.test(event.origin)) return;
+      if (!event.data || event.data.source !== "hf-app-permissions" || event.data.type !== "init") return;
+      viewerOrigin = event.origin;
+      try { flush(); } catch (error) { /* Delivery is best-effort. */ }
+    });
+    function wrap(owner, method, capabilities) {
+      // One unavailable or read-only API must not prevent other wrappers installing.
+      try {
+        if (!owner || typeof owner[method] !== "function") return;
+        var original = owner[method];
+        owner[method] = function () {
+          try {
+            report(typeof capabilities === "function" ? capabilities(arguments) : capabilities);
+          } catch (error) { /* Preserve native results even if reporting fails. */ }
+          return original.apply(this, arguments);
+        };
+      } catch (error) { /* Some browsers expose non-writable methods. */ }
+    }
+    function mediaCapabilities(args) {
+      var constraints = args[0];
+      var capabilities = [];
+      if (constraints && constraints.video) capabilities.push("camera");
+      if (constraints && constraints.audio) capabilities.push("microphone");
+      return capabilities;
+    }
+    wrap(navigator.mediaDevices, "getUserMedia", mediaCapabilities);
+    ["getUserMedia", "webkitGetUserMedia", "mozGetUserMedia"].forEach(function (method) {
+      wrap(navigator, method, mediaCapabilities);
+    });
+    wrap(navigator.mediaDevices, "getDisplayMedia", ["screen"]);
+    wrap(navigator.mediaDevices, "enumerateDevices", ["media-devices"]);
+    wrap(navigator.mediaDevices, "selectAudioOutput", ["speakers"]);
+    ["getCurrentPosition", "watchPosition"].forEach(function (method) {
+      wrap(navigator.geolocation, method, ["location"]);
+    });
+    ["read", "readText"].forEach(function (method) {
+      wrap(navigator.clipboard, method, ["clipboard-read"]);
+    });
+    ["write", "writeText"].forEach(function (method) {
+      wrap(navigator.clipboard, method, ["clipboard-write"]);
+    });
+    wrap(window.Notification, "requestPermission", ["notifications"]);
+    wrap(window.PushManager && window.PushManager.prototype, "subscribe", ["notifications"]);
+    wrap(navigator.bluetooth, "requestDevice", ["bluetooth"]);
+    wrap(navigator.usb, "requestDevice", ["usb"]);
+    wrap(navigator.serial, "requestPort", ["serial"]);
+    wrap(navigator.hid, "requestDevice", ["hid"]);
+    wrap(navigator, "requestMIDIAccess", ["midi"]);
+    ["showOpenFilePicker", "showSaveFilePicker", "showDirectoryPicker"].forEach(function (method) {
+      wrap(window, method, ["files"]);
+    });
+    wrap(window.FileSystemHandle && window.FileSystemHandle.prototype, "requestPermission", ["files"]);
+    wrap(window.Element && window.Element.prototype, "requestFullscreen", ["fullscreen"]);
+    wrap(window.Element && window.Element.prototype, "requestPointerLock", ["pointer-lock"]);
+    wrap(navigator.wakeLock, "request", ["wake-lock"]);
+    wrap(navigator.storage, "persist", ["persistent-storage"]);
+    wrap(navigator.xr, "requestSession", ["xr"]);
+    wrap(window.DeviceMotionEvent, "requestPermission", ["motion"]);
+    wrap(window.DeviceOrientationEvent, "requestPermission", ["motion"]);
+    wrap(window.Sensor && window.Sensor.prototype, "start", ["sensors"]);
+    wrap(window.Document && window.Document.prototype, "requestStorageAccess", ["storage-access"]);
+    wrap(window.Document && window.Document.prototype, "requestStorageAccessFor", ["storage-access"]);
+  } catch (error) {
+    // Instrumentation must not prevent the rest of the SDK loading.
+  }
+})();
+
+/**
+ * Approval client SDK — the browser half of the approval flow (paired with
+ * approve.html), injected into every app page. A real file, imported as text and
+ * bundled at deploy (see injected-sdk.ts + the router wrangler). Runs in the
+ * untrusted app page: plain ES5, idempotent (window.__hfPatched), fully
+ * try/catch-wrapped, installed inline+synchronous at <head> so it's present
+ * before any app code runs.
+ *
+ * The app calls requestGeneration or requestGenerationBatch on Generate.
+ * Approve returns a single-use intent per job for the SDK confirmation_token.
+ * Cancel rejects with an AbortError.
+ * Enforcement is entirely server-side: the outbound spend gate 403s any
+ * POST /jobs/submit that doesn't carry a matching minted approval (see
+ * outbound-worker/src/spend-gate.ts), so an app that skips the call gets a
+ * self-describing failed submit, never a silent spend. This SDK never inspects
+ * request bodies and never opens a modal on its own.
+ */
+(function () {
+  try {
+    if (window.__hfPatched) return;
+    window.__hfPatched = true;
+    var of = window.fetch;
+    if (typeof of !== "function") return;
+    // Approval surface origin (auth.<zone>, serving the consent page at
+    // /approve). Preferred source: the origin the router stamps ahead of this
+    // script (injected-sdk.ts) — apps can be served on CUSTOM DOMAINS, where
+    // deriving from the page host would fabricate a non-existent
+    // auth.<customdomain>. Host derivation stays as the fallback for stale
+    // cached HTML that predates the stamp.
+    var APPROVE =
+      typeof window.__hfAuthOrigin === "string" && window.__hfAuthOrigin.indexOf("https://") === 0
+        ? window.__hfAuthOrigin
+        : "https://auth." + location.host.split(".").slice(1).join(".");
+    window.__hfFetches = window.__hfFetches || [];
+
+    // Single-flight: at most ONE approval modal at a time. A fast double-click (or
+    // an app firing two requests) would otherwise open a second scrim+iframe stacked
+    // on the first — so a second approve() while one is open returns the in-flight
+    // promise instead of opening another modal.
+    var openModal = null;
+    var openBatch = false;
+
+    // The modal is a cross-origin iframe of auth.<zone>/approve: the app cannot
+    // read or script it, and WHO may frame the page is pinned server-side by its
+    // frame-ancestors. The page itself obtains the authoritative price from fnf
+    // before enabling Generate; app-supplied display prices are intentionally
+    // ignored. The app DOM can still restyle, shrink or overlay this iframe, and
+    // job binding does NOT cover that (a hidden but genuine click on the app's
+    // own job is still a click): the page defends itself — Generate arms only
+    // after a delay and only while the browser vouches that the card is visible
+    // and unoccluded (IntersectionObserver v2); otherwise the commit moves to a
+    // top-level popup the app cannot overlay. See approve-ui/src/redress.ts.
+    function approve(request) {
+      var jobs = request.jobs;
+      if (openModal) {
+        if (jobs || openBatch) return Promise.reject(new Error("hf: approval already pending"));
+        return openModal;
+      }
+      openBatch = Boolean(jobs);
+      openModal = new Promise(function (resolve, reject) {
+        var grant = null;
+        var ready = false;
+        var done = false;
+        var openedAt = Date.now();
+
+        // Three parent layers so the iframe body can stay fully TRANSPARENT and
+        // still show no white edge:
+        //  - scrim: full-screen div carrying the blur (backdrop-filter samples the
+        //    real app behind it) + a dark tint.
+        //  - wrap: a rounded, overflow:hidden div that CLIPS the iframe. The iframe
+        //    overlaps the backdrop-filter scrim, so Chromium backs its layer
+        //    opaquely; the iframe's OWN border-radius doesn't reliably clip that
+        //    layer (leaving white corners), but a parent clip does. So the corners
+        //    outside the radius are clipped away → the blurred scrim shows through,
+        //    no white ring.
+        //  - frame: the iframe, fully transparent, filling wrap. Its page paints
+        //    only the card (edge-to-edge, no radius — wrap provides the rounding).
+        var scrim = document.createElement("div");
+        scrim.style.cssText =
+          "position:fixed;inset:0;z-index:2147483646;background:rgba(0,0,0,0.28);" +
+          "-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)";
+        var wrap = document.createElement("div");
+        // opacity:0 until the page reports its height so the modal fades in at its
+        // final size (no empty-frame flash, no height re-center / layout shift).
+        // Round with clip-path (not just border-radius + overflow): clip-path is
+        // applied in the COMPOSITOR, so it clips the cross-origin iframe's own
+        // layer edge cleanly. border-radius/overflow only clip the shape and leave
+        // the iframe's opaque WHITE base fringing at the rounded corners (the white
+        // peek). background = card color as a second line of defense. Both the wrap
+        // and the iframe carry the clip; keep 24px in sync with the card radius.
+        wrap.style.cssText =
+          "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);" +
+          "width:min(400px,calc(100vw - 32px));height:188px;border-radius:24px;overflow:hidden;" +
+          "-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);" +
+          "background:#23262a;opacity:0;transition:opacity 0.12s ease;z-index:2147483647";
+        var frame = document.createElement("iframe");
+        // referrerPolicy="origin": the page's frame-ancestors admits a registered
+        // CUSTOM DOMAIN only when this origin arrives as the Referer (approve.ts).
+        frame.referrerPolicy = "origin";
+        frame.src = APPROVE + "/approve";
+        frame.allowTransparency = "true";
+        frame.style.cssText =
+          "display:block;width:100%;height:100%;border:0;border-radius:24px;" +
+          "-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px);background:#23262a";
+        wrap.appendChild(frame);
+        var revealTimer = null;
+
+        function cleanup() {
+          if (done) return;
+          done = true;
+          clearTimeout(revealTimer);
+          window.removeEventListener("message", onMessage);
+          document.removeEventListener("keydown", onKey, true);
+          wrap.remove();
+          scrim.remove();
+        }
+
+        function beacon(outcome) {
+          if (!grant) return;
+          try {
+            var payload = JSON.stringify({
+              grant: grant,
+              outcome: outcome,
+              ms_open: Date.now() - openedAt,
+            });
+            var url = APPROVE + "/approve/outcome";
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }));
+            } else {
+              of(url, { method: "POST", body: payload, mode: "no-cors", keepalive: true }).catch(
+                function () {},
+              );
+            }
+          } catch (e) {}
+        }
+
+        // Dismiss = the same "denied" path as the modal's Cancel button, so the
+        // caller turns it into an AbortError (a cancel, not a failure).
+        function dismiss() {
+          if (done) return;
+          cleanup();
+          beacon("denied");
+          var error = new Error("hf: denied");
+          error.hfReason = "denied";
+          reject(error);
+        }
+
+        function onKey(event) {
+          if (event.key === "Escape" || event.keyCode === 27) dismiss();
+        }
+
+        function sendRequest() {
+          if (!ready || !grant || done) return;
+          frame.contentWindow.postMessage(
+            Object.assign({ source: "hf-approve", type: "request", grant: grant }, request),
+            APPROVE,
+          );
+        }
+
+        function onMessage(event) {
+          if (event.origin !== APPROVE || event.source !== frame.contentWindow) return;
+          var data = event.data || {};
+          if (data.source !== "hf-approve") return;
+          // Size the clip wrapper to the page's reported card height, and reveal
+          // ONLY once sized — modal fades in at its final height (no shift/flash).
+          if (typeof data.h === "number" && data.h > 0) {
+            wrap.style.height = data.h + "px";
+            clearTimeout(revealTimer);
+            wrap.style.opacity = "1";
+          }
+          if (data.type === "ready") {
+            ready = true;
+            sendRequest();
+            return;
+          }
+          if (data.type === "pending") {
+            // The decision moved to a top-level consent window (the iframe
+            // relays its verdict and reports a closed popup as "denied"). Keep
+            // the iframe alive for it: tearing it down on the 300 s deadline
+            // orphans the popup — Cancel/Generate there could reach nobody.
+            clearTimeout(deadline);
+            deadline = setTimeout(onDeadline, 600000);
+            return;
+          }
+          if (data.type !== "result") return;
+          cleanup();
+          if (data.ok && jobs && Array.isArray(data.intentIds) &&
+              data.intentIds.length === jobs.length &&
+              data.intentIds.every(function (id) { return typeof id === "string" && id.length > 0; }) &&
+              new Set(data.intentIds).size === jobs.length) {
+            resolve(data.intentIds);
+            return;
+          }
+          if (data.ok && !jobs && typeof data.intentId === "string") {
+            resolve(data.intentId);
+            return;
+          }
+          beacon("denied");
+          var reason = data.reason || (data.ok ? "invalid approval result" : "denied");
+          var error = new Error("hf: " + reason);
+          error.hfReason = reason;
+          reject(error);
+        }
+
+        window.addEventListener("message", onMessage);
+        // Close on background (scrim) click and on Escape. The scrim sits behind
+        // the card (wrap), so a click on it is a click OUTSIDE the modal. Escape
+        // is captured on the parent; the page also handles Escape when focus is
+        // inside the iframe (see approve-ui).
+        scrim.addEventListener("click", dismiss);
+        document.addEventListener("keydown", onKey, true);
+        document.documentElement.appendChild(scrim);
+        document.documentElement.appendChild(wrap);
+        // Fallback: reveal at the default height if the page never reports its
+        // size, so the modal is never stuck hidden.
+        revealTimer = setTimeout(function () {
+          wrap.style.opacity = "1";
+        }, 500);
+
+        of("/__auth/approval-grant", { method: "POST" })
+          .then(function (r) {
+            return r
+              .json()
+              .catch(function () {
+                return {};
+              })
+              .then(function (b) {
+                return { s: r.status, b: b };
+              });
+          })
+          .then(function (x) {
+            if (!x.b || !x.b.grant) {
+              cleanup();
+              reject(
+                new Error(
+                  x.s === 401 ? "hf: not signed in" : "hf: approval unavailable (" + x.s + ")",
+                ),
+              );
+              return;
+            }
+            grant = x.b.grant;
+            sendRequest();
+          })
+          .catch(function (error) {
+            cleanup();
+            reject(error);
+          });
+
+        function onDeadline() {
+          if (done) return;
+          cleanup();
+          beacon("timeout");
+          reject(new Error("hf: approval timeout"));
+        }
+        // Matches the approval window: grant, session and quote all live 300 s.
+        var deadline = setTimeout(onDeadline, 300000);
+      });
+      // Release the single-flight lock once this approval settles, so the next
+      // genuine generation can open a fresh modal.
+      var release = function () {
+        openModal = null;
+      };
+      openModal.then(release, release);
+      return openModal;
+    }
+
+    // Observability-only fetch patch: request log for debugging (__hfFetches +
+    // console). No interception, no body inspection, no classification — the
+    // approval flow is driven solely by window.hf.requestGeneration.
+    window.fetch = function (input, init) {
+      try {
+        var url = typeof input === "string" ? input : (input && input.url) || String(input);
+        var method = (init && init.method) || (input && input.method) || "GET";
+        window.__hfFetches.push({ url: url, method: method, ts: Date.now() });
+        console.log("[hf-fetch]", method, url);
+      } catch (e) {}
+      return of.apply(this, arguments);
+    };
+
+    // Public SDK. The app contract (see the builder instructions and
+    // docs/generation-approval): call this on the Generate action with the SDK
+    // WIRE shape of the exact submission (wire.jobSetType + wire.params — the
+    // approval is bound server-side to the hash of {job_set_type, params} of the
+    // actual submit body), thread the resolved intent id to the server as the
+    // confirmation token, and render a cancel quietly. opts.credits is an
+    // optional display-only estimate shown in the modal. The id is a token:
+    // never logged here, and apps must not log it either.
+    window.hf = {
+      requestGeneration: function (model, params, opts) {
+        // Fail fast on a bad job identity, BEFORE any UI. The approve page
+        // (protocol.ts) silently ignores a request whose job_set_type isn't a
+        // non-empty string or whose params don't survive structured clone —
+        // which would leave the modal stuck on "Waiting for the app…" with no
+        // way to reply. A typed rejection shows the app its own bug instead.
+        if (typeof model !== "string" || !model) {
+          return Promise.reject(
+            new TypeError("hf: requestGeneration(model, params) — model must be a non-empty string"),
+          );
+        }
+        if (opts !== undefined && opts !== null && typeof opts !== "object") {
+          return Promise.reject(new TypeError("hf: requestGeneration opts must be an object"));
+        }
+        var isV2 = Boolean(opts && opts.apiVersion === "v2");
+        if (opts && opts.apiVersion !== undefined && opts.apiVersion !== "v2") {
+          return Promise.reject(new TypeError("hf: unsupported apiVersion"));
+        }
+        if (typeof structuredClone === "function") {
+          try {
+            structuredClone(params);
+          } catch (e) {
+            return Promise.reject(
+              new TypeError("hf: requestGeneration params must be structured-cloneable (plain JSON)"),
+            );
+          }
+        }
+        var job = isV2
+          ? { api_version: "v2", job_set_type: model, params: params }
+          : { job_set_type: model, params: params };
+        return approve(isV2 ? { api_version: "v2", job: job } : { job: job }).then(
+          function (id) {
+            console.log("[hf] approved");
+            return id;
+          },
+          // Cancel → AbortError, per the app contract ("render a quiet cancelled
+          // state"). Other failures (not signed in, unavailable, timeout) bubble
+          // as-is — those ARE failures.
+          function (e) {
+            if (e && e.hfReason === "denied") {
+              console.log("[hf] cancelled");
+              throw new DOMException("Generation cancelled", "AbortError");
+            }
+            throw e;
+          },
+        );
+      },
+      requestGenerationBatch: function (jobs, opts) {
+        if (!Array.isArray(jobs) || jobs.length === 0 || jobs.length > 36) {
+          return Promise.reject(new TypeError("hf: requestGenerationBatch requires 1–36 jobs"));
+        }
+        if (opts !== undefined && opts !== null && typeof opts !== "object") {
+          return Promise.reject(new TypeError("hf: requestGenerationBatch opts must be an object"));
+        }
+        if (opts && opts.apiVersion !== undefined && opts.apiVersion !== "v2") {
+          return Promise.reject(new TypeError("hf: unsupported apiVersion"));
+        }
+        var batchIsV2 = Boolean(opts && opts.apiVersion === "v2");
+        var snapshot;
+        try {
+          // Snapshot before iframe/grant loading so later app mutations cannot change the quote.
+          snapshot = JSON.parse(JSON.stringify(jobs.map(function (job) {
+            var itemVersion = job && job.api_version !== undefined ? job.api_version : (batchIsV2 ? "v2" : undefined);
+            if (itemVersion !== undefined && itemVersion !== "v2") throw new TypeError();
+            return itemVersion === "v2"
+              ? { api_version: "v2", job_set_type: job.job_set_type, params: job.params }
+              : { job_set_type: job.job_set_type, params: job.params };
+          })));
+          if (!snapshot.every(function (job) {
+            return job && typeof job.job_set_type === "string" && job.job_set_type &&
+              job.params && typeof job.params === "object" && !Array.isArray(job.params) &&
+              job.api_version === snapshot[0].api_version;
+          })) throw new TypeError();
+        } catch (e) {
+          return Promise.reject(new TypeError("hf: requestGenerationBatch requires JSON job_set_type and params"));
+        }
+        return approve(
+          snapshot[0].api_version === "v2"
+            ? { api_version: "v2", jobs: snapshot }
+            : { jobs: snapshot },
+        ).catch(function (e) {
+          if (e && e.hfReason === "denied") {
+            throw new DOMException("Generation cancelled", "AbortError");
+          }
+          throw e;
+        });
+      },
+    };
+  } catch (e) {}
+})();
+</script></head><body class="nts-body"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Natalia Trus Studio","image":"/demo-sites-3/natalia-trus/sertifikat/assets/og.jpg","url":"https://natalia-trus-studio.higgsfield.app","telephone":"+7 967 125-25-08","priceRange":"₽₽","address":{"@type":"PostalAddress","streetAddress":"Первомайская, 17","addressLocality":"Долгопрудный","addressCountry":"RU"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"56"},"sameAs":["https://t.me/trusnatalya"]}</script><!--$--><div class="nts" data-edition="alabaster" data-variant="film" id="top"><header class="nts-header" data-mega="closed" data-tone="dark"><div class="nts-header__pill"><a class="nts-header__mark" href="https://natalia-trus-studio.higgsfield.app/">Natalia Trus <em>Studio</em></a><div class="nts-header__nav"><span class="nts-header__slider"></span><button aria-expanded="false" data-nav="" type="button">Услуги</button><a data-nav="" href="https://natalia-trus-studio.higgsfield.app/o-studii">О студии</a><a data-nav="" href="https://natalia-trus-studio.higgsfield.app/tseny">Цены</a><a data-nav="" href="https://natalia-trus-studio.higgsfield.app/rezultaty">Результаты</a><a data-nav="" href="https://natalia-trus-studio.higgsfield.app/sertifikat">Сертификат</a><a data-nav="" href="https://natalia-trus-studio.higgsfield.app/kontakty">Контакты</a></div><div class="nts-header__tools"><button aria-checked="false" aria-label="Редакция: алебастр или обсидиан" class="nts-edition" role="switch" type="button"><span>Алебастр</span><i></i><span>Обсидиан</span></button><a class="nts-header__variant" href="https://natalia-trus-studio.higgsfield.app/silk">Версия: шёлк</a><button class="nts-header__menu" type="button">Меню</button><button class="nts-book" type="button">Записаться</button></div></div><div aria-label="Меню студии" class="nts-mega" role="region"><div class="nts-mega__col"><p class="nts-mega__head">Процедуры</p><ul><li><a href="https://natalia-trus-studio.higgsfield.app/uslugi/lazernaya-epilyaciya"><span>Лазерная эпиляция</span><small>ENIGMA 2000W</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/uslugi/morpheus-8"><span>Morpheus 8</span><small>Золотые микроиглы</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/uslugi/lastik-m-pro"><span>LASTIK M-PRO</span><small>Удаление пигмента</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/uslugi/depilyaciya-vosk"><span>Депиляция воском</span><small>NT_WAXING</small></a></li></ul></div><div class="nts-mega__col"><p class="nts-mega__head">Студия</p><ul><li><a href="https://natalia-trus-studio.higgsfield.app/o-studii"><span>О студии</span><small>Наталья Трус, награды, кабинет</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/rezultaty"><span>Результаты</span><small>До и после, фото из кабинета</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/tseny"><span>Цены</span><small>Прайс и калькулятор визита</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/sertifikat"><span>Сертификат</span><small>Подарок в бархатном конверте</small></a></li><li><a href="https://natalia-trus-studio.higgsfield.app/kontakty"><span>Контакты</span><small>Долгопрудный, Первомайская, 17</small></a></li></ul></div><figure class="nts-mega__shot"><img alt="" src="/demo-sites-3/natalia-trus/sertifikat/assets/photo/enigma.jpg"/><figcaption>Диодный лазер 808 нм против волос на любой зоне. Метод студии укладывает курс в пять сеансов, а первый визит стоит вдвое дешевле.</figcaption></figure></div></header><main><section class="nts-dark nts-phero" data-band="dark"><img alt="" class="nts-phero__bg" src="/demo-sites-3/natalia-trus/sertifikat/assets/photo/cert.jpg"/><span aria-hidden="true" class="nts-phero__scrim"></span><div class="nts-wrap nts-phero__inner"><nav aria-label="Хлебные крошки" class="nts-crumbs"><a href="https://natalia-trus-studio.higgsfield.app/">Главная</a><span><i>/</i><b>Сертификат</b></span></nav><div class="nts-phero__foot"><span class="nts-mono nts-phero__index">07</span><div><p class="nts-mono nts-phero__kicker">Подарок, который не сравнивают с ценой</p><h1 class="nts-phero__title">Сертификат <em>в конверте</em></h1><p class="nts-phero__lead">Конструктор в три шага: материал, номинал, имя получателя. Карта крутится в 3D, переворачивается на 180° и уходит заявкой в Telegram.</p></div></div></div></section><div class="nts-wrap nts-certpage"><div class="nts-cbuild" data-inline="true"><div class="nts-cbuild__top"><span class="nts-cbuild__brand">Natalia Trus Studio</span><span class="nts-mono nts-cbuild__kicker">Подарочный сертификат</span><a class="nts-cbuild__close" href="https://natalia-trus-studio.higgsfield.app/sertifikat" aria-label="Страница сертификата"><i aria-hidden="true">↗</i></a></div><div class="nts-cbuild__body"><div class="nts-cbuild__stage"><div class="nts-cstage"><div aria-hidden="true" class="nts-cstage__gauge" style="--p:0.120"><svg viewBox="0 0 400 400"><circle class="nts-cstage__ticks" cx="200" cy="200" r="188"></circle><circle class="nts-cstage__arc" cx="200" cy="200" r="188"></circle></svg></div><span class="nts-cstage__spark" style="--i:0;--x:8%;--y:6%"></span><span class="nts-cstage__spark" style="--i:1;--x:45%;--y:59%"></span><span class="nts-cstage__spark" style="--i:2;--x:82%;--y:24%"></span><span class="nts-cstage__spark" style="--i:3;--x:35%;--y:77%"></span><span class="nts-cstage__spark" style="--i:4;--x:72%;--y:42%"></span><span class="nts-cstage__spark" style="--i:5;--x:25%;--y:7%"></span><span class="nts-cstage__spark" style="--i:6;--x:62%;--y:60%"></span><span class="nts-cstage__spark" style="--i:7;--x:15%;--y:25%"></span><span class="nts-cstage__spark" style="--i:8;--x:52%;--y:78%"></span><span class="nts-cstage__spark" style="--i:9;--x:89%;--y:43%"></span><span class="nts-cstage__spark" style="--i:10;--x:42%;--y:8%"></span><span class="nts-cstage__spark" style="--i:11;--x:79%;--y:61%"></span><span class="nts-cstage__spark" style="--i:12;--x:32%;--y:26%"></span><span class="nts-cstage__spark" style="--i:13;--x:69%;--y:79%"></span><span class="nts-cstage__spark" style="--i:14;--x:22%;--y:44%"></span><span class="nts-cstage__spark" style="--i:15;--x:59%;--y:9%"></span><div class="nts-cstage__holder"><div class="nts-certcard" data-flipped="false" data-material="velvet"><div class="nts-certcard__face nts-certcard__face--front"><span class="nts-certcard__brand">Natalia Trus Studio</span><span class="nts-certcard__label">подарочный сертификат</span><b class="nts-certcard__amount">5 000 ₽</b><span class="nts-certcard__name">на любую процедуру студии</span><span class="nts-certcard__rule"></span><span class="nts-certcard__meta">эстетическая косметология · депиляция</span></div><div class="nts-certcard__face nts-certcard__face--back"><img alt="QR-код на чат студии в Telegram" src="/demo-sites-3/natalia-trus/sertifikat/assets/qr-telegram.svg"/><div><span class="nts-certcard__brand">Natalia Trus Studio</span><p>Долгопрудный<!-- -->, <!-- -->Первомайская, 17<br/>+7 967 125-25-08<!-- --> · <!-- -->@trusnatalya</p><span class="nts-certcard__fine">Бархат обсидиан<!-- --> · <!-- -->5 000 ₽<br/>Действует на услуги студии. Не обменивается на деньги.</span></div></div><span aria-hidden="true" class="nts-certcard__gloss"></span></div></div><div class="nts-cstage__foot"><span class="nts-mono">Бархат обсидиан</span><button type="button"><i aria-hidden="true">↻</i> повернуть 180°</button></div></div></div><div class="nts-cbuild__panel"><div class="nts-cbuild__head"><span class="nts-mono">Шаг 01 из 05</span><h3>Кому</h3></div><div class="nts-cstep"><p class="nts-cstep__lead">Имя напечатаем на лицевой стороне. Если оставить пустым, карта будет на любую процедуру.</p><label class="nts-field"><span>Имя получателя</span><input maxLength="22" value=""/></label><div class="nts-cstep__chips" role="group" aria-label="Повод"><button aria-pressed="true" type="button">День рождения</button><button aria-pressed="false" type="button">Просто так</button><button aria-pressed="false" type="button">8 марта</button><button aria-pressed="false" type="button">Свадьба</button><button aria-pressed="false" type="button">Новый год</button></div></div><div class="nts-cbuild__nav"><button disabled="" type="button">Назад</button><button type="button">Далее</button></div></div></div><ol class="nts-cbuild__rail"><li data-state="now"><button type="button"><i>01</i>Кому</button></li><li data-state="next"><button type="button"><i>02</i>Внутри</button></li><li data-state="next"><button type="button"><i>03</i>Отделка</button></li><li data-state="next"><button type="button"><i>04</i>Слова</button></li><li data-state="next"><button type="button"><i>05</i>Вручение</button></li><li data-state="next"><button type="button"><i>06</i>Итог</button></li></ol><span aria-hidden="true" class="nts-cbuild__watermark">TRUS STUDIO</span></div></div><section class="nts-wrap nts-results__truth"><h2 class="nts-display">Как это работает</h2><ul><li>Выбираете сумму: 3 000, 5 000, 10 000 или 15 000 ₽.</li><li>Пишете имя получателя, оно печатается на карте.</li><li>Наталья подтверждает заявку в Telegram и готовит конверт.</li><li>Получатель приходит и выбирает процедуру на сумму сертификата.</li></ul></section><section class="nts-invite nts-dark" data-band="dark"><img alt="" class="nts-invite__bg" src="/demo-sites-3/natalia-trus/sertifikat/assets/plate-gold.jpg"/><div class="nts-wrap nts-invite__inner"><p class="nts-mono">Бархат, алебастр, фольга, шёлк</p><h2 class="nts-invite__title">Соберите свой сертификат</h2><div class="nts-invite__row"><button class="nts-invite__go" type="button"><span>Записаться</span><i aria-hidden="true">→</i></button><a href="https://t.me/trusnatalya" rel="noopener noreferrer" target="_blank">Написать в Telegram</a><a href="tel:+79671252508">+7 967 125-25-08</a></div></div></section></main><footer class="nts-footer nts-dark" data-band="dark"><div class="nts-wrap nts-footer__grid"><div><p class="nts-footer__mark">Natalia Trus <em>Studio</em></p><p class="nts-footer__rating">5.0 ★ · 56 отзывов</p><p class="nts-footer__addr">Долгопрудный<!-- -->, <!-- -->Первомайская, 17</p><div class="nts-footer__direct"><a href="tel:+79671252508">+7 967 125-25-08</a><a href="https://t.me/trusnatalya" rel="noopener noreferrer" target="_blank">@trusnatalya</a></div></div><nav aria-label="Разделы" class="nts-footer__nav"><p class="nts-mono">Процедуры</p><a href="https://natalia-trus-studio.higgsfield.app/uslugi/lazernaya-epilyaciya">Лазерная эпиляция</a><a href="https://natalia-trus-studio.higgsfield.app/uslugi/morpheus-8">Morpheus 8</a><a href="https://natalia-trus-studio.higgsfield.app/uslugi/lastik-m-pro">LASTIK M-PRO</a><a href="https://natalia-trus-studio.higgsfield.app/uslugi/depilyaciya-vosk">Депиляция воском</a><p class="nts-mono">Разделы</p><a href="https://natalia-trus-studio.higgsfield.app/uslugi">Услуги</a><a href="https://natalia-trus-studio.higgsfield.app/o-studii">О студии</a><a href="https://natalia-trus-studio.higgsfield.app/tseny">Цены</a><a href="https://natalia-trus-studio.higgsfield.app/rezultaty">Результаты</a><a href="https://natalia-trus-studio.higgsfield.app/sertifikat">Сертификат</a><a href="https://natalia-trus-studio.higgsfield.app/kontakty">Контакты</a></nav><figure class="nts-footer__figure"><img alt="Кабинет студии с подписью на стене" loading="lazy" src="/demo-sites-3/natalia-trus/sertifikat/assets/photo/room-2.jpg"/><figcaption class="nts-mono">Первомайская, 17</figcaption></figure></div><div aria-hidden="true" class="nts-footer__marquee"><div class="nts-marquee__track"><div class="nts-marquee__row"><span class="nts-marquee__item">Диодный лазер ENIGMA 2000W</span><span class="nts-marquee__item">Длина волны 808 нм</span><span class="nts-marquee__item">Метод 5 сеансов</span><span class="nts-marquee__item">5.0 ★ · 56 отзывов</span><span class="nts-marquee__item">Тест 10×10 см за 0 ₽</span><span class="nts-marquee__item">Первый визит −50%</span><span class="nts-marquee__item">Morpheus 8 −20%</span><span class="nts-marquee__item">LASTIK M-PRO</span><span class="nts-marquee__item">Долгопрудный, Первомайская, 17</span></div><div class="nts-marquee__row"><span class="nts-marquee__item">Диодный лазер ENIGMA 2000W</span><span class="nts-marquee__item">Длина волны 808 нм</span><span class="nts-marquee__item">Метод 5 сеансов</span><span class="nts-marquee__item">5.0 ★ · 56 отзывов</span><span class="nts-marquee__item">Тест 10×10 см за 0 ₽</span><span class="nts-marquee__item">Первый визит −50%</span><span class="nts-marquee__item">Morpheus 8 −20%</span><span class="nts-marquee__item">LASTIK M-PRO</span><span class="nts-marquee__item">Долгопрудный, Первомайская, 17</span></div></div></div><p class="nts-wrap nts-fine">Информация на сайте не заменяет консультацию. Противопоказания мастер разбирает до процедуры. Цены по зонам уточняются перед визитом. <!-- -->Долгопрудный<!-- -->, <!-- -->Первомайская, 17<!-- -->.</p></footer><div aria-hidden="true" class="nts-drawer" data-open="false"><button aria-label="Закрыть запись" class="nts-drawer__veil" tabindex="-1" type="button"></button><aside aria-label="Запись в студию" class="nts-drawer__panel" role="dialog"><div class="nts-drawer__top"><h2>Запись</h2><button tabindex="-1" type="button">Закрыть</button></div><div class="nts-drawer__tabs" role="tablist"><button aria-selected="true" role="tab" tabindex="-1" type="button">Telegram</button><button aria-selected="false" role="tab" tabindex="-1" type="button">YCLIENTS</button></div><div class="nts-drawer__body"><p class="nts-drawer__lead">Заполните пару строк: сообщение соберётся само и откроется в чате с Натальей<!-- --> <!-- -->@trusnatalya<!-- -->.</p><label class="nts-field"><span>Ваше имя</span><input autoComplete="given-name" tabindex="-1" value=""/></label><label class="nts-field"><span>Когда удобно</span><input tabindex="-1" value=""/></label><label class="nts-field"><span>Что хотите сделать</span><textarea rows="5" tabindex="-1"></textarea></label><a class="nts-drawer__send" href="https://t.me/trusnatalya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B0%D1%82%D0%B0%D0%BB%D1%8C%D1%8F!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D1%8E." rel="noopener noreferrer" tabindex="-1" target="_blank">Отправить в Telegram</a></div></aside></div><div aria-hidden="true" class="nts-certwin" data-open="false" role="dialog"><button aria-label="Закрыть конструктор" class="nts-certwin__veil" type="button"></button><div class="nts-certwin__frame"></div></div><div class="nts-chat" data-open="false"><button aria-expanded="false" class="nts-chat__toggle" type="button"><i></i>Консьерж</button></div></div><!--/$--><script class="$tsr" id="$tsr-stream-barrier">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/demo-sites-3/natalia-trus/sertifikat/assets/index-D4yBP2WQ.js","/demo-sites-3/natalia-trus/sertifikat/assets/jsx-runtime-bzQ4Vb5N.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/demo-sites-3/natalia-trus/sertifikat/assets/index-D4yBP2WQ.js"}}],css:$R[8]=["/demo-sites-3/natalia-trus/sertifikat/assets/index-DikekZj7.css"]},"/sertifikat":$R[9]={preloads:$R[10]=["/demo-sites-3/natalia-trus/sertifikat/assets/sertifikat-FKfaTFAW.js","/demo-sites-3/natalia-trus/sertifikat/assets/pages-CQipWxap.js"]}}},matches:$R[11]=[$R[12]={i:"__root__ ",u:1797013051995,s:"success",ssr:!0},$R[13]={i:" sertifikat sertifikat",u:1797013051995,s:"success",ssr:!0}],lastMatchId:" sertifikat sertifikat"})($R["tsr"]);$_TSR.e();document.currentScript.remove()</script></body></html>
