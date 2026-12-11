@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Gift Atelier 3D — Natalia Trus Studio V2, Долгопрудный</title>
+<title>Gift Atelier 3D — Natalia Trus Studio, Долгопрудный</title>
 <meta name="description" content="Интерактивное 3D-ателье подарочных сертификатов Natalia Trus Studio: фирменный чёрный футляр, выдвижная 3D-карта, 4 фактуры шёлка и оформление в Telegram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/gift-atelier.css?v=4">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%2385673E' stroke-width='1.8'%3E%3Cpath d='M18 4C14.5 10.5 14.5 18 18 25C21.5 18 21.5 10.5 18 4Z'/%3E%3Cpath d='M18 25C11.5 22 7.5 16.5 6.5 10.5C11.5 12.5 15 17 18 25Z'/%3E%3Cpath d='M18 25C24.5 22 28.5 16.5 29.5 10.5C24.5 12.5 21 17 18 25Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/gift-atelier.css?v=5">
 </head>
 <body class="dark" data-mat="velvet">
 <div class="ga-amb" aria-hidden="true"></div>
@@ -29,7 +30,7 @@
   </nav>
 
   <div class="ga-top-r">
-    <button type="button" class="ga-icon-btn" id="gaThemeBtn">☀ Светлый зал</button>
+    <button type="button" class="ga-icon-btn" id="gaThemeBtn">☀ Светлый алебастр</button>
     <a class="ga-icon-btn ga-close" href="index.html" aria-label="Закрыть и вернуться на сайт">✕</a>
   </div>
 </header>
@@ -40,9 +41,11 @@
     <h1>Соберите сертификат в&nbsp;<em>фирменном футляре</em></h1>
   </div>
 
+  <!-- CENTERPIECE 3D ASSEMBLY: VELVET SLEEVE + SLIDING 3D CARD -->
   <div class="ga-scene" id="gaScene">
     <div class="ga-pedestal" aria-hidden="true"></div>
     <div class="ga-rig" id="gaRig">
+      <!-- Real-inspired black velvet sleeve with delicate gold silhouette -->
       <div class="ga-sleeve" aria-hidden="true">
         <svg class="sil" viewBox="0 0 180 180" stroke-width="1.2">
           <path d="M40,175 C42,130 68,118 76,92 C82,70 60,55 68,30 C74,12 96,12 104,28 C110,44 96,64 106,88 C118,116 146,128 140,175"/>
@@ -58,6 +61,7 @@
         </div>
       </div>
 
+      <!-- Sliding 3D Certificate Card -->
       <div class="ga-card-wrap">
         <div class="ga-card m-velvet" id="gaCard">
           <div class="ga-face front">
@@ -110,8 +114,10 @@
   </div>
 </main>
 
+<!-- FLOATING GLASS DOCK CONFIGURATOR -->
 <div class="ga-dock-wrap">
   <section class="ga-dock" aria-label="Конфигуратор сертификата">
+    <!-- TAB 0: GIFT VALUE / SERVICE -->
     <div class="ga-pane on">
       <div class="ga-row-head">
         <b>Выберите номинал или&nbsp;процедуру</b>
@@ -138,6 +144,7 @@
       </div>
     </div>
 
+    <!-- TAB 1: MATERIAL & AMBIENCE -->
     <div class="ga-pane">
       <div class="ga-row-head"><b>Фактура вкладыша и&nbsp;настроение витрины</b></div>
       <div class="ga-mats">
@@ -160,6 +167,7 @@
       </div>
     </div>
 
+    <!-- TAB 2: MESSAGE & SIGNING -->
     <div class="ga-pane">
       <div class="ga-row-head">
         <b>Подпись и&nbsp;пожелание (карта перевёрнута на&nbsp;оборот)</b>
@@ -175,6 +183,7 @@
       </div>
     </div>
 
+    <!-- TAB 3: DELIVERY & PACK -->
     <div class="ga-pane">
       <div class="ga-row-head"><b>Способ вручения и&nbsp;контакт для&nbsp;подтверждения</b></div>
       <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:10px;align-items:center">
@@ -188,6 +197,7 @@
       <p id="gaDoneMsg" hidden style="font-size:12.5px;color:var(--gold);font-weight:700;margin-top:8px">✓ Сертификат упакован в&nbsp;бархатный футляр — нажмите кнопку справа, чтобы отправить заказ в&nbsp;Telegram.</p>
     </div>
 
+    <!-- DOCK FOOTER -->
     <div class="ga-foot">
       <div class="ga-total">
         <span>Итого:</span>

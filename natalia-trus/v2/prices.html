@@ -1,60 +1,68 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="noir">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Прайс-лист и калькулятор — Natalia Trus Studio V2, Долгопрудный</title>
-<meta name="description" content="Полный прайс Natalia Trus Studio (11 категорий YCLIENTS) с живым расчётом скидок −50% / −20% / −10% и интерактивной корзиной записи в Telegram.">
+<title>Полный прайс-лист — Natalia Trus Studio, Долгопрудный</title>
+<meta name="description" content="Актуальный прайс-лист Natalia Trus Studio (11 разделов YCLIENTS): ENIGMA 2000W «5 сеансов», классическая ЛЭ, Morpheus 8, полимерная депиляция, косметология, LASTIK M-PRO, обучение.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="v2.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%2385673E' stroke-width='1.8'%3E%3Cpath d='M18 4C14.5 10.5 14.5 18 18 25C21.5 18 21.5 10.5 18 4Z'/%3E%3Cpath d='M18 25C11.5 22 7.5 16.5 6.5 10.5C11.5 12.5 15 17 18 25Z'/%3E%3Cpath d='M18 25C24.5 22 28.5 16.5 29.5 10.5C24.5 12.5 21 17 18 25Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/atelier.css?v=3">
 </head>
-<body data-page="prices">
+<body data-page="prices" data-root="../">
 
-<section class="phero">
-  <div class="wrap">
-    <div class="crumbs"><a href="index.html">Главная</a> / Прайс-лист</div>
-    <span class="eyebrow">Актуальный прайс YCLIENTS · 11&nbsp;категорий</span>
-    <h1 class="h1" style="margin-top:14px">Услуги и&nbsp;<em>стоимость</em></h1>
-    <p class="lead" style="margin-top:16px">Переключайте режим скидки и&nbsp;нажимайте «+ Выбрать» напротив нужных зон — корзина справа сразу посчитает ваш визит и&nbsp;подготовит сообщение в&nbsp;Telegram.</p>
-  </div>
-</section>
+<main id="main">
+  <section class="sub-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="index.html">Главная</a> / Прайс-лист</div>
+      <span class="micro">Актуальный прайс YCLIENTS · 11&nbsp;разделов · 100+ позиций</span>
+      <h1 class="h-display" style="margin-top:12px">Услуги и&nbsp;<em>стоимость</em></h1>
+      <p class="lead" style="margin-top:14px">Открытые цены и&nbsp;длительность каждой процедуры. Переключайте условия сверху и&nbsp;отмечайте услуги — расчёт визита сформируется справа.</p>
+    </div>
+  </section>
 
-<section class="sec" style="padding-top:32px">
-  <div class="wrap">
-    <div class="p-head-bar">
-      <input class="p-search" id="v2Search" type="search" placeholder="Найти услугу: бикини, Morpheus, тату, чистка…" aria-label="Поиск по прайсу">
+  <div class="p-controls">
+    <div class="wrap p-controls-row">
+      <input class="p-search" id="pSearch" type="search" placeholder="Поиск: бикини, Morpheus, тату, чистка…" aria-label="Поиск по прайсу">
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="p-mod on" data-v2m="base">Базовый</button>
-        <button type="button" class="p-mod" data-v2m="first">Первый визит (−50% / −20%)</button>
-        <button type="button" class="p-mod" data-v2m="morning">До&nbsp;12:00 (−10%)</button>
-        <button type="button" class="p-mod" data-v2m="men">Мужской ЛЭ (+20%)</button>
+        <button type="button" class="calc-cat on" data-pmode="base">Базовый прайс</button>
+        <button type="button" class="calc-cat" data-pmode="first">1-й визит (−50% / −20%)</button>
+        <button type="button" class="calc-cat" data-pmode="morning">До&nbsp;12:00 (−10%)</button>
+        <button type="button" class="calc-cat" data-pmode="men">Мужской ЛЭ (+20%)</button>
       </div>
     </div>
-
-    <div class="p-layout">
-      <aside class="p-side-nav" id="v2SideNav" aria-label="Категории прайса"></aside>
-      <main id="v2Prices"></main>
-      <aside class="p-basket">
-        <span class="eyebrow">Ваш визит</span>
-        <h3>Расчёт стоимости</h3>
-        <ul class="p-bitems" id="v2BagItems"></ul>
-        <div style="padding-top:12px;border-top:1px solid var(--line)">
-          <div id="v2BagSum" style="font:500 40px/1 var(--f-serif);color:var(--champ)">0&nbsp;₽</div>
-          <div id="v2BagSave" style="font-size:12.5px;color:var(--ok);margin-top:6px;font-weight:600">Скидки до&nbsp;50% на&nbsp;первый визит</div>
-        </div>
-        <a class="btn btn-silk btn-sm" id="v2BagTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener" style="width:100%">Отправить расчёт в&nbsp;Telegram</a>
-        <a class="btn btn-glass btn-sm" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener" style="width:100%">Выбрать окно в&nbsp;YCLIENTS</a>
-        <button type="button" id="v2BagClear" style="font-size:12px;color:var(--mut);text-decoration:underline">Сбросить выбор</button>
-      </aside>
-    </div>
   </div>
-</section>
 
-<script src="../assets/data.js?v=2"></script>
-<script src="v2.js?v=1"></script>
+  <div class="wrap p-layout">
+    <aside class="p-side" id="pSideNav" aria-label="Разделы прайса"></aside>
+    <div id="ntPrices"></div>
+    <aside class="visit-folio" aria-label="Расчёт визита">
+      <div>
+        <span class="micro">Ваш визит</span>
+        <h3 class="h3" style="margin-top:4px">Расчёт стоимости</h3>
+      </div>
+      <div class="folio-list" id="pBagItems"></div>
+      <div>
+        <div class="folio-total-row">
+          <span style="font-size:13px;color:var(--ink-muted)">Итого:</span>
+          <span class="folio-sum tnum" id="pBagSum">0&nbsp;₽</span>
+        </div>
+        <div class="folio-save" id="pBagSave">Переключайте скидки сверху</div>
+      </div>
+      <div class="cash-notice">Оплата в&nbsp;студии — наличными.</div>
+      <div style="display:grid;gap:8px">
+        <a class="btn btn-primary" id="pBagTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Отправить в&nbsp;Telegram</a>
+        <a class="btn btn-line" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Выбрать время в&nbsp;YCLIENTS</a>
+        <button type="button" id="pBagClear" style="font-size:12px;color:var(--ink-subtle);text-decoration:underline;padding:6px">Сбросить выбор</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="../assets/data.js?v=3"></script>
+<script src="../assets/atelier.js?v=3"></script>
 </body>
 </html>

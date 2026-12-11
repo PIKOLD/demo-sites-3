@@ -1,303 +1,497 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="alabaster">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Natalia Trus Studio — Pearl Light 3D · ENIGMA 2000W & Morpheus 8, Долгопрудный</title>
-<meta name="description" content="Natalia Trus Studio (Долгопрудный, Первомайская, 17): европейский лазер ENIGMA 2000W за 5 сеансов (−50% 1-й визит), бесплатная тест-зона 10×10, Morpheus 8 (−20%), депиляция Чемпиона Мира.">
-<meta name="theme-color" content="#F4EFEA">
+<title>Natalia Trus Studio — Лазерная эпиляция ENIGMA 2000W «5 сеансов», Morpheus 8, депиляция в Долгопрудном</title>
+<meta name="description" content="Natalia Trus Studio в Долгопрудном (Первомайская, 17 · 5,0 ★): лазерная эпиляция ENIGMA 2000W по методу «5 сеансов» (−50% на 1-й визит, тест-зона 10×10 за 0 ₽), Morpheus 8 (−20%), полимерная депиляция от Чемпиона Мира, удаление тату LASTIK M-PRO и 3D-сертификаты.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v2/flagship.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@300;400;500;600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%2385673E' stroke-width='1.8'%3E%3Cpath d='M18 4C14.5 10.5 14.5 18 18 25C21.5 18 21.5 10.5 18 4Z'/%3E%3Cpath d='M18 25C11.5 22 7.5 16.5 6.5 10.5C11.5 12.5 15 17 18 25Z'/%3E%3Cpath d='M18 25C24.5 22 28.5 16.5 29.5 10.5C24.5 12.5 21 17 18 25Z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js-enter');</script>
+<link rel="stylesheet" href="assets/atelier.css?v=3">
 </head>
-<body class="theme-light" data-page="home">
+<body data-page="home" data-root="">
 
-<div class="grain" aria-hidden="true"></div>
-<canvas id="glStage" aria-hidden="true"></canvas>
+<main id="main">
 
-<!-- PRELOADER 00 -> 100 -->
-<div class="ldr" id="ntLdr" aria-hidden="true">
-  <div class="ldr-top"><span>NATALIA TRUS STUDIO · DOLGOPRUDNY</span><span>ENIGMA 2000W · EST. 2020</span></div>
-  <div>
-    <div class="ldr-num" id="ldrNum">00</div>
-    <div class="ldr-bar"><i id="ldrBar"></i></div>
-  </div>
-</div>
-
-<!-- CUSTOM MAGNETIC CURSOR -->
-<div class="cur-dot" id="curDot" aria-hidden="true"></div>
-<div class="cur-ring" id="curRing" aria-hidden="true"></div>
-
-<!-- 4 CORNER ARCHITECTURAL HUD (ZERO STANDARD NAVBAR!) -->
-<div class="hud-tl">
-  <a class="mono-mark" href="#top" aria-label="Наверх">
-    <svg viewBox="0 0 36 22"><path d="M18 2C14 8 14 14 18 20C22 14 22 8 18 2Z"/><path d="M18 20C11 17 7 12 6 6C11 8 15 12 18 20Z"/><path d="M18 20C25 17 29 12 30 6C25 8 21 12 18 20Z"/><path d="M18 20C9 19 3 16 1 12C6 12 12 15 18 20Z"/><path d="M18 20C27 19 33 16 35 12C30 12 24 15 18 20Z"/></svg>
-    <span><b>NT°</b><small>Dolgoprudny · 55.94°N</small></span>
-  </a>
-</div>
-
-<div class="hud-tr">
-  <button type="button" class="hud-book mag" data-open-concierge data-cursor="BOOK"><i></i><span>Запись</span></button>
-  <button type="button" class="menu-trig mag" id="menuTrig" aria-label="Меню">
-    <span>Меню</span>
-    <span class="menu-bars"><span></span><span></span></span>
-  </button>
-</div>
-
-<div class="hud-bl">
-  <span class="ver-pill" aria-label="Выбор темы">
-    <a href="index.html" class="on">V1 Light</a>
-    <a href="v2/index.html">V2 Noir</a>
-  </span>
-  <div class="hud-chap"><i id="hudChapBar"><em></em></i><span id="hudChapTxt">01 / 06 · LIGHT</span></div>
-</div>
-
-<div class="hud-br">
-  <button type="button" class="hud-ai mag" data-toggle-ai><i></i>ИИ-админ 24/7</button>
-</div>
-
-<!-- FULLSCREEN KINETIC MENU CURTAIN -->
-<div class="curtain" id="menuCurtain" aria-label="Навигация по студии">
-  <ul class="curt-nav" id="curtNav">
-    <li><a href="prices.html"><small>01</small>Прайс и&nbsp;калькулятор</a></li>
-    <li><a href="laser.html"><small>02</small>ENIGMA 2000W &amp;&nbsp;Morpheus&nbsp;8</a></li>
-    <li><a href="gift.html"><small>03</small>3D Gift Atelier</a></li>
-    <li><a href="school.html"><small>04</small>Академия Чемпиона Мира</a></li>
-    <li><a href="about.html"><small>05</small>О&nbsp;студии и&nbsp;стерилизации</a></li>
-    <li><a href="contacts.html"><small>06</small>Контакты · Первомайская, 17</a></li>
-  </ul>
-  <div class="curt-right">
-    <div class="curt-frame" id="curtFrame">
-      <img class="on" src="ph/natalia-hero.webp" alt="Наталья Трус">
-      <img src="ph/laser-enigma.webp" alt="ENIGMA 2000W">
-      <img src="ph/cert-black.webp" alt="3D Gift Atelier">
-      <img src="ph/studio-diplomas.webp" alt="Обучение">
-      <img src="ph/steril-kraft.webp" alt="Стерилизация">
-      <img src="ph/studio-cups.webp" alt="Кабинет студии">
-    </div>
-    <div class="curt-meta">
-      <span>Долгопрудный · Первомайская, 17</span>
-      <a href="tel:+79671252508">+7 (967) 125-25-08</a>
-      <a href="https://t.me/trusnatalya" target="_blank" rel="noopener">TG @trusnatalya ↗</a>
-    </div>
-  </div>
-</div>
-
-<main id="top">
-  <!-- SCREEN 1: 100svh PEARL LIGHT FULL-BLEED EDITORIAL HERO OVER THREE.JS -->
-  <section class="f-hero" data-cursor="EXPLORE">
-    <div class="wrap" style="display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 192px)">
-      <div class="f-hero-top">
-        <span class="f-hero-pill"><b>★ 5,0</b> · 56 отзывов · Хорошее место 2026</span>
-        <span class="f-hero-pill">3-й аппарат <b>ENIGMA 2000W</b> в&nbsp;России · Единственный в&nbsp;Долгопрудном</span>
-      </div>
-
-      <div class="f-hero-title">
-        <h1>
-          <span class="row-l">НАТАЛЬЯ</span>
-          <span class="row-r">
-            <span class="est">LASER ENIGMA 2000W · MORPHEUS 8 · POLYMER · STUDIO</span>
-            <em>Трус</em>
-          </span>
-        </h1>
-      </div>
-
-      <div class="f-hero-bot">
-        <div>
-          <p class="f-hero-lead"><b>Гладкость за&nbsp;5&nbsp;сеансов вместо&nbsp;15.</b> После 1-го визита уходят 70–90% волос, результат держится 2–3&nbsp;года. Проверьте на&nbsp;бесплатной тест-зоне 10×10&nbsp;см или&nbsp;забирайте <b>−50%</b> на&nbsp;первый сеанс.</p>
-          <div class="f-hero-actions">
-            <a class="btn-f btn-f-ch mag" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener" data-cursor="BOOK">Записаться со&nbsp;скидкой −50%</a>
-            <button type="button" class="btn-f btn-f-ln mag" data-open-concierge data-cursor="0 ₽">Бесплатный тест 10×10 · 0&nbsp;₽</button>
-            <a class="btn-f btn-f-ln mag" href="gift.html" data-cursor="3D">Сертификат 3D</a>
-          </div>
-        </div>
-
-        <a class="orb-btn mag" href="#secManifest" data-cursor="SCROLL" aria-label="Листать к протоколу 5 сеансов">
-          <svg class="ring-txt" viewBox="0 0 120 120">
-            <defs><path id="orbP" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/></defs>
-            <text font-size="8.2" letter-spacing="3.2" font-family="JetBrains Mono,monospace"><textPath href="#orbP">ENIGMA 2000W · ТЕСТ 10×10 · 0 ₽ ·</textPath></text>
-          </svg>
-          <b>0 ₽<br>ТЕСТ</b>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREEN 2: KINETIC MANIFESTO + SWISS COUNTER + ENIGMA 5 vs 15 ZONE MATH -->
-  <section class="f-manif" id="secManifest">
+  <!-- ======================================================================
+       SECTION 01 — ASYMMETRIC ARCHITECTURAL HERO
+       ====================================================================== -->
+  <section class="hero" aria-label="Главный экран">
     <div class="wrap">
-      <div class="manif-grid">
-        <div>
-          <span class="mono-eb" style="margin-bottom:24px">02 · Протокол 5&nbsp;сеансов</span>
-          <p class="manif-txt" id="manifTxt">
-            <span class="mw">Не&nbsp;15&nbsp;визитов.</span>
-            <span class="mw">Не&nbsp;боль.</span>
-            <span class="mw ch">Пять точных импульсов</span>
-            <span class="mw ch">ENIGMA&nbsp;2000W</span>
-            <span class="mw">— и&nbsp;кожа</span>
-            <span class="mw">остаётся</span>
-            <span class="mw">гладкой</span>
-            <span class="mw ch">на&nbsp;2–3&nbsp;года.</span>
-          </p>
-        </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-top-meta">
+            <span class="micro">Долгопрудный · Первомайская, 17</span>
+            <span class="hero-rating tnum"><b>5,0 ★</b> · 56 отзывов · Хорошее место 2026</span>
+          </div>
 
-        <div class="swiss-box">
-          <span class="swiss-idx" id="swIdx">01 / МОЩНОСТЬ ДИОДА</span>
-          <div class="swiss-val" id="swVal">2000W</div>
-          <p class="swiss-lbl" id="swLbl">3-й европейский аппарат ENIGMA в&nbsp;России, единственный в&nbsp;Долгопрудном.</p>
-          <div class="swiss-dots">
-            <button type="button" class="on" data-sw="0">01 · 2000W</button>
-            <button type="button" data-sw="1">02 · 05</button>
-            <button type="button" data-sw="2">03 · −10°C</button>
+          <div class="hero-main">
+            <h1 class="h-display">
+              <span class="hero-h1-line"><span class="hero-h1-inner" data-enter="line">Гладкость за&nbsp;<em>5&nbsp;сеансов</em></span></span>
+              <span class="hero-h1-line"><span class="hero-h1-inner" data-enter="line" data-delay="1">на&nbsp;ENIGMA&nbsp;2000W</span></span>
+            </h1>
+
+            <p class="lead" data-enter="fade">Третий аппарат в&nbsp;России и&nbsp;единственный в&nbsp;Долгопрудном. До&nbsp;70–90% волос уходят уже после первого визита, а&nbsp;гладкость держится 2–3&nbsp;года.</p>
+
+            <div class="hero-actions" data-enter="fade">
+              <button type="button" class="btn btn-primary" data-open-book="new">Забрать тест 10×10 за&nbsp;0&nbsp;₽</button>
+              <a class="btn btn-line" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Записаться в&nbsp;YCLIENTS</a>
+            </div>
+
+            <div class="hero-quick" data-enter="fade">
+              <span class="hero-quick-lbl">Быстрый доступ:</span>
+              <a href="#visit-builder">Калькулятор и&nbsp;прайс</a>
+              <a href="gift.html">3D-сертификат</a>
+              <button type="button" data-open-offer>Акции 1-го визита</button>
+              <a href="contacts.html">Маршрут</a>
+            </div>
+          </div>
+
+          <div class="hero-ledger" data-enter="fade">
+            <div>
+              <div class="hero-stat-v tnum">5&nbsp;визитов</div>
+              <div class="hero-stat-k">вместо 15 на&nbsp;слабых лазерах</div>
+            </div>
+            <div>
+              <div class="hero-stat-v tnum">−50%</div>
+              <div class="hero-stat-k">на&nbsp;первый визит ENIGMA</div>
+            </div>
+            <div>
+              <div class="hero-stat-v tnum">0&nbsp;₽</div>
+              <div class="hero-stat-k">тест-зона 10×10&nbsp;см (15&nbsp;мин)</div>
+            </div>
+            <div>
+              <div class="hero-stat-v">Чемпион</div>
+              <div class="hero-stat-k">Мира по&nbsp;депиляции · арбитр ЛЭ</div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="math-strip">
-        <div>
-          <span class="mono-eb">Честная математика 1-го визита</span>
-          <div class="math-pills">
-            <button type="button" data-mz="underarms">Подмышки</button>
-            <button type="button" class="on" data-mz="bikini">Глубокое бикини</button>
-            <button type="button" data-mz="shins">Голени</button>
-            <button type="button" data-mz="legs">Ноги полностью</button>
+        <div class="hero-visual">
+          <div class="hero-frame" data-enter="curtain">
+            <img class="ed-photo" src="ph/natalia-hero.webp" width="803" height="1280" fetchpriority="high" alt="Наталья Трус — основатель Natalia Trus Studio, Чемпион Мира по депиляции">
           </div>
-        </div>
-        <div class="math-readout">
-          <div><small>Метод «5&nbsp;сеансов»</small><b id="mzFirst">7&nbsp;500&nbsp;₽</b><span id="mzBase">вместо 15&nbsp;000&nbsp;₽ (−50%)</span></div>
-          <div><small>Классика ENIGMA</small><b id="mzClassic" style="color:var(--ink)">4&nbsp;000&nbsp;₽</b><span>до&nbsp;12:00 ещё −10%</span></div>
-          <div style="display:flex;align-items:center"><a class="btn-f btn-f-ch mag" id="mzTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener" style="width:100%;height:46px;font-size:12px">Зафиксировать →</a></div>
+          <div class="hero-rail-tag" aria-hidden="true">
+            <span>ENIGMA 2000W · 01</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 3: HORIZONTAL EDITORIAL LOOKBOOK -->
-  <section class="f-lookbook" id="secLookbook" data-cursor="SCROLL">
+  <!-- ======================================================================
+       SECTION 02 — INTERACTIVE ENIGMA 2000W PROTOCOL LAB (5 VS 15)
+       ====================================================================== -->
+  <section class="sec sec-surface" id="enigma-lab">
     <div class="wrap">
-      <div class="lb-head">
-        <div>
-          <span class="mono-eb">03 · Ателье процедур · 5&nbsp;направлений</span>
-          <h2>Решения под&nbsp;<em>вашу задачу</em></h2>
+      <div class="sec-head">
+        <div class="sec-head-stack">
+          <span class="micro">02 · Метод «5&nbsp;сеансов» · ENIGMA&nbsp;2000W</span>
+          <h2 class="h2">Почему <em>5&nbsp;визитов</em> выгоднее курса из&nbsp;15</h2>
         </div>
-        <a class="btn-f btn-f-ln mag" href="prices.html" data-cursor="PRICE">Полный прайс (11&nbsp;разделов) →</a>
+        <p class="lead">Выберите зону и&nbsp;двигайте ползунок сеансов: честная математика первого визита со&nbsp;скидкой −50%, всего курса и&nbsp;экономии времени.</p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-console">
+          <div class="seg-wrap" id="enigmaSeg" role="tablist" aria-label="Зоны лазерной эпиляции">
+            <span class="seg-pill" id="enigmaPill" aria-hidden="true"></span>
+            <button type="button" class="seg-btn on" role="tab">Подмышки</button>
+            <button type="button" class="seg-btn" role="tab">Лицо</button>
+            <button type="button" class="seg-btn" role="tab">Голень</button>
+            <button type="button" class="seg-btn" role="tab">Руки</button>
+            <button type="button" class="seg-btn" role="tab">Гл.&nbsp;бикини</button>
+          </div>
+
+          <div class="curve-box">
+            <div class="curve-top">
+              <div class="curve-legend">
+                <span><i class="leg-solid"></i>ENIGMA 2000W (5&nbsp;сеансов)</span>
+                <span><i class="leg-dash"></i>Обычный лазер (15&nbsp;сеансов)</span>
+              </div>
+              <span class="micro" style="color:var(--ink-subtle)">Шкала редукции волос</span>
+            </div>
+
+            <svg class="curve-svg" viewBox="0 0 580 220" role="img" aria-label="Сравнение эффективности ENIGMA 2000W за 5 сеансов и обычного лазера за 15 сеансов">
+              <defs>
+                <linearGradient id="enigmaFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#C7B089" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#C7B089" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <!-- Horizontal grid -->
+              <line class="curve-grid-line" x1="36" y1="20" x2="552" y2="20"/>
+              <line class="curve-grid-line" x1="36" y1="64" x2="552" y2="64"/>
+              <line class="curve-grid-line" x1="36" y1="108" x2="552" y2="108"/>
+              <line class="curve-grid-line" x1="36" y1="152" x2="552" y2="152"/>
+              <line class="curve-grid-line" x1="36" y1="196" x2="552" y2="196"/>
+              <!-- Finish line at session 5 -->
+              <line x1="183.4" y1="14" x2="183.4" y2="196" stroke="#C7B089" stroke-width="1" stroke-dasharray="3 3"/>
+              <text class="curve-axis-lbl" x="189" y="16" fill="#85673E">5 СЕАНСОВ · ФИНИШ</text>
+              <!-- Y labels -->
+              <text class="curve-axis-lbl" x="4" y="24">100%</text>
+              <text class="curve-axis-lbl" x="10" y="112">50%</text>
+              <text class="curve-axis-lbl" x="16" y="198">0%</text>
+              <!-- X labels -->
+              <text class="curve-axis-lbl" x="32" y="214">1</text>
+              <text class="curve-axis-lbl" x="179" y="214">5</text>
+              <text class="curve-axis-lbl" x="362" y="214">10</text>
+              <text class="curve-axis-lbl" x="543" y="214">15</text>
+              <!-- ENIGMA filled area & curve -->
+              <path class="curve-area-enigma" d="M36,58.7 C54,47 64,43 72.9,41.1 C91,36 101,34 109.7,32.3 C128,29 138,28 146.6,27.0 C165,24.8 175,23.8 183.4,23.5 L552,23.5 L552,196 L36,196 Z"/>
+              <path id="curveClassic" class="curve-path-classic" d="M36,171.4 C110,142 146,122 183.4,106.2 C257,78 312,64 367.7,55.2 C441,42 496,33 552,27.0"/>
+              <path id="curveEnigma" class="curve-path-enigma" d="M36,58.7 C54,47 64,43 72.9,41.1 C91,36 101,34 109.7,32.3 C128,29 138,28 146.6,27.0 C165,24.8 175,23.8 183.4,23.5 L552,23.5"/>
+              <!-- Interactive Scrub Guide & Dots -->
+              <line id="curveGuide" x1="36" y1="20" x2="36" y2="196" stroke="#85673E" stroke-width="1" opacity="0.45"/>
+              <circle id="dotClassic" cx="36" cy="171.4" r="4.5" fill="var(--surface-pure)" stroke="var(--ink-subtle)" stroke-width="2"/>
+              <circle id="dotEnigma" cx="36" cy="58.7" r="5.5" fill="var(--accent)" stroke="var(--surface-pure)" stroke-width="2"/>
+            </svg>
+
+            <div class="scrubber-row">
+              <label for="sessionScrub">Номер сеанса (1–15)</label>
+              <input class="nt-range" id="sessionScrub" type="range" min="1" max="15" value="1">
+              <span class="scrubber-readout tnum" id="scrubReadout">Сеанс 1 · ENIGMA: 78%</span>
+            </div>
+          </div>
+
+          <div class="lab-metrics">
+            <div class="lab-metric">
+              <div class="lab-metric-k">1-й визит (−50%)</div>
+              <div class="lab-metric-v tnum" id="labFirst">2&nbsp;500&nbsp;₽ <s>5&nbsp;000&nbsp;₽</s></div>
+              <div class="lab-metric-sub">проба мощности с&nbsp;выгодой</div>
+            </div>
+            <div class="lab-metric">
+              <div class="lab-metric-k">Весь курс (5&nbsp;визитов)</div>
+              <div class="lab-metric-v tnum" id="labCourse">22&nbsp;500&nbsp;₽</div>
+              <div class="lab-metric-sub">1-й со&nbsp;скидкой + 4&nbsp;визита</div>
+            </div>
+            <div class="lab-metric">
+              <div class="lab-metric-k">На 3&nbsp;года гладкости</div>
+              <div class="lab-metric-v tnum" id="labMonth">625&nbsp;₽/мес</div>
+              <div class="lab-metric-sub">−10 походов в&nbsp;студию</div>
+            </div>
+          </div>
+
+          <div class="salon-cmp">
+            <div class="salon-cmp-head">
+              <label for="salonPriceRange">Сколько стоит 1&nbsp;сеанс в&nbsp;другом салоне?</label>
+              <strong class="tnum" id="salonPriceVal">2&nbsp;200&nbsp;₽ × 15 = 33&nbsp;000&nbsp;₽</strong>
+            </div>
+            <input class="nt-range" id="salonPriceRange" type="range" min="1000" max="6000" step="100" value="2200">
+            <div class="salon-cmp-res" id="salonCmpRes">Вы экономите 10&nbsp;500&nbsp;₽ и&nbsp;10 лишних визитов в&nbsp;студию.</div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-primary" id="labFixBtn" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Зафиксировать −50% в&nbsp;Telegram</a>
+            <button type="button" class="btn btn-line" data-open-book="new">Бесплатный тест 10×10&nbsp;см</button>
+          </div>
+          <p class="lab-foot-note">Нужен меньший разовый чек? На&nbsp;том&nbsp;же ENIGMA&nbsp;2000W доступна классическая ЛЭ от&nbsp;2&nbsp;000&nbsp;₽ (подмышки 2&nbsp;000&nbsp;₽, голень 3&nbsp;000&nbsp;₽, гл.&nbsp;бикини 4&nbsp;000&nbsp;₽; до&nbsp;12:00 ещё −10%).</p>
+        </div>
+
+        <aside class="lab-proof">
+          <div class="proof-card">
+            <div class="proof-bar">
+              <span>Документальный результат</span>
+              <span class="tnum">02.11 → 18.11</span>
+            </div>
+            <div class="proof-photo" data-full="ph/ba-laser5.webp" data-cap="Реальный результат после 1-го сеанса ENIGMA 2000W по методу «5 сеансов»">
+              <img class="ed-photo" src="ph/ba-laser5.webp" loading="lazy" width="720" height="1280" alt="Реальный результат лазерной эпиляции по методу 5 сеансов после 1 процедуры">
+            </div>
+            <div class="proof-facts">
+              <div class="proof-fact">
+                <b class="tnum">70–90%</b>
+                <span>волос уходят после 1-го визита</span>
+              </div>
+              <div class="proof-fact">
+                <b class="tnum">2–3&nbsp;года</b>
+                <span>держится гладкость после курса</span>
+              </div>
+            </div>
+          </div>
+          <div class="cash-notice">Имеются противопоказания. Перед процедурой проводится бесплатная консультация специалиста.</div>
+        </aside>
       </div>
     </div>
-
-    <div class="lb-track" id="lbTrack">
-      <article class="lb-slide">
-        <span class="lb-bg-no" aria-hidden="true">01</span>
-        <div class="lb-photo"><img src="ph/laser-enigma.webp" loading="lazy" alt="Диодный лазер ENIGMA 2000W"></div>
-        <div class="lb-copy">
-          <span class="mono-eb">Флагман · −50% на&nbsp;первый визит</span>
-          <h3>Лазер <em>ENIGMA&nbsp;2000W</em></h3>
-          <p>Метод «5&nbsp;сеансов» для&nbsp;тех, кто устал от&nbsp;бесконечных курсов по&nbsp;15&nbsp;процедур, плюс классический протокол с&nbsp;утренней скидкой −10% до&nbsp;12:00.</p>
-          <ul class="lb-specs">
-            <li><span>Эффект после 1-го раза</span><b>70–90% волос</b></li>
-            <li><span>Тест-зона 10×10&nbsp;см</span><b>0&nbsp;₽ (15&nbsp;мин)</b></li>
-            <li><span>Первый визит −50%</span><b>от&nbsp;2&nbsp;500&nbsp;₽</b></li>
-          </ul>
-          <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <a class="btn-f btn-f-ch" href="prices.html#cat-laser5">Смотреть зоны →</a>
-            <a class="btn-f btn-f-ln" href="laser.html">Об&nbsp;аппарате</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="lb-slide">
-        <span class="lb-bg-no" aria-hidden="true">02</span>
-        <div class="lb-photo"><img src="ph/equip-cosmo.webp" loading="lazy" alt="RF-лифтинг Morpheus 8 и косметология"></div>
-        <div class="lb-copy">
-          <span class="mono-eb">Лифтинг без&nbsp;скальпеля · −20% 1-й визит</span>
-          <h3>RF-лифтинг <em>Morpheus&nbsp;8</em></h3>
-          <p>Микроигольчатый RF-лифтинг лица, век, шеи, декольте и&nbsp;тела. Уплотняет кожу, подтягивает овал, сглаживает рубцы и&nbsp;постакне — эффект до&nbsp;3–4&nbsp;лет.</p>
-          <ul class="lb-specs">
-            <li><span>Лицо + веки (−20%)</span><b>17&nbsp;600&nbsp;₽ вместо 22&nbsp;000&nbsp;₽</b></li>
-            <li><span>Лицо + веки + шея + декольте</span><b>35&nbsp;000&nbsp;₽</b></li>
-            <li><span>Длительность</span><b>1&nbsp;ч 30&nbsp;мин</b></li>
-          </ul>
-          <a class="btn-f btn-f-ch" href="prices.html#cat-morpheus">Все зоны Morpheus&nbsp;8 →</a>
-        </div>
-      </article>
-
-      <article class="lb-slide">
-        <span class="lb-bg-no" aria-hidden="true">03</span>
-        <div class="lb-photo"><img src="ph/proc-wax-leg.webp" loading="lazy" alt="Полимерная депиляция"></div>
-        <div class="lb-copy">
-          <span class="mono-eb">Чемпион Мира · женская и&nbsp;мужская</span>
-          <h3>Полимерная <em>депиляция</em></h3>
-          <p>Идеально, если гладкость нужна сегодня или&nbsp;есть противопоказания к&nbsp;лазеру. Скоростная техника без&nbsp;залипов, раздражения и&nbsp;вросших волос.</p>
-          <ul class="lb-specs">
-            <li><span>Женский полимер</span><b>от&nbsp;800&nbsp;₽ (бикини 2&nbsp;500&nbsp;₽)</b></li>
-            <li><span>Мужская депиляция</span><b>от&nbsp;1&nbsp;000&nbsp;₽ (спина 3&nbsp;500&nbsp;₽)</b></li>
-            <li><span>Утро до&nbsp;12:00</span><b>−10% на&nbsp;все зоны</b></li>
-          </ul>
-          <a class="btn-f btn-f-ch" href="prices.html#cat-wax-w">Открыть прайс депиляции →</a>
-        </div>
-      </article>
-
-      <article class="lb-slide">
-        <span class="lb-bg-no" aria-hidden="true">04</span>
-        <div class="lb-photo"><img src="ph/cosmo-isov.webp" loading="lazy" alt="Удаление тату LASTIK M-PRO и косметология"></div>
-        <div class="lb-copy">
-          <span class="mono-eb">Q-Switch моноимпульс · без&nbsp;рубцов</span>
-          <h3>Удаление тату <em>LASTIK M-PRO</em></h3>
-          <p>Снимаем страх рубцов: начните с&nbsp;пробной зоны 1×1&nbsp;см за&nbsp;1&nbsp;500&nbsp;₽. Также делаем карбоновый пилинг, ремувер, чистки EVASION и&nbsp;уходы ISOV с&nbsp;экзосомами.</p>
-          <ul class="lb-specs">
-            <li><span>Пробная зона тату 1×1&nbsp;см</span><b>1&nbsp;500&nbsp;₽</b></li>
-            <li><span>Удаление ПМ бровей</span><b>3&nbsp;000&nbsp;₽</b></li>
-            <li><span>УЗ-чистка 8&nbsp;этапов</span><b>4&nbsp;500&nbsp;₽</b></li>
-          </ul>
-          <div style="display:flex;gap:12px;flex-wrap:wrap">
-            <a class="btn-f btn-f-ch" href="prices.html#cat-tattoo">Прайс удаления →</a>
-            <a class="btn-f btn-f-ln" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Прислать фото в&nbsp;TG</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="lb-slide">
-        <span class="lb-bg-no" aria-hidden="true">05</span>
-        <div class="lb-photo"><img src="ph/cert-black.webp" loading="lazy" alt="Подарочный сертификат в чёрном футляре"></div>
-        <div class="lb-copy">
-          <span class="mono-eb">Подарок за&nbsp;2&nbsp;минуты · 3D Gift Atelier</span>
-          <h3>Сертификат в&nbsp;<em>чёрном бархате</em></h3>
-          <p>Соберите сертификат на&nbsp;сумму от&nbsp;3&nbsp;000&nbsp;₽, конкретную процедуру или&nbsp;обучение в&nbsp;интерактивном 3D-футляре — мгновенно в&nbsp;Telegram или&nbsp;в&nbsp;студии.</p>
-          <ul class="lb-specs">
-            <li><span>Номиналы</span><b>3&nbsp;000 — 35&nbsp;000&nbsp;₽</b></li>
-            <li><span>Оформление</span><b>4&nbsp;фактуры + ваша подпись</b></li>
-            <li><span>Вручение</span><b>Telegram / чёрный конверт</b></li>
-          </ul>
-          <a class="btn-f btn-f-ch" href="gift.html" data-cursor="3D">Запустить 3D Gift Atelier →</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="lb-bar" aria-hidden="true"><i id="lbBar"></i></div>
   </section>
 
-  <!-- SCREEN 4: BROKEN GRID TEMPERATURE INVERSION (OBSIDIAN INTERLUDE ON LIGHT!) -->
-  <section class="f-interlude" id="secInterlude">
+  <!-- ======================================================================
+       SECTION 03 — EDITORIAL INDEX MATRIX (6 DIRECTIONS, ZERO CARD SLOP)
+       ====================================================================== -->
+  <section class="sec" id="directions">
     <div class="wrap">
-      <div class="bg-grid">
-        <div class="bg-port">
-          <img src="ph/natalia-hero.webp" loading="lazy" alt="Наталья Трус — основатель и Чемпион Мира">
+      <div class="sec-head">
+        <div class="sec-head-stack">
+          <span class="micro">03 · Направления студии</span>
+          <h2 class="h2">Шесть направлений — один <em>клинический стандарт</em></h2>
         </div>
-        <div class="bg-editorial">
-          <span class="mono-eb">04 · Основатель · Личный контроль протоколов</span>
-          <blockquote class="bg-quote">«Точность — это&nbsp;форма уважения к&nbsp;вашей коже.»</blockquote>
-          <ul class="bg-ledger">
-            <li><span>Основатель</span><b>Наталья Трус · Чемпион Мира по&nbsp;депиляции</b></li>
-            <li><span>Признание</span><b>EPILNICE AWARDS 2022 · Главный арбитр чемпионата по&nbsp;ЛЭ</b></li>
-            <li><span>Команда</span><b>Александра Трус · Топ-мастер ENIGMA, косметология, брови</b></li>
-            <li><span>Безопасность</span><b>3-этапная стерилизация · Крафт-пакеты вскрываются при&nbsp;вас</b></li>
-            <li><span>Рейтинг</span><b>5,0&nbsp;★ · 56&nbsp;отзывов · Награда «Хорошее место 2026»</b></li>
-          </ul>
-          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:28px">
-            <a class="btn-f" style="border:1px solid currentColor" href="about.html">О&nbsp;студии и&nbsp;стерилизации →</a>
-            <div class="bg-subphoto" style="margin-top:0">
-              <img src="ph/steril-kraft-s.webp" loading="lazy" alt="Стерилизация инструмента в крафт-пакетах">
+        <p class="lead">Наведите на&nbsp;направление, чтобы увидеть реальную работу, или&nbsp;перейдите в&nbsp;полный прайс-лист из&nbsp;11&nbsp;разделов YCLIENTS.</p>
+      </div>
+
+      <div class="idx-grid">
+        <div class="idx-list" role="list">
+          <article class="idx-row on" data-spec="ENIGMA 2000W · −50% НА 1-Й ВИЗИТ · ТЕСТ 0 ₽" data-href="prices.html#cat-laser5">
+            <button type="button" class="idx-trigger">
+              <span class="idx-no">01</span>
+              <span>
+                <span class="idx-name">Лазерная эпиляция ENIGMA</span>
+                <span class="idx-desc">Метод «5&nbsp;сеансов» (−50% на&nbsp;первый визит) и&nbsp;классическая ЛЭ от&nbsp;2&nbsp;000&nbsp;₽ (до&nbsp;12:00 −10%).</span>
+              </span>
+              <span class="idx-price tnum">от&nbsp;2&nbsp;000&nbsp;₽</span>
+              <span class="idx-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="idx-mob-panel">
+              <div class="idx-mob-photo"><img class="ed-photo" src="ph/laser-enigma.webp" loading="lazy" style="object-position:64% 24%;transform:scale(1.1);transform-origin:72% 20%" alt="ENIGMA 2000W"></div>
+              <div class="idx-mob-actions">
+                <a class="btn btn-primary btn-sm" href="prices.html#cat-laser5">Смотреть прайс</a>
+                <button type="button" class="btn btn-line btn-sm" data-open-book="new">Тест 10×10 · 0&nbsp;₽</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="idx-row" data-spec="ЧЕМПИОН МИРА · ЖЕН. ОТ 800 ₽ · МУЖ. ОТ 1 000 ₽" data-href="prices.html#cat-wax-w">
+            <button type="button" class="idx-trigger">
+              <span class="idx-no">02</span>
+              <span>
+                <span class="idx-name">Полимерная депиляция</span>
+                <span class="idx-desc">Скоростная женская и&nbsp;мужская депиляция премиальным полимерным воском без&nbsp;раздражения.</span>
+              </span>
+              <span class="idx-price tnum">от&nbsp;800&nbsp;₽</span>
+              <span class="idx-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="idx-mob-panel">
+              <div class="idx-mob-photo"><img class="ed-photo" src="ph/studio-cups.webp" loading="lazy" style="object-position:50% 34%" alt="Студия и награды Чемпиона Мира"></div>
+              <div class="idx-mob-actions">
+                <a class="btn btn-primary btn-sm" href="prices.html#cat-wax-w">Женский и&nbsp;мужской прайс</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="idx-row" data-spec="MORPHEUS 8 · ЭФФЕКТ 3–4 ГОДА · −20% НА 1-Й ВИЗИТ" data-href="prices.html#cat-morpheus">
+            <button type="button" class="idx-trigger">
+              <span class="idx-no">03</span>
+              <span>
+                <span class="idx-name">RF-лифтинг Morpheus&nbsp;8</span>
+                <span class="idx-desc">Микроигольчатый лифтинг лица, век, шеи, декольте и&nbsp;тела. Лицо + веки 17&nbsp;600&nbsp;₽ на&nbsp;1-й визит.</span>
+              </span>
+              <span class="idx-price tnum">от&nbsp;17&nbsp;600&nbsp;₽</span>
+              <span class="idx-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="idx-mob-panel">
+              <div class="idx-mob-photo"><img class="ed-photo" src="ph/cosmo-isov.webp" loading="lazy" alt="Премиальные ампулы ISOV"></div>
+              <div class="idx-mob-actions">
+                <a class="btn btn-primary btn-sm" href="prices.html#cat-morpheus">Зоны Morpheus&nbsp;8</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="idx-row" data-spec="EVASION · ISOV · ЭКЗОСОМЫ · ФОТООМОЛОЖЕНИЕ" data-href="prices.html#cat-cosmo">
+            <button type="button" class="idx-trigger">
+              <span class="idx-no">04</span>
+              <span>
+                <span class="idx-name">Эстетическая косметология</span>
+                <span class="idx-desc">8-этапная УЗ-чистка, EVASION, пилинги с&nbsp;экзосомами, Dermapen + ISOV, фотоомоложение (×3 за&nbsp;18&nbsp;000&nbsp;₽).</span>
+              </span>
+              <span class="idx-price tnum">от&nbsp;4&nbsp;500&nbsp;₽</span>
+              <span class="idx-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="idx-mob-panel">
+              <div class="idx-mob-photo"><img class="ed-photo" src="ph/proc-mask.webp" loading="lazy" style="object-position:50% 24%" alt="Эстетическая косметология в студии"></div>
+              <div class="idx-mob-actions">
+                <a class="btn btn-primary btn-sm" href="prices.html#cat-cosmo">Все уходы</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="idx-row" data-spec="PERMANENT LASTIK M-PRO · МОНОИМПУЛЬС · БЕЗ РУБЦОВ" data-href="prices.html#cat-tattoo">
+            <button type="button" class="idx-trigger">
+              <span class="idx-no">05</span>
+              <span>
+                <span class="idx-name">Удаление тату и&nbsp;перманента</span>
+                <span class="idx-desc">Неодимовый лазер LASTIK M-PRO: проба тату 1×1&nbsp;см — 1&nbsp;500&nbsp;₽, ПМ бровей — 3&nbsp;000&nbsp;₽ (−20% на&nbsp;1-й сеанс).</span>
+              </span>
+              <span class="idx-price tnum">от&nbsp;1&nbsp;500&nbsp;₽</span>
+              <span class="idx-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="idx-mob-panel">
+              <div class="idx-mob-photo"><img class="ed-photo" src="ph/steril-zone.webp" loading="lazy" alt="Стерильная зона подготовки"></div>
+              <div class="idx-mob-actions">
+                <a class="btn btn-primary btn-sm" href="prices.html#cat-tattoo">Прайс удаления</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="idx-row" data-spec="ШКОЛА НАТАЛЬИ ТРУС · ПЕЧАТНЫЕ ПОСОБИЯ · МОДЕЛИ 1 000 ₽" data-href="school.html">
+            <button type="button" class="idx-trigger">
+              <span class="idx-no">06</span>
+              <span>
+                <span class="idx-name">Обучение мастеров</span>
+                <span class="idx-desc">WAX-микс (25&nbsp;000&nbsp;₽), скоростной полимер ложкой (17–25&nbsp;тыс.&nbsp;₽), бикини 15&nbsp;мин (8&nbsp;000&nbsp;₽), модели — 1&nbsp;000&nbsp;₽.</span>
+              </span>
+              <span class="idx-price tnum">от&nbsp;8&nbsp;000&nbsp;₽</span>
+              <span class="idx-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="idx-mob-panel">
+              <div class="idx-mob-photo"><img class="ed-photo" src="ph/studio-diplomas.webp" loading="lazy" style="object-position:50% 24%" alt="Дипломы школы Натальи Трус"></div>
+              <div class="idx-mob-actions">
+                <a class="btn btn-primary btn-sm" href="school.html">Программы обучения</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="idx-stage" aria-label="Превью выбранного направления">
+          <div class="idx-frame">
+            <img class="ed-photo on" src="ph/studio-mirror.webp" loading="lazy" style="object-position:50% 34%" alt="Кабинет Natalia Trus Studio">
+            <img class="ed-photo" src="ph/wax-stand.webp" loading="lazy" style="object-position:50% 48%" alt="Материалы для полимерной депиляции и ухода">
+            <img class="ed-photo" src="ph/cosmo-isov.webp" loading="lazy" style="object-position:50% 45%" alt="Ампулы ISOV MESO-Fills">
+            <img class="ed-photo" src="ph/proc-mask.webp" loading="lazy" style="object-position:50% 24%" alt="Уход за лицом в студии">
+            <img class="ed-photo" src="ph/steril-zone.webp" loading="lazy" style="object-position:50% 42%" alt="Стерильная клиническая зона">
+            <img class="ed-photo" src="ph/studio-diplomas.webp" loading="lazy" style="object-position:50% 24%" alt="Дипломы и сертификаты школы">
+          </div>
+          <div class="idx-meta-bar">
+            <span class="idx-meta-spec" id="idxMetaSpec">ENIGMA 2000W · −50% НА 1-Й ВИЗИТ · ТЕСТ 0 ₽</span>
+            <a class="btn btn-line btn-sm" id="idxMetaLink" href="prices.html#cat-laser5">Прайс раздела →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 04 — CONTRAST BREAK: OBSIDIAN CLINICAL TECHNOLOGY CONSOLE
+       ====================================================================== -->
+  <section class="sec-break" id="clinical-tech">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-stack">
+          <span class="micro">04 · Аппаратная платформа студии</span>
+          <h2 class="h2">Три сертифицированных аппарата <em>без&nbsp;компромиссов</em></h2>
+        </div>
+        <p class="lead">Переключайте аппараты, чтобы сравнить клинические параметры, реальные цены первого визита и&nbsp;протокол безопасности.</p>
+      </div>
+
+      <div class="tech-tabs" role="tablist" aria-label="Аппараты студии">
+        <button type="button" class="tech-tab on" role="tab">
+          <span class="tech-tab-no">01 · ДИОДНЫЙ ЛАЗЕР</span>
+          <span class="tech-tab-name">ENIGMA&nbsp;2000W</span>
+          <span class="tech-tab-sub">Метод «5&nbsp;сеансов» · −50% · тест 0&nbsp;₽</span>
+        </button>
+        <button type="button" class="tech-tab" role="tab">
+          <span class="tech-tab-no">02 · МИКРОИГОЛЬЧАТЫЙ RF</span>
+          <span class="tech-tab-name">Morpheus&nbsp;8</span>
+          <span class="tech-tab-sub">Эффект 3–4&nbsp;года · −20% на&nbsp;1-й визит</span>
+        </button>
+        <button type="button" class="tech-tab" role="tab">
+          <span class="tech-tab-no">03 · НЕОДИМОВЫЙ Q-SWITCH</span>
+          <span class="tech-tab-name">PERMANENT LASTIK M-PRO</span>
+          <span class="tech-tab-sub">Моноимпульс · проба 1×1&nbsp;см — 1&nbsp;500&nbsp;₽</span>
+        </button>
+      </div>
+
+      <div class="tech-deck">
+        <div class="tech-viewport">
+          <img id="techImg" class="crop-enigma" src="ph/laser-enigma.webp" loading="lazy" alt="Наталья Трус у диодного лазера ENIGMA 2000W">
+          <div class="tech-beam" id="techBeam" aria-hidden="true"></div>
+          <div class="tech-reticle" aria-hidden="true"></div>
+        </div>
+
+        <div class="tech-info">
+          <span class="tech-badge" id="techBadge">3-й аппарат в России · единственный в Долгопрудном</span>
+          <h3 class="tech-title" id="techTitle">Диодный лазер ENIGMA&nbsp;2000W</h3>
+          <p class="tech-desc" id="techDesc">Мощность 2000&nbsp;Вт и&nbsp;усиленное контактное охлаждение позволяют убирать 70–90% волос уже после 1-го визита по&nbsp;методу «5&nbsp;сеансов».</p>
+
+          <div class="spec-grid" id="techSpecs"></div>
+
+          <div class="tech-actions">
+            <a class="btn btn-champ" id="techCta" href="#book" data-open-book="new">Записаться на&nbsp;тест 10×10&nbsp;см (0&nbsp;₽)</a>
+            <a class="btn btn-ghost-dark" id="techPrice" href="prices.html#cat-laser5">Все зоны и&nbsp;цены →</a>
+          </div>
+          <div class="med-note">Имеются противопоказания. Необходима консультация специалиста.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 05 — FOUNDER PEDIGREE & MEDICAL STERILITY
+       (Alabaster Editorial Interlude in Noir V2!)
+       ====================================================================== -->
+  <section class="sec-ped" id="sterility">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-stack">
+          <span class="micro">05 · Мастера и&nbsp;медицинская чистота</span>
+          <h2 class="h2">Принимают <em>практикующие эксперты</em>, не&nbsp;стажёры</h2>
+        </div>
+        <p class="lead">Основатель студии — Чемпион Мира по&nbsp;депиляции и&nbsp;главный арбитр чемпионата по&nbsp;ЛЭ. Все инструменты проходят 3-этапную стерилизацию.</p>
+      </div>
+
+      <div class="ped-grid">
+        <div>
+          <div class="steril-spine" id="sterilSpine">
+            <div class="steril-track" aria-hidden="true"></div>
+            <div class="steril-fill" id="sterilFill" aria-hidden="true"></div>
+
+            <div class="steril-step">
+              <span class="steril-step-no">ЭТАП 01 · ДЕЗИНФЕКЦИЯ</span>
+              <h3>Антисептическая обработка и&nbsp;подготовка</h3>
+              <p>Поверхности кабинета и&nbsp;рабочий инструмент обрабатываются сертифицированными дезинфицирующими растворами после каждого гостя.</p>
+            </div>
+            <div class="steril-step">
+              <span class="steril-step-no">ЭТАП 02 · КРАФТ-ПАКЕТ</span>
+              <h3>Индивидуальная упаковка с&nbsp;индикатором</h3>
+              <p>Каждый комплект запечатывается в&nbsp;крафт-пакет и&nbsp;вскрывается строго при&nbsp;вас перед началом процедуры.</p>
+            </div>
+            <div class="steril-step">
+              <span class="steril-step-no">ЭТАП 03 · СУХОЖАР И&nbsp;РАСХОДНИКИ</span>
+              <h3>Высокотемпературная стерилизация и&nbsp;одноразовые материалы</h3>
+              <p>Высокотемпературный стерилизатор WX-12C, одноразовые простыни, шпатели и&nbsp;перчатки на&nbsp;каждый визит.</p>
+            </div>
+          </div>
+
+          <div class="team-pair">
+            <article class="team-mini">
+              <div class="team-mini-hd">
+                <img class="team-ava" src="ph/natalia-hero-s.webp" width="52" height="52" loading="lazy" alt="Наталья Трус">
+                <div>
+                  <div class="team-mini-name">Наталья Трус</div>
+                  <div class="team-mini-role">Основатель · 41 отзыв ★</div>
+                </div>
+              </div>
+              <p class="team-mini-bio">Чемпион Мира по&nbsp;депиляции, EPILNICE AWARDS 2022, главный арбитр чемпионата по&nbsp;ЛЭ, технолог-преподаватель.</p>
+              <a class="team-mini-link" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Записаться к&nbsp;Наталье →</a>
+            </article>
+
+            <article class="team-mini">
+              <div class="team-mini-hd">
+                <img class="team-ava" src="ph/alexandra-ava.webp" width="52" height="52" loading="lazy" alt="Александра Трус">
+                <div>
+                  <div class="team-mini-name">Александра Трус</div>
+                  <div class="team-mini-role">Топ-мастер ENIGMA</div>
+                </div>
+              </div>
+              <p class="team-mini-bio">Дипломированный мастер лазерной эпиляции по&nbsp;методу «5&nbsp;сеансов», косметик-эстетист и&nbsp;мастер по&nbsp;бровям.</p>
+              <a class="team-mini-link" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Записаться к&nbsp;Александре →</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="ped-media">
+          <div class="ped-wide" data-full="ph/studio-cups.webp" data-cap="Кабинет Natalia Trus Studio: фирменная стена, медицинская кушетка и кубки Чемпиона Мира">
+            <img class="ed-photo" src="ph/studio-cups.webp" loading="lazy" width="960" height="1280" alt="Кабинет Natalia Trus Studio с кубками Чемпиона Мира">
+          </div>
+
+          <div class="steril-proof-box">
+            <div class="steril-tabs" role="tablist">
+              <button type="button" class="steril-tab on" role="tab">01 · Крафт-пакеты</button>
+              <button type="button" class="steril-tab" role="tab">02 · Зона стерилизатора</button>
+            </div>
+            <div class="steril-photo-wrap" id="sterilPhotoWrap" data-full="ph/steril-kraft.webp" data-cap="Индивидуальный крафт-пакет с индикатором стерильности — вскрывается при клиенте">
+              <img class="ed-photo" id="sterilImg" src="ph/steril-kraft.webp" loading="lazy" width="960" height="1280" alt="Стерилизация инструментов в индивидуальных крафт-пакетах">
             </div>
           </div>
         </div>
@@ -305,138 +499,354 @@
     </div>
   </section>
 
-  <!-- SCREEN 5: HOVER-LEDGER ACADEMY + FEAR-FILTERED REAL VOICES + VISIT FLOW -->
-  <section class="f-voices">
+  <!-- ======================================================================
+       SECTION 06 — BESPOKE 3D VELVET GIFT ATELIER PREVIEW (0% KUKHTA CLONE)
+       ====================================================================== -->
+  <section class="sec" id="gift-atelier">
     <div class="wrap">
-      <span class="mono-eb">05 · Академия Натальи Трус</span>
-      <h2 style="font:300 clamp(34px,4.6vw,68px)/.96 var(--f-disp);margin-top:12px">Обучение у&nbsp;<em>Чемпиона Мира</em></h2>
+      <div class="sec-head">
+        <div class="sec-head-stack">
+          <span class="micro">06 · Подарочное ателье 3D</span>
+          <h2 class="h2">Соберите сертификат в&nbsp;<em>чёрном бархатном конверте</em></h2>
+        </div>
+        <p class="lead">Воссоздали наш реальный матовый конверт с&nbsp;серебряным силуэтом и&nbsp;сатиновый вкладыш. Выберите номинал или&nbsp;подпишите имя получателя.</p>
+      </div>
 
-      <div class="ledger-float" id="ledgerFloat" aria-hidden="true"><img src="ph/studio-diplomas-s.webp" alt=""></div>
-      <ul class="ledger-list">
-        <li class="ledger-row" data-img="ph/studio-diplomas-s.webp" data-cursor="VIEW">
-          <span class="l-no">01</span>
-          <div><h3>Базовый курс «WAX-микс»</h3><div class="l-sub">С&nbsp;нуля · 8&nbsp;ч · постановка руки + печатное пособие</div></div>
-          <span class="l-pr">25&nbsp;000&nbsp;₽</span>
-          <span>↗</span>
-        </li>
-        <li class="ledger-row" data-img="ph/proc-wax-leg-s.webp" data-cursor="VIEW">
-          <span class="l-no">02</span>
-          <div><h3>Скоростные техники полимером ложкой</h3><div class="l-sub">Повышение · обширные или&nbsp;все зоны · в&nbsp;2&nbsp;раза быстрее</div></div>
-          <span class="l-pr">17&nbsp;000 — 25&nbsp;000&nbsp;₽</span>
-          <span>↗</span>
-        </li>
-        <li class="ledger-row" data-img="ph/studio-cups-s.webp" data-cursor="VIEW">
-          <span class="l-no">03</span>
-          <div><h3>«Идеальное бикини за&nbsp;15&nbsp;мин» · Модели</h3><div class="l-sub">Интенсив 4&nbsp;ч (8&nbsp;000&nbsp;₽) · Запись моделью под&nbsp;контролем технолога</div></div>
-          <span class="l-pr">от&nbsp;1&nbsp;000&nbsp;₽</span>
-          <span>↗</span>
-        </li>
-      </ul>
+      <div class="gift-grid">
+        <div class="gift-podium">
+          <div class="gift-stage-3d" id="giftStage3d">
+            <div class="velvet-rig is-open" id="velvetRig">
+              <!-- Brushed Silver-Pearl Satin Card -->
+              <div class="satin-card">
+                <div class="satin-top">
+                  <span class="satin-brand">Natalia Trus</span>
+                  <span class="satin-code">GIFT · 2026</span>
+                </div>
+                <div class="satin-mid">
+                  <div class="satin-amt tnum" id="gCardAmt">10&nbsp;000&nbsp;₽</div>
+                  <div class="satin-srv" id="gCardSrv">На&nbsp;любые услуги студии</div>
+                </div>
+                <div class="satin-bot">
+                  <div class="satin-to">
+                    <small>Получатель</small>
+                    <span id="gCardTo">Для особенной</span>
+                  </div>
+                  <div class="satin-addr">Долгопрудный<br>Первомайская, 17</div>
+                </div>
+              </div>
+              <!-- Matte Obsidian Velvet Envelope -->
+              <div class="velvet-sleeve">
+                <svg class="velvet-sil" viewBox="0 0 96 96" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="48" cy="48" r="42" stroke-opacity="0.35"/>
+                  <circle cx="48" cy="48" r="35" stroke-opacity="0.22" stroke-dasharray="2 4"/>
+                  <path d="M48 22C41 34 41 48 48 61C55 48 55 34 48 22Z"/>
+                  <path d="M48 61C36 56 29 46 27 35C36 39 42 47 48 61Z"/>
+                  <path d="M48 61C60 56 67 46 69 35C60 39 54 47 48 61Z"/>
+                  <path d="M26 70C36 66 60 66 70 70"/>
+                </svg>
+                <div class="velvet-foil">
+                  <b>Natalia Trus</b>
+                  <span>Studio · Velvet Case</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <div style="margin-top:84px">
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+          <div class="gift-real-stage" id="giftRealStage" hidden>
+            <div class="gift-real-photo" data-full="ph/cert-black.webp" data-cap="Фирменный чёрный конверт и сертификат Natalia Trus Studio">
+              <img class="ed-photo" src="ph/cert-black.webp" loading="lazy" alt="Реальное фото чёрного конверта и сертификата Natalia Trus Studio">
+            </div>
+            <div class="gift-real-photo" data-full="ph/cert-close.webp" data-cap="Детализация тиснения серебром и золотом на сертификате">
+              <img class="ed-photo" src="ph/cert-close.webp" loading="lazy" alt="Крупный план сертификата Natalia Trus Studio">
+            </div>
+          </div>
+
+          <div class="gift-view-bar">
+            <div class="gift-view-tabs" role="tablist">
+              <button type="button" class="gift-view-btn on" data-gview="3d">3D-ателье</button>
+              <button type="button" class="gift-view-btn" data-gview="real">Реальное фото</button>
+            </div>
+            <button type="button" class="micro" id="giftToggleOpen" style="color:var(--ink-muted)">Убрать в&nbsp;конверт</button>
+          </div>
+        </div>
+
+        <div class="gift-controls">
           <div>
-            <span class="mono-eb">Яндекс Карты · 5,0&nbsp;★ · 56&nbsp;отзывов</span>
-            <h2 style="font:300 clamp(32px,4.2vw,60px)/.98 var(--f-disp);margin-top:12px">Голоса гостей <em>по&nbsp;главным вопросам</em></h2>
+            <span class="micro" style="display:block;margin-bottom:10px">Шаг 1 · Номинал или&nbsp;процедура</span>
+            <div class="gift-pills">
+              <button type="button" class="gift-pill tnum" data-amt="3 000 ₽" data-srv="Депиляция / уход">3&nbsp;000&nbsp;₽</button>
+              <button type="button" class="gift-pill tnum" data-amt="5 000 ₽" data-srv="Лазер ENIGMA / чистка">5&nbsp;000&nbsp;₽</button>
+              <button type="button" class="gift-pill tnum on" data-amt="10 000 ₽" data-srv="На любые услуги студии">10&nbsp;000&nbsp;₽</button>
+              <button type="button" class="gift-pill tnum" data-amt="15 000 ₽" data-srv="Курс лазера ENIGMA">15&nbsp;000&nbsp;₽</button>
+              <button type="button" class="gift-pill tnum" data-amt="22 000 ₽" data-srv="RF-лифтинг Morpheus 8">Morpheus&nbsp;8 · 22&nbsp;000&nbsp;₽</button>
+            </div>
           </div>
-          <a class="btn-f btn-f-ln" href="https://yandex.ru/maps/org/natalia_trus_studio/53698127962/reviews/" target="_blank" rel="noopener">Все 56&nbsp;отзывов ↗</a>
-        </div>
-        <div class="fear-tabs">
-          <button type="button" class="on" data-fear="all">Все темы</button>
-          <button type="button" data-fear="pain">«Не больно»</button>
-          <button type="button" data-fear="first">«Эффект с 1-го визита»</button>
-          <button type="button" data-fear="steril">«Чистота и забота»</button>
-        </div>
-        <div class="voice-grid" id="voiceGrid"></div>
-      </div>
 
-      <div class="visit-strip">
-        <div><small>ШАГ 01</small><b>Онлайн-запись 24/7</b><p>Выбираете удобное окно в&nbsp;YCLIENTS или&nbsp;через ИИ-администратора — без&nbsp;звонков.</p></div>
-        <div><small>ШАГ 02</small><b>Консультация / Тест 0&nbsp;₽</b><p>Проверяем противопоказания и&nbsp;при&nbsp;желании делаем бесплатную пробу ENIGMA 10×10&nbsp;см.</p></div>
-        <div><small>ШАГ 03</small><b>Комфортная процедура</b><p>Приватный кабинет на&nbsp;Первомайской, 17, крафт-пакеты при&nbsp;вас, парковка и&nbsp;Wi-Fi.</p></div>
-        <div><small>ШАГ 04</small><b>Оплата наличными</b><p>Спокойный стандарт студии: оплата наличными после визита. Действуют сертификаты.</p></div>
+          <div class="field-row">
+            <div class="field">
+              <label for="giftInpTo">Шаг 2 · Имя получателя</label>
+              <input class="nt-input" id="giftInpTo" maxlength="24" placeholder="Например, Екатерине">
+            </div>
+            <div class="field">
+              <label for="giftInpMsg">Короткое пожелание</label>
+              <input class="nt-input" id="giftInpMsg" maxlength="80" placeholder="Время для себя и красоты">
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn-primary" id="giftOrderTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Оформить в&nbsp;Telegram @trusnatalya</a>
+            <a class="btn btn-line" href="gift.html">Открыть полное 3D-ателье →</a>
+          </div>
+          <p class="lab-foot-note">Забрать готовый сертификат в&nbsp;чёрном конверте можно на&nbsp;Первомайской,&nbsp;17 или&nbsp;получить электронную карту в&nbsp;Telegram за&nbsp;2&nbsp;минуты.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 6: ARCHITECTURAL CONCIERGE FINALE -->
-  <section class="f-finale" id="secFinale">
-    <div class="wrap" style="display:flex;flex-direction:column;justify-content:space-between;flex:1">
-      <div>
-        <span class="mono-eb">06 · Первомайская ул., 17 · Долгопрудный</span>
-        <h2 class="fin-title">Почувствуйте <em>ENIGMA</em> бесплатно</h2>
-        <form class="fin-form" id="finForm" novalidate>
-          <div class="fin-pills">
-            <button type="button" class="on" data-ftopic="Бесплатный тест ENIGMA 10×10 (0 ₽)">Тест 10×10 · 0&nbsp;₽</button>
-            <button type="button" data-ftopic="Лазер «5 сеансов» — первый визит (−50%)">Лазер 5&nbsp;сеансов (−50%)</button>
-            <button type="button" data-ftopic="RF-лифтинг Morpheus 8 — первый визит (−20%)">Morpheus&nbsp;8 (−20%)</button>
-            <button type="button" data-ftopic="Удаление тату LASTIK M-PRO (проба 1×1 см · 1 500 ₽)">Проба тату 1×1</button>
+  <!-- ======================================================================
+       SECTION 07 — HORIZONTAL ARCHITECTURAL LOOKBOOK (STUDIO & ACADEMY)
+       ====================================================================== -->
+  <section class="sec sec-surface" id="lookbook">
+    <div class="wrap">
+      <div class="look-head">
+        <div class="sec-head-stack">
+          <span class="micro">07 · Пространство и&nbsp;Школа Натальи Трус</span>
+          <h2 class="h2">Кабинет в&nbsp;Долгопрудном и&nbsp;<em>академия мастеров</em></h2>
+        </div>
+        <div class="look-nav">
+          <span class="look-counter tnum" id="lookCounter">01 / 04</span>
+          <button type="button" class="look-arrow" id="lookPrev" aria-label="Предыдущий кадр">←</button>
+          <button type="button" class="look-arrow" id="lookNext" aria-label="Следующий кадр">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="look-track" id="lookTrack">
+      <figure class="look-slide portrait">
+        <div class="look-img-box" data-full="ph/studio-mirror.webp" data-cap="Светлая зона косметолога и бровиста в Natalia Trus Studio">
+          <img class="ed-photo" src="ph/studio-mirror.webp" loading="lazy" style="object-position:50% 34%" alt="Интерьер кабинета и зона зеркала">
+        </div>
+        <figcaption>
+          <div class="look-slide-title">Зона косметологии и&nbsp;бровей</div>
+          <div class="look-slide-sub">01 · Первомайская, 17 · Приём по&nbsp;записи</div>
+        </figcaption>
+      </figure>
+
+      <figure class="look-slide landscape">
+        <div class="look-img-box" data-full="ph/studio-desk.webp" data-cap="Рабочая стойка, печатные методички и зона консультации">
+          <img class="ed-photo" src="ph/studio-desk.webp" loading="lazy" style="object-position:50% 46%" alt="Стойка студии с печатными пособиями">
+        </div>
+        <figcaption>
+          <div class="look-slide-title">Консультация и&nbsp;учебные пособия</div>
+          <div class="look-slide-sub">02 · Авторские методички метода «5&nbsp;сеансов»</div>
+        </figcaption>
+      </figure>
+
+      <figure class="look-slide portrait">
+        <div class="look-img-box" data-full="ph/studio-diplomas.webp" data-cap="Стена дипломов, судейских наград и кубков Натальи Трус">
+          <img class="ed-photo" src="ph/studio-diplomas.webp" loading="lazy" style="object-position:50% 24%" alt="Стена дипломов и кубков Чемпиона Мира">
+        </div>
+        <figcaption>
+          <div class="look-slide-title">Дипломы и&nbsp;международные кубки</div>
+          <div class="look-slide-sub">03 · EPILNICE AWARDS 2022 · Главный арбитр ЛЭ</div>
+        </figcaption>
+      </figure>
+
+      <div class="look-slide manifesto">
+        <div class="academy-tile">
+          <div>
+            <span class="micro">04 · Школа Натальи Трус</span>
+            <h3 class="h3" style="margin:10px 0 10px">Обучение у&nbsp;<em>Чемпиона Мира</em> и&nbsp;набор моделей</h3>
+            <p style="font-size:14px;color:var(--ink-muted)">Ставим скорость и&nbsp;чистую технику полимерной депиляции с&nbsp;выдачей печатных пособий.</p>
           </div>
-          <div class="fin-inputs">
-            <div class="fin-line"><label for="finName">Ваше имя</label><input id="finName" placeholder="Анна" required></div>
-            <div class="fin-line"><label for="finPhone">Телефон</label><input id="finPhone" type="tel" placeholder="+7 (999) 000-00-00" required></div>
-            <button type="submit" class="btn-f btn-f-ch mag" data-cursor="SEND">Зафиксировать →</button>
+          <ul class="academy-list">
+            <li><span>Базовый курс «WAX-микс»</span><b class="tnum">25&nbsp;000&nbsp;₽</b></li>
+            <li><span>Скоростной полимер ложкой</span><b class="tnum">17–25&nbsp;тыс.&nbsp;₽</b></li>
+            <li><span>Бикини за&nbsp;15&nbsp;минут</span><b class="tnum">8&nbsp;000&nbsp;₽</b></li>
+            <li><span>Онлайн-курс «ФМ с&nbsp;0»</span><b>по&nbsp;запросу</b></li>
+            <li><span>Модель на&nbsp;отработку</span><b class="tnum">1&nbsp;000&nbsp;₽</b></li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <a class="btn btn-primary btn-sm" href="school.html">Программы и&nbsp;даты →</a>
+            <a class="btn btn-line btn-sm" href="https://t.me/trusnatalya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C%D1%8E%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D0%B0%201%20000%20%E2%82%BD." target="_blank" rel="noopener">Стать моделью</a>
           </div>
-          <p id="finErr" style="font-size:12.5px;color:#B42318"></p>
-          <div id="finDone" hidden style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-            <a class="btn-f btn-f-ch" id="finTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Открыть готовое сообщение в&nbsp;Telegram ↗</a>
-            <a class="btn-f btn-f-ln" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Выбрать время в&nbsp;YCLIENTS</a>
-          </div>
-        </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap look-prog-wrap">
+      <div class="look-prog-track"><div class="look-prog-bar" id="lookBar"></div></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 08 — SMART INTERACTIVE VISIT BUILDER (CALCULATOR)
+       ====================================================================== -->
+  <section class="sec" id="visit-builder">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-head-stack">
+          <span class="micro">08 · Конструктор визита · Актуальный прайс YCLIENTS</span>
+          <h2 class="h2">Соберите визит и&nbsp;узнайте <em>точную сумму</em> заранее</h2>
+        </div>
+        <p class="lead">Отметьте процедуры: калькулятор учтёт скидки 1-го визита (−50% / −20%), утреннее окно до&nbsp;12:00 (−10%) или&nbsp;мужской прайс (+20%).</p>
       </div>
 
-      <div>
-        <div class="fin-foot">
-          <span>Долгопрудный, Первомайская ул., 17 · Пн–Пт 09:00–22:00</span>
-          <a href="tel:+79671252508">+7 (967) 125-25-08</a>
-          <a href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">YCLIENTS ↗</a>
-          <a href="https://t.me/trusnatalya" target="_blank" rel="noopener">Telegram ↗</a>
-          <a href="https://yandex.ru/maps/org/natalia_trus_studio/53698127962/" target="_blank" rel="noopener">Яндекс Карты 5,0 ↗</a>
-          <a href="contacts.html">Маршрут</a>
+      <div class="calc-grid">
+        <div>
+          <div class="calc-cats" id="calcCats" role="tablist" aria-label="Категории услуг"></div>
+
+          <div class="calc-toggles" aria-label="Условия и скидки">
+            <button type="button" class="calc-tog on" data-cmod="first"><span class="chk">✓</span>Первый визит (−50% / −20%)</button>
+            <button type="button" class="calc-tog" data-cmod="morning"><span class="chk">✓</span>Визит до&nbsp;12:00 (−10%)</button>
+            <button type="button" class="calc-tog" data-cmod="men"><span class="chk">✓</span>Мужской прайс (+20% ЛЭ)</button>
+          </div>
+
+          <div class="calc-rows" id="calcRows"></div>
+
+          <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <span style="font-size:13px;color:var(--ink-muted)">Показаны популярные позиции раздела · всего в&nbsp;студии 100+ услуг</span>
+            <a class="btn btn-line btn-sm" href="prices.html">Открыть полный прайс (11&nbsp;разделов) →</a>
+          </div>
         </div>
-        <div class="fin-wm" aria-hidden="true">NATALIA TRUS</div>
-        <div class="fin-med">Имеются противопоказания. Необходима консультация специалиста. · Демо-флагман V1 Pearl Light 3D</div>
+
+        <aside class="visit-folio" aria-label="Расчёт вашего визита">
+          <div>
+            <span class="micro">Ваш расчёт визита</span>
+            <h3 class="h3" style="margin-top:4px">Выбранные процедуры</h3>
+          </div>
+
+          <div class="folio-list" id="folioList"></div>
+
+          <div>
+            <div class="folio-total-row">
+              <span style="font-size:13px;color:var(--ink-muted)">Итого к&nbsp;оплате:</span>
+              <span class="folio-sum tnum" id="folioSum">0&nbsp;₽</span>
+            </div>
+            <div class="folio-save" id="folioSave">Скидка −50% на&nbsp;ENIGMA и&nbsp;−20% на&nbsp;Morpheus&nbsp;8</div>
+          </div>
+
+          <div class="cash-notice">Оплата в&nbsp;студии — наличными (пишем заранее, чтобы расчёт был комфортным).</div>
+
+          <div style="display:grid;gap:8px">
+            <a class="btn btn-primary" id="folioTg" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Отправить расчёт в&nbsp;Telegram</a>
+            <a class="btn btn-line" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Выбрать время в&nbsp;YCLIENTS</a>
+            <button type="button" id="folioClear" style="font-size:12px;color:var(--ink-subtle);text-decoration:underline;padding:6px">Сбросить выбор</button>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
+
+  <!-- ======================================================================
+       SECTION 09 — FEAR-FILTERED REVIEWS (5,0 ★) + HONEST FAQ + CLOSING CTA
+       ====================================================================== -->
+  <section class="sec" id="reviews">
+    <div class="wrap">
+      <div class="rev-grid">
+        <div>
+          <span class="micro">09 · Подтверждённые отзывы</span>
+          <div class="rev-score tnum" style="margin-top:14px">5,0</div>
+          <div class="rev-stars" aria-label="Рейтинг 5 из 5">★★★★★</div>
+          <p class="lead" style="margin-top:12px">56&nbsp;отзывов и&nbsp;76&nbsp;оценок на&nbsp;Яндекс Картах, 41&nbsp;отзыв лично о&nbsp;Наталье Трус в&nbsp;YCLIENTS. Награда «Хорошее место — 2026».</p>
+
+          <div class="rev-chips" role="tablist" aria-label="Фильтр отзывов по темам">
+            <button type="button" class="rev-chip on" data-rf="all">Все отзывы</button>
+            <button type="button" class="rev-chip" data-rf="pain">Без боли</button>
+            <button type="button" class="rev-chip" data-rf="laser5">Метод «5&nbsp;сеансов»</button>
+            <button type="button" class="rev-chip" data-rf="wax">Полимер и&nbsp;уход</button>
+          </div>
+
+          <div style="margin-top:22px">
+            <a class="btn btn-line btn-sm" href="https://yandex.ru/maps/org/natalia_trus_studio/53698127962/" target="_blank" rel="noopener">Читать все отзывы на&nbsp;Яндекс Картах →</a>
+          </div>
+        </div>
+
+        <div class="rev-cards" id="revCards"></div>
+      </div>
+
+      <!-- 6 Honest FAQ -->
+      <div class="faq-wrap" id="faq">
+        <div class="sec-head-stack">
+          <span class="micro">Частые вопросы перед визитом</span>
+          <h2 class="h2">Честные ответы <em>без&nbsp;мелкого шрифта</em></h2>
+          <p class="lead">Собрали 6&nbsp;вопросов, которые клиенты задают чаще всего перед первой записью.</p>
+          <div style="margin-top:10px">
+            <a class="btn btn-line btn-sm" href="https://t.me/trusnatalya" target="_blank" rel="noopener">Задать свой вопрос в&nbsp;Telegram</a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>Больно&nbsp;ли делать лазерную эпиляцию на&nbsp;ENIGMA&nbsp;2000W?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Нет — у&nbsp;манипулы усиленное встроенное охлаждение, поэтому во&nbsp;время вспышки чувствуется короткое тепло или&nbsp;лёгкое покалывание. Если переживаете за&nbsp;чувствительность, начните с&nbsp;бесплатной тестовой зоны 10×10&nbsp;см (0&nbsp;₽, 15&nbsp;минут + консультация).</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Почему здесь 5&nbsp;сеансов, а&nbsp;в&nbsp;других салонах назначают 12–15?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Разница в&nbsp;мощности и&nbsp;протоколе. ENIGMA&nbsp;2000W — 3-й аппарат в&nbsp;России и&nbsp;единственный в&nbsp;Долгопрудном: в&nbsp;методе «5&nbsp;сеансов» 70–90% волос уходят уже после 1-го визита, а&nbsp;гладкость держится 2–3&nbsp;года. Если нужен меньший чек за&nbsp;визит, на&nbsp;том&nbsp;же аппарате доступна классическая ЛЭ от&nbsp;2&nbsp;000&nbsp;₽.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Как&nbsp;подготовиться к&nbsp;первому визиту на&nbsp;лазер?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Побрейте зону бритвой за&nbsp;12–24&nbsp;часа до&nbsp;визита и&nbsp;не&nbsp;удаляйте волосы с&nbsp;корнем (воск, полимер, эпилятор) за&nbsp;3–4&nbsp;недели. В&nbsp;день процедуры кожа должна быть чистой, без&nbsp;крема и&nbsp;дезодоранта; активный загар исключите. На&nbsp;странице «Аппараты» можно скачать напоминание .ics в&nbsp;календарь телефона.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Можно&nbsp;ли оплатить картой или&nbsp;переводом?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Нет, оплата в&nbsp;студии принимается только наличными. Мы&nbsp;пишем об&nbsp;этом открыто на&nbsp;сайте и&nbsp;в&nbsp;калькуляторе, чтобы вы&nbsp;заранее знали точную сумму визита и&nbsp;пришли без&nbsp;лишних сюрпризов.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Вы&nbsp;принимаете мужчин?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Да. Доступны оба направления: лазерная эпиляция ENIGMA&nbsp;2000W (мужской прайс +20% к&nbsp;базовому) и&nbsp;полимерная депиляция от&nbsp;Чемпиона Мира — от&nbsp;1&nbsp;000&nbsp;₽ (подмышки 1&nbsp;000&nbsp;₽, борода 3&nbsp;000&nbsp;₽, спина 3&nbsp;500&nbsp;₽). До&nbsp;12:00 действует скидка −10%.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Как&nbsp;приобрести подарочный сертификат?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><div class="faq-a-inner"><p>Соберите его в&nbsp;3D-ателье на&nbsp;сайте: выберите сумму или&nbsp;процедуру, введите имя получателя и&nbsp;нажмите «Оформить в&nbsp;Telegram». Готовый сертификат в&nbsp;чёрном бархатном конверте можно забрать на&nbsp;Первомайской,&nbsp;17 или&nbsp;получить электронно за&nbsp;2&nbsp;минуты.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Risk-Free Band -->
+  <section class="close-band" aria-label="Запись на бесплатную тестовую зону">
+    <div class="wrap close-inner">
+      <div class="sec-head-stack">
+        <span class="micro">Первый шаг без&nbsp;риска · Первомайская, 17</span>
+        <h2 class="h2">Почувствуйте ENIGMA&nbsp;2000W бесплатно — <em>тест&nbsp;10×10&nbsp;см за&nbsp;0&nbsp;₽</em></h2>
+        <p class="lead">15&nbsp;минут на&nbsp;оценку ощущений, охлаждения и&nbsp;подбор протокола с&nbsp;мастером. Никаких обязательств к&nbsp;покупке.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button type="button" class="btn btn-primary" data-open-book="new">Забрать тест 10×10 за&nbsp;0&nbsp;₽</button>
+        <a class="btn btn-line" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener">Выбрать время в&nbsp;YCLIENTS</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
-<!-- CONCIERGE SIDE DRAWER -->
-<div class="drawer-bg" id="drBg"></div>
-<aside class="drawer" id="conciergeDrawer" aria-label="Быстрая запись и тест-зона">
-  <div class="dr-head">
-    <h3>Консьерж студии</h3>
-    <button type="button" class="dr-x" id="drClose" aria-label="Закрыть">✕</button>
-  </div>
-  <p style="font-size:14px;color:var(--mut)">Выберите удобный способ — онлайн-окна доступны 24/7, а&nbsp;бесплатную тест-зону 10×10&nbsp;см можно пройти за&nbsp;15&nbsp;минут.</p>
-  <a class="btn-f btn-f-ch" href="https://n1303685.yclients.ru/" target="_blank" rel="noopener" style="width:100%">Выбрать окно в&nbsp;YCLIENTS 24/7</a>
-  <a class="btn-f btn-f-ln" href="https://t.me/trusnatalya?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%83%D1%8E%20%D1%82%D0%B5%D1%81%D1%82-%D0%B7%D0%BE%D0%BD%D1%83%20ENIGMA%2010%C3%9710%20%D1%81%D0%BC." target="_blank" rel="noopener" style="width:100%">Бесплатный тест 10×10 в&nbsp;Telegram</a>
-  <a class="btn-f btn-f-ln" href="gift.html" style="width:100%">Собрать 3D-сертификат</a>
-  <a class="btn-f btn-f-ln" href="prices.html" style="width:100%">Полный прайс-калькулятор</a>
-  <div style="margin-top:auto;padding-top:18px;border-top:1px solid var(--line);font:500 11px/1.7 var(--f-mono);color:var(--mut);text-transform:uppercase">
-    Долгопрудный · Первомайская ул., 17<br>
-    +7 (967) 125-25-08 · Оплата наличными
-  </div>
-</aside>
-
-<!-- 24/7 AI ADMIN WIDGET -->
-<section class="ai-win" id="aiWin" aria-label="ИИ-администратор 24/7">
-  <header>
-    <img src="ph/natalia-hero-s.webp" alt="">
-    <div><b>ИИ-администратор</b><small>Natalia Trus · 24/7</small></div>
-    <button type="button" data-toggle-ai aria-label="Закрыть">✕</button>
-  </header>
-  <div class="ai-log" id="aiLog"></div>
-  <div class="ai-qr" id="aiQr"></div>
-  <form class="ai-in" id="aiForm"><input id="aiInp" placeholder="Спросите про 5 сеансов, Morpheus 8…"><button type="submit">→</button></form>
-</section>
-
-<script src="assets/data.js?v=5"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="v2/flagship-3d.js?v=5"></script>
-<script src="v2/flagship.js?v=5"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/atelier.js?v=3"></script>
 </body>
 </html>

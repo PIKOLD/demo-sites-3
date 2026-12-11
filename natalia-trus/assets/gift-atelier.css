@@ -5,33 +5,33 @@
    Supports BOTH Light Pearl Mode (V1) and Dark Velvet Mode (V2 via body.dark)
    ========================================================================== */
 :root{
-  --bg:#F4F0EA;
-  --bg-glow:rgba(196,166,134,.28);
-  --ink:#161518;
-  --mut:#6E6860;
-  --dock:rgba(255,255,255,.78);
-  --dock-b:rgba(22,21,24,.10);
-  --pill:#EFEAE2;
-  --acc:#161518;
-  --acc-tx:#FAF8F4;
-  --gold:#B6936B;
-  --gold2:#DFC6A8;
-  --f:'Manrope',system-ui,-apple-system,sans-serif;
-  --fd:'Cormorant Garamond',Georgia,serif;
+  --bg:#F7F7F5;
+  --bg-glow:rgba(199,176,137,.22);
+  --ink:#121316;
+  --mut:#54565E;
+  --dock:rgba(255,255,255,.86);
+  --dock-b:rgba(18,19,22,.12);
+  --pill:#EFEFEB;
+  --acc:#121316;
+  --acc-tx:#F7F7F5;
+  --gold:#85673E;
+  --gold2:#C7B089;
+  --f:'Onest',-apple-system,BlinkMacSystemFont,sans-serif;
+  --fd:'Spectral',Georgia,serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 body.dark{
-  --bg:#09090B;
-  --bg-glow:rgba(215,192,165,.20);
-  --ink:#F6F3EE;
-  --mut:#9B958C;
-  --dock:rgba(20,20,25,.76);
-  --dock-b:rgba(255,255,255,.12);
+  --bg:#0A0A0D;
+  --bg-glow:rgba(214,194,159,.16);
+  --ink:#F3F2EE;
+  --mut:#A4A7B0;
+  --dock:rgba(17,17,22,.82);
+  --dock-b:rgba(220,222,228,.13);
   --pill:rgba(255,255,255,.06);
-  --acc:#E4D1B9;
-  --acc-tx:#0B0A09;
-  --gold:#D7C0A5;
-  --gold2:#F2E3D0;
+  --acc:#D6C29F;
+  --acc-tx:#0A0A0D;
+  --gold:#D6C29F;
+  --gold2:#E6D6BA;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
