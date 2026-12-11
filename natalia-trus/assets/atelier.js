@@ -58,7 +58,10 @@
         return { open: true, text: 'Открыто · до 22:00' };
       }
       if (isWeekend) {
-        return { open: true, text: 'Выходные · по записи' };
+        return { open: h >= 9 && h < 22, text: 'Выходные · по записи' };
+      }
+      if (wd === 'Fri' && h >= 22) {
+        return { open: false, text: 'Выходные · по записи' };
       }
       return { open: false, text: 'Откроемся в 09:00' };
     } catch (e) {
@@ -83,8 +86,8 @@
 
     var navHtml =
       '<button type="button" class="nav-trigger" id="megaTrigger" aria-expanded="false" aria-controls="megaMenu">Направления <span class="nav-caret" aria-hidden="true">▾</span></button>' +
-      '<a href="' + (PAGE === 'home' ? '#enigma-lab' : 'laser.html') + '"' + (PAGE === 'laser' ? ' class="is-active"' : '') + '>ENIGMA&nbsp;5</a>' +
-      '<a href="' + (PAGE === 'home' ? '#protocol-quiz' : 'index.html#protocol-quiz') + '">Подбор&nbsp;30с</a>' +
+      '<a href="' + (PAGE === 'home' ? '#enigma-lab' : 'laser.html') + '"' + (PAGE === 'laser' ? ' class="is-active"' : '') + '>Лазер&nbsp;5</a>' +
+      '<a href="' + (PAGE === 'home' ? '#protocol-quiz' : 'index.html#protocol-quiz') + '">Подбор</a>' +
       '<a href="prices.html"' + (PAGE === 'prices' ? ' class="is-active"' : '') + '>Прайс</a>' +
       '<a href="gift.html"' + (PAGE === 'gift' ? ' class="is-active"' : '') + '>Сертификаты</a>' +
       '<a href="contacts.html"' + (PAGE === 'contacts' ? ' class="is-active"' : '') + '>Контакты</a>';
@@ -95,28 +98,32 @@
           '<div>' +
             '<span class="mega-col-title">Направления и&nbsp;актуальные цены</span>' +
             '<div class="mega-list">' +
-              '<a class="mega-item" href="prices.html#cat-laser5"><span><b>ENIGMA 2000W · «5&nbsp;сеансов»</b><small>Единственный в&nbsp;Долгопрудном · 70–90% после 1-го визита</small></span><span class="mega-item-r tnum">от&nbsp;2&nbsp;500&nbsp;₽<span class="mega-badge">−50%</span></span></a>' +
-              '<a class="mega-item" href="prices.html#cat-laser-classic"><span><b>Классическая ЛЭ ENIGMA</b><small>Мужской прайс +20% · утренние окна</small></span><span class="mega-item-r tnum">от&nbsp;2&nbsp;000&nbsp;₽<span class="mega-badge">−10%</span></span></a>' +
-              '<a class="mega-item" href="prices.html#cat-morpheus"><span><b>Morpheus&nbsp;8 · RF-лифтинг</b><small>Лицо, веки, шея, декольте · эффект 3–4&nbsp;года</small></span><span class="mega-item-r tnum">от&nbsp;17&nbsp;600&nbsp;₽<span class="mega-badge">−20%</span></span></a>' +
-              '<a class="mega-item" href="prices.html#cat-tattoo"><span><b>PERMANENT LASTIK M-PRO</b><small>Удаление ПМ и&nbsp;тату в&nbsp;режиме моноимпульс</small></span><span class="mega-item-r tnum">от&nbsp;1&nbsp;500&nbsp;₽<span class="mega-badge">−20%</span></span></a>' +
-              '<a class="mega-item" href="prices.html#cat-wax-w"><span><b>Полимерная депиляция</b><small>От&nbsp;Чемпиона Мира · жен. и&nbsp;муж.</small></span><span class="mega-item-r tnum">от&nbsp;800&nbsp;₽<span class="mega-badge">−10%</span></span></a>' +
-              '<a class="mega-item" href="prices.html#cat-cosmo"><span><b>Эстетическая косметология</b><small>УЗ-чистка 8&nbsp;этапов · EVASION · экзосомы · фотоомоложение</small></span><span class="mega-item-r tnum">от&nbsp;4&nbsp;500&nbsp;₽</span></a>' +
-              '<a class="mega-item" href="school.html"><span><b>Школа Натальи Трус</b><small>Курсы WAX-микс, бикини 15&nbsp;мин · модели 1&nbsp;000&nbsp;₽</small></span><span class="mega-item-r tnum">от&nbsp;8&nbsp;000&nbsp;₽</span></a>' +
+              '<a class="mega-item" href="prices.html#cat-laser5" data-mp-img="' + ROOT + 'ph/laser-enigma.webp" data-mp-title="ENIGMA 2000W · 5 сеансов" data-mp-tag="−50% 1-й визит"><span><b>ENIGMA 2000W · «5&nbsp;сеансов»</b><small>Единственный в&nbsp;Долгопрудном · 70–90% после 1-го визита</small></span><span class="mega-item-r tnum">от&nbsp;2&nbsp;000&nbsp;₽<span class="mega-badge">−50%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-laser-classic" data-mp-img="' + ROOT + 'ph/studio-mirror.webp" data-mp-title="Классическая ЛЭ ENIGMA" data-mp-tag="До 12:00 −10%"><span><b>Классическая ЛЭ ENIGMA</b><small>Мужской прайс +20% · утренние окна</small></span><span class="mega-item-r tnum">от&nbsp;2&nbsp;000&nbsp;₽<span class="mega-badge">−10%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-morpheus" data-mp-img="' + ROOT + 'ph/cosmo-isov.webp" data-mp-title="RF-лифтинг Morpheus 8" data-mp-tag="Эффект 3–4 года"><span><b>Morpheus&nbsp;8 · RF-лифтинг</b><small>Шея/декольте от&nbsp;10&nbsp;400&nbsp;₽ · лицо + веки 17&nbsp;600&nbsp;₽</small></span><span class="mega-item-r tnum">от&nbsp;10&nbsp;400&nbsp;₽<span class="mega-badge">−20%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-tattoo" data-mp-img="' + ROOT + 'ph/steril-zone.webp" data-mp-title="PERMANENT LASTIK M-PRO" data-mp-tag="Без рубцов"><span><b>PERMANENT LASTIK M-PRO</b><small>Удаление ПМ и&nbsp;тату в&nbsp;режиме моноимпульс</small></span><span class="mega-item-r tnum">от&nbsp;1&nbsp;500&nbsp;₽<span class="mega-badge">−20%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-wax-w" data-mp-img="' + ROOT + 'ph/wax-stand.webp" data-mp-title="Полимерная депиляция" data-mp-tag="Чемпион Мира"><span><b>Полимерная депиляция</b><small>От&nbsp;Чемпиона Мира · жен. и&nbsp;муж. прайс</small></span><span class="mega-item-r tnum">от&nbsp;700&nbsp;₽<span class="mega-badge">−10%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-cosmo" data-mp-img="' + ROOT + 'ph/proc-mask.webp" data-mp-title="Эстетическая косметология" data-mp-tag="EVASION · ISOV"><span><b>Эстетическая косметология</b><small>УЗ-чистка 8&nbsp;этапов · EVASION · экзосомы · фотоомоложение</small></span><span class="mega-item-r tnum">от&nbsp;4&nbsp;500&nbsp;₽</span></a>' +
+              '<a class="mega-item" href="school.html" data-mp-img="' + ROOT + 'ph/studio-diplomas.webp" data-mp-title="Школа Натальи Трус" data-mp-tag="Модели 1 000 ₽"><span><b>Школа Натальи Трус</b><small>Курсы WAX-микс, бикини 15&nbsp;мин · модели 1&nbsp;000&nbsp;₽</small></span><span class="mega-item-r tnum">от&nbsp;8&nbsp;000&nbsp;₽</span></a>' +
             '</div>' +
           '</div>' +
           '<div class="mega-spot">' +
-            '<span class="mega-col-title">Впервые у&nbsp;нас? Без&nbsp;риска</span>' +
+            '<span class="mega-col-title">Превью направления · Без&nbsp;риска</span>' +
+            '<div class="mega-preview">' +
+              '<img id="megaPreviewImg" src="' + ROOT + 'ph/laser-enigma.webp" style="object-position:78% 18%;transform:scale(1.22);transform-origin:82% 18%" alt="Аппарат ENIGMA 2000W в студии">' +
+              '<div class="mega-preview-grad"></div>' +
+              '<div class="mega-preview-cap"><b id="megaPreviewTitle">ENIGMA 2000W · 5 сеансов</b><span id="megaPreviewTag">−50% 1-й визит</span></div>' +
+            '</div>' +
             '<button type="button" class="mega-card dark" data-open-book="new">' +
               '<b>Бесплатный тест 10×10&nbsp;см · 0&nbsp;₽</b>' +
-              '<p>15&nbsp;минут на&nbsp;ENIGMA&nbsp;2000W + консультация специалиста. Проверьте ощущения на&nbsp;коже до&nbsp;покупки курса.</p>' +
+              '<p>15&nbsp;минут на&nbsp;ENIGMA&nbsp;2000W + консультация специалиста. Проверьте ощущения на&nbsp;коже до&nbsp;курса.</p>' +
               '<span class="go">Записаться за 0 ₽ →</span>' +
             '</button>' +
             '<a class="mega-card" href="' + (PAGE === 'home' ? '#protocol-quiz' : 'index.html#protocol-quiz') + '">' +
-              '<b>Подбор протокола за&nbsp;30&nbsp;сек</b>' +
-              '<p>3&nbsp;коротких вопроса → точная процедура и&nbsp;ваша персональная скидка до&nbsp;−50%.</p>' +
+              '<b>Подбор ухода за&nbsp;30&nbsp;секунд</b>' +
+              '<p>3&nbsp;вопроса → точная процедура и&nbsp;личная скидка до&nbsp;−50%.</p>' +
               '<span class="go">Запустить подбор →</span>' +
             '</a>' +
-            '<div class="micro" style="color:var(--ink-subtle);margin-top:8px">5,0 ★ · 56 отзывов · Чемпион Мира Наталья Трус</div>' +
           '</div>' +
           '<div class="mega-reg">' +
             '<span class="mega-col-title" style="margin-bottom:4px">Постоянным клиентам</span>' +
@@ -143,7 +150,7 @@
       '<a class="skip-link" href="#main">Перейти к содержанию</a>' +
       '<div class="mega-scrim" id="megaScrim" aria-hidden="true"></div>' +
       '<header class="site-header" id="siteHeader">' +
-        '<div class="hdr-shell">' +
+        '<div class="hdr-shell" data-specular>' +
           '<a class="brand" href="index.html" aria-label="Natalia Trus Studio — на главную">' +
             BRAND_SVG +
             '<span class="brand-text">' +
@@ -213,8 +220,9 @@
                 '<a href="' + NT.yclients + '" target="_blank" rel="noopener">Онлайн-запись YCLIENTS →</a>' +
                 '<a href="' + NT.tgChat + '" target="_blank" rel="noopener">Telegram администратора @trusnatalya</a>' +
                 '<a href="' + NT.tgChannel + '" target="_blank" rel="noopener">Telegram-канал студии</a>' +
-                '<a href="' + NT.vk + '" target="_blank" rel="noopener">ВКонтакте · Яндекс Карты 5,0&nbsp;★</a>' +
-                '<a href="' + (isNoir ? '../index.html' : 'v2/index.html') + '" style="color:var(--accent)">' + (isNoir ? 'Открыть светлую версию (Алебастр) →' : 'Открыть тёмную версию (Бархат Нуар) →') + '</a>' +
+                '<a href="' + NT.yaUrl + '" target="_blank" rel="noopener">Яндекс Карты · 5,0&nbsp;★ (56&nbsp;отзывов)</a>' +
+                '<a href="' + NT.vk + '" target="_blank" rel="noopener">Сообщество ВКонтакте</a>' +
+                '<a href="' + (isNoir ? '../index.html' : 'v2/index.html') + '" style="color:var(--accent)">' + (isNoir ? 'Открыть светлую тему (Алебастр) →' : 'Открыть тёмную тему (Нуар) →') + '</a>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -261,12 +269,17 @@
             '<small>Подмышки 2&nbsp;500&nbsp;₽ · Лицо 3&nbsp;000&nbsp;₽ · Голень 4&nbsp;000&nbsp;₽ · Гл.&nbsp;бикини 7&nbsp;500&nbsp;₽.</small>' +
           '</button>' +
           '<button type="button" class="offer-opt" data-boffer="morpheus20">' +
-            '<span class="offer-opt-top"><b>Morpheus&nbsp;8 / LASTIK M-PRO</b><span>−20%</span></span>' +
-            '<small>RF-лифтинг лицо + веки 17&nbsp;600&nbsp;₽ (вместо 22&nbsp;000&nbsp;₽) · проба тату 1×1&nbsp;см — 1&nbsp;500&nbsp;₽.</small>' +
+            '<span class="offer-opt-top"><b>RF-лифтинг Morpheus&nbsp;8 · 1-й визит</b><span>−20%</span></span>' +
+            '<small>Шея/декольте от&nbsp;10&nbsp;400&nbsp;₽ · Лицо + веки 17&nbsp;600&nbsp;₽ (вместо 22&nbsp;000&nbsp;₽).</small>' +
+          '</button>' +
+          '<button type="button" class="offer-opt" data-boffer="lastik20">' +
+            '<span class="offer-opt-top"><b>Удаление ПМ / тату LASTIK M-PRO</b><span>−20%</span></span>' +
+            '<small>ПМ бровей 2&nbsp;400&nbsp;₽ на&nbsp;1-й сеанс (вместо 3&nbsp;000&nbsp;₽) · проба тату 1×1&nbsp;см — 1&nbsp;500&nbsp;₽.</small>' +
           '</button>' +
           '<div class="field" style="margin-top:4px"><label for="bdName">Ваше имя (необязательно)</label><input class="nt-input" id="bdName" placeholder="Анна"></div>' +
           '<a class="btn btn-primary" id="bdTgBtn" href="' + NT.tgChat + '" target="_blank" rel="noopener">Закрепить в&nbsp;Telegram @trusnatalya</a>' +
           '<a class="btn btn-line" href="' + NT.yclients + '" target="_blank" rel="noopener">Выбрать время сразу в&nbsp;YCLIENTS</a>' +
+          '<a class="tnum" style="text-align:center;font-size:13px;color:var(--ink-muted);padding:4px" href="' + NT.telHref + '">Или позвоните: <b style="color:var(--ink)">' + NT.phone + '</b></a>' +
         '</div>' +
         '<div class="drawer-pane" data-bpane="reg">' +
           '<p style="font-size:13.5px;color:var(--ink-muted)">Быстрый переход в&nbsp;онлайн-расписание студии или&nbsp;к&nbsp;вашему мастеру:</p>' +
@@ -276,13 +289,13 @@
             '<small>Основатель · Чемпион Мира по&nbsp;депиляции · ENIGMA 2000W · Morpheus&nbsp;8</small>' +
           '</a>' +
           '<a class="offer-opt" href="' + NT.yclients + '" target="_blank" rel="noopener">' +
-            '<span class="offer-opt-top"><b>Александра Трус</b><span>Топ-мастер</span></span>' +
+            '<span class="offer-opt-top"><b>Александра Трус</b><span>Косметик-эстетист</span></span>' +
             '<small>ENIGMA 2000W · Эстетическая косметология · Архитектура бровей</small>' +
           '</a>' +
           '<a class="btn btn-line" href="' + NT.tgChat + '" target="_blank" rel="noopener">Написать администратору @trusnatalya</a>' +
           '<a class="btn btn-line tnum" href="' + NT.telHref + '">Позвонить ' + NT.phone + '</a>' +
         '</div>' +
-        '<div class="cash-notice" style="margin-top:auto">Пн–Пт 09:00–22:00 (выходные по&nbsp;записи) · Оплата в&nbsp;студии — наличными.</div>' +
+        '<div class="cash-notice" style="margin-top:auto">Пн–Пт 09:00–22:00 (выходные по&nbsp;записи) · Оплата наличными. Имеются противопоказания, необходима консультация специалиста.</div>' +
       '</aside>' +
 
       /* Smart 5-Second Special Offer Modal */
@@ -298,7 +311,7 @@
             '<small>15&nbsp;минут + консультация · проверьте ощущения и&nbsp;охлаждение бесплатно</small>' +
           '</button>' +
           '<div class="offer-opt" data-om="enigma50" tabindex="0">' +
-            '<span class="offer-opt-top"><b>ENIGMA «5&nbsp;сеансов» — скидка −50%</b><span>от&nbsp;2&nbsp;500&nbsp;₽</span></span>' +
+            '<span class="offer-opt-top"><b>ENIGMA «5&nbsp;сеансов» — скидка −50%</b><span>от&nbsp;2&nbsp;000&nbsp;₽</span></span>' +
             '<small>Выберите зону для&nbsp;расчёта первого визита:</small>' +
             '<div class="zone-chips" id="omEnigmaZones">' +
               '<button type="button" class="zone-chip on" data-z="Подмышки" data-p="2 500" data-r="5 000">Подмышки 2&nbsp;500&nbsp;₽</button>' +
@@ -309,7 +322,7 @@
             '</div>' +
           '</div>' +
           '<div class="offer-opt" data-om="morpheus20" tabindex="0">' +
-            '<span class="offer-opt-top"><b>RF-лифтинг Morpheus&nbsp;8 — скидка −20%</b><span>от&nbsp;17&nbsp;600&nbsp;₽</span></span>' +
+            '<span class="offer-opt-top"><b>RF-лифтинг Morpheus&nbsp;8 — скидка −20%</b><span>от&nbsp;10&nbsp;400&nbsp;₽</span></span>' +
             '<div class="zone-chips" id="omMorphZones">' +
               '<button type="button" class="zone-chip on" data-z="Лицо + веки" data-p="17 600" data-r="22 000">Лицо + веки 17&nbsp;600&nbsp;₽</button>' +
               '<button type="button" class="zone-chip" data-z="Шея + декольте" data-p="17 600" data-r="22 000">Шея + декольте 17&nbsp;600&nbsp;₽</button>' +
@@ -320,7 +333,8 @@
         '<div class="field"><label for="omName">Ваше имя (необязательно)</label><input class="nt-input" id="omName" placeholder="Екатерина"></div>' +
         '<div style="display:grid;gap:8px">' +
           '<a class="btn btn-primary" id="omSubmit" href="' + NT.tgChat + '" target="_blank" rel="noopener">Зафиксировать условие в&nbsp;Telegram</a>' +
-          '<a style="text-align:center;font-size:13px;color:var(--ink-muted);padding:6px" href="' + NT.yclients + '" target="_blank" rel="noopener">Или выбрать время напрямую в&nbsp;YCLIENTS →</a>' +
+          '<a style="text-align:center;font-size:13px;color:var(--ink-muted);padding:4px" href="' + NT.yclients + '" target="_blank" rel="noopener">Выбрать время в&nbsp;YCLIENTS →</a>' +
+          '<a class="tnum" style="text-align:center;font-size:12.5px;color:var(--ink-muted)" href="' + NT.telHref + '">Или позвоните: <b style="color:var(--ink)">' + NT.phone + '</b></a>' +
         '</div>' +
         '<div style="font-size:11px;color:var(--ink-subtle);line-height:1.45">Оплата в&nbsp;студии — наличными. Имеются противопоказания. Необходима консультация специалиста.</div>' +
       '</div>' +
@@ -419,12 +433,29 @@
       megaMenu.querySelectorAll('a, button').forEach(function (el) {
         el.addEventListener('click', function () { setMega(false); });
       });
+      var mpImg = document.getElementById('megaPreviewImg');
+      var mpTitle = document.getElementById('megaPreviewTitle');
+      var mpTag = document.getElementById('megaPreviewTag');
+      megaMenu.querySelectorAll('.mega-item[data-mp-img]').forEach(function (item) {
+        item.addEventListener('mouseenter', function () {
+          var src = item.getAttribute('data-mp-img');
+          if (mpImg && src) {
+            mpImg.src = src;
+            var isEnig = src.indexOf('laser-enigma') !== -1;
+            mpImg.style.objectPosition = isEnig ? '78% 18%' : '50% 28%';
+            mpImg.style.transform = isEnig ? 'scale(1.22)' : 'scale(1)';
+            mpImg.style.transformOrigin = isEnig ? '82% 18%' : '50% 50%';
+          }
+          if (mpTitle) mpTitle.textContent = item.getAttribute('data-mp-title') || '';
+          if (mpTag) mpTag.textContent = item.getAttribute('data-mp-tag') || '';
+        });
+      });
       document.addEventListener('click', function (e) {
         if (!e.target.closest('#megaMenu') && !e.target.closest('#megaTrigger')) setMega(false);
       });
     }
 
-    /* Theme Toggle */
+    /* Theme Toggle (syncs title & aria-label!) */
     var themeBtn = document.getElementById('themeToggle');
     if (themeBtn) {
       themeBtn.addEventListener('click', function () {
@@ -432,6 +463,9 @@
         var next = cur === 'noir' ? 'alabaster' : 'noir';
         document.documentElement.setAttribute('data-theme', next);
         themeBtn.textContent = next === 'noir' ? '☀' : '☾';
+        var lbl = next === 'noir' ? 'Переключить на светлый алебастр' : 'Переключить на тёмный бархат';
+        themeBtn.title = lbl;
+        themeBtn.setAttribute('aria-label', lbl);
         try { localStorage.setItem('nt_theme_pref', next); } catch (e) {}
       });
     }
@@ -445,6 +479,10 @@
       if (backdrop) backdrop.classList.remove('open');
       if (bookDrawer) { bookDrawer.classList.remove('open'); bookDrawer.setAttribute('aria-hidden', 'true'); }
       if (offerModal) { offerModal.classList.remove('open'); offerModal.setAttribute('aria-hidden', 'true'); }
+      var aiP = document.getElementById('aiPanel');
+      var aiF = document.getElementById('aiFab');
+      if (aiP) { aiP.classList.remove('open'); aiP.setAttribute('aria-hidden', 'true'); }
+      if (aiF) aiF.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
 
@@ -518,7 +556,9 @@
       if (curBookOffer === 'enigma50') {
         msg = 'Здравствуйте! Хочу записаться на 1-й визит ENIGMA 2000W «5 сеансов» со скидкой −50%.' + suffix + ' Подскажите свободное время.';
       } else if (curBookOffer === 'morpheus20') {
-        msg = 'Здравствуйте! Хочу записаться на 1-й визит Morpheus 8 / LASTIK M-PRO со скидкой −20%.' + suffix + ' Подскажите свободные окна.';
+        msg = 'Здравствуйте! Хочу записаться на 1-й визит RF-лифтинга Morpheus 8 со скидкой −20%.' + suffix + ' Подскажите свободные окна.';
+      } else if (curBookOffer === 'lastik20') {
+        msg = 'Здравствуйте! Хочу записаться на удаление тату / ПМ на PERMANENT LASTIK M-PRO (−20% на 1-й сеанс / проба 1×1 см 1 500 ₽).' + suffix + ' Подскажите свободные окна.';
       }
       var btn = document.getElementById('bdTgBtn');
       if (btn) btn.href = tgHref(msg);
@@ -563,10 +603,14 @@
     }
 
     document.querySelectorAll('#omChoices [data-om]').forEach(function (card) {
-      card.addEventListener('click', function () {
+      var pick = function () {
         omState.type = card.getAttribute('data-om');
         document.querySelectorAll('#omChoices [data-om]').forEach(function (c) { c.classList.toggle('on', c === card); });
         updateOfferModalLink();
+      };
+      card.addEventListener('click', pick);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
       });
     });
     document.querySelectorAll('#omEnigmaZones .zone-chip').forEach(function (ch) {
@@ -677,71 +721,65 @@
 
     function reply(raw) {
       var q = (raw || '').toLowerCase();
+      var chunks = [];
+      var acts = [];
+      function pushAct(a) {
+        if (!acts.some(function (x) { return x.label === a.label; })) acts.push(a);
+      }
+
       if (/больно|боль|ощущ|охлажд|боюсь|страшн/.test(q)) {
-        return {
-          text: 'Манипула ENIGMA 2000W оснащена встроенным охлаждением — во время вспышки чувствуется короткое тепло или лёгкое покалывание.\nЧтобы не гадать, начните с бесплатной тестовой зоны 10×10 см (0 ₽, 15 мин + консультация).',
-          acts: [{ label: 'Забрать тест 10×10 за 0 ₽', attr: 'data-open-book', val: 'new' }]
-        };
+        chunks.push('Манипула ENIGMA 2000W оснащена усиленным сапфировым охлаждением — во время вспышки чувствуется короткое тепло или лёгкое покалывание. Чтобы убедиться лично, начните с бесплатной тест-зоны 10×10 см (0 ₽, 15 мин + консультация).');
+        pushAct({ label: 'Записаться на тест 10×10 см — 0 ₽', attr: 'data-open-book', val: 'new' });
       }
       if (/подгот|готов|брит|загар|воск перед/.test(q)) {
-        return {
-          text: 'Подготовка к лазеру:\n1. Побрейте зону бритвой за 12–24 ч до визита (без воска/эпилятора за 3–4 недели).\n2. В день визита кожа чистая, без крема и дезодоранта.\n3. Без активного загара накануне.\nНа странице «Аппараты» можно скачать напоминание .ics в календарь.',
-          acts: [
-            { label: 'Памятка (.ics)', href: 'laser.html' },
-            { label: 'Выбрать время в YCLIENTS', href: NT.yclients, ext: true }
-          ]
-        };
-      }
-      if (/morpheus|морфеус|рф|rf|лифтинг|веки|декольте/.test(q)) {
-        return {
-          text: 'RF-лифтинг Morpheus 8 даёт нарастающий эффект на 3–4 года. На 1-й визит действует −20%:\n• Лицо + веки — 17 600 ₽ (вместо 22 000 ₽)\n• Шея + декольте — 17 600 ₽ (вместо 22 000 ₽)\n• Лицо + веки + шея + декольте — 28 000 ₽ (вместо 35 000 ₽).',
-          acts: [
-            { label: 'Записаться на Morpheus 8', href: tgHref('Здравствуйте! Хочу записаться на Morpheus 8 со скидкой −20% на 1-й визит.'), ext: true },
-            { label: 'YCLIENTS', href: NT.yclients, ext: true }
-          ]
-        };
-      }
-      if (/оплат|карт|налич|перевод|сбп|терминал/.test(q)) {
-        return {
-          text: 'Предупреждаем честно заранее: оплата в студии принимается только наличными. Точную сумму с учётом всех скидок можно рассчитать в калькуляторе визита прямо на сайте.',
-          acts: [{ label: 'Открыть калькулятор', href: PAGE === 'home' ? '#visit-builder' : 'prices.html' }]
-        };
+        chunks.push('Подготовка к лазеру: побрейте зону бритвой за 12–24 ч (без воска/эпилятора за 3–4 недели); в день визита кожа чистая, без крема и дезодоранта; исключите активный загар.');
+        pushAct({ label: 'Напоминание в календарь', href: 'laser.html' });
       }
       if (/адрес|где|парков|график|часы|выходн|телефон|добрать/.test(q)) {
-        return {
-          text: 'Адрес: Долгопрудный, Первомайская ул., 17 (мкр. Старый Город, 249 м от ост. «Нарсуд»).\nГрафик: Пн–Пт 09:00–22:00 (выходные по записи в YCLIENTS).\nЕсть парковка и Wi-Fi. Оплата наличными.\nТелефон: +7 (967) 125-25-08.',
-          acts: [
-            { label: 'Построить маршрут', href: NT.yaRoute, ext: true },
-            { label: 'YCLIENTS', href: NT.yclients, ext: true }
-          ]
-        };
+        chunks.push('Адрес: Долгопрудный, Первомайская ул., 17 (249 м от ост. «Нарсуд», есть парковка и Wi-Fi). График: Пн–Пт 09:00–22:00, выходные по записи в YCLIENTS. Тел.: +7 (967) 125-25-08.');
+        pushAct({ label: 'Построить маршрут', href: NT.yaRoute, ext: true });
+      }
+      if (/оплат|карт|налич|перевод|сбп|терминал/.test(q)) {
+        chunks.push('Оплата в студии принимается только наличными — точную сумму со скидками можно заранее посчитать в калькуляторе.');
+        pushAct({ label: 'Калькулятор визита', href: PAGE === 'home' ? '#visit-builder' : 'prices.html' });
+      }
+      if (/morpheus|морфеус|рф|rf|лифтинг|веки|декольте/.test(q)) {
+        chunks.push('Morpheus 8 (эффект 3–4 года, −20% на 1-й визит): шея или декольте от 10 400 ₽, лицо + веки — 17 600 ₽ (вместо 22 000 ₽), комплекс лицо + веки + шея + декольте — 28 000 ₽ (вместо 35 000 ₽).');
+        pushAct({ label: 'Записаться на Morpheus 8', href: tgHref('Здравствуйте! Хочу записаться на Morpheus 8 со скидкой −20% на 1-й визит.'), ext: true });
+      }
+      if (/воск|полимер|депиляц|шугаринг|мужск|мужчин|бород/.test(q)) {
+        chunks.push('Полимерная депиляция от Чемпиона Мира: жен. от 700 ₽ (подмышки 800 ₽, гл. бикини 2 500 ₽), муж. от 1 000 ₽ (борода от 3 000 ₽, спина 3 500 ₽). До 12:00 скидка −10%. Мужской лазер ENIGMA: +20% к базовому прайсу.');
+        pushAct({ label: 'Прайс депиляции', href: 'prices.html#cat-wax-w' });
+      }
+      if (/косметолог|чистк|пилинг|экзосом|фотоомолож|evasion|isov|dermapen/.test(q)) {
+        chunks.push('Эстетическая косметология (Александра Трус): 8-этапная УЗ-чистка 4 500 ₽, EVASION 5 500 ₽, пилинги с экзосомами 6 000 ₽, Dermapen + ISOV 5 000–8 000 ₽, фотоомоложение 3 сеанса — 18 000 ₽.');
+        pushAct({ label: 'Все уходы', href: 'prices.html#cat-cosmo' });
+      }
+      if (/противопоказ|беремен|можно ли|родинк/.test(q)) {
+        chunks.push('Основные противопоказания к лазеру и RF: беременность, лактация, свежий загар, онкология, обострения кожных заболеваний и приём фотосенсибилизаторов. Перед процедурой мастер обязательно проводит очную консультацию.');
+        pushAct({ label: 'Уточнить у мастера', href: tgHref('Здравствуйте! Хочу уточнить по противопоказаниям перед процедурой.'), ext: true });
       }
       if (/сертификат|подарок|подарить/.test(q)) {
-        return {
-          text: 'Подарочный сертификат оформляется на любую сумму или конкретную процедуру — в фирменном чёрном бархатном конверте в студии или в электронном виде в Telegram.',
-          acts: [{ label: 'Собрать в 3D-ателье', href: 'gift.html' }]
-        };
-      }
-      if (/enigma|энигма|лазер|5 сеанс|тест|10х10|10×10|подмыш|бикини|голен/.test(q)) {
-        return {
-          text: 'ENIGMA 2000W — 3-й аппарат в России и единственный в Долгопрудном:\n• Метод «5 сеансов» (70–90% уходят после 1-го визита, гладкость 2–3 года): 1-й визит −50% — подмышки 2 500 ₽, лицо 3 000 ₽, голень 4 000 ₽, гл. бикини 7 500 ₽.\n• Классическая ЛЭ: от 2 000 ₽ (до 12:00 −10%, муж. +20%).\n• Бесплатная тест-зона 10×10 см — 0 ₽.',
-          acts: [
-            { label: 'Забрать тест 10×10 за 0 ₽', attr: 'data-open-book', val: 'new' },
-            { label: 'Открыть YCLIENTS', href: NT.yclients, ext: true }
-          ]
-        };
+        chunks.push('Подарочный сертификат оформляется на любую сумму или услугу — в чёрном бархатном конверте на Первомайской, 17 или электронно в Telegram за 2 минуты.');
+        pushAct({ label: 'Собрать в 3D-ателье', href: 'gift.html' });
       }
       if (/тату|пм|перманент|lastik|ластик|удален/.test(q)) {
-        return {
-          text: 'Удаление тату и перманентного макияжа на неодимовом лазере PERMANENT LASTIK M-PRO (режим моноимпульс, без рубцов и ожогов): проба тату 1×1 см — 1 500 ₽, ПМ бровей — 3 000 ₽, ПМ губ — от 3 500 ₽. На 1-й сеанс −20%.',
-          acts: [{ label: 'Прайс удаления', href: 'prices.html#cat-tattoo' }]
-        };
+        chunks.push('Удаление тату и ПМ на PERMANENT LASTIK M-PRO (моноимпульс, без рубцов): проба тату 1×1 см — 1 500 ₽, ПМ бровей — 2 400 ₽ на 1-й сеанс (−20%, вместо 3 000 ₽), ПМ губ — от 2 800 ₽ на 1-й сеанс.');
+        pushAct({ label: 'Прайс удаления', href: 'prices.html#cat-tattoo' });
       }
       if (/школ|обучен|курс|модел/.test(q)) {
-        return {
-          text: 'Школа Натальи Трус (Чемпион Мира): WAX-микс — 25 000 ₽, скоростной полимер ложкой — 17 000–25 000 ₽, бикини за 15 мин — 8 000 ₽, онлайн «ФМ с 0». Модели на отработку — 1 000 ₽.',
-          acts: [{ label: 'Программы обучения', href: 'school.html' }]
-        };
+        chunks.push('Школа Натальи Трус: WAX-микс — 25 000 ₽, скоростной полимер ложкой — 17–25 тыс. ₽, бикини за 15 мин — 8 000 ₽, модели на отработку — 1 000 ₽.');
+        pushAct({ label: 'Программы обучения', href: 'school.html' });
+      }
+      if (!chunks.length && /enigma|энигма|лазер|5 сеанс|тест|10х10|10×10|подмыш|бикини|голен|цен|прайс|акци|скидк/.test(q)) {
+        chunks.push('ENIGMA 2000W (3-й в РФ, единственный в Долгопрудном): метод «5 сеансов» с −50% на 1-й визит — колено 2 000 ₽, подмышки 2 500 ₽, лицо 3 000 ₽, голень 4 000 ₽, гл. бикини 7 500 ₽. Тест-зона 10×10 см — 0 ₽. Классика от 2 000 ₽ (−10% до 12:00).');
+        pushAct({ label: 'Записаться на тест 10×10 см — 0 ₽', attr: 'data-open-book', val: 'new' });
+        pushAct({ label: 'Открыть прайс', href: 'prices.html' });
+      }
+
+      if (chunks.length) {
+        if (acts.length < 2) pushAct({ label: 'Открыть YCLIENTS', href: NT.yclients, ext: true });
+        return { text: chunks.join('\n\n'), acts: acts.slice(0, 3) };
       }
       return {
         text: 'Передам ваш вопрос напрямую администратору в Telegram @trusnatalya, чтобы ответить точно и без задержек. Или вы можете сразу выбрать окно в YCLIENTS.',
@@ -752,7 +790,7 @@
       };
     }
 
-    addMsg('bot', 'Здравствуйте! Я администратор Natalia Trus Studio. Подскажу цены, помогу выбрать между ENIGMA «5 сеансов» и классической ЛЭ, расскажу про подготовку и запишу на удобное время.');
+    addMsg('bot', 'Здравствуйте! Я администратор Natalia Trus Studio. Подскажу цены, помогу выбрать между ENIGMA «5 сеансов», Morpheus 8, полимером или косметологией и запишу на удобное время.');
 
     function setAi(open) {
       markEngaged();
@@ -791,7 +829,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. HERO CHOREOGRAPHED ENTRANCE & 3-SLIDE STUDIO SHOWCASE DOCK
+     4. HERO CHOREOGRAPHED 3-ACT SCROLL & DOCK CONTROLLER
      ------------------------------------------------------------------------ */
   function initHeroEntrance() {
     requestAnimationFrame(function () {
@@ -804,18 +842,74 @@
     var slides = document.querySelectorAll('.hero-slide-img');
     var telLeft = document.getElementById('heroTelLeft');
     var telRight = document.getElementById('heroTelRight');
-    var META = [
-      ['НАТАЛЬЯ ТРУС · ЧЕМПИОН МИРА', '41 ОТЗЫВ В YCLIENTS'],
-      ['ENIGMA 2000W · 3-Й В РОССИИ', 'ОХЛАЖДЕНИЕ −10 °C · 808 NM'],
-      ['ПЕРВОМАЙСКАЯ, 17 · ДОЛГОПРУДНЫЙ', 'ХОРОШЕЕ МЕСТО 2026 · 5,0 ★']
+    var actTag = document.getElementById('heroActTag');
+    var actDesc = document.getElementById('heroActDesc');
+    var chipTop = document.getElementById('heroChipTop');
+    var chipVal = document.getElementById('heroChipVal');
+    var chipSub = document.getElementById('heroChipSub');
+    var cinema = document.querySelector('.hero-cinema');
+
+    var ACTS = [
+      {
+        telL: 'НАТАЛЬЯ ТРУС · ЧЕМПИОН МИРА',
+        telR: '41 ОТЗЫВ В YCLIENTS',
+        tag: '01 / 03 · ОСНОВАТЕЛЬ СТУДИИ',
+        desc: 'Третий аппарат ENIGMA 2000W в России и единственный в Долгопрудном. До 70–90% волос уходят уже после первого визита, а гладкость держится 2–3 года.',
+        cTop: '5,0 ★ · 41 отзыв у Натальи',
+        cVal: '−50%',
+        cSub: 'первый визит ENIGMA'
+      },
+      {
+        telL: 'ENIGMA 2000W · 3-Й В РОССИИ',
+        telR: '808 НМ · ОХЛАЖДЕНИЕ −10 °C',
+        tag: '02 / 03 · ENIGMA 2000W · «5 СЕАНСОВ»',
+        desc: 'Мощность 2000 Вт и сапфировое охлаждение закрывают курс за 5 визитов вместо 15 на слабых аппаратах. Первый визит — со скидкой −50% от 2 000 ₽.',
+        cTop: '2000 Вт · сапфир −10 °C',
+        cVal: '5 визитов',
+        cSub: 'вместо 15 в обычном салоне'
+      },
+      {
+        telL: 'ПЕРВОМАЙСКАЯ, 17 · ДОЛГОПРУДНЫЙ',
+        telR: '«ХОРОШЕЕ МЕСТО 2026» · 5,0 ★',
+        tag: '03 / 03 · СТУДИЯ 5,0 ★ · БЕЗ РИСКА',
+        desc: '56 отзывов 5,0 ★ на Яндекс Картах, стерилизация по крафт-пакетам и бесплатный тест 10×10 см (15 мин + консультация = 0 ₽) до покупки курса.',
+        cTop: '«Хорошее место 2026» · 5,0 ★',
+        cVal: '0 ₽',
+        cSub: 'тест-зона 10×10 см (15 мин)'
+      }
     ];
+
+    function setHeroAct(idx) {
+      var a = ACTS[idx] || ACTS[0];
+      dockBtns.forEach(function (b, i) {
+        b.classList.toggle('on', i === idx);
+        b.setAttribute('aria-selected', String(i === idx));
+      });
+      slides.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
+      if (telLeft) telLeft.textContent = a.telL;
+      if (telRight) telRight.textContent = a.telR;
+      if (actTag) actTag.textContent = a.tag;
+      if (actDesc) actDesc.textContent = a.desc;
+      if (chipTop) chipTop.textContent = a.cTop;
+      if (chipVal) chipVal.textContent = a.cVal;
+      if (chipSub) chipSub.textContent = a.cSub;
+    }
+
+    window.NT_SET_HERO_ACT = setHeroAct;
+
     if (dockBtns.length && slides.length) {
       dockBtns.forEach(function (btn, idx) {
         btn.addEventListener('click', function () {
-          dockBtns.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
-          slides.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
-          if (telLeft) telLeft.textContent = META[idx][0];
-          if (telRight) telRight.textContent = META[idx][1];
+          markEngaged();
+          setHeroAct(idx);
+          if (cinema && window.innerWidth > 1040 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var span = Math.max(1, cinema.offsetHeight - window.innerHeight);
+            var stops = [0.02, 0.48, 0.88];
+            var targetY = cinema.offsetTop + span * stops[idx];
+            if (Math.abs(window.scrollY - targetY) > 60) {
+              window.scrollTo({ top: targetY, behavior: 'smooth' });
+            }
+          }
         });
       });
     }
@@ -939,38 +1033,38 @@
       },
       morpheus8: {
         id: 'NT-MORPH-8', title: 'Morpheus 8 · Микроигольчатый RF-лифтинг', specialist: 'Наталья Трус / Александра Трус',
-        badge: '−20% на 1-й визит', price: 'Лицо + веки 17 600 ₽ (вместо 22 000 ₽)',
+        badge: '−20% на 1-й визит', price: 'Шея/декольте от 10 400 ₽ · Лицо + веки 17 600 ₽',
         why: {
           fear_pain: 'Перед процедурой проведём консультацию, разберём противопоказания и подберём комфортные параметры глубины под вашу кожу.',
           fear_no_result: 'Morpheus 8 запускает выработку собственного коллагена — плотность и чёткий контур сохраняются 3–4 года.',
-          ready_pro: 'На 1-й визит −20%: Лицо + веки 17 600 ₽, Шея + декольте 17 600 ₽, полный комплекс 28 000 ₽ (вместо 35 000 ₽).'
+          ready_pro: 'На 1-й визит −20%: шея или декольте 10 400 ₽, лицо + веки 17 600 ₽, полный комплекс 28 000 ₽ (вместо 35 000 ₽).'
         }
       },
       lastik: {
         id: 'NT-LASTIK-M', title: 'PERMANENT LASTIK M-PRO · Удаление ПМ и тату', specialist: 'Наталья Трус',
-        badge: '−20% на 1-й сеанс', price: 'ПМ бровей 3 000 ₽ · проба тату 1×1 см 1 500 ₽',
+        badge: '−20% на 1-й сеанс', price: 'ПМ бровей 2 400 ₽ (−20%) · проба тату 1×1 см 1 500 ₽',
         why: {
-          fear_pain: 'Режим «моноимпульс» разрушает пигмент без перегрева кожи, рубцов и ожогов. Для тату можно начать с безопасной пробы 1×1 см за 1 500 ₽.',
+          fear_pain: 'Режим «моноимпульс» дробит частицы пигмента без перегрева кожи, рубцов и ожогов. Для тату можно начать с пробы 1×1 см за 1 500 ₽.',
           fear_no_result: 'Неодимовый Q-Switch лазер прицельно разбивает старый пигмент без травматизации кожи — фиксируем −20% на 1-й сеанс.',
-          ready_pro: 'Чистое удаление без рубцов: ПМ бровей 3 000 ₽, ПМ губ от 3 500 ₽, проба тату 1×1 см — 1 500 ₽.'
+          ready_pro: 'Чистое удаление без рубцов: ПМ бровей 2 400 ₽ на 1-й сеанс (вместо 3 000 ₽), ПМ губ от 2 800 ₽, проба тату 1×1 см — 1 500 ₽.'
         }
       },
       cosmo: {
-        id: 'NT-COSMO', title: 'Эстетическая косметология · Александра Трус', specialist: 'Александра Трус (косметолог)',
+        id: 'NT-COSMO', title: 'Эстетическая косметология · Александра Трус', specialist: 'Александра Трус (косметик-эстетист)',
         badge: 'Фотоомоложение −14%', price: 'УЗ-чистка 4 500 ₽ · EVASION 5 500 ₽ · экзосомы 6 000 ₽',
         why: {
           fear_pain: 'Начнём с атравматичной 8-этапной УЗ-чистки (4 500 ₽) или ухода EVASION (5 500 ₽) — без реабилитации и покраснений.',
           fear_no_result: 'Для заметного обновления тона — пилинги с экзосомами (6 000 ₽) или абонемент фотоомоложения 3 сеанса за 18 000 ₽ (−14%).',
-          ready_pro: 'Подберём точный уход под состояние кожи: УЗ-чистка 4 500 ₽, EVASION 5 500 ₽, флэш-уход 6 000 ₽, Dermapen + ISOV от 5 000 ₽.'
+          ready_pro: 'Подберём точный уход под состояние кожи: УЗ-чистка 4 500 ₽, EVASION 5 500 ₽, флэш-уход 6 000 ₽, Dermapen + ISOV 5 000–8 000 ₽.'
         }
       },
       polymer: {
         id: 'NT-POLYMER', title: 'Полимерная депиляция от Чемпиона Мира', specialist: 'Наталья Трус (Чемпион Мира)',
-        badge: 'До 12:00 −10%', price: 'Жен. от 800 ₽ (бикини 2 500 ₽) · Муж. от 1 000 ₽',
+        badge: 'До 12:00 −10%', price: 'Жен. от 700 ₽ (бикини 2 500 ₽) · Муж. от 1 000 ₽',
         why: {
           fear_pain: 'Скоростная авторская техника Чемпиона Мира минимизирует дискомфорт — кожа остаётся гладкой без раздражения.',
           fear_no_result: 'Мгновенная гладкость за 1 визит к поездке или событию без ожидания курса.',
-          ready_pro: 'Открытый прайс: жен. бикини 2 500 ₽, ноги 4 000 ₽; муж. от 1 000 ₽ (спина 3 500 ₽, борода 3 000 ₽). Утром до 12:00 −10%.'
+          ready_pro: 'Открытый прайс: жен. бикини 2 500 ₽, ноги 4 000 ₽; муж. от 1 000 ₽ (спина 3 500 ₽, борода от 3 000 ₽). Утром до 12:00 −10%.'
         }
       },
       school: {
@@ -993,13 +1087,19 @@
 
     function renderPrescription() {
       var b = Object.assign({}, BASE[state.goal] || BASE.enigma_5);
-      if (state.goal === 'enigma_5' && (state.fear === 'fear_pain' || state.slot === 'quick_test')) {
+      var isEnigmaTest = (state.goal === 'enigma_5' && (state.fear === 'fear_pain' || state.slot === 'quick_test'));
+      if (isEnigmaTest) {
         b.id = 'NT-TEST-0';
         b.title = 'Бесплатная тест-зона ENIGMA 2000W (10×10 см)';
         b.badge = '0 ₽ · 15 мин + консультация';
         b.price = '0 ₽ тест + бронь −50% на 1-й визит';
       }
-      var why = b.why[state.fear] + ' ' + SLOT_NOTE[state.slot];
+      var slotTxt = SLOT_NOTE[state.slot] || '';
+      if (isEnigmaTest && state.slot === 'quick_test') slotTxt = '';
+      if (state.slot === 'morning_discount' && (state.goal === 'school' || state.goal === 'morpheus8' || state.goal === 'cosmo')) {
+        slotTxt = 'Утренние окна Пн–Пт до 12:00 самые свободные — подберём удобное время.';
+      }
+      var why = b.why[state.fear] + (slotTxt ? ' ' + slotTxt : '');
       var elId = document.getElementById('rxId');
       var elBadge = document.getElementById('rxBadge');
       var elTitle = document.getElementById('rxTitle');
@@ -1008,14 +1108,14 @@
       var elPrice = document.getElementById('rxPrice');
       var elTg = document.getElementById('rxTgBtn');
 
-      if (elId) elId.textContent = 'PROTOCOL ID: ' + b.id;
+      if (elId) elId.textContent = 'ВАШ ПЕРСОНАЛЬНЫЙ ПЛАН';
       if (elBadge) elBadge.textContent = b.badge;
       if (elTitle) elTitle.textContent = b.title;
       if (elWhy) elWhy.textContent = why;
       if (elSpec) elSpec.textContent = b.specialist;
       if (elPrice) elPrice.textContent = b.price;
 
-      var tgMsg = 'Здравствуйте! Прошла подбор протокола на сайте Natalia Trus Studio:\n' +
+      var tgMsg = 'Здравствуйте! Результат подбора ухода на сайте Natalia Trus Studio:\n' +
         '• Рекомендация: ' + b.title + ' (' + b.badge + ')\n' +
         '• Прайс: ' + b.price + '\n' +
         'Подскажите ближайшие свободные окна.';
@@ -1027,13 +1127,12 @@
     function goStep(idx) {
       state.step = Math.max(0, Math.min(3, idx));
       panes.forEach(function (p, i) { p.classList.toggle('on', i === state.step); });
-      if (stepLbl) stepLbl.textContent = state.step < 3 ? ('КОНСЬЕРЖ-ПРОТОКОЛ · ШАГ 0' + (state.step + 1) + ' / 04') : 'ВАШ ПЕРСОНАЛЬНЫЙ ПРОТОКОЛ ГОТОВ';
-      if (progFill) progFill.style.width = ((state.step + 1) * 25) + '%';
+      if (stepLbl) stepLbl.textContent = state.step < 3 ? ('ПОДБОР УХОДА · ШАГ 0' + (state.step + 1) + ' / 03') : 'ВАШ ПЕРСОНАЛЬНЫЙ ПЛАН ГОТОВ';
+      if (progFill) progFill.style.width = (state.step < 3 ? ((state.step + 1) * 33.3) : 100) + '%';
       if (backBtn) backBtn.hidden = (state.step === 0);
       if (state.step === 3) {
         renderPrescription();
-        var mono = root.querySelector('.quiz-monolith');
-        if (mono && mono.scrollIntoView) mono.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (root && root.scrollIntoView) root.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
@@ -1049,7 +1148,12 @@
     });
 
     if (backBtn) backBtn.addEventListener('click', function () { goStep(state.step - 1); });
-    if (resetBtn) resetBtn.addEventListener('click', function () { goStep(0); });
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        root.querySelectorAll('.quiz-opt.on').forEach(function (x) { x.classList.remove('on'); });
+        goStep(0);
+      });
+    }
     goStep(0);
   }
 
@@ -1085,7 +1189,8 @@
             rows.forEach(function (r) { r.classList.remove('on'); });
             if (!already) row.classList.add('on');
           } else {
-            activate(idx);
+            var href = row.getAttribute('data-href');
+            if (href) location.href = href;
           }
         });
       }
@@ -1109,11 +1214,11 @@
         crop: 'crop-enigma',
         badge: '3-й аппарат в России · единственный в Долгопрудном',
         title: 'Диодный лазер ENIGMA 2000W',
-        desc: 'Мощность 2000 Вт и усиленное контактное охлаждение позволяют убирать 70–90% волос уже после 1-го визита по методу «5 сеансов» — без боли, перегрева и 15 походов в салон.',
+        desc: 'Мощность 2000 Вт и усиленное сапфировое охлаждение позволяют убирать 70–90% волос уже после 1-го визита по методу «5 сеансов» — без боли, перегрева и 15 походов в салон.',
         specs: [
-          ['Мощность излучателя', '2000 W', 'Стабильный импульс без просадки'],
+          ['Мощность излучателя', '2000 Вт', 'Стабильный импульс без потери энергии'],
           ['Курс «5 сеансов»', '5 визитов', 'Гладкость сохраняется 2–3 года'],
-          ['Первый визит', '−50%', 'Подмышки 2 500 ₽ · Голень 4 000 ₽'],
+          ['Первый визит', '−50%', 'Колено 2 000 ₽ · Подмышки 2 500 ₽'],
           ['Бесплатная проба', '0 ₽', 'Тест-зона 10×10 см · 15 мин']
         ],
         ctaText: 'Записаться на тест 10×10 см (0 ₽)',
@@ -1122,33 +1227,33 @@
       },
       {
         img: ROOT + 'ph/cosmo-isov.webp',
-        alt: 'Клинические сыворотки ISOV и протоколы Morpheus 8',
+        alt: 'Профессиональные сыворотки ISOV и протоколы Morpheus 8',
         crop: 'crop-isov',
         badge: 'Микроигольчатый RF-лифтинг · −20% на 1-й визит',
         title: 'RF-лифтинг Morpheus 8',
         desc: 'Глубокое безоперационное омоложение и уплотнение кожи лица, век, шеи, декольте и тела с активацией собственного коллагена и эластина. Нарастающий эффект держится 3–4 года.',
         specs: [
-          ['Лицо + веки (−20%)', '17 600 ₽', 'Вместо 22 000 ₽ · 1 ч 30 мин'],
-          ['Лицо + веки + шея + декольте', '28 000 ₽', 'Вместо 35 000 ₽ · 2 ч'],
+          ['Шея / декольте (−20%)', 'от 10 400 ₽', 'Лицо + веки — 17 600 ₽ (вместо 22 000 ₽)'],
+          ['Полный комплекс (−20%)', '28 000 ₽', 'Лицо + веки + шея + декольте (вместо 35 000 ₽)'],
           ['Срок эффекта', '3–4 года', 'Стимуляция собственного коллагена'],
-          ['Консультация', 'По записи', 'Индивидуальный протокол · 15 мин']
+          ['Консультация', 'По записи', 'Подбор глубины и параметров · 15 мин']
         ],
         ctaText: 'Записаться на Morpheus 8 (−20%)',
         ctaHref: tgHref('Здравствуйте! Хочу записаться на 1-й визит RF-лифтинга Morpheus 8 со скидкой −20%.'),
         priceHref: 'prices.html#cat-morpheus'
       },
       {
-        img: ROOT + 'ph/wax-stand.webp',
-        alt: 'Стерильная рабочая станция и аппаратное оборудование студии',
+        img: ROOT + 'ph/steril-zone.webp',
+        alt: 'Стерильная рабочая зона для лазерного удаления пигмента LASTIK M-PRO',
         crop: 'crop-lastik',
         badge: 'Неодимовый Q-Switch · режим «моноимпульс»',
         title: 'PERMANENT LASTIK M-PRO',
-        desc: 'Профессиональное удаление старого перманентного макияжа бровей, губ, век и татуировок. Режим «моноимпульс» разрушает капсулу пигмента без перегрева кожи, ожогов и рубцов.',
+        desc: 'Профессиональное удаление старого перманентного макияжа бровей, губ, век и татуировок. Режим «моноимпульс» прицельно дробит частицы пигмента без перегрева кожи, ожогов и рубцов.',
         specs: [
           ['Пробная зона тату 1×1 см', '1 500 ₽', '30 мин · проверка реакции кожи'],
-          ['Удаление ПМ бровей', '3 000 ₽', 'Точечная работа по старому пигменту'],
-          ['Удаление ПМ губ', 'от 3 500 ₽', 'Контур 3 500 ₽ · полностью 5 000 ₽'],
-          ['Первый сеанс', '−20%', 'Без рубцов и травмы фолликулов']
+          ['Удаление ПМ бровей (−20%)', '2 400 ₽', 'На 1-й сеанс (базовый прайс 3 000 ₽)'],
+          ['Удаление ПМ губ (−20%)', 'от 2 800 ₽', 'Базовый прайс: контур 3 500 ₽ · полностью 5 000 ₽'],
+          ['Безопасность кожи', 'Без рубцов', 'Щадящий моноимпульс без ожогов']
         ],
         ctaText: 'Записаться на пробу 1×1 см',
         ctaHref: tgHref('Здравствуйте! Хочу записаться на удаление тату/ПМ на PERMANENT LASTIK M-PRO (пробная зона / −20% на 1-й сеанс).'),
@@ -1166,7 +1271,10 @@
     function renderDevice(idx, animate) {
       var d = DEVICES[idx];
       if (!d) return;
-      tabs.forEach(function (t, i) { t.classList.toggle('on', i === idx); });
+      tabs.forEach(function (t, i) {
+        t.classList.toggle('on', i === idx);
+        t.setAttribute('aria-selected', String(i === idx));
+      });
 
       if (animate && beam) {
         beam.classList.remove('sweep');
@@ -1190,7 +1298,7 @@
         elCta.textContent = d.ctaText;
         if (d.ctaHref === 'book') {
           elCta.setAttribute('data-open-book', 'new');
-          elCta.href = '#book';
+          elCta.href = '#protocol-quiz';
           elCta.removeAttribute('target');
         } else {
           elCta.removeAttribute('data-open-book');
@@ -1201,7 +1309,7 @@
       }
       if (elPrice) elPrice.href = d.priceHref;
       var hud = document.getElementById('vault3dHud');
-      var HUDS = ['3D · ENIGMA 2000W · 808 NM · −10 °C', '3D · MORPHEUS 8 · FRACTIONAL RF 4 MM', '3D · LASTIK M-PRO · Q-SWITCH МОНОИМПУЛЬС'];
+      var HUDS = ['ENIGMA 2000W · 808 НМ · ОХЛАЖДЕНИЕ −10 °C', 'MORPHEUS 8 · ФРАКЦИОННЫЙ RF ДО 4 ММ', 'LASTIK M-PRO · Q-SWITCH МОНОИМПУЛЬС'];
       if (hud) hud.textContent = HUDS[idx] || HUDS[0];
       if (window.NT3D && window.NT3D.setClinicalMode) window.NT3D.setClinicalMode(idx);
     }
@@ -1268,7 +1376,7 @@
     var tgBtn = document.getElementById('giftOrderTg');
     var flipBtn = document.getElementById('giftFlipBtn');
 
-    var state = { amt: '10 000 ₽', srv: 'На любые услуги студии', mat: 'velvet', matLabel: 'Чёрный бархат', to: 'Для особенной', msg: 'Пусть каждый день дарит лёгкость, гладкость и уверенность.' };
+    var state = { amt: '10 000 ₽', srv: 'На любые услуги студии', mat: 'velvet', matLabel: 'Чёрный бархат', to: 'Особенному человеку', msg: 'Пусть каждый день дарит лёгкость, гладкость и уверенность.' };
 
     function renderQr() {
       if (qrSvg && window.NT3D && window.NT3D.buildSvgQr) {
@@ -1280,7 +1388,7 @@
       if (gAmt) gAmt.textContent = state.amt;
       if (gAmtBack) gAmtBack.textContent = state.amt;
       if (gSrv) gSrv.textContent = state.srv;
-      if (gTo) gTo.textContent = state.to || 'Для особенной';
+      if (gTo) gTo.textContent = state.to || 'Особенному человеку';
       if (gWish) gWish.textContent = state.msg || 'Пусть каждый день дарит лёгкость, гладкость и уверенность.';
       card3d.setAttribute('data-mat', state.mat);
       renderQr();
@@ -1302,7 +1410,7 @@
         state.amt = p.getAttribute('data-amt');
         state.srv = p.getAttribute('data-srv');
         card3d.classList.remove('is-flipped');
-        if (flipBtn) flipBtn.textContent = '↻ Повернуть на оборот (QR)';
+        if (flipBtn) flipBtn.textContent = '↻ Перевернуть карту (QR)';
         syncGift();
       });
     });
@@ -1319,7 +1427,7 @@
 
     if (inpTo) {
       inpTo.addEventListener('input', function () {
-        state.to = inpTo.value.trim() || 'Для особенной';
+        state.to = inpTo.value.trim() || 'Особенному человеку';
         syncGift();
       });
     }
@@ -1337,7 +1445,7 @@
     if (flipBtn) {
       flipBtn.addEventListener('click', function () {
         card3d.classList.toggle('is-flipped');
-        flipBtn.textContent = card3d.classList.contains('is-flipped') ? '↺ Лицевая сторона' : '↻ Повернуть на оборот (QR)';
+        flipBtn.textContent = card3d.classList.contains('is-flipped') ? '↺ Лицевая сторона' : '↻ Перевернуть карту (QR)';
       });
     }
 
@@ -1434,19 +1542,21 @@
       return NT.categories.find(function (c) { return c.id === id; });
     }
 
-    function calcItemPrice(catId, base) {
+    function calcItemPrice(catId, base, noPromo) {
       if (!base) return { final: 0, base: 0 };
       var p = base;
       if (mods.men && (catId === 'laser5' || catId === 'laser-classic')) {
         p = Math.round(p * 1.2);
       }
       var afterMen = p;
-      if (mods.first && catId === 'laser5') {
-        p = Math.round(p * 0.5);
-      } else if (mods.first && (catId === 'morpheus' || catId === 'tattoo')) {
-        p = Math.round(p * 0.8);
-      } else if (mods.morning && (catId === 'laser-classic' || catId === 'wax-w' || catId === 'wax-m' || catId === 'body')) {
-        p = Math.round(p * 0.9);
+      if (!noPromo) {
+        if (mods.first && catId === 'laser5') {
+          p = Math.round(p * 0.5);
+        } else if (mods.first && (catId === 'morpheus' || catId === 'tattoo')) {
+          p = Math.round(p * 0.8);
+        } else if (mods.morning && (catId === 'laser-classic' || catId === 'wax-w' || catId === 'wax-m' || catId === 'body')) {
+          p = Math.round(p * 0.9);
+        }
       }
       return { final: p, base: afterMen };
     }
@@ -1471,14 +1581,21 @@
     function renderRows() {
       var c = getCatById(activeCat);
       if (!c) return;
-      var items = c.items.slice(0, 10);
+      var items = c.items;
       rowsBox.innerHTML = items.map(function (it, idx) {
         var key = c.id + '__' + idx;
         var isOn = !!selected[key];
-        var pr = calcItemPrice(c.id, it.p);
-        var priceHtml = it.p === 0
-          ? '<span style="color:var(--status-ok)">' + (it.label || 'Бесплатно') + '</span>'
-          : (pr.final < pr.base ? '<s>' + fmt(pr.base) + '</s>' + fmt(pr.final) : fmt(pr.final));
+        var pr = calcItemPrice(c.id, it.p, it.noPromo);
+        var priceHtml;
+        if (it.p === 0) {
+          priceHtml = '<span style="color:var(--status-ok)">' + (it.label || 'Бесплатно') + '</span>';
+        } else if (pr.final < pr.base) {
+          priceHtml = '<s>' + fmt(pr.base) + '</s>' + fmt(pr.final);
+        } else if (it.max) {
+          priceHtml = fmt(pr.final) + '–' + fmt(it.max);
+        } else {
+          priceHtml = fmt(pr.final);
+        }
         return (
           '<button type="button" class="calc-row' + (isOn ? ' on' : '') + '" data-ckey="' + key + '">' +
             '<span class="calc-box" aria-hidden="true">' + (isOn ? '✓' : '') + '</span>' +
@@ -1494,7 +1611,7 @@
           markEngaged();
           var key = row.getAttribute('data-ckey');
           if (selected[key]) delete selected[key];
-          else selected[key] = { catId: c.id, name: items[idx].n, base: items[idx].p, dur: items[idx].d || '' };
+          else selected[key] = { catId: c.id, name: items[idx].n, base: items[idx].p, noPromo: !!items[idx].noPromo, dur: items[idx].d || '' };
           renderRows();
           renderFolio();
         });
@@ -1512,7 +1629,7 @@
         if (listEl) listEl.innerHTML = '<div class="folio-empty">Отметьте одну или несколько процедур слева — сразу посчитаем итог со скидками.</div>';
         if (sumEl) sumEl.textContent = '0\u00a0₽';
         if (saveEl) saveEl.textContent = 'Скидка −50% на ENIGMA и −20% на Morpheus 8';
-        if (tgEl) tgEl.href = NT.tgChat;
+        if (tgEl) tgEl.href = tgHref('Здравствуйте! Хочу подобрать процедуры и записаться в Natalia Trus Studio.');
         return;
       }
 
@@ -1521,7 +1638,7 @@
       if (listEl) {
         listEl.innerHTML = keys.map(function (k) {
           var item = selected[k];
-          var pr = calcItemPrice(item.catId, item.base);
+          var pr = calcItemPrice(item.catId, item.base, item.noPromo);
           total += pr.final;
           rawTotal += pr.base;
           lines.push('• ' + item.name + ' — ' + (pr.final ? pr.final.toLocaleString('ru-RU') + ' ₽' : '0 ₽'));
@@ -1545,7 +1662,7 @@
       if (mods.first) tags.push('Первый визит');
       if (mods.morning) tags.push('Утро до 12:00');
       if (mods.men) tags.push('Мужской прайс');
-      var msg = 'Здравствуйте! Собрал(а) расчёт визита на сайте Natalia Trus Studio' +
+      var msg = 'Здравствуйте! Хочу записаться на выбранные процедуры в Natalia Trus Studio' +
         (tags.length ? ' (' + tags.join(', ') + ')' : '') + ':\n' +
         lines.join('\n') + '\nИтого: ' + total.toLocaleString('ru-RU') + ' ₽.\nПодскажите ближайшие свободные окна.';
       if (tgEl) tgEl.href = tgHref(msg);
@@ -1555,8 +1672,11 @@
       btn.addEventListener('click', function () {
         var m = btn.getAttribute('data-cmod');
         mods[m] = !mods[m];
-        if (m === 'first' && mods.first) mods.morning = false;
-        if (m === 'morning' && mods.morning) mods.first = false;
+        if (m === 'men') {
+          Object.keys(selected).forEach(function (k) {
+            if (k.indexOf('wax-w__') === 0 || k.indexOf('wax-m__') === 0) delete selected[k];
+          });
+        }
         document.querySelectorAll('[data-cmod]').forEach(function (x) {
           x.classList.toggle('on', !!mods[x.getAttribute('data-cmod')]);
         });
@@ -1591,12 +1711,12 @@
         var tags = ['all'];
         if (/безболезн|боли|покалыван|дискомфорт/i.test(r.text)) tags.push('pain');
         if (/5 сеанс|первого сеанса|первой процедур|лазерн/i.test(r.text)) tags.push('laser5');
-        if (/воском|косметолог|уютный|мастер/i.test(r.text)) tags.push('wax');
+        if (/воском|депиляц|косметолог|косметик|полимер/i.test(r.text)) tags.push('wax');
         return Object.assign({ tags: tags, idx: idx }, r);
       });
 
       function renderReviews(filter) {
-        var list = TAGGED.filter(function (r) { return filter === 'all' || r.tags.indexOf(filter) !== -1; }).slice(0, 3);
+        var list = TAGGED.filter(function (r) { return filter === 'all' || r.tags.indexOf(filter) !== -1; });
         box.innerHTML = list.map(function (r) {
           return (
             '<article class="rev-card">' +
@@ -1609,7 +1729,10 @@
 
       chips.forEach(function (ch) {
         ch.addEventListener('click', function () {
-          chips.forEach(function (x) { x.classList.toggle('on', x === ch); });
+          chips.forEach(function (x) {
+            x.classList.toggle('on', x === ch);
+            x.setAttribute('aria-selected', String(x === ch));
+          });
           renderReviews(ch.getAttribute('data-rf'));
         });
       });
@@ -1645,9 +1768,9 @@
       var mode = 'base';
       var bag = {};
 
-      function priceFor(cat, p) {
+      function priceFor(cat, p, noPromo) {
         if (!p) return 0;
-        if (mode === 'first' && cat.promoFirst) return Math.round(p * (1 - cat.promoFirst));
+        if (mode === 'first' && cat.promoFirst && !noPromo) return Math.round(p * (1 - cat.promoFirst));
         if (mode === 'morning' && (cat.id === 'laser-classic' || cat.id.indexOf('wax') === 0 || cat.id === 'body' || cat.id === 'brows')) return Math.round(p * 0.9);
         if (mode === 'men' && cat.menPlus) return Math.round(p * (1 + cat.menPlus));
         return p;
@@ -1677,7 +1800,7 @@
         if (ul) {
           ul.innerHTML = ks.map(function (k) {
             var it = bag[k];
-            var fp = priceFor(it.cat, it.item.p);
+            var fp = priceFor(it.cat, it.item.p, it.item.noPromo);
             tot += fp; baseTot += it.item.p;
             lines.push('• ' + it.item.n + ' — ' + (fp ? fp.toLocaleString('ru-RU') + ' ₽' : 'Бесплатно'));
             return '<div class="folio-item"><span>' + it.item.n + '</span><span class="tnum">' + (fp ? fmt(fp) : '0\u00a0₽') + '<button type="button" data-pbrm="' + k + '">✕</button></span></div>';
@@ -1688,7 +1811,7 @@
         }
         if (sum) sum.textContent = fmt(tot);
         if (save) save.textContent = baseTot > tot ? ('Выгода: ' + fmt(baseTot - tot)) : 'Оплата в студии — наличными';
-        if (tg) tg.href = tgHref('Здравствуйте! Выбрал(а) услуги из прайса Natalia Trus Studio:\n' + lines.join('\n') + '\nИтого: ' + tot.toLocaleString('ru-RU') + ' ₽.');
+        if (tg) tg.href = tgHref('Здравствуйте! Хочу записаться на выбранные услуги из прайса Natalia Trus Studio:\n' + lines.join('\n') + '\nИтого: ' + tot.toLocaleString('ru-RU') + ' ₽.');
       }
 
       function renderList() {
@@ -1701,10 +1824,10 @@
           var rows = filtered.map(function (it) {
             var key = c.id + '__' + it.n;
             var on = !!bag[key];
-            var fp = priceFor(c, it.p);
+            var fp = priceFor(c, it.p, it.noPromo);
             var prHtml = it.p === 0
               ? '<span style="color:var(--status-ok)">' + (it.label || 'Бесплатно') + '</span>'
-              : (fp !== it.p ? '<s>' + fmt(it.p) + '</s>' + fmt(fp) : (it.max ? fmt(it.p) + '–' + fmt(it.max) : fmt(it.p)));
+              : (fp < it.p ? '<s>' + fmt(it.p) + '</s>' + fmt(fp) : (it.max && fp === it.p ? fmt(it.p) + '–' + fmt(it.max) : fmt(fp)));
             return '<button type="button" class="calc-row' + (on ? ' on' : '') + '" data-pcat="' + c.id + '" data-pname="' + it.n.replace(/"/g, '&quot;') + '">' +
               '<span class="calc-box">' + (on ? '✓' : '') + '</span>' +
               '<span class="calc-row-name">' + it.n + '</span>' +

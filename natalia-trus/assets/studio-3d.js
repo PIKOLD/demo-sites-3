@@ -268,7 +268,8 @@
   }
 
   /* =========================================================================
-   * MODULE B — ClinicalDepth3D (Interactive Perspective 3D Skin-Depth Engine)
+   * MODULE B — SkinSection3D (anatomical 3D skin block: epidermis, dermis,
+   *            fat, follicles, vessels) + device effects for ENIGMA / Morpheus / LASTIK
    * ========================================================================= */
   function createClinicalDepth3D(canvas) {
     if (!canvas) return null;
@@ -284,384 +285,497 @@
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     };
-    const rand = mulberry32(20260808);
+    const rand = mulberry32(20261211);
 
-    const follicles = [
-      { x: 0.0,   z: 0.0,   depth: 1.04, tiltX: 0.08,  tiltZ: -0.05, r: 0.13 },
-      { x: -0.44, z: 0.24,  depth: 0.94, tiltX: -0.10, tiltZ: 0.07,  r: 0.11 },
-      { x: 0.46,  z: -0.22, depth: 0.98, tiltX: 0.11,  tiltZ: 0.06,  r: 0.115 },
-      { x: -0.26, z: -0.42, depth: 0.88, tiltX: -0.07, tiltZ: -0.09, r: 0.105 },
-      { x: 0.30,  z: 0.40,  depth: 0.92, tiltX: 0.06,  tiltZ: 0.10,  r: 0.11 }
+    /* ---------- World geometry (y grows downward) ---------- */
+    const W = 1.7, D = 1.05, yTop = -1.0, yBot = 1.12;
+    const epiB = (u) => -0.80 + 0.034 * Math.sin(u * 9.2) + 0.016 * Math.sin(u * 23.0 + 1.3);
+    const derB = (u) => 0.32 + 0.05 * Math.sin(u * 2.6 + 0.6) + 0.022 * Math.sin(u * 7.3);
+    const FRONT = { u0: -W, u1: W, pt: (u, y) => [u, y, -D] };
+    const RIGHT = { u0: W, u1: W + 2 * D, pt: (u, y) => [W, y, -D + (u - W)] };
+    const F = (u, y) => FRONT.pt(u, y);
+
+    const makeLobules = (face) => {
+      const arr = [];
+      for (let row = 0; row < 3; row++) {
+        let u = face.u0 + 0.02 + rand() * 0.08;
+        while (u < face.u1) {
+          const r = 0.085 + rand() * 0.065;
+          const y = derB(u + r) + 0.07 + r * 0.6 + row * 0.25 + (rand() - 0.5) * 0.05;
+          if (y - r < yBot) arr.push({ u: u + r, y, r });
+          u += r * 2 + 0.015 + rand() * 0.04;
+        }
+      }
+      return arr;
+    };
+    const LOB_FRONT = makeLobules(FRONT);
+    const LOB_RIGHT = makeLobules(RIGHT);
+
+    const FOLL = [
+      { u: -1.24, tilt: 0.16, yb: 0.17 },
+      { u: -0.54, tilt: 0.12, yb: 0.24 },
+      { u: 0.06,  tilt: 0.15, yb: 0.13 },
+      { u: 0.64,  tilt: 0.11, yb: 0.22 },
+      { u: 1.30,  tilt: 0.14, yb: 0.16 }
     ];
+    const IN_BEAM = (u) => Math.abs(u) <= 0.72;
 
-    const needles = [];
-    for (let ix = -2; ix <= 2; ix++) {
-      for (let iz = -2; iz <= 2; iz++) needles.push({ x: ix * 0.36, z: iz * 0.36 });
+    const PORES = [];
+    for (let i = 0; i < 90; i++) PORES.push({ x: (rand() * 2 - 1) * (W - 0.06), z: -D + 0.05 + rand() * (2 * D - 0.1) });
+    const RELIEF = [];
+    for (let i = 0; i < 26; i++) {
+      const x = (rand() * 2 - 1) * (W - 0.2), z = -D + 0.15 + rand() * (2 * D - 0.3), a = rand() * Math.PI;
+      RELIEF.push({ x, z, dx: Math.cos(a) * 0.16, dz: Math.sin(a) * 0.12 });
     }
-
-    const pigments = [];
-    for (let i = 0; i < 42; i++) {
-      const theta = rand() * Math.PI * 2;
-      const phi = Math.acos(2 * rand() - 1);
-      const rad = 0.08 + Math.pow(rand(), 0.7) * 0.34;
-      const bx = Math.sin(phi) * Math.cos(theta) * rad * 1.35;
-      const by = 0.18 + Math.cos(phi) * rad * 0.48;
-      const bz = Math.sin(phi) * Math.sin(theta) * rad * 1.35;
-      pigments.push({
-        bx, by, bz,
-        vx: (bx / (rad + 0.05)) * (0.55 + rand() * 0.95),
-        vy: -0.18 + (rand() - 0.5) * 0.55,
-        vz: (bz / (rad + 0.05)) * (0.55 + rand() * 0.95),
-        size: 0.036 + rand() * 0.045
+    const HAIRS = [];
+    for (let i = 0; i < 34; i++) {
+      HAIRS.push({
+        x: (rand() * 2 - 1) * (W - 0.12), z: -D + 0.1 + rand() * (2 * D - 0.2),
+        dx: 0.10 + rand() * 0.12, dy: -(0.24 + rand() * 0.14), dz: (rand() - 0.5) * 0.08
       });
     }
+    const PIG = [];
+    for (let i = 0; i < 38; i++) {
+      const a = rand() * Math.PI * 2, rr = Math.sqrt(rand());
+      const frags = [];
+      for (let k = 0; k < 3; k++) { const fa = rand() * Math.PI * 2; frags.push({ dx: Math.cos(fa), dy: Math.sin(fa) * 0.7 }); }
+      PIG.push({ u: Math.cos(a) * rr * 0.56, y: -0.44 + Math.sin(a) * rr * 0.16, s: 0.026 + rand() * 0.026, frags });
+    }
+    const TATTOO = [];
+    for (let i = 0; i < 14; i++) TATTOO.push(0.78 + rand() * 0.34);
 
     const state = {
       width: 0, height: 0, dpr: 1, visible: false, rafId: 0, lastTs: 0,
-      time: 1.35, mode: 0, prevMode: 0, transition: 1,
-      rotX: 0.44, rotY: -0.52, targetRotX: 0.44, targetRotY: -0.52,
-      velX: 0, velY: 0, dragging: false, lastPtrX: 0, lastPtrY: 0, lastInteractTs: 0
+      time: 0.4, mode: 0, prevMode: 0, transition: 1, collagen: 0,
+      rotX: 0.38, rotY: -0.46, targetRotX: 0.38, targetRotY: -0.46,
+      velX: 0, velY: 0, dragging: false, lastPtrX: 0, lastPtrY: 0, lastInteractTs: -9999
     };
+    const view = { cx: 0, cy: 0, fov: 1, camZ: 7.2, unit: 1, narrow: false };
 
-    const project = (x, y, z, cx, cy, fov, camZ) => {
+    const project = (x, y, z) => {
       const cyR = Math.cos(state.rotY), syR = Math.sin(state.rotY);
       const cxR = Math.cos(state.rotX), sxR = Math.sin(state.rotX);
       const x1 = x * cyR - z * syR;
       const z1 = x * syR + z * cyR;
       const y2 = y * cxR - z1 * sxR;
       const z2 = y * sxR + z1 * cxR;
-      const depth = camZ + z2;
-      if (depth <= 0.2) return null;
-      const scale = fov / depth;
-      return { x: cx + x1 * scale, y: cy + y2 * scale, z: z2, scale };
+      const s = view.fov / Math.max(0.6, view.camZ + z2);
+      return { x: view.cx + x1 * s, y: view.cy + y2 * s, s };
     };
+    const P = (a) => project(a[0], a[1], a[2]);
 
-    const draw3DLine = (p1, p2, strokeStyle, lineWidth) => {
-      if (!p1 || !p2) return;
-      ctx.beginPath();
-      ctx.moveTo(p1.x, p1.y);
-      ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = lineWidth;
-      ctx.stroke();
-    };
-
-    const draw3DPoly = (pts, fillStyle, strokeStyle, lineWidth) => {
-      if (pts.some((p) => !p)) return;
+    const trace = (pts, close) => {
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.closePath();
-      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
-      if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = lineWidth || 1; ctx.stroke(); }
+      if (close) ctx.closePath();
     };
-
-    const drawRing = (y, radius, segs, cx, cy, fov, camZ, strokeStyle, lineWidth) => {
-      ctx.beginPath();
-      let started = false;
-      for (let i = 0; i <= segs; i++) {
-        const a = (i / segs) * Math.PI * 2;
-        const p = project(Math.cos(a) * radius, y, Math.sin(a) * radius, cx, cy, fov, camZ);
-        if (!p) continue;
-        if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
-      }
-      ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = lineWidth;
-      ctx.stroke();
+    const strokePts = (pts, style, w) => { trace(pts, false); ctx.strokeStyle = style; ctx.lineWidth = w; ctx.stroke(); };
+    const curve = (face, fn, N, u0, u1) => {
+      const a = u0 === undefined ? face.u0 : u0, b = u1 === undefined ? face.u1 : u1, n = N || 44, pts = [];
+      for (let i = 0; i <= n; i++) { const u = lerp(a, b, i / n); pts.push(P(face.pt(u, fn(u)))); }
+      return pts;
     };
-
-    const drawSkinCutaway = (cx, cy, fov, camZ, rfWavePhase, rfStrength) => {
-      const E = 1.62, yEpi = -1.02, yDerm = 0.22, ySub = 1.18;
-      const corners = [[-E, -E], [E, -E], [E, E], [-E, E]];
-      corners.forEach(([kx, kz]) => {
-        draw3DLine(project(kx, yEpi, kz, cx, cy, fov, camZ), project(kx, ySub, kz, cx, cy, fov, camZ), 'rgba(212, 186, 142, 0.16)', 1);
+    const band = (face, topFn, botFn, u0, u1, N) => {
+      const a = u0 === undefined ? face.u0 : u0, b = u1 === undefined ? face.u1 : u1, n = N || 44, pts = [];
+      for (let i = 0; i <= n; i++) { const u = lerp(a, b, i / n); pts.push(P(face.pt(u, topFn(u)))); }
+      for (let i = n; i >= 0; i--) { const u = lerp(a, b, i / n); pts.push(P(face.pt(u, botFn(u)))); }
+      return pts;
+    };
+    const vGrad = (face, y0, y1, stops) => {
+      const um = (face.u0 + face.u1) / 2, A = P(face.pt(um, y0)), B = P(face.pt(um, y1));
+      const g = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
+      stops.forEach((s) => g.addColorStop(s[0], s[1]));
+      return g;
+    };
+    const boxFaces = (x0, x1, y0, y1, z0, z1) => ({
+      top: [P([x0, y0, z0]), P([x1, y0, z0]), P([x1, y0, z1]), P([x0, y0, z1])],
+      front: [P([x0, y0, z0]), P([x1, y0, z0]), P([x1, y1, z0]), P([x0, y1, z0])],
+      side: [P([x1, y0, z0]), P([x1, y0, z1]), P([x1, y1, z1]), P([x1, y1, z0])]
+    });
+    const drawBox = (b, fills, stroke, lw) => {
+      ['top', 'front', 'side'].forEach((k) => {
+        trace(b[k], true);
+        ctx.fillStyle = fills[k]; ctx.fill();
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1; ctx.stroke(); }
       });
-      draw3DPoly(corners.map(([kx, kz]) => project(kx, ySub, kz, cx, cy, fov, camZ)), 'rgba(14, 16, 22, 0.44)', 'rgba(155, 163, 176, 0.18)', 1);
-
-      const dSteps = 8;
-      const dGrid = [];
-      for (let ix = 0; ix <= dSteps; ix++) {
-        dGrid[ix] = [];
-        const gx = lerp(-E, E, ix / dSteps);
-        for (let iz = 0; iz <= dSteps; iz++) {
-          const gz = lerp(-E, E, iz / dSteps);
-          const dist = Math.hypot(gx, gz);
-          const ripple = rfStrength > 0.01 ? Math.sin(dist * 4.2 - rfWavePhase) * Math.exp(-dist * 0.65) * 0.11 * rfStrength : 0;
-          dGrid[ix][iz] = {
-            p: project(gx, yDerm + ripple, gz, cx, cy, fov, camZ),
-            glow: rfStrength > 0.01 ? clamp(Math.exp(-dist * 0.95) * rfStrength, 0, 1) : 0
-          };
-        }
-      }
-      for (let ix = 0; ix <= dSteps; ix++) {
-        for (let iz = 0; iz <= dSteps; iz++) {
-          const cur = dGrid[ix][iz];
-          if (ix < dSteps) {
-            const nxt = dGrid[ix + 1][iz];
-            const g = (cur.glow + nxt.glow) * 0.5;
-            draw3DLine(cur.p, nxt.p, g > 0.05 ? `rgba(227,195,136,${(0.18 + g * 0.58).toFixed(3)})` : 'rgba(212,186,142,0.16)', g > 0.2 ? 1.35 : 0.85);
-          }
-          if (iz < dSteps) {
-            const nxt = dGrid[ix][iz + 1];
-            const g = (cur.glow + nxt.glow) * 0.5;
-            draw3DLine(cur.p, nxt.p, g > 0.05 ? `rgba(227,195,136,${(0.18 + g * 0.58).toFixed(3)})` : 'rgba(212,186,142,0.16)', g > 0.2 ? 1.35 : 0.85);
-          }
-        }
-      }
-
-      draw3DPoly(corners.map(([kx, kz]) => project(kx, yEpi, kz, cx, cy, fov, camZ)), 'rgba(218,224,236,0.05)', 'rgba(215,222,235,0.26)', 1);
-      for (let i = 1; i < 10; i++) {
-        const coord = lerp(-E, E, i / 10);
-        draw3DLine(project(coord, yEpi, -E, cx, cy, fov, camZ), project(coord, yEpi, E, cx, cy, fov, camZ), 'rgba(212,220,232,0.11)', 0.75);
-        draw3DLine(project(-E, yEpi, coord, cx, cy, fov, camZ), project(E, yEpi, coord, cx, cy, fov, camZ), 'rgba(212,220,232,0.11)', 0.75);
-      }
-
-      if (state.width >= 280) {
-        ctx.save();
-        const compact = state.width < 460;
-        ctx.font = compact ? '500 8.5px "IBM Plex Mono", ui-monospace, monospace' : '500 9.5px "IBM Plex Mono", ui-monospace, monospace';
-        ctx.textAlign = 'right';
-        ctx.fillStyle = 'rgba(212, 186, 142, 0.78)';
-        const rightX = state.width - 14;
-        [
-          { y: yEpi,  label: compact ? '0.0 MM · ЭПИД.' : '0.0 MM · ЭПИДЕРМИС' },
-          { y: yDerm, label: '1.8 MM · ДЕРМА' },
-          { y: ySub,  label: compact ? '3.5 MM · ФОЛЛ.' : '3.5 MM · ФОЛЛИКУЛ' }
-        ].forEach((tk) => {
-          const p = project(E + 0.06, tk.y, 0, cx, cy, fov, camZ);
-          if (!p) return;
-          const tw = ctx.measureText(tk.label).width;
-          const lineEnd = rightX - tw - 6;
-          if (lineEnd > p.x + 6) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(lineEnd, p.y);
-            ctx.strokeStyle = 'rgba(212, 186, 142, 0.30)';
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillText(tk.label, rightX, p.y + 3);
-        });
-        ctx.restore();
-      }
+    };
+    const glow = (x, y, r, c0, c1) => {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, c0); g.addColorStop(1, c1);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
     };
 
-    const drawEnigma = (cx, cy, fov, camZ, t, alpha) => {
-      ctx.save(); ctx.globalAlpha *= alpha;
-      const pulse = 0.36 + 0.64 * Math.pow(0.5 + 0.5 * Math.sin(t * 2.4), 2);
-      const ySapTop = -1.42, ySapBot = -1.20, sE = 0.88;
+    /* ---------- Skin block ---------- */
+    const drawTop = (hairVisFn) => {
+      const tc = [[-W, -D], [W, -D], [W, D], [-W, D]].map(([x, z]) => P([x, yTop, z]));
+      trace(tc, true);
+      const g = ctx.createLinearGradient(tc[0].x, tc[0].y, tc[3].x, tc[3].y);
+      g.addColorStop(0, '#F2D2BB'); g.addColorStop(0.55, '#E7BCA0'); g.addColorStop(1, '#D6A486');
+      ctx.fillStyle = g; ctx.fill();
+      ctx.save(); trace(tc, true); ctx.clip();
+      RELIEF.forEach((r) => strokePts([P([r.x, yTop, r.z]), P([r.x + r.dx, yTop, r.z + r.dz])], 'rgba(176,112,88,0.20)', 0.8));
+      ctx.fillStyle = 'rgba(150,88,66,0.38)';
+      PORES.forEach((p) => { const q = P([p.x, yTop, p.z]); ctx.beginPath(); ctx.arc(q.x, q.y, Math.max(0.8, view.unit * 0.011), 0, Math.PI * 2); ctx.fill(); });
+      const sh = ctx.createLinearGradient(tc[0].x, tc[0].y, tc[1].x, tc[1].y);
+      sh.addColorStop(0, 'rgba(255,246,236,0.22)'); sh.addColorStop(0.5, 'rgba(255,246,236,0)'); sh.addColorStop(1, 'rgba(60,30,20,0.10)');
+      ctx.fillStyle = sh; ctx.fillRect(0, 0, state.width, state.height);
+      ctx.restore();
+      const sorted = HAIRS.slice().sort((a, b) => b.z - a.z);
+      sorted.forEach((h) => {
+        const vis = hairVisFn(h.x, h.z);
+        if (vis < 0.04) return;
+        const a = P([h.x, yTop, h.z]), b = P([h.x + h.dx * vis, yTop + h.dy * vis, h.z + h.dz * vis]);
+        strokePts([a, b], 'rgba(48,32,24,0.88)', Math.max(1, view.unit * 0.012));
+      });
+    };
 
-      const sorted = follicles.map((f) => {
-        const root = project(f.x + f.tiltX, f.depth, f.z + f.tiltZ, cx, cy, fov, camZ);
-        const top  = project(f.x, -1.02, f.z, cx, cy, fov, camZ);
-        const mid  = project(f.x + f.tiltX * 0.45, 0.05, f.z + f.tiltZ * 0.45, cx, cy, fov, camZ);
-        return { f, root, top, mid, z: root ? root.z : 0 };
-      }).sort((a, b) => b.z - a.z);
+    const drawFace = (face, lobules, isSide, collagenBoost) => {
+      const yT = () => yTop, yB = () => yBot;
+      trace(band(face, yT, epiB), true);
+      ctx.fillStyle = vGrad(face, yTop, -0.76, [[0, '#F6DAC6'], [1, '#E9B79B']]); ctx.fill();
+      trace(band(face, epiB, derB), true);
+      ctx.fillStyle = vGrad(face, -0.82, 0.34, [[0, '#EFAA9C'], [0.6, '#E3958A'], [1, '#D7867A']]); ctx.fill();
+      trace(band(face, derB, yB), true);
+      ctx.fillStyle = vGrad(face, 0.3, yBot, [[0, '#F1D392'], [1, '#D9B163']]); ctx.fill();
 
-      const ringPhase = (t * 0.65) % 1;
-      for (let r = 0; r < 3; r++) {
-        const p = (ringPhase + r / 3) % 1;
-        drawRing(0.95, 0.24 + p * 1.15, 44, cx, cy, fov, camZ, `rgba(218,190,138,${((1 - p) * 0.44 * pulse).toFixed(3)})`, 1.15);
+      ctx.save();
+      trace(band(face, yT, yB, undefined, undefined, 8), true); ctx.clip();
+      strokePts(curve(face, () => yTop + 0.012), 'rgba(255,242,232,0.6)', 1);
+      strokePts(curve(face, (u) => yTop + 0.05 + (epiB(u) + 0.80) * 0.25), 'rgba(196,128,104,0.26)', 0.8);
+      strokePts(curve(face, (u) => yTop + 0.10 + (epiB(u) + 0.80) * 0.55), 'rgba(196,128,104,0.22)', 0.8);
+      const fw = Math.max(0.7, view.unit * 0.011);
+      for (let k = 0; k < 7; k++) {
+        const fn = (u) => lerp(epiB(u) + 0.12, derB(u) - 0.18, k / 6) + 0.028 * Math.sin(u * 5.6 + k * 1.7);
+        strokePts(curve(face, fn, 60), 'rgba(255,228,218,0.32)', fw);
       }
+      if (collagenBoost > 0.01 && !isSide) {
+        for (let k = 0; k < 11; k++) {
+          const fn = (u) => lerp(epiB(u) + 0.10, derB(u) - 0.16, k / 10) + 0.022 * Math.sin(u * 7.4 + k * 2.3);
+          strokePts(curve(face, fn, 40, -0.7, 0.7), `rgba(255,240,214,${(0.62 * collagenBoost).toFixed(3)})`, fw * 1.6);
+        }
+      }
+      for (let u = face.u0 + 0.17; u < face.u1 - 0.08; u += 0.34) {
+        const yb = epiB(u);
+        strokePts([P(face.pt(u - 0.036, yb + 0.15)), P(face.pt(u - 0.03, yb + 0.035)), P(face.pt(u, yb)), P(face.pt(u + 0.03, yb + 0.035)), P(face.pt(u + 0.036, yb + 0.15))],
+          'rgba(184,48,56,0.66)', Math.max(1, view.unit * 0.012));
+      }
+      strokePts(curve(face, (u) => derB(u) - 0.07 + 0.02 * Math.sin(u * 3.1), 50), 'rgba(166,36,46,0.78)', Math.max(1.6, view.unit * 0.032));
+      strokePts(curve(face, (u) => derB(u) - 0.13 + 0.02 * Math.sin(u * 2.4 + 1), 50), 'rgba(70,90,150,0.6)', Math.max(1.3, view.unit * 0.024));
+      lobules.forEach((lb) => {
+        const pts = [];
+        for (let a = 0; a < 12; a++) { const t = (a / 12) * Math.PI * 2; pts.push(P(face.pt(lb.u + Math.cos(t) * lb.r, lb.y + Math.sin(t) * lb.r * 0.86))); }
+        trace(pts, true);
+        ctx.fillStyle = 'rgba(251,229,164,0.92)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(172,120,50,0.55)'; ctx.lineWidth = 0.9; ctx.stroke();
+      });
+      ctx.restore();
+      strokePts(curve(face, epiB, 60), 'rgba(160,80,68,0.6)', 1);
+      strokePts(curve(face, derB, 60), 'rgba(168,116,56,0.5)', 1);
+      if (isSide) { trace(band(face, yT, yB, undefined, undefined, 8), true); ctx.fillStyle = 'rgba(30,14,10,0.26)'; ctx.fill(); }
+    };
 
-      sorted.forEach(({ f, root, top, mid }) => {
-        if (!root || !top || !mid) return;
-        ctx.beginPath();
-        ctx.moveTo(top.x, top.y);
-        ctx.quadraticCurveTo(mid.x, mid.y, root.x, root.y);
-        ctx.strokeStyle = `rgba(195,175,144,${(0.36 + pulse * 0.26).toFixed(3)})`;
-        ctx.lineWidth = Math.max(1.2, root.scale * 0.026);
-        ctx.stroke();
+    const drawFollicles = (heatFn, deadFn) => {
+      FOLL.forEach((f, i) => {
+        const heat = heatFn(f, i), dead = deadFn(f, i);
+        const bu = f.u + f.tilt;
+        const sheath = [P(F(f.u - 0.042, yTop)), P(F(f.u + 0.042, yTop)), P(F(bu + 0.062, f.yb - 0.04)), P(F(bu - 0.062, f.yb - 0.04))];
+        trace(sheath, true);
+        ctx.fillStyle = 'rgba(246,210,184,0.94)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(148,84,62,0.55)'; ctx.lineWidth = 0.9; ctx.stroke();
+        const sgy = yTop + (f.yb - yTop) * 0.32;
+        const sg = P(F(f.u + f.tilt * 0.32 + 0.085, sgy));
+        ctx.beginPath(); ctx.ellipse(sg.x, sg.y, view.unit * 0.05, view.unit * 0.036, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(252,236,178,0.96)'; ctx.fill(); ctx.strokeStyle = 'rgba(172,128,58,0.6)'; ctx.stroke();
 
-        const bulbR = Math.max(3.5, f.r * root.scale);
-        const grad = ctx.createRadialGradient(root.x, root.y, 0.5, root.x, root.y, bulbR * 2.1);
-        grad.addColorStop(0, `rgba(255,245,220,${(0.9 * pulse + 0.1).toFixed(3)})`);
-        grad.addColorStop(0.45, `rgba(212,186,142,${(0.64 * pulse + 0.14).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(212,186,142,0)');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(root.x, root.y, bulbR * 2.1, 0, Math.PI * 2);
+        const cr = Math.round(lerp(58, 150, dead)), cg = Math.round(lerp(38, 126, dead)), cb = Math.round(lerp(28, 112, dead));
+        const shaftW = Math.max(1.2, view.unit * 0.02);
+        strokePts([P(F(bu, f.yb - 0.03)), P(F(f.u, yTop))], `rgb(${cr},${cg},${cb})`, shaftW);
+        const vis = 1 - dead * 0.94;
+        if (vis > 0.04) {
+          const dx = -f.tilt * 2.4, dy = -(f.yb - yTop), len = Math.hypot(dx, dy);
+          const L = 0.46 * vis;
+          strokePts([P(F(f.u, yTop)), P(F(f.u + (dx / len) * L, yTop + (dy / len) * L))], `rgba(${cr},${cg},${cb},0.95)`, shaftW);
+        }
+        const b = P(F(bu, f.yb));
+        if (heat > 0.02) {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          glow(b.x, b.y, view.unit * (0.16 + 0.12 * heat), `rgba(255,150,70,${(0.85 * heat).toFixed(3)})`, 'rgba(255,120,60,0)');
+          ctx.restore();
+        }
+        const br = Math.round(lerp(lerp(74, 255, heat), 150, dead)), bg = Math.round(lerp(lerp(43, 150, heat), 128, dead)), bb = Math.round(lerp(lerp(30, 70, heat), 116, dead));
+        ctx.beginPath(); ctx.ellipse(b.x, b.y, view.unit * 0.078, view.unit * 0.066, 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${br},${bg},${bb})`; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(b.x, b.y + view.unit * 0.04, view.unit * 0.03, view.unit * 0.026, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(236,150,138,0.95)'; ctx.fill();
+      });
+    };
+
+    const drawEdges = () => {
+      const c = 'rgba(255,238,224,0.45)';
+      strokePts([P([-W, yTop, -D]), P([W, yTop, -D]), P([W, yTop, D])], c, 1.1);
+      strokePts([P([W, yTop, -D]), P([W, yBot, -D])], 'rgba(255,238,224,0.28)', 1);
+    };
+
+    /* ---------- Device effects ---------- */
+    const enigmaPhase = (t) => {
+      const p = (t / 3.4) % 1;
+      const pulse = p < 0.28 ? Math.sin((p / 0.28) * Math.PI) : 0;
+      const heat = clamp(p < 0.06 ? p / 0.06 : 1 - (p - 0.06) / 0.5, 0, 1);
+      let dead = clamp((p - 0.12) / 0.3, 0, 1);
+      if (p > 0.82) dead = 1 - (p - 0.82) / 0.18;
+      return { p, pulse, heat, dead };
+    };
+    const morphPhase = (t) => {
+      const p = (t / 3.8) % 1;
+      let pen = 0;
+      if (p < 0.22) pen = easeInOutSine(p / 0.22);
+      else if (p < 0.62) pen = 1;
+      else if (p < 0.82) pen = 1 - easeInOutSine((p - 0.62) / 0.2);
+      const rf = p >= 0.24 && p < 0.6 ? Math.sin(((p - 0.24) / 0.36) * Math.PI) : 0;
+      return { p, pen, rf };
+    };
+    const lastikPhase = (t) => {
+      const p = (t / 3.2) % 1;
+      const flash = p < 0.08 ? Math.sin((p / 0.08) * Math.PI) : 0;
+      let disperse = 0, alpha = 1;
+      if (p < 0.85) { disperse = easeOutCubic(clamp((p - 0.04) / 0.5, 0, 1)); alpha = p < 0.55 ? 1 : 1 - (p - 0.55) / 0.3; }
+      else { disperse = 0; alpha = (p - 0.85) / 0.15; }
+      return { p, flash, disperse, alpha };
+    };
+
+    const frontClip = (fn) => {
+      ctx.save();
+      trace(band(FRONT, () => yTop, () => yBot, undefined, undefined, 8), true); ctx.clip();
+      fn();
+      ctx.restore();
+    };
+
+    const drawEnigmaUnder = (w, ph) => {
+      frontClip(() => {
+        ctx.globalAlpha = w;
+        trace(band(FRONT, () => yTop, epiB, -0.64, 0.64, 20), true);
+        ctx.fillStyle = `rgba(150,206,255,${(0.26 + 0.06 * Math.sin(state.time * 2)).toFixed(3)})`; ctx.fill();
+        const beamA = 0.16 + 0.56 * ph.pulse;
+        ctx.globalCompositeOperation = 'lighter';
+        trace(band(FRONT, () => yTop, () => 0.34, -0.58, 0.58, 12), true);
+        ctx.fillStyle = vGrad(FRONT, yTop, 0.34, [[0, `rgba(255,132,84,${beamA.toFixed(3)})`], [0.7, `rgba(255,108,68,${(beamA * 0.48).toFixed(3)})`], [1, 'rgba(255,90,60,0)']]);
         ctx.fill();
       });
-
-      const bTop = project(0, ySapBot, 0, cx, cy, fov, camZ);
-      const bBot = project(0, 0.96, 0, cx, cy, fov, camZ);
-      if (bTop && bBot) {
-        const wT = 0.52 * bTop.scale, wB = 0.66 * bBot.scale;
-        const bGrad = ctx.createLinearGradient(bTop.x, bTop.y, bBot.x, bBot.y);
-        bGrad.addColorStop(0, `rgba(244,224,184,${(0.30 * pulse).toFixed(3)})`);
-        bGrad.addColorStop(0.55, `rgba(212,186,142,${(0.18 * pulse).toFixed(3)})`);
-        bGrad.addColorStop(1, `rgba(212,186,142,${(0.03 * pulse).toFixed(3)})`);
-        ctx.beginPath();
-        ctx.moveTo(bTop.x - wT, bTop.y); ctx.lineTo(bTop.x + wT, bTop.y);
-        ctx.lineTo(bBot.x + wB, bBot.y); ctx.lineTo(bBot.x - wB, bBot.y);
-        ctx.closePath(); ctx.fillStyle = bGrad; ctx.fill();
-
-        for (let k = -2; k <= 2; k++) {
-          const ox = k * 0.18;
-          draw3DLine(project(ox, ySapBot, 0, cx, cy, fov, camZ), project(ox * 1.18, 0.94, 0, cx, cy, fov, camZ),
-            `rgba(255,245,222,${((k === 0 ? 0.56 : 0.24) * pulse).toFixed(3)})`, k === 0 ? 1.8 : 0.9);
-        }
+      ctx.save(); ctx.globalAlpha = w;
+      const fp = [P([-0.64, yTop, -D]), P([0.64, yTop, -D]), P([0.64, yTop, -D + 0.76]), P([-0.64, yTop, -D + 0.76])];
+      trace(fp, true); ctx.fillStyle = 'rgba(150,206,255,0.24)'; ctx.fill();
+      ctx.restore();
+    };
+    const drawEnigmaDevice = (w, ph) => {
+      ctx.save(); ctx.globalAlpha = w;
+      const lift = 0.02;
+      const win = boxFaces(-0.64, 0.64, yTop - lift - 0.14, yTop - lift, -D - 0.02, -D + 0.76);
+      if (ph.pulse > 0.01) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        const c = P([0, yTop - lift - 0.07, -D + 0.37]);
+        glow(c.x, c.y, view.unit * 0.9, `rgba(255,140,90,${(0.42 * ph.pulse).toFixed(3)})`, 'rgba(255,140,90,0)');
+        ctx.restore();
       }
-
-      const topC = [[-sE, -sE], [sE, -sE], [sE, sE], [-sE, sE]].map(([x, z]) => project(x, ySapTop, z, cx, cy, fov, camZ));
-      const botC = [[-sE, -sE], [sE, -sE], [sE, sE], [-sE, sE]].map(([x, z]) => project(x, ySapBot, z, cx, cy, fov, camZ));
-      for (let i = 0; i < 4; i++) {
-        const j = (i + 1) % 4;
-        draw3DPoly([topC[i], topC[j], botC[j], botC[i]], 'rgba(196,218,242,0.09)', 'rgba(216,232,248,0.36)', 0.9);
-      }
-      const shimmer = 0.5 + 0.5 * Math.sin(t * 1.7);
-      draw3DPoly(topC, `rgba(212,230,248,${(0.14 + shimmer * 0.09).toFixed(3)})`, 'rgba(232,244,255,0.7)', 1.2);
-      draw3DLine(project(lerp(-sE, sE, shimmer), ySapTop, -sE, cx, cy, fov, camZ), project(-sE, ySapTop, lerp(-sE, sE, shimmer), cx, cy, fov, camZ), 'rgba(255,255,255,0.58)', 1.25);
+      drawBox(win, { top: 'rgba(170,215,250,0.45)', front: 'rgba(150,200,240,0.38)', side: 'rgba(120,175,220,0.40)' }, 'rgba(215,236,255,0.9)', 1);
+      const body = boxFaces(-0.56, 0.56, yTop - lift - 0.66, yTop - lift - 0.14, -D + 0.04, -D + 0.70);
+      drawBox(body, { top: '#3C3F48', front: '#25272E', side: '#1A1C22' }, 'rgba(212,186,142,0.55)', 1);
+      strokePts([P([-0.56, yTop - lift - 0.34, -D + 0.04]), P([0.56, yTop - lift - 0.34, -D + 0.04])], 'rgba(212,186,142,0.85)', 1.4);
       ctx.restore();
     };
 
-    const drawMorpheus = (cx, cy, fov, camZ, t, alpha) => {
-      ctx.save(); ctx.globalAlpha *= alpha;
-      const cycle = (t * 0.38) % 1;
-      let descend = 0, rfIntensity = 0;
-      if (cycle < 0.26) descend = easeInOutSine(cycle / 0.26);
-      else if (cycle < 0.68) { descend = 1; rfIntensity = Math.sin(((cycle - 0.26) / 0.42) * Math.PI); }
-      else if (cycle < 0.90) descend = 1 - easeInOutSine((cycle - 0.68) / 0.22);
-
-      const headY = -1.66 + descend * 0.42;
-      const tipY  = -1.06 + descend * 1.44;
-
-      if (rfIntensity > 0.02) {
-        for (let r = 0; r < 3; r++) {
-          const p = (t * 1.15 + r / 3) % 1;
-          drawRing(0.24, 0.28 + p * 1.38, 48, cx, cy, fov, camZ, `rgba(232,198,134,${((1 - p) * 0.55 * rfIntensity).toFixed(3)})`, 1.35);
-        }
+    const drawMorphUnder = (w, ph) => {
+      if (state.collagen > 0.01 || ph.rf > 0.01) {
+        frontClip(() => {
+          ctx.globalAlpha = w;
+          if (ph.rf > 0.01) {
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < 5; i++) {
+              const x = -0.48 + i * 0.24;
+              const tip = P(F(x, -0.18)), top = P(F(x, -0.72));
+              ctx.beginPath();
+              ctx.ellipse((tip.x + top.x) / 2, (tip.y + top.y) / 2 + view.unit * 0.06, view.unit * 0.09, Math.abs(tip.y - top.y) * 0.62, 0, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255,170,90,${(0.22 * ph.rf).toFixed(3)})`; ctx.fill();
+            }
+          }
+        });
       }
-
-      const projNeedles = needles.map((n) => {
-        const top = project(n.x, headY + 0.14, n.z, cx, cy, fov, camZ);
-        const tip = project(n.x, tipY, n.z, cx, cy, fov, camZ);
-        return { top, tip, z: tip ? tip.z : 0 };
-      }).sort((a, b) => b.z - a.z);
-
-      projNeedles.forEach(({ top, tip }) => {
-        if (!top || !tip) return;
-        const nGrad = ctx.createLinearGradient(top.x, top.y, tip.x, tip.y);
-        nGrad.addColorStop(0, 'rgba(182,154,106,0.45)');
-        nGrad.addColorStop(0.75, 'rgba(222,192,138,0.86)');
-        nGrad.addColorStop(1, 'rgba(255,240,204,0.96)');
-        draw3DLine(top, tip, nGrad, Math.max(1.1, tip.scale * 0.015));
-        if (rfIntensity > 0.04) {
-          const rGlow = Math.max(4, tip.scale * 0.14 * (0.65 + 0.45 * rfIntensity));
-          const g = ctx.createRadialGradient(tip.x, tip.y, 0.4, tip.x, tip.y, rGlow);
-          g.addColorStop(0, `rgba(255,246,218,${(0.82 * rfIntensity).toFixed(3)})`);
-          g.addColorStop(0.45, `rgba(222,186,118,${(0.46 * rfIntensity).toFixed(3)})`);
-          g.addColorStop(1, 'rgba(222,186,118,0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(tip.x, tip.y, rGlow, 0, Math.PI * 2); ctx.fill();
+    };
+    const drawMorphDevice = (w, ph) => {
+      ctx.save(); ctx.globalAlpha = w;
+      const plateB = yTop - 0.05 - (1 - ph.pen) * 0.24;
+      const tipY = plateB + 0.88;
+      const nw = Math.max(1.3, view.unit * 0.016);
+      const rows = [-D + 0.66, -D + 0.44, -D + 0.22];
+      rows.forEach((z) => {
+        for (let i = 0; i < 5; i++) {
+          const x = -0.48 + i * 0.24;
+          if (plateB < yTop) strokePts([P([x, plateB, z]), P([x, Math.min(yTop, tipY), z])], 'rgba(226,196,130,0.85)', nw);
         }
       });
-
-      const hE = 0.92;
-      const topP = [[-hE, -hE], [hE, -hE], [hE, hE], [-hE, hE]].map(([x, z]) => project(x, headY, z, cx, cy, fov, camZ));
-      const botP = [[-hE, -hE], [hE, -hE], [hE, hE], [-hE, hE]].map(([x, z]) => project(x, headY + 0.14, z, cx, cy, fov, camZ));
-      for (let i = 0; i < 4; i++) {
-        const j = (i + 1) % 4;
-        draw3DPoly([topP[i], topP[j], botP[j], botP[i]], 'rgba(212,186,142,0.12)', 'rgba(224,198,150,0.42)', 0.95);
-      }
-      draw3DPoly(topP, 'rgba(30,32,40,0.72)', 'rgba(224,198,150,0.62)', 1.15);
-      ctx.restore();
-    };
-
-    const drawLastik = (cx, cy, fov, camZ, t, alpha) => {
-      ctx.save(); ctx.globalAlpha *= alpha;
-      const cycle = (t * 0.52) % 1;
-      const flash = cycle < 0.11 ? Math.sin((cycle / 0.11) * Math.PI) : 0;
-      let disperse = 0, fade = 1;
-      if (cycle >= 0.04 && cycle < 0.84) {
-        disperse = easeOutCubic((cycle - 0.04) / 0.80);
-        fade = cycle > 0.58 ? 1 - (cycle - 0.58) / 0.26 : 1;
-      } else if (cycle >= 0.84) {
-        fade = (cycle - 0.84) / 0.16;
-      }
-
-      drawRing(-1.60, 0.44, 36, cx, cy, fov, camZ, 'rgba(218,224,236,0.46)', 1.2);
-      drawRing(-1.54, 0.26, 32, cx, cy, fov, camZ, 'rgba(212,186,142,0.62)', 1.0);
-
-      if (cycle >= 0.03 && cycle < 0.34) {
-        const sp = (cycle - 0.03) / 0.31;
-        const sr = 0.08 + easeOutCubic(sp) * 0.72;
-        const sa = (1 - sp) * 0.72;
-        drawRing(0.18, sr, 42, cx, cy, fov, camZ, `rgba(246,235,212,${sa.toFixed(3)})`, 1.45);
-        drawRing(0.18, sr * 0.62, 36, cx, cy, fov, camZ, `rgba(212,186,142,${(sa * 0.7).toFixed(3)})`, 0.9);
-      }
-
-      const sorted = pigments.map((pg) => {
-        const proj = project(pg.bx + pg.vx * disperse * 0.92, pg.by + pg.vy * disperse * 0.62, pg.bz + pg.vz * disperse * 0.92, cx, cy, fov, camZ);
-        return { pg, proj, z: proj ? proj.z : 0 };
-      }).sort((a, b) => b.z - a.z);
-
-      sorted.forEach(({ pg, proj }) => {
-        if (!proj) return;
-        const radius = Math.max(1.4, pg.size * proj.scale * (1 - disperse * 0.48));
-        const lit = clamp(flash * 1.15 + disperse * 0.85, 0, 1);
-        const r = Math.round(lerp(36, 224, lit)), g = Math.round(lerp(42, 206, lit)), b = Math.round(lerp(54, 172, lit));
-        const pAlpha = clamp(fade * (0.92 - disperse * 0.25), 0, 1);
-        ctx.beginPath(); ctx.arc(proj.x, proj.y, radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${r},${g},${b},${pAlpha.toFixed(3)})`; ctx.fill();
-      });
-
-      const bTop = project(0, -1.56, 0, cx, cy, fov, camZ);
-      const bHit = project(0, 0.18, 0, cx, cy, fov, camZ);
-      if (bTop && bHit) {
-        draw3DLine(bTop, bHit, 'rgba(218,200,166,0.22)', 1);
-        if (flash > 0.02) {
-          draw3DLine(bTop, bHit, `rgba(214,194,159,${(0.34 * flash).toFixed(3)})`, 8.5 * flash + 2);
-          draw3DLine(bTop, bHit, `rgba(255,252,244,${(0.95 * flash).toFixed(3)})`, 2.2 * flash + 0.8);
-          const fR = Math.max(8, bHit.scale * 0.34 * flash);
-          const fg = ctx.createRadialGradient(bHit.x, bHit.y, 1, bHit.x, bHit.y, fR);
-          fg.addColorStop(0, `rgba(255,253,246,${(0.95 * flash).toFixed(3)})`);
-          fg.addColorStop(0.45, `rgba(222,198,152,${(0.55 * flash).toFixed(3)})`);
-          fg.addColorStop(1, 'rgba(222,198,152,0)');
-          ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(bHit.x, bHit.y, fR, 0, Math.PI * 2); ctx.fill();
+      for (let i = 0; i < 5; i++) {
+        const x = -0.48 + i * 0.24;
+        const a = P(F(x, plateB)), b = P(F(x, tipY));
+        const g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+        g.addColorStop(0, 'rgba(214,180,112,0.9)'); g.addColorStop(1, 'rgba(255,238,196,1)');
+        strokePts([a, b], g, nw);
+        if (ph.rf > 0.01) {
+          ctx.save(); ctx.globalCompositeOperation = 'lighter';
+          glow(b.x, b.y, view.unit * (0.12 + 0.08 * ph.rf), `rgba(255,190,110,${(0.9 * ph.rf).toFixed(3)})`, 'rgba(255,160,80,0)');
+          ctx.restore();
         }
       }
+      const plate = boxFaces(-0.6, 0.6, plateB - 0.08, plateB, -D - 0.02, -D + 0.72);
+      drawBox(plate, { top: '#E6CB92', front: '#C8A66A', side: '#A5864D' }, 'rgba(255,240,206,0.7)', 1);
+      const body = boxFaces(-0.48, 0.48, plateB - 0.58, plateB - 0.08, -D + 0.06, -D + 0.64);
+      drawBox(body, { top: '#3C3F48', front: '#25272E', side: '#1A1C22' }, 'rgba(212,186,142,0.55)', 1);
       ctx.restore();
     };
 
-    const renderMode = (m, cx, cy, fov, camZ, t, alpha) => {
-      if (m === 0) drawEnigma(cx, cy, fov, camZ, t, alpha);
-      else if (m === 1) drawMorpheus(cx, cy, fov, camZ, t, alpha);
-      else drawLastik(cx, cy, fov, camZ, t, alpha);
+    const drawLastikUnder = (w, ph) => {
+      ctx.save(); ctx.globalAlpha = w;
+      const pts = TATTOO.map((r, i) => { const a = (i / TATTOO.length) * Math.PI * 2; return P([Math.cos(a) * 0.46 * r, yTop, -D + 0.38 + Math.sin(a) * 0.26 * r]); });
+      trace(pts, true);
+      ctx.fillStyle = `rgba(30,38,62,${(0.62 * (1 - 0.5 * ph.disperse) * (0.4 + 0.6 * Math.max(ph.alpha, ph.p < 0.85 ? 1 : 0))).toFixed(3)})`;
+      ctx.fill();
+      ctx.restore();
+      frontClip(() => {
+        ctx.globalAlpha = w * clamp(ph.alpha, 0, 1);
+        ctx.fillStyle = '#1B2233';
+        PIG.forEach((pg) => {
+          if (ph.disperse < 0.02) {
+            const c = P(F(pg.u, pg.y));
+            ctx.beginPath(); ctx.arc(c.x, c.y, Math.max(1.2, pg.s * view.unit), 0, Math.PI * 2); ctx.fill();
+          } else {
+            pg.frags.forEach((fr) => {
+              const c = P(F(pg.u + fr.dx * ph.disperse * 0.2, pg.y + fr.dy * ph.disperse * 0.16));
+              ctx.beginPath(); ctx.arc(c.x, c.y, Math.max(0.8, pg.s * 0.46 * view.unit), 0, Math.PI * 2); ctx.fill();
+            });
+          }
+        });
+      });
+    };
+    const drawLastikDevice = (w, ph) => {
+      ctx.save(); ctx.globalAlpha = w;
+      const tip = P([0, yTop - 0.3, -D + 0.18]), top = P([0, yTop - 1.02, -D + 0.18]);
+      const hit = P(F(0, -0.44));
+      const aim = P([0, yTop, -D + 0.02]);
+      glow(aim.x, aim.y, view.unit * 0.07, 'rgba(255,90,90,0.75)', 'rgba(255,90,90,0)');
+      if (ph.flash > 0.01) {
+        ctx.save(); ctx.globalCompositeOperation = 'lighter';
+        strokePts([tip, hit], `rgba(255,236,200,${(0.35 * ph.flash).toFixed(3)})`, 9 * ph.flash + 2);
+        strokePts([tip, hit], `rgba(255,255,250,${(0.95 * ph.flash).toFixed(3)})`, 2.2 * ph.flash + 0.8);
+        glow(hit.x, hit.y, view.unit * 0.55 * ph.flash + 4, `rgba(255,248,230,${(0.9 * ph.flash).toFixed(3)})`, 'rgba(230,200,150,0)');
+        ctx.restore();
+      }
+      const g = ctx.createLinearGradient(top.x - 10, 0, top.x + 10, 0);
+      g.addColorStop(0, '#1A1C22'); g.addColorStop(0.45, '#4A4D57'); g.addColorStop(1, '#1A1C22');
+      ctx.beginPath();
+      const wTop = view.unit * 0.13, wTip = view.unit * 0.07;
+      ctx.moveTo(top.x - wTop, top.y); ctx.lineTo(top.x + wTop, top.y); ctx.lineTo(tip.x + wTip, tip.y); ctx.lineTo(tip.x - wTip, tip.y); ctx.closePath();
+      ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(212,186,142,0.5)'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(tip.x, tip.y, wTip, wTip * 0.32, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#D4BA8E'; ctx.fill();
+      ctx.restore();
+    };
+
+    /* ---------- Labels ---------- */
+    const LABELS_WIDE = ['ЭПИДЕРМИС · 0.1 ММ', 'ДЕРМА · 1.8 ММ', 'ЛУКОВИЦА · 3.5 ММ', 'ПОДКОЖНЫЙ ЖИР'];
+    const LABELS_NARROW = ['ЭПИДЕРМИС', 'ДЕРМА', 'ЛУКОВИЦА', 'ЖИР'];
+    const CALLOUTS = [
+      ['808 НМ НАГРЕВАЕТ ЛУКОВИЦУ', 'САПФИР −10 °C БЕРЕЖЁТ КОЖУ'],
+      ['МИКРОИГЛЫ + RF В ДЕРМЕ', 'НАГРЕВ ЗАПУСКАЕТ КОЛЛАГЕН'],
+      ['МОНОИМПУЛЬС ДРОБИТ ПИГМЕНТ', 'ЧАСТИЦЫ ВЫВОДИТ ЛИМФА']
+    ];
+    const drawLabels = () => {
+      const names = view.narrow ? LABELS_NARROW : LABELS_WIDE;
+      const anchors = [
+        P(F(-W + 0.05, (yTop + epiB(-W + 0.05)) / 2)),
+        P(F(-W + 0.05, -0.32)),
+        P(F(FOLL[0].u + FOLL[0].tilt - 0.08, FOLL[0].yb)),
+        P(F(-W + 0.05, 0.76))
+      ];
+      ctx.save();
+      ctx.font = (view.narrow ? '500 8.5px' : '500 9.5px') + ' "IBM Plex Mono", ui-monospace, monospace';
+      ctx.textBaseline = 'middle';
+      const items = names.map((n, i) => ({ n, a: anchors[i], y: anchors[i].y })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < 16) items[i].y = items[i - 1].y + 16;
+      items.forEach((it) => {
+        const tx = 14, tw = ctx.measureText(it.n).width;
+        ctx.fillStyle = 'rgba(236,220,192,0.9)';
+        ctx.fillText(it.n, tx, it.y);
+        const lx = tx + tw + 6;
+        if (it.a.x > lx + 6) {
+          ctx.beginPath(); ctx.moveTo(lx, it.y); ctx.lineTo(it.a.x - 3, it.a.y);
+          ctx.strokeStyle = 'rgba(212,186,142,0.5)'; ctx.lineWidth = 0.8; ctx.stroke();
+          ctx.beginPath(); ctx.arc(it.a.x, it.a.y, 2, 0, Math.PI * 2); ctx.fillStyle = '#E6CFA2'; ctx.fill();
+        }
+      });
+      if (!view.narrow) {
+        ctx.textAlign = 'right';
+        ctx.font = '500 9.5px "IBM Plex Mono", ui-monospace, monospace';
+        const c = CALLOUTS[state.mode];
+        ctx.fillStyle = 'rgba(236,220,192,0.94)'; ctx.fillText(c[0], state.width - 14, 20);
+        ctx.fillStyle = 'rgba(212,186,142,0.78)'; ctx.fillText(c[1], state.width - 14, 36);
+      }
+      ctx.restore();
+    };
+
+    /* ---------- Frame ---------- */
+    const fit = () => {
+      const saveX = state.rotX, saveY = state.rotY;
+      state.rotX = 0.38; state.rotY = -0.46;
+      view.fov = 1; view.cx = 0; view.cy = 0;
+      const pts = [];
+      [-W, W].forEach((x) => [yTop - 1.02, yBot].forEach((y) => [-D, D].forEach((z) => pts.push(P([x, y, z])))));
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      pts.forEach((p) => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); });
+      view.narrow = state.width < 460;
+      const availW = state.width * (view.narrow ? 0.68 : 0.65);
+      const availH = state.height * 0.84;
+      view.fov = Math.min(availW / (maxX - minX), availH / (maxY - minY));
+      view.cx = state.width * (view.narrow ? 0.61 : 0.63) - ((minX + maxX) / 2) * view.fov;
+      view.cy = state.height * 0.49 - ((minY + maxY) / 2) * view.fov;
+      view.unit = view.fov / view.camZ;
+      state.rotX = saveX; state.rotY = saveY;
     };
 
     const renderFrame = () => {
       if (!state.width || !state.height) return;
       ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
       ctx.clearRect(0, 0, state.width, state.height);
-
-      const cx = state.width * (state.width < 480 ? 0.38 : 0.41);
-      const cy = state.height * 0.54;
-      const unit = Math.min(state.width, state.height * 1.12);
-      const fov = unit * (state.width < 480 ? 1.10 : 1.22);
-      const camZ = 6.2;
-
-      const bg = ctx.createRadialGradient(cx, cy, unit * 0.06, cx, cy, unit * 0.62);
-      bg.addColorStop(0, 'rgba(212, 186, 142, 0.09)');
-      bg.addColorStop(0.6, 'rgba(24, 28, 38, 0.04)');
-      bg.addColorStop(1, 'rgba(8, 9, 12, 0)');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, state.width, state.height);
+      const bgC = P([0, 0, 0]);
+      glow(bgC.x, bgC.y, Math.max(state.width, state.height) * 0.62, 'rgba(212,186,142,0.10)', 'rgba(8,9,12,0)');
+      const sh = P([0, yBot + 0.04, 0]);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(sh.x, sh.y, view.unit * 2.6, view.unit * 0.42, 0, 0, Math.PI * 2);
+      const sg = ctx.createRadialGradient(sh.x, sh.y, 0, sh.x, sh.y, view.unit * 2.6);
+      sg.addColorStop(0, 'rgba(0,0,0,0.55)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = sg; ctx.fill(); ctx.restore();
 
       const blend = easeOutCubic(state.transition);
-      const morphW = (state.mode === 1 ? blend : 0) + (state.transition < 1 && state.prevMode === 1 ? 1 - blend : 0);
-      let rfStr = 0;
-      if (morphW > 0.01) {
-        const mc = (state.time * 0.38) % 1;
-        if (mc >= 0.26 && mc < 0.68) rfStr = Math.sin(((mc - 0.26) / 0.42) * Math.PI) * morphW;
-      }
+      const wts = [0, 0, 0];
+      wts[state.mode] += blend;
+      if (state.transition < 1 && state.prevMode !== state.mode) wts[state.prevMode] += 1 - blend;
+      const t = state.time;
+      const eP = enigmaPhase(t), mP = morphPhase(t), lP = lastikPhase(t);
 
-      drawSkinCutaway(cx, cy, fov, camZ, state.time * 5.2, rfStr);
-      if (state.transition < 1 && state.prevMode !== state.mode) renderMode(state.prevMode, cx, cy, fov, camZ, state.time, 1 - blend);
-      renderMode(state.mode, cx, cy, fov, camZ, state.time, blend);
+      const inFoot = (x, z) => Math.abs(x) <= 0.64 && z <= -D + 0.76;
+      const hairVis = (x, z) => (inFoot(x, z) ? 1 - eP.dead * 0.94 * wts[0] : 1);
+
+      drawTop(hairVis);
+      drawFace(FRONT, LOB_FRONT, false, state.collagen * Math.max(wts[1], 0.0));
+      drawFace(RIGHT, LOB_RIGHT, true, 0);
+      if (wts[0] > 0.01) drawEnigmaUnder(wts[0], eP);
+      if (wts[1] > 0.01) drawMorphUnder(wts[1], mP);
+      if (wts[2] > 0.01) drawLastikUnder(wts[2], lP);
+      drawFollicles(
+        (f) => (IN_BEAM(f.u) ? eP.heat * wts[0] : 0),
+        (f) => (IN_BEAM(f.u) ? eP.dead * wts[0] : 0)
+      );
+      drawEdges();
+      if (wts[0] > 0.01) drawEnigmaDevice(wts[0], eP);
+      if (wts[1] > 0.01) drawMorphDevice(wts[1], mP);
+      if (wts[2] > 0.01) drawLastikDevice(wts[2], lP);
+      drawLabels();
     };
 
     const tick = (ts) => {
@@ -669,24 +783,26 @@
       if (!state.visible || env.tabHidden) return;
       const dt = state.lastTs ? Math.min((ts - state.lastTs) / 1000, 0.05) : 0.016;
       state.lastTs = ts;
-      if (!env.reducedMotion) {
-        state.time += dt;
-        if (!state.dragging && ts - state.lastInteractTs > 2200) state.targetRotY += dt * 0.14;
-      }
+      if (!env.reducedMotion) state.time += dt;
+      const idle = ts - state.lastInteractTs > 2600;
       if (!state.dragging) {
-        state.targetRotY += state.velY;
-        state.targetRotX = clamp(state.targetRotX + state.velX, 0.14, 1.02);
-        state.velX *= 0.90; state.velY *= 0.90;
+        if (idle && !env.reducedMotion) {
+          state.targetRotY = -0.46 + 0.17 * Math.sin(state.time * 0.33);
+          state.targetRotX = 0.38 + 0.05 * Math.sin(state.time * 0.27 + 1);
+        } else {
+          state.targetRotY = clamp(state.targetRotY + state.velY, -0.92, -0.08);
+          state.targetRotX = clamp(state.targetRotX + state.velX, 0.14, 0.74);
+          state.velX *= 0.9; state.velY *= 0.9;
+        }
       }
-      const ol = 1 - Math.exp(-dt * 9.5);
+      const ol = 1 - Math.exp(-dt * 7);
       state.rotX = lerp(state.rotX, state.targetRotX, ol);
       state.rotY = lerp(state.rotY, state.targetRotY, ol);
-      if (state.transition < 1) state.transition = Math.min(1, state.transition + dt / 0.42);
+      if (state.transition < 1) state.transition = Math.min(1, state.transition + dt / 0.45);
+      const rf = state.mode === 1 ? morphPhase(state.time).rf : 0;
+      state.collagen = state.mode === 1 ? Math.min(1, state.collagen + dt * rf * 0.45) : Math.max(0, state.collagen - dt * 0.6);
       renderFrame();
-
-      const settled = state.transition >= 1 && !state.dragging &&
-        Math.abs(state.rotX - state.targetRotX) < 0.001 && Math.abs(state.rotY - state.targetRotY) < 0.001;
-      if (env.reducedMotion && settled) return;
+      if (env.reducedMotion && state.transition >= 1 && !state.dragging) return;
       state.rafId = requestAnimationFrame(tick);
     };
 
@@ -703,6 +819,7 @@
       state.width = rect.width; state.height = rect.height;
       canvas.width = Math.round(rect.width * state.dpr);
       canvas.height = Math.round(rect.height * state.dpr);
+      fit();
       renderFrame();
     };
 
@@ -717,8 +834,9 @@
       if (!state.dragging) return;
       const dx = e.clientX - state.lastPtrX, dy = e.clientY - state.lastPtrY;
       state.lastPtrX = e.clientX; state.lastPtrY = e.clientY;
-      state.velY = dx * 0.0065; state.velX = dy * 0.0055;
-      state.targetRotY += state.velY; state.targetRotX = clamp(state.targetRotX + state.velX, 0.14, 1.02);
+      state.velY = -dx * 0.005; state.velX = dy * 0.004;
+      state.targetRotY = clamp(state.targetRotY + state.velY, -0.92, -0.08);
+      state.targetRotX = clamp(state.targetRotX + state.velX, 0.14, 0.74);
       state.lastInteractTs = performance.now();
     });
     const endDrag = (e) => {
@@ -744,7 +862,8 @@
           state.prevMode = state.mode;
           state.mode = next;
           state.transition = 0;
-          if (env.reducedMotion) state.time = next === 0 ? 1.35 : next === 1 ? 1.24 : 0.11;
+          state.time = next === 0 ? 0.42 : next === 1 ? 1.45 : 0.12;
+          if (env.reducedMotion) state.transition = 1;
         }
         if (state.visible) start(); else renderFrame();
       },
@@ -864,6 +983,33 @@
       wrapNodes(manifestoEl);
     }
 
+    // 3b. Scroll-Choreographed 3-Act Cinema Hero + 3D Portal Tilt (Desktop >1040px)
+    const heroCinema = document.querySelector('.hero-cinema');
+    const heroStageShell = document.querySelector('.hero-stage-shell');
+    const heroActProg = document.getElementById('heroActProg');
+    const heroScrollHint = document.getElementById('heroScrollHint');
+    let lastHeroAct = -1;
+
+    const syncHeroScroll = (sy) => {
+      if (!heroCinema) return;
+      const isDesk = global.innerWidth > 1040 && !env.reducedMotion;
+      if (!isDesk) {
+        heroCinema.style.setProperty('--hp', '0');
+        return;
+      }
+      const r = heroCinema.getBoundingClientRect();
+      const span = Math.max(1, heroCinema.offsetHeight - global.innerHeight);
+      const p = clamp(-r.top / span, 0, 1);
+      heroCinema.style.setProperty('--hp', p.toFixed(4));
+      if (heroActProg) heroActProg.style.transform = `scaleX(${(0.14 + p * 0.86).toFixed(4)})`;
+      if (heroScrollHint) heroScrollHint.classList.toggle('is-faded', p > 0.12);
+      const act = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+      if (act !== lastHeroAct) {
+        lastHeroAct = act;
+        if (global.NT_SET_HERO_ACT) global.NT_SET_HERO_ACT(act);
+      }
+    };
+
     let scrollRaf = 0;
     const onScrollTick = () => {
       scrollRaf = 0;
@@ -873,6 +1019,7 @@
         const max = Math.max(1, document.documentElement.scrollHeight - global.innerHeight);
         progBar.style.transform = `scaleX(${clamp(sy / max, 0, 1).toFixed(4)})`;
       }
+      syncHeroScroll(sy);
       if (manifestoEl && mWords.length && !env.reducedMotion) {
         const r = manifestoEl.getBoundingClientRect();
         const vh = global.innerHeight || 800;
@@ -889,7 +1036,33 @@
     };
     const reqScroll = () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(onScrollTick); };
     global.addEventListener('scroll', reqScroll, { passive: true });
+    global.addEventListener('resize', reqScroll, { passive: true });
     onScrollTick();
+
+    // Smooth 3D Cursor Tilt on Hero Stage Shell (desktop fine pointer)
+    if (heroStageShell && env.finePointer && !env.reducedMotion) {
+      let rx = 0, ry = 0, trx = 0, try_ = 0, hRaf = 0;
+      const tiltTick = () => {
+        hRaf = 0;
+        rx += (trx - rx) * 0.1;
+        ry += (try_ - ry) * 0.1;
+        heroStageShell.style.setProperty('--tilt-x', rx.toFixed(2) + 'deg');
+        heroStageShell.style.setProperty('--tilt-y', ry.toFixed(2) + 'deg');
+        if (Math.abs(trx - rx) > 0.04 || Math.abs(try_ - ry) > 0.04) hRaf = requestAnimationFrame(tiltTick);
+      };
+      heroStageShell.addEventListener('mousemove', (e) => {
+        const r = heroStageShell.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        try_ = clamp(nx * 7.5, -4.5, 4.5);
+        trx = clamp(-ny * 6.5, -4, 4);
+        if (!hRaf) hRaf = requestAnimationFrame(tiltTick);
+      }, { passive: true });
+      heroStageShell.addEventListener('mouseleave', () => {
+        trx = 0; try_ = 0;
+        if (!hRaf) hRaf = requestAnimationFrame(tiltTick);
+      });
+    }
 
     // 4. Magnetic CTA Buttons & Specular Cursor Sheen (fine pointer only)
     if (env.finePointer && !env.reducedMotion) {
