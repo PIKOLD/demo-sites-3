@@ -8,148 +8,64 @@
   <meta name="description" content="Official Pre-Care and Aftercare protocols for Permanent Makeup Brows, Eyeliner, Lip Blush, and MED808 Max Diode Laser Hair Removal at Perfect Place Studio in Southampton, PA.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/logo-original.svg">
-  <link rel="stylesheet" href="assets/fonts.css?v=9">
-  <link rel="stylesheet" href="assets/site.css?v=9">
-  <link rel="stylesheet" href="assets/atelier-v6.css?v=9">
+  <link rel="stylesheet" href="assets/fonts.css?v=10">
+  <link rel="stylesheet" href="assets/site.css?v=10">
+  <link rel="stylesheet" href="assets/v7.css?v=10">
 </head>
-<body class="v6 is-subpage">
-  <div class="v6-progress" id="v6Progress" aria-hidden="true"></div>
+<body class="v7 is-subpage">
+  <div class="scroll-bar" id="ppScrollBar" aria-hidden="true"></div>
 
-  <!-- FLOATING EDITORIAL HEADER (ZERO BOX, ZERO PILL CAPSULE) -->
-  <header class="v6-header" id="v6Header" role="banner">
-    <div class="v6-header__in">
-      <a class="v6-brand" href="index.html" aria-label="Perfect Place Studio — Home">
-        <img class="v6-brand__mark" src="assets/logo-original.svg" width="40" height="28" alt="">
-        <span class="v6-brand__stack">
-          <span class="v6-brand__name">Perfect Place</span>
-          <span class="v6-brand__sub">Southampton, PA</span>
+  <!-- STICKY FROSTED GLASS HEADER — EVERY PAGE IN 1 CLICK -->
+  <header class="hdr" id="ppHdr" role="banner">
+    <div class="wrap hdr__in">
+      <a class="brand" href="index.html" aria-label="Perfect Place Studio — Home">
+        <img class="brand__img" src="assets/logo-original.svg" width="38" height="27" alt="">
+        <span class="brand__text">
+          <span class="brand__name">Perfect Place</span>
+          <span class="brand__sub"><span class="live-dot" data-open-dot></span> Southampton, PA</span>
         </span>
       </a>
 
-      <div class="v6-telemetry" aria-live="polite">
-        <span class="v6-telemetry__idx" id="v6TelIdx">08</span>
-        <span class="v6-telemetry__rule" aria-hidden="true"></span>
-        <span id="v6TelName">PRE & AFTERCARE</span>
-      </div>
+      <nav class="hdr__nav" aria-label="Primary navigation">
+        <a class="hdr__link" href="laser.html">Laser</a>
+        <a class="hdr__link" href="pmu.html">PMU</a>
+        <a class="hdr__link" href="prices.html">Prices</a>
+        <a class="hdr__link" href="portfolio.html">Portfolio</a>
+        <a class="hdr__link" href="gift.html">Gift Cards</a>
+        <a class="hdr__link" href="journal.html">Journal</a>
+        <a class="hdr__link" href="contact.html">Visit</a>
+      </nav>
 
-      <div class="v6-nav-right">
-        <a class="v6-header-phone" href="tel:+14452147232">(445) 214-7232</a>
-        <a class="v6-book-trigger" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" data-cursor="BOOK">
-          <span class="v6-book-dot" aria-hidden="true"></span>
-          <span>Book</span>
+      <div class="hdr__actions">
+        <a class="hdr__phone" href="tel:+14452147232">(445) 214-7232</a>
+        <button type="button" class="btn btn--ghost btn--sm hdr__consult-btn" data-open-drawer="Free Studio Consultation">$0 Consult</button>
+        <a class="btn btn--primary btn--sm hdr__book-btn" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">
+          Book Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <button type="button" class="v6-menu-trigger" id="v6MenuBtn" aria-expanded="false" aria-controls="v6Curtain" data-cursor="MENU">
-          <span id="v6MenuLabel">Menu</span>
-          <span class="v6-menu-lines" aria-hidden="true"><i></i><i></i></span>
+        <button type="button" class="burger" id="ppBurger" aria-label="Open menu" aria-expanded="false" aria-controls="ppMmenu">
+          <i></i><i></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- FULL-SCREEN ATELIER CURTAIN MENU (100vw x 100dvh, DEEP ESPRESSO) -->
-  <nav class="v6-curtain" id="v6Curtain" aria-label="Studio Navigation" aria-hidden="true">
-    <div class="v6-curtain__grid">
-      <div class="v6-curtain__nav">
-        <ul class="v6-curtain__list">
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="index.html" data-plate="home" data-cap-title="01 / THE ATELIER" data-cap-sub="Southampton, PA · 5.0 ★ Google">
-              <span class="v6-curtain__idx">01</span>
-              <span class="v6-curtain__title">Atelier <em>overview</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="laser.html" data-plate="laser" data-cap-title="02 / MED808 MAX 1200W" data-cap-sub="Women’s 6-Session &amp; Men’s 8-Session (-20%)">
-              <span class="v6-curtain__idx">02</span>
-              <span class="v6-curtain__title">Laser <em>hair removal</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="pmu.html" data-plate="pmu" data-cap-title="03 / MACHINE-ONLY PMU" data-cap-sub="Nano Brows · Ombré Powder · Lip Blush">
-              <span class="v6-curtain__idx">03</span>
-              <span class="v6-curtain__title">Permanent <em>makeup</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="portfolio.html" data-plate="portfolio" data-cap-title="04 / HEALED LOOKBOOK" data-cap-sub="Unfiltered Real Client Results">
-              <span class="v6-curtain__idx">04</span>
-              <span class="v6-curtain__title">Lookbook <em>healed work</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="prices.html" data-plate="prices" data-cap-title="05 / TRANSPARENT MENU" data-cap-sub="70+ Services · Packages &amp; Bundles">
-              <span class="v6-curtain__idx">05</span>
-              <span class="v6-curtain__title">Pricing <em>&amp; packages</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="gift.html" data-plate="gift" data-cap-title="06 / 3D GIFT ATELIER" data-cap-sub="Digital or Wax-Sealed Studio Envelope">
-              <span class="v6-curtain__idx">06</span>
-              <span class="v6-curtain__title">Gift <em>3d atelier</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="journal.html" data-plate="journal" data-cap-title="07 / EDITORIAL JOURNAL" data-cap-sub="35 Laser &amp; Permanent Makeup Guides">
-              <span class="v6-curtain__idx">07</span>
-              <span class="v6-curtain__title">Journal <em>35 guides</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="contact.html" data-plate="visit" data-cap-title="08 / SOUTHAMPTON STUDIO" data-cap-sub="260 Knowles Ave, Unit 116 · Bucks County">
-              <span class="v6-curtain__idx">08</span>
-              <span class="v6-curtain__title">Visit <em>&amp; pre-care</em></span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="v6-curtain__stage" aria-hidden="true">
-        <div class="v6-curtain__frame">
-          <img class="v6-curtain__plate is-shown" data-plate="home" src="ph/studio-01.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="laser" src="ph/laser-device.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="pmu" src="ph/pmu-nano-01.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="portfolio" src="ph/pmu-lips-02.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="prices" src="ph/pmu-powder-01.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="gift" src="ph/studio-02.webp" width="952" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="journal" src="ph/iryna-portrait.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="visit" src="ph/studio-03.webp" width="960" height="1280" alt="">
-        </div>
-        <div class="v6-curtain__caption">
-          <strong id="v6CurtainCapTitle">01 / THE ATELIER</strong>
-          <span id="v6CurtainCapSub">Southampton, PA · 5.0 ★ Google</span>
-        </div>
-      </div>
-
-      <aside class="v6-curtain__rail">
-        <div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Private Studio</p>
-            <p class="v6-curtain__text">260 Knowles Ave, Unit 116<br>Southampton, PA 18966</p>
-          </div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Hours (Eastern Time)</p>
-            <p class="v6-curtain__text">Mon–Fri: 9:00 AM – 7:00 PM<br>Sat: 9:00 AM – 5:00 PM<br>Sun: Closed</p>
-          </div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Concierge</p>
-            <p class="v6-curtain__text">
-              <a href="tel:+14452147232">(445) 214-7232</a><br>
-              <a href="care.html">Pre-Care &amp; Aftercare Protocols</a>
-            </p>
-          </div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Follow</p>
-            <div class="v6-curtain__socials">
-              <a href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://www.facebook.com/perfectplacepmu/" target="_blank" rel="noopener">Facebook</a>
-              <a href="https://www.youtube.com/@PerfectPlaceStudio" target="_blank" rel="noopener">YouTube</a>
-            </div>
-          </div>
-        </div>
-
-        <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%">
-          Book Appointment
-        </a>
-      </aside>
+  <!-- MOBILE FULL-SCREEN SILK MENU (CLEAR SUBTITLES FOR INSTANT NAVIGATION) -->
+  <nav class="mmenu" id="ppMmenu" aria-label="Mobile navigation" aria-hidden="true">
+    <ul class="mmenu__list">
+      <li><a href="index.html"><strong>Home</strong><span>Studio Overview</span></a></li>
+      <li><a href="laser.html"><strong>Diode Laser</strong><span>Women 6× &amp; Men 8× (-20%)</span></a></li>
+      <li><a href="pmu.html"><strong>Permanent Makeup</strong><span>Nano, Powder &amp; Lip Blush</span></a></li>
+      <li><a href="prices.html"><strong>Prices &amp; Bundles</strong><span>70+ Live GlossGenius Services</span></a></li>
+      <li><a href="portfolio.html"><strong>Portfolio</strong><span>Unfiltered Healed Work</span></a></li>
+      <li><a href="gift.html"><strong>3D Gift Atelier</strong><span>Digital or Wax-Sealed Envelope</span></a></li>
+      <li><a href="journal.html"><strong>Journal</strong><span>35 Laser &amp; PMU Guides</span></a></li>
+      <li><a href="care.html"><strong>Pre &amp; Aftercare</strong><span>Healing Protocols</span></a></li>
+      <li><a href="contact.html"><strong>Visit Studio</strong><span>260 Knowles Ave, Unit 116</span></a></li>
+    </ul>
+    <div style="display:grid;gap:10px">
+      <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%">Book Online via GlossGenius</a>
+      <a class="btn btn--ghost" href="tel:+14452147232" style="width:100%">Call (445) 214-7232</a>
     </div>
   </nav>
 
@@ -248,30 +164,34 @@
   </main>
 
 
-  <footer class="v6-footer" role="contentinfo">
-    <div class="v6-rail">
-      <div class="v6-footer__cta">
-        <div>
-          <p class="v6-eyebrow" style="color:var(--v6-gold)">Private Appointment · Bucks County</p>
-          <h2 class="v6-footer__big">Book <em>your visit.</em></h2>
-        </div>
-        <div style="display:flex;flex-wrap:wrap;gap:14px">
-          <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" data-cursor="BOOK">Book Online (GlossGenius)</a>
-          <a class="v6-btn v6-btn--gold-outline" href="tel:+14452147232">Call (445) 214-7232</a>
-        </div>
+  <!-- MONUMENTAL PRE-FOOTER AURA CTA -->
+  <section class="prefooter" aria-label="Book your appointment">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center;color:var(--gold-bright)">Southampton, PA · 5.0 ★ Google (156 Reviews)</p>
+      <h2 class="prefooter__h2">Ready for <em>effortless mornings?</em></h2>
+      <p class="lead" style="margin:0 auto 30px;color:rgba(255,255,255,0.78)">Book online in 30 seconds via GlossGenius, schedule a free 30-minute PMU consultation, or call our Southampton studio directly.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px">
+        <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Online Now →</a>
+        <button type="button" class="btn btn--dark-ghost" data-open-drawer="Free Studio Consultation">Request Free Consult ($0)</button>
+        <a class="btn btn--dark-ghost" href="tel:+14452147232">Call (445) 214-7232</a>
       </div>
+    </div>
+  </section>
 
-      <div class="v6-footer__cols">
+  <!-- ARCHITECTURAL ESPRESSO FOOTER WITH TILTED CSS iPHONE STUDIO PREVIEWS -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
         <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-            <img src="assets/logo-original.svg" width="42" height="29" alt="">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <img src="assets/logo-original.svg" width="42" height="30" alt="">
             <div>
               <div style="font-family:var(--f-serif);font-size:15px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase">Perfect Place Studio</div>
-              <div style="font-family:var(--f-serif);font-style:italic;font-size:13px;color:var(--v6-gold)">By Iryna Sakharova · Southampton, PA</div>
+              <div style="font-family:var(--f-serif);font-style:italic;font-size:13px;color:var(--gold-bright)">By Iryna Sakharova · Southampton, PA</div>
             </div>
           </div>
-          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,0.68);max-width:38ch">FDA-cleared MED808 Max 1200W diode laser hair removal under Medical Director supervision, machine-only permanent makeup, LED lashes, makeup artistry, and sugaring.</p>
-          <span style="display:inline-block;border:1px solid rgba(194,160,85,0.38);padding:6px 12px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--v6-gold)">Demo Concept · K&amp;D Code Atelier</span>
+          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.62;color:rgba(255,255,255,0.68);max-width:36ch">FDA-cleared MED808 Max 1200W diode laser hair removal under Medical Director supervision, machine-only permanent makeup, LED lashes, makeup lessons, and sugaring.</p>
+          <span style="display:inline-block;padding:6px 13px;border-radius:999px;border:1px solid rgba(194,160,85,0.34);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright)">Flagship Demo · K&amp;D Code Atelier</span>
         </div>
 
         <div>
@@ -279,43 +199,100 @@
           <ul>
             <li><a href="laser.html">Diode Laser Hair Removal</a></li>
             <li><a href="pmu.html">Permanent Makeup (PMU)</a></li>
-            <li><a href="prices.html">Full Service Menu &amp; Packages</a></li>
-            <li><a href="portfolio.html">Healed Client Lookbook</a></li>
+            <li><a href="prices.html">Prices &amp; Bundles (70+)</a></li>
+            <li><a href="portfolio.html">Healed Client Portfolio</a></li>
             <li><a href="gift.html">3D Gift Card Atelier</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Client Resources</h4>
+          <h4>Client Care</h4>
           <ul>
             <li><a href="journal.html">Beauty &amp; Laser Journal (35)</a></li>
             <li><a href="care.html">Pre-Care &amp; Aftercare</a></li>
-            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">$0 PMU Consultation (30 Min)</a></li>
-            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">$0 Men’s Laser Consult + Patch</a></li>
-            <li><a href="https://perfectplacestudio.glossgenius.com/shop/packages" target="_blank" rel="noopener">20% Off Laser Packages</a></li>
+            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">$0 PMU Consultation</a></li>
+            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">$0 Men’s Laser Patch Test</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=260%20Knowles%20Ave%2C%20Unit%20116%2C%20Southampton%2C%20PA%2C%2018966" target="_blank" rel="noopener">Google Maps</a> · <a href="https://maps.apple.com/?address=260+Knowles+Ave+Unit+116,Southampton,PA+18966" target="_blank" rel="noopener">Apple Maps</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4>Southampton Studio</h4>
-          <ul>
-            <li><a href="contact.html">260 Knowles Ave, Unit 116<br>Southampton, PA 18966</a></li>
-            <li><a href="tel:+14452147232">(445) 214-7232</a></li>
-            <li><a href="mailto:perfectplacepmu@gmail.com">perfectplacepmu@gmail.com</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&query=260%20Knowles%20Ave%2C%20Unit%20116%2C%20Southampton%2C%20PA%2C%2018966" target="_blank" rel="noopener">Google Maps</a> · <a href="https://maps.apple.com/?address=260+Knowles+Ave+Unit+116,Southampton,PA+18966" target="_blank" rel="noopener">Apple Maps</a></li>
-            <li><a href="https://share.google/uWT4hjPYwpWDGJSqI" target="_blank" rel="noopener">5.0 ★ Google (156 Reviews)</a></li>
-          </ul>
+        <div style="text-align:center">
+          <h4>@perfectplace.pmu</h4>
+          <a href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener" aria-label="View Perfect Place Studio on Instagram">
+            <div class="ig-phones">
+              <div class="ig-phone ig-phone--1"><img src="ph/pmu-nano-01-s.webp" width="480" height="640" alt="Nano Brows preview" loading="lazy"></div>
+              <div class="ig-phone ig-phone--2"><img src="ph/pmu-lips-02-s.webp" width="480" height="640" alt="Lip Blush preview" loading="lazy"></div>
+            </div>
+          </a>
+          <div style="font-size:12.5px;color:rgba(255,255,255,0.68)">
+            <a href="tel:+14452147232" style="color:#fff;font-weight:500">(445) 214-7232</a> · 260 Knowles Ave, Unit 116
+          </div>
         </div>
       </div>
 
-      <div class="v6-footer__legal">
-        <span>© 2024–2026 Perfect Place Studio · 260 Knowles Ave, Unit 116, Southampton, PA 18966</span>
+      <div class="footer__legal">
+        <span>© 2024–2026 Perfect Place Studio · Southampton, PA 18966</span>
         <span>Afterpay · Affirm · Klarna accepted. Individual treatment results vary.</span>
       </div>
     </div>
+    <div class="footer__wordmark" aria-hidden="true">PERFECT PLACE</div>
   </footer>
 
-  <script src="assets/site.js?v=9"></script>
-  <script src="assets/atelier-v6.js?v=9"></script>
+  <!-- PERSISTENT FLOATING MOBILE THUMB DOCK -->
+  <nav class="mbar" id="ppMbar" aria-label="Quick studio actions">
+    <a class="mbar__sec" href="tel:+14452147232">Call</a>
+    <button type="button" class="mbar__sec" data-open-drawer="Free Studio Consultation">$0 Consult</button>
+    <a class="mbar__pri" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Online</a>
+  </nav>
+
+  <!-- GLOBAL SLIDE-OVER CONSULTATION / QUICK BOOKING DRAWER -->
+  <div class="drawer-bg" id="ppDrawerBg"></div>
+  <aside class="drawer" id="ppDrawer" aria-hidden="true" aria-label="Free Studio Consultation">
+    <div>
+      <div class="drawer__head">
+        <div>
+          <p class="eyebrow eyebrow--burgundy" style="margin-bottom:4px">Zero Deposit · Southampton, PA</p>
+          <strong style="font-family:var(--f-serif);font-size:22px">Free Consultation</strong>
+        </div>
+        <button type="button" class="drawer__close" id="ppDrawerClose" aria-label="Close">✕</button>
+      </div>
+
+      <div style="padding:14px 16px;border-radius:14px;background:var(--silk);border:1px solid var(--line-gold);margin-bottom:20px;font-size:13.5px">
+        <span style="color:var(--muted);display:block;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:2px">Selected Topic</span>
+        <strong id="ppDrawerContext" style="color:var(--ink)">Free Studio Consultation</strong>
+      </div>
+
+      <form id="ppDrawerForm">
+        <input type="hidden" id="drService" name="service" value="Free Studio Consultation">
+        <div class="field">
+          <label for="drName">Your Name</label>
+          <input id="drName" name="name" type="text" required placeholder="e.g., Rachel Carter">
+        </div>
+        <div class="field">
+          <label for="drContact">Phone Number or Email</label>
+          <input id="drContact" name="contact" type="text" required placeholder="(215) 555-0194 or email">
+        </div>
+        <div class="field">
+          <label for="drTime">Preferred Callback Window</label>
+          <select id="drTime" name="window">
+            <option>Morning (9:00 AM – 12:00 PM ET)</option>
+            <option>Afternoon (12:00 PM – 4:00 PM ET)</option>
+            <option>Evening (4:00 PM – 7:00 PM ET)</option>
+            <option>Text / SMS Preferred</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%;margin-top:6px">Request Free Callback</button>
+        <p id="ppDrawerMsg" style="font-size:13px;color:var(--muted);margin-top:12px">No deposit required. We respond by call or text within 2 business hours.</p>
+      </form>
+    </div>
+
+    <div style="padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px">
+      <a class="btn btn--dark" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%">Or Pick a Time Live on GlossGenius →</a>
+      <a class="btn btn--ghost" href="tel:+14452147232" style="width:100%">Call (445) 214-7232 Directly</a>
+    </div>
+  </aside>
+
+  <script src="assets/site.js?v=10"></script>
+  <script src="assets/v7.js?v=10"></script>
 </body>
 </html>

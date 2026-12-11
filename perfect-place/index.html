@@ -5,662 +5,819 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <title>Perfect Place Studio — Diode Laser &amp; Permanent Makeup Atelier | Southampton, PA</title>
-  <meta name="description" content="Medical-grade MED808 Max 1200W diode laser hair removal under Medical Director supervision and machine-only Nano Brows, Ombré Powder &amp; Lip Blush by Iryna Sakharova in Southampton, PA. 5.0 ★ Google (156 reviews).">
+  <meta name="description" content="FDA-cleared MED808 Max 1200W diode laser hair removal under Medical Director supervision and machine-only Nano Brows, Ombré Powder &amp; Lip Blush by Iryna Sakharova in Southampton, PA. 5.0 ★ Google (156 reviews).">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="assets/logo-original.svg">
-  <link rel="stylesheet" href="assets/fonts.css?v=9">
-  <link rel="stylesheet" href="assets/atelier-v6.css?v=9">
+  <link rel="stylesheet" href="assets/fonts.css?v=10">
+  <link rel="stylesheet" href="assets/v7.css?v=10">
 </head>
-<body class="v6">
-  <div class="v6-progress" id="v6Progress" aria-hidden="true"></div>
+<body class="v7">
+  <!-- SESSION PRELOADER CURTAIN -->
+  <div class="preloader" id="ppPreloader" aria-hidden="true">
+    <div class="preloader__in">
+      <img class="preloader__logo" src="assets/logo-original.svg" width="58" height="42" alt="">
+      <div class="preloader__name">Perfect Place</div>
+      <div class="preloader__bar"><i></i></div>
+    </div>
+  </div>
 
-  <!-- FLOATING EDITORIAL HEADER (ZERO BOX, ZERO PILL CAPSULE) -->
-  <header class="v6-header" id="v6Header" role="banner">
-    <div class="v6-header__in">
-      <a class="v6-brand" href="index.html" aria-label="Perfect Place Studio — Home">
-        <img class="v6-brand__mark" src="assets/logo-original.svg" width="40" height="28" alt="">
-        <span class="v6-brand__stack">
-          <span class="v6-brand__name">Perfect Place</span>
-          <span class="v6-brand__sub">Southampton, PA</span>
+  <div class="scroll-bar" id="ppScrollBar" aria-hidden="true"></div>
+
+  <!-- STICKY FROSTED GLASS HEADER — EVERY PAGE IN 1 CLICK -->
+  <header class="hdr" id="ppHdr" role="banner">
+    <div class="wrap hdr__in">
+      <a class="brand" href="index.html" aria-label="Perfect Place Studio — Home">
+        <img class="brand__img" src="assets/logo-original.svg" width="38" height="27" alt="">
+        <span class="brand__text">
+          <span class="brand__name">Perfect Place</span>
+          <span class="brand__sub"><span class="live-dot" data-open-dot></span> Southampton, PA</span>
         </span>
       </a>
 
-      <div class="v6-telemetry" aria-live="polite">
-        <span class="v6-telemetry__idx" id="v6TelIdx">01</span>
-        <span class="v6-telemetry__rule" aria-hidden="true"></span>
-        <span id="v6TelName">ATELIER</span>
-      </div>
+      <nav class="hdr__nav" aria-label="Primary navigation">
+        <a class="hdr__link" href="laser.html">Laser</a>
+        <a class="hdr__link" href="pmu.html">PMU</a>
+        <a class="hdr__link" href="prices.html">Prices</a>
+        <a class="hdr__link" href="portfolio.html">Portfolio</a>
+        <a class="hdr__link" href="gift.html">Gift Cards</a>
+        <a class="hdr__link" href="journal.html">Journal</a>
+        <a class="hdr__link" href="contact.html">Visit</a>
+      </nav>
 
-      <div class="v6-nav-right">
-        <a class="v6-header-phone" href="tel:+14452147232">(445) 214-7232</a>
-        <a class="v6-book-trigger" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" data-cursor="BOOK">
-          <span class="v6-book-dot" aria-hidden="true"></span>
-          <span>Book</span>
+      <div class="hdr__actions">
+        <a class="hdr__phone" href="tel:+14452147232">(445) 214-7232</a>
+        <button type="button" class="btn btn--ghost btn--sm hdr__consult-btn" data-open-drawer="Free Studio Consultation">$0 Consult</button>
+        <a class="btn btn--primary btn--sm hdr__book-btn" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">
+          Book Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <button type="button" class="v6-menu-trigger" id="v6MenuBtn" aria-expanded="false" aria-controls="v6Curtain" data-cursor="MENU">
-          <span id="v6MenuLabel">Menu</span>
-          <span class="v6-menu-lines" aria-hidden="true"><i></i><i></i></span>
+        <button type="button" class="burger" id="ppBurger" aria-label="Open menu" aria-expanded="false" aria-controls="ppMmenu">
+          <i></i><i></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- FULL-SCREEN ATELIER CURTAIN MENU (100vw x 100dvh, DEEP ESPRESSO) -->
-  <nav class="v6-curtain" id="v6Curtain" aria-label="Studio Navigation" aria-hidden="true">
-    <div class="v6-curtain__grid">
-      <div class="v6-curtain__nav">
-        <ul class="v6-curtain__list">
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="index.html" aria-current="page" data-plate="home" data-cap-title="01 / THE ATELIER" data-cap-sub="Southampton, PA · 5.0 ★ Google">
-              <span class="v6-curtain__idx">01</span>
-              <span class="v6-curtain__title">Atelier <em>overview</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="laser.html" data-plate="laser" data-cap-title="02 / MED808 MAX 1200W" data-cap-sub="Women’s 6-Session &amp; Men’s 8-Session (-20%)">
-              <span class="v6-curtain__idx">02</span>
-              <span class="v6-curtain__title">Laser <em>hair removal</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="pmu.html" data-plate="pmu" data-cap-title="03 / MACHINE-ONLY PMU" data-cap-sub="Nano Brows · Ombré Powder · Lip Blush">
-              <span class="v6-curtain__idx">03</span>
-              <span class="v6-curtain__title">Permanent <em>makeup</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="portfolio.html" data-plate="portfolio" data-cap-title="04 / HEALED LOOKBOOK" data-cap-sub="Unfiltered Real Client Results">
-              <span class="v6-curtain__idx">04</span>
-              <span class="v6-curtain__title">Lookbook <em>healed work</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="prices.html" data-plate="prices" data-cap-title="05 / TRANSPARENT MENU" data-cap-sub="70+ Services · Packages &amp; Bundles">
-              <span class="v6-curtain__idx">05</span>
-              <span class="v6-curtain__title">Pricing <em>&amp; packages</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="gift.html" data-plate="gift" data-cap-title="06 / 3D GIFT ATELIER" data-cap-sub="Digital or Wax-Sealed Studio Envelope">
-              <span class="v6-curtain__idx">06</span>
-              <span class="v6-curtain__title">Gift <em>3d atelier</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="journal.html" data-plate="journal" data-cap-title="07 / EDITORIAL JOURNAL" data-cap-sub="35 Laser &amp; Permanent Makeup Guides">
-              <span class="v6-curtain__idx">07</span>
-              <span class="v6-curtain__title">Journal <em>35 guides</em></span>
-            </a>
-          </li>
-          <li class="v6-curtain__item">
-            <a class="v6-curtain__link" href="contact.html" data-plate="visit" data-cap-title="08 / SOUTHAMPTON STUDIO" data-cap-sub="260 Knowles Ave, Unit 116 · Bucks County">
-              <span class="v6-curtain__idx">08</span>
-              <span class="v6-curtain__title">Visit <em>&amp; pre-care</em></span>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="v6-curtain__stage" aria-hidden="true">
-        <div class="v6-curtain__frame">
-          <img class="v6-curtain__plate is-shown" data-plate="home" src="ph/studio-01.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="laser" src="ph/laser-device.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="pmu" src="ph/pmu-nano-01.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="portfolio" src="ph/pmu-lips-02.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="prices" src="ph/pmu-powder-01.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="gift" src="ph/studio-02.webp" width="952" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="journal" src="ph/iryna-portrait.webp" width="960" height="1280" alt="">
-          <img class="v6-curtain__plate" data-plate="visit" src="ph/studio-03.webp" width="960" height="1280" alt="">
-        </div>
-        <div class="v6-curtain__caption">
-          <strong id="v6CurtainCapTitle">01 / THE ATELIER</strong>
-          <span id="v6CurtainCapSub">Southampton, PA · 5.0 ★ Google</span>
-        </div>
-      </div>
-
-      <aside class="v6-curtain__rail">
-        <div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Private Studio</p>
-            <p class="v6-curtain__text">260 Knowles Ave, Unit 116<br>Southampton, PA 18966</p>
-          </div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Hours (Eastern Time)</p>
-            <p class="v6-curtain__text">Mon–Fri: 9:00 AM – 7:00 PM<br>Sat: 9:00 AM – 5:00 PM<br>Sun: Closed</p>
-          </div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Concierge</p>
-            <p class="v6-curtain__text">
-              <a href="tel:+14452147232">(445) 214-7232</a><br>
-              <a href="care.html">Pre-Care &amp; Aftercare Protocols</a>
-            </p>
-          </div>
-          <div class="v6-curtain__meta-group">
-            <p class="v6-curtain__label">Follow</p>
-            <div class="v6-curtain__socials">
-              <a href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://www.facebook.com/perfectplacepmu/" target="_blank" rel="noopener">Facebook</a>
-              <a href="https://www.youtube.com/@PerfectPlaceStudio" target="_blank" rel="noopener">YouTube</a>
-            </div>
-          </div>
-        </div>
-
-        <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%">
-          Book Appointment
-        </a>
-      </aside>
+  <!-- MOBILE FULL-SCREEN SILK MENU (CLEAR SUBTITLES FOR INSTANT NAVIGATION) -->
+  <nav class="mmenu" id="ppMmenu" aria-label="Mobile navigation" aria-hidden="true">
+    <ul class="mmenu__list">
+      <li><a href="index.html"><strong>Home</strong><span>Studio Overview</span></a></li>
+      <li><a href="laser.html"><strong>Diode Laser</strong><span>Women 6× &amp; Men 8× (-20%)</span></a></li>
+      <li><a href="pmu.html"><strong>Permanent Makeup</strong><span>Nano, Powder &amp; Lip Blush</span></a></li>
+      <li><a href="prices.html"><strong>Prices &amp; Bundles</strong><span>70+ Live GlossGenius Services</span></a></li>
+      <li><a href="portfolio.html"><strong>Portfolio</strong><span>Unfiltered Healed Work</span></a></li>
+      <li><a href="gift.html"><strong>3D Gift Atelier</strong><span>Digital or Wax-Sealed Envelope</span></a></li>
+      <li><a href="journal.html"><strong>Journal</strong><span>35 Laser &amp; PMU Guides</span></a></li>
+      <li><a href="care.html"><strong>Pre &amp; Aftercare</strong><span>Healing Protocols</span></a></li>
+      <li><a href="contact.html"><strong>Visit Studio</strong><span>260 Knowles Ave, Unit 116</span></a></li>
+    </ul>
+    <div style="display:grid;gap:10px">
+      <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%">Book Online via GlossGenius</a>
+      <a class="btn btn--ghost" href="tel:+14452147232" style="width:100%">Call (445) 214-7232</a>
     </div>
   </nav>
 
   <main id="main">
     <!-- ====================================================================
-         SCREEN 1: THE OPTICAL APERTURE HERO (100% ORIGINAL, ZERO MARGINS)
+         BAND 1: SCULPTURAL HERO + REAL-TIME THREE.JS 3D PRISM + 4-COL FACTS
          ==================================================================== -->
-    <section class="v6-hero" data-chapter="ATELIER" data-chapter-idx="01" aria-label="Perfect Place Studio Introduction">
-      <div class="v6-hero__main">
-        <div class="v6-hero__left">
-          <p class="v6-eyebrow">Southampton, PA — Laser &amp; Permanent Makeup Atelier</p>
+    <section class="hero" aria-label="Perfect Place Studio Introduction">
+      <div class="wrap hero__grid">
+        <div>
+          <div class="status-pill">
+            <span class="live-dot" data-open-dot></span>
+            <span data-open-text>Open today until 7:00 PM ET · Southampton, PA</span>
+          </div>
 
-          <h1 class="v6-hero__headline">
-            <span class="v6-hero__line"><span>Clinical <em>light,</em></span></span>
-            <span class="v6-hero__line"><span>Bespoke <em class="is-accent">permanence.</em></span></span>
+          <h1 class="hero__h1">
+            Laser &amp; Permanent
+            <em>crafted for real skin.</em>
           </h1>
 
-          <div class="v6-hero__offset">
-            <p class="v6-hero__lead">
-              FDA-cleared <strong>MED808 Max 1200W</strong> diode laser hair removal under Medical Director supervision, paired with trauma-free, machine-only <strong>Nano Brows</strong>, <strong>Ombré Powder</strong>, and <strong>Lip Blush</strong> crafted by founder <strong>Iryna Sakharova</strong>.
-            </p>
+          <p class="hero__lead">
+            Medical-grade <strong>MED808 Max 1200W</strong> diode laser hair removal under <strong>Medical Director supervision</strong>, paired with trauma-free, machine-only <strong>Nano Brows</strong>, <strong>Ombré Powder</strong>, and <strong>Lip Blush</strong> by founder <strong>Iryna Sakharova</strong>.
+          </p>
 
-            <div class="v6-hero__actions">
-              <a class="v6-btn v6-btn--burgundy" id="heroPrimaryCta" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" data-cursor="BOOK">
-                Book Online Now
-              </a>
-              <a class="v6-text-link" href="tel:+14452147232">
-                Call (445) 214-7232
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
+          <a class="proof-pill" href="#studio-builder">
+            <span class="proof-pill__badge">$0 Consult</span>
+            <span>Free 30-min PMU mapping &amp; Men’s laser test patch — zero pressure ↓</span>
+          </a>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">
+              Book Online Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#studio-builder">Build Laser Package (-20%)</a>
+          </div>
+
+          <div class="hero__ratings">
+            <div class="rating-item">
+              <div class="rating-item__num tabular">5.0</div>
+              <div>
+                <div class="rating-item__stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="rating-item__lbl"><a href="https://share.google/uWT4hjPYwpWDGJSqI" target="_blank" rel="noopener" style="text-decoration:underline">156 Google Reviews</a></div>
+              </div>
             </div>
-
-            <div class="v6-hero__note">
-              <span><strong>5.0 ★</strong> Google · 156 Reviews</span>
-              <span><strong>$0</strong> PMU &amp; Men’s Laser Consults</span>
-              <span><strong>20% Off</strong> Laser Courses</span>
+            <div class="rating-item">
+              <div class="rating-item__num tabular">20+</div>
+              <div>
+                <div class="rating-item__lbl"><strong style="color:var(--ink)">Years Mastery</strong><br>Machine-Only PMU</div>
+              </div>
+            </div>
+            <div class="rating-item">
+              <div class="rating-item__num tabular" style="color:var(--burgundy)">-20%</div>
+              <div>
+                <div class="rating-item__lbl"><strong style="color:var(--ink)">Laser Courses</strong><br>Afterpay &amp; Klarna</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="v6-hero__right" id="v6HeroAperture" data-cursor="VIEW">
-          <img class="v6-hero__plate is-active" src="ph/laser-device.webp" width="960" height="1280" alt="MED808 Max 1200W Diode Laser in Pure White Clinical Suite at Perfect Place Studio">
-          <img class="v6-hero__plate" src="ph/pmu-nano-01.webp" width="960" height="1280" alt="Machine-Only Nano Brows by Iryna Sakharova">
-          <img class="v6-hero__plate" src="ph/iryna-portrait.webp" width="960" height="1280" alt="Iryna Sakharova, Founder of Perfect Place Studio in Southampton PA">
-          <canvas class="v6-optical-canvas" id="v6OpticalCanvas" aria-hidden="true"></canvas>
-          <div class="v6-hero__scrim" aria-hidden="true"></div>
+        <div class="hero__stage">
+          <div class="hero__arch-wrap">
+            <div class="hero__orbit" aria-hidden="true"></div>
 
-          <div class="v6-hero__plates-nav">
-            <div class="v6-hero__plate-tabs" role="tablist" aria-label="Studio showcase plates">
-              <button type="button" class="v6-plate-tab is-active" role="tab" aria-selected="true"><b>01</b> MED808 Max Suite</button>
-              <button type="button" class="v6-plate-tab" role="tab" aria-selected="false"><b>02</b> Nano Brows</button>
-              <button type="button" class="v6-plate-tab" role="tab" aria-selected="false"><b>03</b> Iryna Sakharova</button>
+            <!-- Real-Time Three.js WebGL 808nm Crystal Optical Sculpture -->
+            <canvas class="hero__3d-canvas" id="ppHero3d" aria-label="Interactive 3D 808nm Optical Crystal Sculpture"></canvas>
+            <span class="hero__3d-hint">Drag 3D Crystal</span>
+
+            <div class="hero__arch" id="ppHeroArch">
+              <img class="hero__slide is-active" src="ph/laser-device.webp" width="960" height="1280" alt="MED808 Max 1200W Diode Laser in White Clinical Suite">
+              <img class="hero__slide" src="ph/pmu-nano-01.webp" width="960" height="1280" alt="Natural healed machine Nano Brows by Iryna Sakharova">
+              <img class="hero__slide" src="ph/pmu-lips-02.webp" width="960" height="1280" alt="Watercolor Lip Blush healed result">
+              <img class="hero__slide" src="ph/iryna-portrait.webp" width="960" height="1280" alt="Iryna Sakharova, Founder of Perfect Place Studio">
             </div>
+
+            <!-- Counter-Phase Floating Glass Price Chips -->
+            <a class="hchip hchip--1" href="#studio-builder">
+              <small>MED808 Max Diode Laser</small>
+              <strong>From $45 <span>-20% courses</span></strong>
+            </a>
+            <a class="hchip hchip--2" href="pmu.html">
+              <small>Machine-Only PMU · Zero Blades</small>
+              <strong>$500–$600 <span>$0 consult</span></strong>
+            </a>
+          </div>
+
+          <div class="hero__focus-bar" role="tablist" aria-label="Studio focus selector">
+            <button type="button" class="hfocus-btn is-active">MED808 Max</button>
+            <button type="button" class="hfocus-btn">Nano Brows</button>
+            <button type="button" class="hfocus-btn">Lip Blush</button>
+            <button type="button" class="hfocus-btn">Iryna Sakharova</button>
           </div>
         </div>
       </div>
 
-      <div class="v6-hero__telemetry">
-        <div class="v6-hero__telemetry-in">
-          <span class="v6-status-pill">
-            <span class="v6-status-dot" data-open-dot aria-hidden="true"></span>
-            <span data-open-text>Mon–Fri 9:00 AM–7:00 PM ET · Southampton, PA</span>
-          </span>
-          <span>MED808 MAX DIODE &nbsp;/&nbsp; NANO &amp; POWDER BROWS &nbsp;/&nbsp; LIP BLUSH &nbsp;/&nbsp; 3D GIFT ATELIER</span>
-          <a class="v6-scroll-cue" href="#disciplines">
-            <i aria-hidden="true"></i>
-            <span>Scroll</span>
+      <!-- 4-COLUMN OPERATIONAL FACTS BAR (PEEKING ABOVE THE FOLD!) -->
+      <div class="facts-bar">
+        <div class="wrap facts-bar__grid">
+          <div class="fact">
+            <strong>MED808 Max 1200W Diode</strong>
+            <span>FDA-cleared · Active sapphire cooling · Medical Director</span>
+          </div>
+          <div class="fact">
+            <strong>Zero Blade Microblading</strong>
+            <span>Gentle machine-only Nano &amp; Powder for every skin type</span>
+          </div>
+          <div class="fact">
+            <strong>Transparent Live Pricing</strong>
+            <span>20% off 6 &amp; 8-session courses · Afterpay, Affirm &amp; Klarna</span>
+          </div>
+          <div class="fact">
+            <strong>260 Knowles Ave, Unit 116</strong>
+            <span>Southampton, PA · Free parking · Easy Bucks County access</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BAND 2: OFFER RIBBON + ASYMMETRIC 6-COL SIGNATURE BENTO GRID
+         ==================================================================== -->
+    <section class="sec sec--white" id="services" aria-labelledby="svcHeading">
+      <div class="wrap">
+        <div class="offer-ribbon">
+          <div class="offer-ribbon__big tabular">-20%</div>
+          <div>
+            <h3>On Women’s 6-Session &amp; Men’s 8-Session Laser Packages + $0 Consults</h3>
+            <p>Lock in 20% off every diode laser course automatically — or start with a free 30-minute PMU brow/lip mapping or free 20-minute Men’s laser test patch before you commit.</p>
+          </div>
+          <a class="btn btn--primary" href="#studio-builder">Calculate My Package</a>
+        </div>
+
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow eyebrow--burgundy">Signature Studio Menu</p>
+            <h2 class="h2" id="svcHeading">What we do <em>best.</em></h2>
+          </div>
+          <a class="lnk" href="prices.html">View All 70+ Services &amp; Prices</a>
+        </div>
+
+        <div class="bento">
+          <!-- Large Tile 1: Diode Laser -->
+          <a class="btile btile--3 btile--photo" href="laser.html">
+            <img class="btile__img" src="ph/laser-device.webp" width="960" height="1280" alt="MED808 Max Diode Laser Suite" loading="lazy">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">01 · Most Booked · Women &amp; Men</div>
+                <h3 class="btile__title">MED808 Max Diode Laser</h3>
+                <p class="btile__desc">Comfortable, fast permanent hair reduction with continuous chilled contact cooling under Medical Director supervision.</p>
+              </div>
+              <div class="btile__foot">
+                <span class="btile__price">From $45 · Packages -20%</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Large Tile 2: Machine-Only PMU Brows -->
+          <a class="btile btile--3 btile--photo" href="pmu.html">
+            <img class="btile__img" src="ph/pmu-nano-01.webp" width="960" height="1280" alt="Nano &amp; Ombré Powder Brows" loading="lazy">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">02 · By Founder Iryna Sakharova</div>
+                <h3 class="btile__title">Nano &amp; Ombré Powder Brows</h3>
+                <p class="btile__desc">Airy hair-like strokes and soft pixel mist — machine-only precision that heals naturally without harsh marker edges.</p>
+              </div>
+              <div class="btile__foot">
+                <span class="btile__price">$500 – $600 · $0 Consult</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Mid Tile 3: Lip Blush & Lash Liner -->
+          <a class="btile btile--2 btile--photo" href="pmu.html">
+            <img class="btile__img" src="ph/pmu-lips-02.webp" width="960" height="1280" alt="Watercolor Lip Blush" loading="lazy">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">03 · Lips &amp; Eyes</div>
+                <h3 class="btile__title">Lip Blush &amp; Lash Liner</h3>
+                <p class="btile__desc">Sheer watercolor lip symmetry &amp; whisper-thin lash root fullness. Bundles save up to $250.</p>
+              </div>
+              <div class="btile__foot">
+                <span class="btile__price">$350 – $500</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Mid Tile 4: Giant 808nm Clinical Authority Card -->
+          <a class="btile btile--2 btile--808" href="#clinical-compare">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">04 · Clinical Wavelength</div>
+                <div class="btile__giant tabular">808 nm</div>
+                <p class="btile__desc">1200W medical diode energy targets the root directly — gentler than waxing, far deeper than salon IPL.</p>
+              </div>
+              <div class="btile__foot">
+                <span class="btile__price" style="color:var(--gold-bright)">Compare 5-Yr Cost</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Mid Tile 5: Old PMU Removal -->
+          <a class="btile btile--2 btile--photo" href="pmu.html">
+            <img class="btile__img" src="ph/pmu-removal-01.webp" width="1280" height="720" alt="Old PMU Laser and Salt Removal" loading="lazy">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">05 · Fresh Canvas</div>
+                <h3 class="btile__title">Old PMU Removal</h3>
+                <p class="btile__desc">Safe laser ($150) or gentle chemical/salt ($120) lifting for old gray, bluish, or salmon brows.</p>
+              </div>
+              <div class="btile__foot">
+                <span class="btile__price">$120 – $150</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Bottom Wide Tile 6: LED Lashes, Makeup & Sugaring -->
+          <a class="btile btile--4 btile--light" href="prices.html">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">06 · Full Beauty Studio · Maria Bolotnikova</div>
+                <h3 class="btile__title">LED Lashes, Brow Lamination, Makeup &amp; Sugaring</h3>
+                <p class="btile__desc" style="max-width:58ch">Long-retention LED lash extensions ($135–$190), Lash Lift + Brow Lamination bundle ($195), editorial/bridal makeup ($150–$260), private 1-on-1 makeup lessons ($300), and organic sugaring ($10–$165+).</p>
+              </div>
+              <div class="btile__foot">
+                <span class="btile__price" style="color:var(--burgundy)">Explore All 70+ Services</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Bottom Tile 7: Interactive 3D Gift Card Atelier Portal -->
+          <a class="btile btile--2 btile--gift" href="gift.html">
+            <div class="btile__body">
+              <div>
+                <div class="btile__tag">07 · 100vh 3D Atelier</div>
+                <h3 class="btile__title" style="font-size:22px">3D Gift Certificates</h3>
+                <div class="mini-gift-card" aria-hidden="true">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-family:var(--f-serif);font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase">Perfect Place</span>
+                    <span style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--burgundy)">Gift Card</span>
+                  </div>
+                  <div style="font-family:var(--f-serif);font-size:26px;font-weight:600">$250</div>
+                  <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)">Digital or Wax-Sealed Envelope</div>
+                </div>
+              </div>
+              <div class="btile__foot" style="margin-top:8px">
+                <span class="btile__price" style="color:var(--gold-bright)">Design in 3D</span>
+                <span class="btile__arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SCREEN 2: DUAL-DISCIPLINE ARCHITECTURAL INDEX
+         BAND 3: SCROLL-LIT BRAND MANIFESTO
          ==================================================================== -->
-    <section class="v6-disciplines" id="disciplines" data-chapter="DISCIPLINES" data-chapter-idx="02" aria-label="Core Studio Disciplines">
-      <div class="v6-disciplines__grid">
-        <article class="v6-disc">
-          <div class="v6-disc__top">
-            <span class="v6-disc__num">01 / MOST BOOKED</span>
-            <span class="v6-disc__price">From $45 · Packages -20%</span>
-          </div>
-          <div>
-            <h2 class="v6-disc__title">Diode Laser <em>hair removal</em></h2>
-            <p class="v6-disc__copy">High-power 1200W MED808 Max diode laser with active cooling tip, performed by certified specialist Sviatlana Bukouskaya under Medical Director oversight. Women’s 6-session &amp; Men’s 8-session courses.</p>
-            <div class="v6-disc__media" data-cursor="EXPLORE">
-              <a href="laser.html">
-                <img src="ph/laser-device.webp" width="960" height="1280" alt="MED808 Max 1200W Diode Laser treatment suite" loading="lazy">
-              </a>
-            </div>
-          </div>
-          <div class="v6-disc__foot">
-            <a class="v6-text-link" href="laser.html#laser-builder">
-              Open Laser Package Builder
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="v6-btn v6-btn--dark-outline" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">$0 Men’s Patch Test</a>
-          </div>
-        </article>
-
-        <article class="v6-disc">
-          <div class="v6-disc__top">
-            <span class="v6-disc__num">02 / MACHINE-ONLY ARTISTRY</span>
-            <span class="v6-disc__price">From $350 · $0 30-Min Consult</span>
-          </div>
-          <div>
-            <h2 class="v6-disc__title">Permanent <em>makeup</em></h2>
-            <p class="v6-disc__copy">Zero microblading blades, zero scarring, zero harsh marker brows. Iryna Sakharova crafts airy Nano Hair Strokes, Ombré Powder Brows, Watercolor Lip Blush, and gentle Laser/Salt removal for older pigment.</p>
-            <div class="v6-disc__media" data-cursor="EXPLORE">
-              <a href="pmu.html">
-                <img src="ph/pmu-nano-01.webp" width="960" height="1280" alt="Healed Nano Brows by Iryna Sakharova" loading="lazy">
-              </a>
-            </div>
-          </div>
-          <div class="v6-disc__foot">
-            <a class="v6-text-link" href="pmu.html#pmu-quiz">
-              Take PMU Technique Matcher
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="v6-btn v6-btn--dark-outline" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">Book $0 Consult</a>
-          </div>
-        </article>
+    <section class="manifesto" aria-label="Studio Philosophy">
+      <div class="wrap">
+        <p class="eyebrow">The Perfect Place Philosophy</p>
+        <p class="manifesto__text" id="ppManifestoText">
+          Real luxury in aesthetics feels effortless — <em>smooth skin without razor burn</em>, brows that heal <em>like your own hair</em>, and hospital-grade calm you trust the moment you step inside.
+        </p>
       </div>
     </section>
 
     <!-- ====================================================================
-         SCREEN 3: THE 808NM CLINICAL PRECISION CHAPTER (DEEP ESPRESSO BAND)
+         BAND 4: DARK ESPRESSO — 5-YEAR LASER VS WAXING COMPARATOR + REMOVAL
          ==================================================================== -->
-    <section class="v6-clinical" id="clinical-808" data-chapter="808NM LASER" data-chapter-idx="03" aria-labelledby="v6ClinicalHeading">
-      <div class="v6-clinical__grid">
-        <div class="v6-clinical__left">
-          <p class="v6-eyebrow">Clinical Technology · MED808 Max 1200W</p>
-          <h2 class="v6-h2" id="v6ClinicalHeading">Precision <em>at 808nm.</em></h2>
-          <p class="v6-clinical__lead">Over half of our Southampton visitors arrive for laser hair removal. Here is why our FDA-cleared 1200W diode platform feels calmer and delivers faster reduction than salon IPL.</p>
-
-          <div class="v6-calib" aria-hidden="true">
-            <div class="v6-calib__line">
-              <span class="v6-calib__dot" id="v6CalibDot"></span>
-            </div>
-          </div>
-
-          <div class="v6-clinical__tabs">
-            <button type="button" class="v6-ctab is-active" aria-expanded="true" data-badge="<span>01 /</span> 808NM DIODE · 1200W CLINICAL OUTPUT">
-              <div class="v6-ctab__head"><span><b>01</b> 808nm Gold-Standard Wavelength</span><span>+</span></div>
-              <p class="v6-ctab__body">Focused 808nm diode energy travels directly to the hair bulb melanin without scattering heat across surrounding skin — giving deeper, more consistent follicle reduction than broad-spectrum IPL.</p>
-            </button>
-
-            <button type="button" class="v6-ctab" aria-expanded="false" data-badge="<span>02 /</span> INTEGRATED SAPPHIRE CONTACT COOLING">
-              <div class="v6-ctab__head"><span><b>02</b> Integrated Sapphire Cooling Tip</span><span>+</span></div>
-              <p class="v6-ctab__body">Continuous chilled contact cooling calms the surface before, during, and after every pulse. Clients who dreaded painful waxing describe sessions as a quick warm tap — even on Brazilian &amp; underarms.</p>
-            </button>
-
-            <button type="button" class="v6-ctab" aria-expanded="false" data-badge="<span>03 /</span> MEDICAL DIRECTOR SUPERVISION · BUCKS COUNTY">
-              <div class="v6-ctab__head"><span><b>03</b> Medical Oversight &amp; Men’s $0 Patch Test</span><span>+</span></div>
-              <p class="v6-ctab__body">Every protocol is delivered by certified laser specialist Sviatlana Bukouskaya (medical background) under Medical Director supervision. Unsure how it feels? Book a free 20-minute men’s consult + test patch.</p>
-            </button>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:14px">
-            <a class="v6-btn v6-btn--burgundy" href="laser.html#laser-builder" data-cursor="BUILD">Build Laser Package (-20%)</a>
-            <a class="v6-btn v6-btn--gold-outline" href="https://perfectplacestudio.glossgenius.com/shop/packages" target="_blank" rel="noopener">View Packages on GlossGenius</a>
-          </div>
-        </div>
-
-        <div class="v6-clinical__right" data-cursor="VIEW">
-          <img class="v6-clinical__img is-active" src="ph/laser-device.webp" width="960" height="1280" alt="MED808 Max 1200W Diode Laser System" loading="lazy">
-          <img class="v6-clinical__img" src="ph/studio-04.webp" width="960" height="1280" alt="Sterile white treatment room at Perfect Place Studio" loading="lazy">
-          <img class="v6-clinical__img" src="ph/laser-back-01.webp" width="720" height="1280" alt="Men's diode laser hair removal session" loading="lazy">
-          <div class="v6-clinical__badge" id="v6ClinicalBadge"><span>01 /</span> 808NM DIODE · 1200W CLINICAL OUTPUT</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCREEN 4: PINNED HORIZONTAL ATELIER LOOKBOOK (THE CRAFT GALLERY)
-         ==================================================================== -->
-    <section class="v6-lookbook-wrap" id="v6LookbookWrap" data-chapter="LOOKBOOK" data-chapter-idx="04" aria-labelledby="v6LookHeading">
-      <div class="v6-lookbook__sticky">
-        <div class="v6-rail v6-lookbook__head">
+    <section class="sec sec--dark" id="clinical-compare" aria-labelledby="cmpHeading">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <p class="v6-eyebrow">The Craft Gallery · Unfiltered Studio Plates</p>
-            <h2 class="v6-h2" id="v6LookHeading" style="margin-bottom:0">Signature <em>work.</em></h2>
+            <p class="eyebrow">Transparent Southampton Economics · 20% Off Courses</p>
+            <h2 class="h2" id="cmpHeading">Laser vs. <em>5 years of waxing.</em></h2>
           </div>
-          <div class="v6-lookbook__controls">
-            <span class="v6-lookbook__counter" id="v6LookbookCounter"><span>01</span> / 05</span>
-            <a class="v6-text-link" href="portfolio.html">Full Portfolio</a>
-          </div>
+          <p class="lead">Select a popular zone to compare real Bucks County waxing costs against our <strong>MED808 Max 20%-off packages</strong> (exact live GlossGenius numbers).</p>
         </div>
 
-        <div class="v6-lookbook__viewport">
-          <div class="v6-lookbook__track" id="v6LookbookTrack">
-            <!-- Plate 01 -->
-            <article class="v6-plate">
-              <div class="v6-plate__meta"><b>01 / NANO BROWS</b><span>$600 · Machine Strokes</span></div>
-              <div class="v6-plate__imgwrap" data-cursor="VIEW">
-                <img src="ph/pmu-nano-01.webp" width="960" height="1280" alt="Hyper-realistic machine Nano Brows" loading="lazy">
-              </div>
-              <h3 class="v6-plate__title">Nano Hair Strokes</h3>
-              <p class="v6-plate__desc">Ultra-fine digital needle strokes mimicking natural hair flow — safer for mature and oily skin than blade microblading.</p>
-              <a class="v6-text-link" href="pmu.html">Explore PMU Brows</a>
-            </article>
-
-            <!-- Plate 02: Clean Healed Ombré Powder Editorial Plate -->
-            <article class="v6-plate v6-plate--wide">
-              <div class="v6-plate__meta"><b>02 / OMBRÉ POWDER BROWS</b><span>$500 · Healed Pixel Mist</span></div>
-              <div class="v6-plate__imgwrap" data-cursor="VIEW">
-                <img src="ph/pmu-powder-01.webp" width="960" height="1280" alt="Healed Ombré Powder Brows close-up by Iryna Sakharova" loading="lazy">
-              </div>
-              <h3 class="v6-plate__title">Ombré Powder Brows</h3>
-              <p class="v6-plate__desc">Soft pixel-mist shading that heals like sheer brow powder — airy fronts, defined tails, zero blocky edges.</p>
-              <a class="v6-text-link" href="pmu.html">See Healing &amp; Pricing</a>
-            </article>
-
-            <!-- Plate 03 -->
-            <article class="v6-plate">
-              <div class="v6-plate__meta"><b>03 / LIP BLUSH</b><span>$500 · Watercolor Tint</span></div>
-              <div class="v6-plate__imgwrap" data-cursor="VIEW">
-                <img src="ph/pmu-lips-02.webp" width="960" height="1280" alt="Natural healed Lip Blush tint" loading="lazy">
-              </div>
-              <h3 class="v6-plate__title">Watercolor Lip Blush</h3>
-              <p class="v6-plate__desc">Restores youthful border symmetry and a sheer flushed undertone so lips look fresh with just clear balm.</p>
-              <a class="v6-text-link" href="pmu.html">Explore Lip Blush</a>
-            </article>
-
-            <!-- Plate 04 -->
-            <article class="v6-plate">
-              <div class="v6-plate__meta"><b>04 / LASH LINER &amp; EYES</b><span>$350–$500</span></div>
-              <div class="v6-plate__imgwrap" data-cursor="VIEW">
-                <img src="ph/pmu-eyes-02.webp" width="960" height="1280" alt="Subtle Lash Line Enhancement" loading="lazy">
-              </div>
-              <h3 class="v6-plate__title">Lash Enhancement</h3>
-              <p class="v6-plate__desc">Whisper-thin pigment nestled strictly between the lashes for fuller-looking eyes without heavy eyeliner.</p>
-              <a class="v6-text-link" href="prices.html">View All 70+ Services</a>
-            </article>
-
-            <!-- Plate 05 -->
-            <article class="v6-plate v6-plate--wide">
-              <div class="v6-plate__meta"><b>05 / 3D GIFT ATELIER</b><span>$50–$500+ · Instant or Wax-Sealed</span></div>
-              <div class="v6-plate__imgwrap" data-cursor="EXPLORE">
-                <img src="ph/studio-02.webp" width="952" height="1280" alt="Perfect Place Studio Gift Experience" loading="lazy">
-              </div>
-              <h3 class="v6-plate__title">Bespoke 3D Gift Atelier</h3>
-              <p class="v6-plate__desc">Design an interactive digital GlossGenius gift card or reserve a luxury cream-silk, wax-sealed studio envelope.</p>
-              <a class="v6-text-link" href="gift.html">Enter 3D Gift Atelier</a>
-            </article>
-          </div>
-        </div>
-
-        <div class="v6-rail v6-lookbook__bar-wrap">
-          <div class="v6-lookbook__bar">
-            <div class="v6-lookbook__fill" id="v6LookbookFill"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCREEN 5: SESSION & HEALING TIMELINE SCRUBBER (UX MODULE A)
-         ==================================================================== -->
-    <section class="v6-timeline-sec" id="v6Timeline" data-chapter="TIMELINE" data-chapter-idx="05" aria-labelledby="v6TlHeading">
-      <div class="v6-rail">
-        <div class="v6-sec-top">
-          <div>
-            <p class="v6-eyebrow">What To Expect · Real Clinical Milestones</p>
-            <h2 class="v6-h2" id="v6TlHeading" style="margin-bottom:0">Session &amp; <em>healing timeline.</em></h2>
-          </div>
-          <div class="v6-mode-switch" role="tablist" aria-label="Timeline treatment mode">
-            <button type="button" class="v6-mode-btn is-active" data-tmode="laser" role="tab">Laser Hair Removal (6–8)</button>
-            <button type="button" class="v6-mode-btn" data-tmode="pmu" role="tab">Machine-Only PMU</button>
-          </div>
-        </div>
-
-        <div class="v6-timeline__grid">
-          <div class="v6-timeline__media">
-            <img id="v6TlImg" src="ph/laser-device.webp" width="960" height="1280" alt="Treatment milestone preview" loading="lazy">
-            <span class="v6-timeline__cap" id="v6TlCap">MED808 MAX 1200W · CLINICAL SUITE</span>
-          </div>
-
-          <div class="v6-timeline__body">
-            <div>
-              <div class="v6-scrub-rail" role="tablist" aria-label="Timeline milestones">
-                <button type="button" class="v6-scrub-step is-active" data-tstep="0"><small>01</small><strong>Session 1</strong></button>
-                <button type="button" class="v6-scrub-step" data-tstep="1"><small>02</small><strong>Session 3</strong></button>
-                <button type="button" class="v6-scrub-step" data-tstep="2"><small>03</small><strong>Sessions 6–8</strong></button>
-                <button type="button" class="v6-scrub-step" data-tstep="3"><small>04</small><strong>Year 1+</strong></button>
-              </div>
-
-              <h3 class="v6-timeline__stage-title" id="v6TlTitle">First Shed &amp; Zero Downtime</h3>
-              <p class="v6-timeline__stage-copy" id="v6TlCopy"></p>
-
-              <div class="v6-timeline__facts">
-                <div class="v6-tfact"><small id="v6TlF1k">Comfort</small><strong id="v6TlF1v">Warm quick snap</strong></div>
-                <div class="v6-tfact"><small id="v6TlF2k">Shedding</small><strong id="v6TlF2v">Days 10–14</strong></div>
-                <div class="v6-tfact"><small id="v6TlF3k">Downtime</small><strong id="v6TlF3v">Zero</strong></div>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
-              <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" data-cursor="BOOK">Book Your First Visit</a>
-              <a class="v6-text-link" href="care.html">Read Pre-Care &amp; Aftercare</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCREEN 6: 5-YEAR LASER VS WAXING REAL-COST COMPARATOR (UX MODULE B)
-         ==================================================================== -->
-    <section class="v6-compare-sec" id="cost-compare" data-chapter="VALUE COMPARE" data-chapter-idx="06" aria-labelledby="v6CmpHeading">
-      <div class="v6-rail">
-        <div class="v6-sec-top">
-          <div>
-            <p class="v6-eyebrow">Transparent Southampton Economics · 20% Off Packages</p>
-            <h2 class="v6-h2" id="v6CmpHeading" style="margin-bottom:0">Laser vs. <em>5 years of waxing.</em></h2>
-          </div>
-          <a class="v6-text-link" href="laser.html#laser-builder">Customize Any Zone Combination</a>
-        </div>
-
-        <div class="v6-compare__grid">
-          <div class="v6-zone-list" role="tablist" aria-label="Select treatment zone">
-            <button type="button" class="v6-zone-btn" data-zone-idx="0">
-              <span><strong>Underarms</strong><small>Women’s 6-Session Package (-20%)</small></span>
-              <span class="v6-zone-btn__price">$317</span>
+        <div class="dark-split">
+          <div class="zone-stack" role="tablist" aria-label="Select zone to compare">
+            <button type="button" class="zone-pill" data-cmp-idx="0">
+              <span><strong>Underarms</strong><small>Women’s 6-Session Course (-20%)</small></span>
+              <span class="zone-pill__p tabular">$317</span>
             </button>
-            <button type="button" class="v6-zone-btn is-active" data-zone-idx="1">
+            <button type="button" class="zone-pill is-active" data-cmp-idx="1">
               <span><strong>Brazilian + Underarms</strong><small>Most Booked · 6-Session (-20%)</small></span>
-              <span class="v6-zone-btn__price">$864</span>
+              <span class="zone-pill__p tabular">$864</span>
             </button>
-            <button type="button" class="v6-zone-btn" data-zone-idx="2">
-              <span><strong>Essential (Full Legs + Braz + UA)</strong><small>Women’s 6-Session Package (-20%)</small></span>
-              <span class="v6-zone-btn__price">$1,536</span>
+            <button type="button" class="zone-pill" data-cmp-idx="2">
+              <span><strong>Essential (Full Legs + Braz + UA)</strong><small>Women’s 6-Session Course (-20%)</small></span>
+              <span class="zone-pill__p tabular">$1,536</span>
             </button>
-            <button type="button" class="v6-zone-btn" data-zone-idx="3">
-              <span><strong>Men’s Full Back</strong><small>Men’s 8-Session Package (-20%)</small></span>
-              <span class="v6-zone-btn__price">$1,273.60</span>
+            <button type="button" class="zone-pill" data-cmp-idx="3">
+              <span><strong>Men’s Full Back</strong><small>Men’s 8-Session Course (-20%)</small></span>
+              <span class="zone-pill__p tabular">$1,273.60</span>
             </button>
-            <button type="button" class="v6-zone-btn" data-zone-idx="4">
+            <button type="button" class="zone-pill" data-cmp-idx="4">
               <span><strong>Full Body (Women)</strong><small>Complete 6-Session Course (-20%)</small></span>
-              <span class="v6-zone-btn__price">$1,944</span>
+              <span class="zone-pill__p tabular">$1,944</span>
             </button>
           </div>
 
-          <div class="v6-compare__panel">
-            <p class="v6-eyebrow" style="margin-bottom:10px">Selected Package Comparison</p>
-            <h3 id="v6CmpTitle" style="font-family:var(--f-serif);font-size:1.55rem;text-transform:uppercase;margin:0 0 28px">Brazilian + Underarms (6-Session)</h3>
+          <div class="compare-card">
+            <p class="eyebrow" style="margin-bottom:8px">5-Year Cost Breakdown</p>
+            <h3 id="cmpTitle" style="font-family:var(--f-serif);font-size:24px;margin:0 0 26px">Brazilian + Underarms (6-Session)</h3>
 
-            <div class="v6-bar-row">
-              <div class="v6-bar-row__top">
-                <span>5 Years of Bucks County Waxing (Est.)</span>
-                <strong id="v6CmpWaxVal">$5,400</strong>
-              </div>
-              <div class="v6-bar-track"><div class="v6-bar-fill v6-bar-fill--wax" id="v6CmpWaxBar" style="width:100%"></div></div>
+            <div class="cbar">
+              <div class="cbar__top"><span>5 Years of Waxing in Bucks County (Est.)</span><strong class="tabular" id="cmpWaxVal">$5,400</strong></div>
+              <div class="cbar__track"><div class="cbar__fill cbar__fill--wax" style="width:100%"></div></div>
             </div>
 
-            <div class="v6-bar-row">
-              <div class="v6-bar-row__top">
-                <span>Perfect Place MED808 Max Full Course (-20%)</span>
-                <strong id="v6CmpLasVal" style="color:var(--v6-burgundy)">$864</strong>
-              </div>
-              <div class="v6-bar-track"><div class="v6-bar-fill v6-bar-fill--laser" id="v6CmpLasBar" style="width:16%"></div></div>
+            <div class="cbar">
+              <div class="cbar__top"><span>Perfect Place MED808 Max Full Course (-20%)</span><strong class="tabular" id="cmpLasVal" style="color:var(--gold-bright)">$864</strong></div>
+              <div class="cbar__track"><div class="cbar__fill cbar__fill--laser" id="cmpLasBar" style="width:16%"></div></div>
             </div>
 
-            <div class="v6-savings-strip">
-              <div class="v6-sav v6-sav--accent"><small>Est. 5-Year Savings</small><strong id="v6CmpSave">$4,536</strong></div>
-              <div class="v6-sav"><small>Afterpay / Klarna (4×)</small><strong id="v6CmpSplit">$216.00 × 4</strong></div>
-              <div class="v6-sav"><small>Shaving Time Reclaimed</small><strong id="v6CmpHrs">160+ hrs</strong></div>
+            <div class="cmp-stats">
+              <div class="cmp-stat"><small>Est. 5-Year Savings</small><strong class="tabular" id="cmpSave" style="color:var(--gold-bright)">$4,536</strong></div>
+              <div class="cmp-stat"><small>Afterpay / Klarna</small><strong class="tabular" id="cmpSplit">$216.00 × 4</strong></div>
+              <div class="cmp-stat"><small>Time Reclaimed</small><strong class="tabular" id="cmpHrs">160+ hrs</strong></div>
             </div>
 
-            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-              <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/shop/packages" target="_blank" rel="noopener" data-cursor="BOOK">Book Package on GlossGenius</a>
-              <a class="v6-btn v6-btn--dark-outline" href="laser.html#laser-builder">Full Zone Calculator</a>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/shop/packages" target="_blank" rel="noopener">Book Package on GlossGenius</a>
+              <a class="btn btn--dark-ghost" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">Men’s $0 Consult + Patch Test</a>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- KINETIC SCROLL-VELOCITY EDITORIAL RIBBON -->
-    <div class="v6-ribbon" aria-hidden="true">
-      <div class="v6-ribbon__track" id="v6RibbonTrack">
-        Precision <em>·</em> Hygiene <em>·</em> Artistry <em>·</em> Permanence <em>·</em> Precision <em>·</em> Hygiene <em>·</em> Artistry <em>·</em> Permanence <em>·</em>
-      </div>
-    </div>
-
-    <!-- ====================================================================
-         SCREEN 7: ASYMMETRIC FOUNDER SPREAD (IRYNA SAKHAROVA)
-         ==================================================================== -->
-    <section class="v6-founder" id="founder" data-chapter="IRYNA SAKHAROVA" data-chapter-idx="07" aria-labelledby="v6FounderHeading">
-      <div class="v6-founder__grid">
-        <div class="v6-founder__portrait" data-cursor="VIEW">
-          <img src="ph/iryna-portrait.webp" width="960" height="1280" alt="Iryna Sakharova, Founder &amp; Master PMU Artist at Perfect Place Studio" loading="lazy">
-        </div>
-
-        <div class="v6-founder__copy">
-          <p class="v6-eyebrow">Founder &amp; Master Artist · Southampton, PA</p>
-          <h2 class="v6-h2" id="v6FounderHeading">The hand <em>behind the craft.</em></h2>
-          <p style="margin:0 0 18px;color:var(--v6-ink-82);max-width:54ch">
-            With over 20 years in beauty artistry and a decade dedicated to permanent makeup, <strong>Iryna Sakharova</strong> built Perfect Place Studio around two uncompromising standards: hospital-level sterility and results so natural they age gracefully on real skin.
-          </p>
-          <p style="margin:0;color:var(--v6-ink-82);max-width:54ch">
-            She retired blade microblading years ago in favor of trauma-free digital machine Nano &amp; Powder work — protecting skin integrity while delivering soft, custom-mapped symmetry.
-          </p>
-
-          <div class="v6-founder__stats">
-            <div><b>20+ Yrs</b><span>Beauty Mastery</span></div>
-            <div><b>10 Yrs</b><span>PMU Specialization</span></div>
-            <div><b>156</b><span>5.0 ★ Google Reviews</span></div>
-          </div>
-
-          <div class="v6-team-strip">
-            <div class="v6-team-mini">
-              <strong>Sviatlana Bukouskaya</strong>
-              <span>Certified Laser Specialist (Medical Background) · MED808 Max under Medical Director supervision</span>
-            </div>
-            <div class="v6-team-mini">
-              <strong>Maria Bolotnikova</strong>
-              <span>Makeup Artist, 1-on-1 Educator, Organic Brows &amp; Lash/Brow Lamination</span>
-            </div>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
-            <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">Book $0 PMU Consultation</a>
-            <a class="v6-text-link" href="contact.html">Tour Southampton Studio</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCREEN 8: CURATED CLIENT VOICES & 3-FIELD FREE CONSULTATION
-         ==================================================================== -->
-    <section class="v6-voices-sec" id="consult" data-chapter="VOICES & CONSULT" data-chapter-idx="08" aria-labelledby="v6VoicesHeading">
-      <div class="v6-rail">
-        <div class="v6-voices__grid">
+        <div class="removal-strip">
           <div>
-            <p class="v6-eyebrow">5.0 ★ Verified Google Rating · 156 Reviews</p>
-            <h2 class="v6-h2" id="v6VoicesHeading">Client <em>voices.</em></h2>
+            <p class="eyebrow" style="margin-bottom:6px">Already Have Old Gray, Red, or Dense Microblading?</p>
+            <strong style="font-family:var(--f-serif);font-size:22px;display:block;margin-bottom:4px">Safe PMU Laser ($150) &amp; Chemical/Salt Removal ($120)</strong>
+            <span style="font-size:14.5px;color:rgba(255,255,255,0.72)">We gently clear saturated old pigment first so your new machine brows heal clean, soft, and true to tone.</span>
+          </div>
+          <button type="button" class="btn btn--dark-ghost" data-open-drawer="Old PMU Correction / Removal Consult ($0)">Book Free Brow Assessment</button>
+        </div>
+      </div>
+    </section>
 
-            <div class="v6-quote-stage">
-              <blockquote class="v6-quote__text" id="v6QuoteText"></blockquote>
-              <div class="v6-quote__meta">
-                <div class="v6-quote__author" id="v6QuoteAuthor"></div>
-                <div class="v6-quote__nav">
-                  <button type="button" class="v6-icon-btn" id="v6QuotePrev" aria-label="Previous review">←</button>
-                  <button type="button" class="v6-icon-btn" id="v6QuoteNext" aria-label="Next review">→</button>
+    <!-- ====================================================================
+         BAND 5: DUAL INTERACTIVE STUDIO BUILDER (LASER CALC + 30-SEC PMU QUIZ)
+         ==================================================================== -->
+    <section class="sec sec--silk" id="studio-builder" aria-labelledby="builderHeading">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow eyebrow--burgundy">Interactive Planning Studio</p>
+            <h2 class="h2" id="builderHeading">Build your <em>perfect plan.</em></h2>
+          </div>
+          <div class="seg-tabs" role="tablist" aria-label="Interactive planner mode">
+            <button type="button" class="seg-tab is-active" data-btab="laser" role="tab">Laser Course Builder</button>
+            <button type="button" class="seg-tab" data-btab="pmu" role="tab">30-Sec PMU Matcher Quiz</button>
+          </div>
+        </div>
+
+        <div class="studio-card">
+          <!-- TAB 1: LASER COURSE BUILDER -->
+          <div data-bpane="laser">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+              <div>
+                <h3 style="font-family:var(--f-serif);font-size:24px;margin:0 0 4px">Select Your Laser Zones</h3>
+                <p style="margin:0;font-size:14.5px;color:var(--muted)">Every price matches our live GlossGenius menu. 6-session (Women) &amp; 8-session (Men) courses save 20%.</p>
+              </div>
+              <div class="seg-tabs">
+                <button type="button" class="seg-tab is-active" data-lgender="women">Women · 6 Sessions</button>
+                <button type="button" class="seg-tab" data-lgender="men">Men · 8 Sessions</button>
+              </div>
+            </div>
+
+            <div class="builder-grid">
+              <div class="zone-grid" id="ppLaserZones"></div>
+
+              <div class="receipt" aria-live="polite">
+                <span style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)">Estimated Course Total (-20%)</span>
+                <div class="receipt__total tabular" id="ppRecTotal">$951</div>
+                <div style="font-size:13px;color:var(--muted)" id="ppRecSub"></div>
+                <div class="receipt__save-banner" id="ppRecSave"></div>
+                <ul class="receipt__rows" id="ppRecRows"></ul>
+                <div style="display:grid;gap:10px">
+                  <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/shop/packages" target="_blank" rel="noopener" style="width:100%">Book on GlossGenius →</a>
+                  <button type="button" class="btn btn--ghost" id="ppRecConsult" data-open-drawer="Custom Laser Package" style="width:100%">Ask Sviatlana / Book Free Consult</button>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div style="margin-top:34px;padding-top:24px;border-top:1px solid var(--v6-gold-line);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center">
-              <a class="v6-text-link" href="https://share.google/uWT4hjPYwpWDGJSqI" target="_blank" rel="noopener">Read All 156 Google Reviews</a>
-              <a class="v6-text-link" href="journal.html">Explore 35 Laser &amp; PMU Guides</a>
+          <!-- TAB 2: 30-SEC PMU TECHNIQUE MATCHER QUIZ -->
+          <div data-bpane="pmu" hidden>
+            <div id="ppPmuQuiz"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BAND 6: EDGE-BLEEDING LOOKBOOK RAIL + TIMELINE SCRUBBER + .ICS
+         ==================================================================== -->
+    <section class="sec sec--white" id="portfolio" aria-labelledby="portHeading">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:24px">
+          <div>
+            <p class="eyebrow eyebrow--burgundy">Unfiltered Studio Results</p>
+            <h2 class="h2" id="portHeading">Real client <em>portfolio.</em></h2>
+          </div>
+          <a class="lnk" href="portfolio.html">Open Full Portfolio Gallery</a>
+        </div>
+
+        <div class="filter-pills" role="tablist" aria-label="Filter portfolio works">
+          <button type="button" class="fpill is-active" data-pfilter="all">All Work</button>
+          <button type="button" class="fpill" data-pfilter="brows">Nano &amp; Powder Brows</button>
+          <button type="button" class="fpill" data-pfilter="lips">Lip Blush</button>
+          <button type="button" class="fpill" data-pfilter="eyes">Lash Liner</button>
+          <button type="button" class="fpill" data-pfilter="laser">MED808 Laser</button>
+          <button type="button" class="fpill" data-pfilter="lashes">LED Lashes &amp; Makeup</button>
+        </div>
+      </div>
+
+      <!-- Edge-Bleeding Horizontal Snap Rail -->
+      <div class="rail" id="ppWorkRail">
+        <article class="wcard" data-pcat="brows">
+          <div class="wcard__img"><img src="ph/pmu-nano-01-s.webp" width="480" height="640" alt="Nano Brows hair strokes" loading="lazy"><span class="wcard__tag">Nano Brows · $600</span></div>
+          <div class="wcard__meta"><strong>Feathered Machine Hair Strokes</strong><span>Zero blade microblading · Iryna Sakharova</span></div>
+        </article>
+        <article class="wcard" data-pcat="brows">
+          <div class="wcard__img"><img src="ph/pmu-powder-01-s.webp" width="480" height="640" alt="Ombré Powder Brows" loading="lazy"><span class="wcard__tag">Ombré Powder · $500</span></div>
+          <div class="wcard__meta"><strong>Airy Pixel-Mist Brows</strong><span>Soft front fade · All skin types</span></div>
+        </article>
+        <article class="wcard" data-pcat="lips">
+          <div class="wcard__img"><img src="ph/pmu-lips-02-s.webp" width="480" height="640" alt="Lip Blush healed tint" loading="lazy"><span class="wcard__tag">Lip Blush · $500</span></div>
+          <div class="wcard__meta"><strong>Sheer Watercolor Lip Blush</strong><span>Restored border &amp; youthful flush</span></div>
+        </article>
+        <article class="wcard" data-pcat="eyes">
+          <div class="wcard__img"><img src="ph/pmu-eyes-02-s.webp" width="480" height="640" alt="Lash Line Enhancement" loading="lazy"><span class="wcard__tag">Lash Liner · $350</span></div>
+          <div class="wcard__meta"><strong>Subtle Lash Enhancement</strong><span>Denser lash look with zero wing</span></div>
+        </article>
+        <article class="wcard" data-pcat="laser">
+          <div class="wcard__img"><img src="ph/laser-device-s.webp" width="480" height="640" alt="MED808 Max Diode Laser" loading="lazy"><span class="wcard__tag">MED808 Max · -20%</span></div>
+          <div class="wcard__meta"><strong>Clinical Diode Laser Suite</strong><span>Sapphire cooling · Women &amp; Men</span></div>
+        </article>
+        <article class="wcard" data-pcat="brows">
+          <div class="wcard__img"><img src="ph/pmu-nano-02-s.webp" width="480" height="640" alt="Natural Nano Brows detail" loading="lazy"><span class="wcard__tag">Combo Brows · $550</span></div>
+          <div class="wcard__meta"><strong>Nano + Soft Powder Combo</strong><span>Natural front strokes &amp; defined tail</span></div>
+        </article>
+        <article class="wcard" data-pcat="lashes">
+          <div class="wcard__img"><img src="ph/lashes-01-s.webp" width="480" height="640" alt="LED Lash Extensions" loading="lazy"><span class="wcard__tag">LED Lashes · $135+</span></div>
+          <div class="wcard__meta"><strong>UV-LED Lash Extensions</strong><span>Extended retention &amp; lightweight comfort</span></div>
+        </article>
+        <article class="wcard" data-pcat="lashes">
+          <div class="wcard__img"><img src="ph/makeup-01-s.webp" width="480" height="640" alt="Editorial Makeup Artistry" loading="lazy"><span class="wcard__tag">Makeup · $150+</span></div>
+          <div class="wcard__meta"><strong>Soft Glam &amp; 1-on-1 Lessons</strong><span>By educator Maria Bolotnikova</span></div>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE HEALING & SESSION TIMELINE + .ICS CALENDAR REMINDER -->
+      <div class="wrap">
+        <div class="tl-box" id="ppTimeline">
+          <div class="tl-box__media">
+            <img id="ppTlImg" src="ph/laser-device.webp" width="960" height="1280" alt="Session milestone preview" loading="lazy">
+            <span class="tl-box__cap" id="ppTlCap">MED808 MAX 1200W · DAY 1</span>
+          </div>
+          <div class="tl-box__body">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px">
+                <p class="eyebrow eyebrow--burgundy" style="margin:0">What To Expect Step by Step</p>
+                <div class="seg-tabs">
+                  <button type="button" class="seg-tab is-active" data-tmode="laser" style="padding:8px 14px;font-size:11px">Laser (6–8)</button>
+                  <button type="button" class="seg-tab" data-tmode="pmu" style="padding:8px 14px;font-size:11px">PMU Healing</button>
+                </div>
+              </div>
+
+              <div class="tl-steps">
+                <button type="button" class="tl-step is-active" data-tstep="0"><small>01</small><strong>Session 1</strong></button>
+                <button type="button" class="tl-step" data-tstep="1"><small>02</small><strong>Session 3</strong></button>
+                <button type="button" class="tl-step" data-tstep="2"><small>03</small><strong>Sessions 6–8</strong></button>
+                <button type="button" class="tl-step" data-tstep="3"><small>04</small><strong>Year 1+</strong></button>
+              </div>
+
+              <h3 id="ppTlTitle" style="font-family:var(--f-serif);font-size:clamp(22px,2.3vw,30px);margin:0 0 10px">First Shed &amp; Same-Day Comfort</h3>
+              <p id="ppTlCopy" style="margin:0 0 24px;color:var(--ink-2)"></p>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <a class="btn btn--primary btn--sm" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book First Visit</a>
+              <button type="button" class="btn btn--ghost btn--sm" id="ppIcsBtn">Add 5-Wk Reminder (.ics)</button>
+              <a class="lnk" href="care.html" style="margin-left:auto">Full Pre &amp; Aftercare</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BAND 7: FOUNDER & TEAM SPREAD (WARM SILK)
+         ==================================================================== -->
+    <section class="sec sec--silk" id="team" aria-labelledby="teamHeading">
+      <div class="wrap team-grid">
+        <div class="founder-frame">
+          <img src="ph/iryna-portrait.webp" width="960" height="1280" alt="Iryna Sakharova, Founder of Perfect Place Studio" loading="lazy">
+        </div>
+
+        <div>
+          <p class="eyebrow eyebrow--burgundy">Meet Your Southampton Specialists</p>
+          <h2 class="h2" id="teamHeading">The hand <em>behind the craft.</em></h2>
+          <p class="lead" style="margin-bottom:14px">
+            With <strong>20+ years in beauty</strong> and a full decade dedicated to permanent makeup, founder <strong>Iryna Sakharova</strong> built Perfect Place Studio around hospital-grade sterility and soft, natural results that age cleanly on real skin.
+          </p>
+          <p style="margin:0;color:var(--ink-2)">
+            She permanently retired blade microblading in favor of trauma-free digital Nano &amp; Powder techniques — and partnered with licensed medical professionals for our MED808 Max laser program.
+          </p>
+
+          <div class="team-cards">
+            <div class="tcard">
+              <strong>Sviatlana Bukouskaya</strong>
+              <span>Certified Laser Specialist with medical background · MED808 Max under Medical Director supervision</span>
+            </div>
+            <div class="tcard">
+              <strong>Maria Bolotnikova</strong>
+              <span>Makeup Artist, 1-on-1 Educator, Organic Brows &amp; Lash/Brow Lamination Specialist</span>
             </div>
           </div>
 
-          <div class="v6-consult-box">
-            <p class="v6-eyebrow">Zero Deposit · Zero Pressure</p>
-            <h3>Request a Free Consultation</h3>
-            <p>Have a question about laser comfort, old gray/red brows, or package pricing? Leave 3 details — we reply by phone or text within 2 business hours.</p>
-
-            <form id="v6ConsultForm">
-              <div class="v6-field">
-                <label for="cName">Your Name</label>
-                <input id="cName" name="name" type="text" required placeholder="e.g., Sarah Miller" autocomplete="name">
-              </div>
-              <div class="v6-field">
-                <label for="cContact">Phone Number or Email</label>
-                <input id="cContact" name="contact" type="text" required placeholder="(215) 555-0194 or email">
-              </div>
-              <div class="v6-field">
-                <label for="cInterest">What Are You Exploring?</label>
-                <select id="cInterest" name="interest">
-                  <option value="Diode Laser Hair Removal">Diode Laser Hair Removal (Women / Men)</option>
-                  <option value="Permanent Makeup (Brows / Lips / Eyes)">Permanent Makeup (Nano / Powder / Lip Blush)</option>
-                  <option value="Old PMU Correction or Removal">Old PMU Correction or Removal</option>
-                  <option value="Gift Certificate / Other Services">3D Gift Certificate / Lashes / Makeup</option>
-                </select>
-              </div>
-              <button type="submit" class="v6-btn v6-btn--burgundy" style="width:100%">Request Free Callback</button>
-              <p class="v6-form-note" id="v6ConsultNote">Prefer to book immediately? <a href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--v6-ink)">Open GlossGenius</a> or call <a href="tel:+14452147232" style="text-decoration:underline;color:var(--v6-ink)">(445) 214-7232</a>.</p>
-            </form>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">Book $0 PMU Consultation</a>
+            <a class="btn btn--ghost" href="contact.html">Studio Details &amp; Policies</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BAND 8: DARK SENSORY STUDIO TOUR (MIELE 4fr / 8fr DNA — ZERO AD MAPS!)
+         ==================================================================== -->
+    <section class="sec sec--dark" id="sanctuary" aria-labelledby="tourHeading">
+      <div class="wrap tour-grid">
+        <div>
+          <p class="eyebrow">Southampton, PA · Bucks County</p>
+          <h2 class="h2" id="tourHeading">Step inside <em>our studio.</em></h2>
+          <p class="lead" style="margin-bottom:24px">
+            Pure white treatment suites, sterile single-use cartridges opened in front of you, calm daylight, and unhurried one-on-one care.
+          </p>
+
+          <dl style="margin:0;display:grid;gap:14px;font-size:15px">
+            <div>
+              <dt style="font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright)">Address</dt>
+              <dd style="margin:3px 0 0;color:#fff">260 Knowles Ave, Unit 116, Southampton, PA 18966</dd>
+            </div>
+            <div>
+              <dt style="font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright)">Hours (Eastern Time)</dt>
+              <dd style="margin:3px 0 0;color:rgba(255,255,255,0.82)">Mon–Fri 9:00 AM – 7:00 PM · Sat 9:00 AM – 5:00 PM · Sun Closed</dd>
+            </div>
+            <div>
+              <dt style="font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright)">Phone &amp; Payments</dt>
+              <dd style="margin:3px 0 0;color:rgba(255,255,255,0.82)"><a href="tel:+14452147232" style="color:#fff;text-decoration:underline">(445) 214-7232</a> · Afterpay, Affirm, Klarna</dd>
+            </div>
+          </dl>
+
+          <div class="channel-2x2">
+            <a class="btn btn--primary btn--sm" href="https://www.google.com/maps/search/?api=1&query=260%20Knowles%20Ave%2C%20Unit%20116%2C%20Southampton%2C%20PA%2C%2018966" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn btn--dark-ghost btn--sm" href="https://maps.apple.com/?address=260+Knowles+Ave+Unit+116,Southampton,PA+18966" target="_blank" rel="noopener">Apple Maps</a>
+            <a class="btn btn--dark-ghost btn--sm" href="tel:+14452147232">Call Studio</a>
+            <a class="btn btn--dark-ghost btn--sm" href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+
+        <div class="tour-stage">
+          <img class="tour-slide is-active" src="ph/studio-01.webp" width="960" height="1280" alt="Perfect Place Studio Reception" loading="lazy">
+          <img class="tour-slide" src="ph/laser-device.webp" width="960" height="1280" alt="MED808 Max Clinical Laser Suite" loading="lazy">
+          <img class="tour-slide" src="ph/studio-03.webp" width="960" height="1280" alt="Permanent Makeup Atelier Room" loading="lazy">
+          <img class="tour-slide" src="ph/studio-04.webp" width="960" height="1280" alt="Hospital-grade sterile suite" loading="lazy">
+          <div class="tour-bar">
+            <div>
+              <span id="tourCapNum">01 / 04 · SOUTHAMPTON, PA</span>
+              <strong id="tourCapTitle">Pure White Reception &amp; Welcome Desk</strong>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="circle-btn" id="tourPrev" aria-label="Previous photo">←</button>
+              <button type="button" class="circle-btn" id="tourNext" aria-label="Next photo">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BAND 9: 5.0 ★ GOOGLE REVIEWS RAIL + JOURNAL PREVIEW + 3-FIELD FORM
+         ==================================================================== -->
+    <section class="sec sec--white" id="reviews" aria-labelledby="revHeading">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:28px">
+          <div>
+            <p class="eyebrow eyebrow--burgundy">5.0 ★★★★★ · 156 Verified Google Reviews</p>
+            <h2 class="h2" id="revHeading">Loved across <em>Bucks County.</em></h2>
+          </div>
+          <a class="lnk" href="https://share.google/uWT4hjPYwpWDGJSqI" target="_blank" rel="noopener">Read All 156 Reviews on Google</a>
+        </div>
+      </div>
+
+      <div class="rail">
+        <article class="rev-card">
+          <div>
+            <div class="rev-card__stars">★★★★★</div>
+            <blockquote style="margin-top:12px">“Cleanest studio I have ever stepped into. Sviatlana made my laser sessions completely comfortable and explained every step. Worth every single penny.”</blockquote>
+          </div>
+          <div class="rev-card__foot"><strong>Anton L</strong><span>Verified Google Review</span></div>
+        </article>
+        <article class="rev-card">
+          <div>
+            <div class="rev-card__stars">★★★★★</div>
+            <blockquote style="margin-top:12px">“Iryna is a true perfectionist. She spent real time mapping my brows before starting and the healed Powder Brows look like my own hair — soft, balanced, never harsh.”</blockquote>
+          </div>
+          <div class="rev-card__foot"><strong>Nouara Rahmani</strong><span>Verified Google Review</span></div>
+        </article>
+        <article class="rev-card">
+          <div>
+            <div class="rev-card__stars">★★★★★</div>
+            <blockquote style="margin-top:12px">“After years of waxing, switching to the MED808 Max diode laser here changed my routine completely. Zero razor burn and real results after just a few visits.”</blockquote>
+          </div>
+          <div class="rev-card__foot"><strong>Elnura Bayramova</strong><span>Verified Google Review</span></div>
+        </article>
+        <article class="rev-card">
+          <div>
+            <div class="rev-card__stars">★★★★★</div>
+            <blockquote style="margin-top:12px">“I was nervous about Lip Blush looking too bright, but Iryna matched my natural undertone effortlessly. Everyone asks what lip gloss I wear — it’s just healed skin.”</blockquote>
+          </div>
+          <div class="rev-card__foot"><strong>Nikki Bracey</strong><span>Verified Google Review</span></div>
+        </article>
+        <article class="rev-card">
+          <div>
+            <div class="rev-card__stars">★★★★★</div>
+            <blockquote style="margin-top:12px">“Hospital-grade cleanliness, warm hospitality, and transparent pricing. No sales pressure at all — just honest guidance on what suits your face.”</blockquote>
+          </div>
+          <div class="rev-card__foot"><strong>Julitza Vasquez</strong><span>Verified Google Review</span></div>
+        </article>
+        <article class="rev-card">
+          <div>
+            <div class="rev-card__stars">★★★★★</div>
+            <blockquote style="margin-top:12px">“Did the free men’s laser consultation and patch test first — painless and fast. Halfway through my 8-session back package and already blown away by the reduction.”</blockquote>
+          </div>
+          <div class="rev-card__foot"><strong>Grigoriy Karpenkopf</strong><span>Verified Google Review</span></div>
+        </article>
+      </div>
+
+      <div class="wrap bottom-grid">
+        <div>
+          <p class="eyebrow eyebrow--burgundy">Beauty &amp; Laser Journal · 35 Articles</p>
+          <h3 style="font-family:var(--f-serif);font-size:clamp(26px,2.8vw,36px);text-transform:uppercase;margin:0 0 18px">Read before <em>you book.</em></h3>
+          <div class="journal-list">
+            <a class="jrow" href="journal.html">
+              <div><small>Diode Laser Guide</small><strong>MED808 Max 1200W vs. IPL: Why 6–8 Sessions Deliver Real Reduction</strong></div>
+              <span style="color:var(--burgundy);font-size:20px">→</span>
+            </a>
+            <a class="jrow" href="journal.html">
+              <div><small>Permanent Makeup Science</small><strong>Why Iryna Stopped Blade Microblading in Favor of Machine Nano Brows</strong></div>
+              <span style="color:var(--burgundy);font-size:20px">→</span>
+            </a>
+            <a class="jrow" href="journal.html">
+              <div><small>Healed Expectations</small><strong>Lip Blush Healing Day 1 to Week 6: What Your Natural Undertone Looks Like</strong></div>
+              <span style="color:var(--burgundy);font-size:20px">→</span>
+            </a>
+          </div>
+          <a class="lnk" href="journal.html" style="margin-top:14px">Browse All 35 Studio Guides</a>
+        </div>
+
+        <div class="consult-card" id="consult">
+          <p class="eyebrow eyebrow--burgundy" style="margin-bottom:8px">Zero Deposit · Reply in 2 Business Hours</p>
+          <h3 style="font-family:var(--f-serif);font-size:26px;text-transform:uppercase;margin:0 0 8px">Have a Question First?</h3>
+          <p style="margin:0 0 20px;font-size:14.5px;color:var(--ink-2)">Leave 3 quick details — Iryna or Sviatlana will call or text you back with honest advice.</p>
+          <form id="ppConsultForm">
+            <div class="field">
+              <label for="fName">Your Name</label>
+              <input id="fName" name="name" type="text" required placeholder="e.g., Sarah Miller">
+            </div>
+            <div class="field">
+              <label for="fContact">Phone or Email</label>
+              <input id="fContact" name="contact" type="text" required placeholder="(215) 555-0194 or email">
+            </div>
+            <div class="field">
+              <label for="fTopic">I’m Interested In</label>
+              <select id="fTopic" name="topic">
+                <option>Diode Laser Hair Removal (Women / Men)</option>
+                <option>Permanent Makeup (Nano / Powder / Lip Blush)</option>
+                <option>Old PMU Removal / Correction</option>
+                <option>3D Gift Card / Lashes / Makeup</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary" style="width:100%">Request Free Consultation</button>
+            <p id="ppConsultNote" style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Or book immediately via <a href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--ink)">GlossGenius</a> · Call <a href="tel:+14452147232" style="text-decoration:underline;color:var(--ink)">(445) 214-7232</a></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="v6-footer" role="contentinfo">
-    <div class="v6-rail">
-      <div class="v6-footer__cta">
+  <!-- NATIVE <dialog> PORTFOLIO LIGHTBOX -->
+  <dialog class="v7-lb" id="ppLightbox">
+    <div class="v7-lb__box">
+      <button type="button" class="v7-lb__close" id="ppLbClose" aria-label="Close">✕</button>
+      <img id="ppLbImg" src="ph/pmu-nano-01-s.webp" width="480" height="640" alt="">
+      <div class="v7-lb__cap">
         <div>
-          <p class="v6-eyebrow" style="color:var(--v6-gold)">Private Appointment · Bucks County</p>
-          <h2 class="v6-footer__big">Book <em>your visit.</em></h2>
+          <strong id="ppLbTitle" style="font-family:var(--f-serif);font-size:18px;display:block"></strong>
+          <span id="ppLbSub" style="font-size:13px;color:rgba(255,255,255,0.7)"></span>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:14px">
-          <a class="v6-btn v6-btn--burgundy" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" data-cursor="BOOK">Book Online (GlossGenius)</a>
-          <a class="v6-btn v6-btn--gold-outline" href="tel:+14452147232">Call (445) 214-7232</a>
-        </div>
+        <a class="btn btn--primary btn--sm" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Similar</a>
       </div>
+    </div>
+  </dialog>
 
-      <div class="v6-footer__cols">
+  <!-- MONUMENTAL PRE-FOOTER AURA CTA -->
+  <section class="prefooter" aria-label="Book your appointment">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center;color:var(--gold-bright)">Southampton, PA · 5.0 ★ Google (156 Reviews)</p>
+      <h2 class="prefooter__h2">Ready for <em>effortless mornings?</em></h2>
+      <p class="lead" style="margin:0 auto 30px;color:rgba(255,255,255,0.78)">Book online in 30 seconds via GlossGenius, schedule a free 30-minute PMU consultation, or call our Southampton studio directly.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px">
+        <a class="btn btn--primary" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Online Now →</a>
+        <button type="button" class="btn btn--dark-ghost" data-open-drawer="Free Studio Consultation">Request Free Consult ($0)</button>
+        <a class="btn btn--dark-ghost" href="tel:+14452147232">Call (445) 214-7232</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURAL ESPRESSO FOOTER WITH TILTED CSS iPHONE STUDIO PREVIEWS -->
+  <footer class="footer" role="contentinfo">
+    <div class="wrap">
+      <div class="footer__grid">
         <div>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-            <img src="assets/logo-original.svg" width="42" height="29" alt="">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+            <img src="assets/logo-original.svg" width="42" height="30" alt="">
             <div>
               <div style="font-family:var(--f-serif);font-size:15px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase">Perfect Place Studio</div>
-              <div style="font-family:var(--f-serif);font-style:italic;font-size:13px;color:var(--v6-gold)">By Iryna Sakharova · Southampton, PA</div>
+              <div style="font-family:var(--f-serif);font-style:italic;font-size:13px;color:var(--gold-bright)">By Iryna Sakharova · Southampton, PA</div>
             </div>
           </div>
-          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,0.68);max-width:38ch">FDA-cleared MED808 Max 1200W diode laser hair removal under Medical Director supervision, machine-only permanent makeup, LED lashes, makeup artistry, and sugaring.</p>
-          <span style="display:inline-block;border:1px solid rgba(194,160,85,0.38);padding:6px 12px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--v6-gold)">Demo Concept · K&amp;D Code Atelier</span>
+          <p style="margin:0 0 18px;font-size:14.5px;line-height:1.62;color:rgba(255,255,255,0.68);max-width:36ch">FDA-cleared MED808 Max 1200W diode laser hair removal under Medical Director supervision, machine-only permanent makeup, LED lashes, makeup lessons, and sugaring.</p>
+          <span style="display:inline-block;padding:6px 13px;border-radius:999px;border:1px solid rgba(194,160,85,0.34);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-bright)">Flagship Demo · K&amp;D Code Atelier</span>
         </div>
 
         <div>
@@ -668,43 +825,100 @@
           <ul>
             <li><a href="laser.html">Diode Laser Hair Removal</a></li>
             <li><a href="pmu.html">Permanent Makeup (PMU)</a></li>
-            <li><a href="prices.html">Full Service Menu &amp; Packages</a></li>
-            <li><a href="portfolio.html">Healed Client Lookbook</a></li>
+            <li><a href="prices.html">Prices &amp; Bundles (70+)</a></li>
+            <li><a href="portfolio.html">Healed Client Portfolio</a></li>
             <li><a href="gift.html">3D Gift Card Atelier</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Client Resources</h4>
+          <h4>Client Care</h4>
           <ul>
             <li><a href="journal.html">Beauty &amp; Laser Journal (35)</a></li>
             <li><a href="care.html">Pre-Care &amp; Aftercare</a></li>
-            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">$0 PMU Consultation (30 Min)</a></li>
-            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">$0 Men’s Laser Consult + Patch</a></li>
-            <li><a href="https://perfectplacestudio.glossgenius.com/shop/packages" target="_blank" rel="noopener">20% Off Laser Packages</a></li>
+            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-c4818548-bd6b-4fc6-b200-164726737861" target="_blank" rel="noopener">$0 PMU Consultation</a></li>
+            <li><a href="https://perfectplacestudio.glossgenius.com/book?service_token=1000f-bf23dde6-eca3-47ed-beac-172c75d5a2b6" target="_blank" rel="noopener">$0 Men’s Laser Patch Test</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=260%20Knowles%20Ave%2C%20Unit%20116%2C%20Southampton%2C%20PA%2C%2018966" target="_blank" rel="noopener">Google Maps</a> · <a href="https://maps.apple.com/?address=260+Knowles+Ave+Unit+116,Southampton,PA+18966" target="_blank" rel="noopener">Apple Maps</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4>Southampton Studio</h4>
-          <ul>
-            <li><a href="contact.html">260 Knowles Ave, Unit 116<br>Southampton, PA 18966</a></li>
-            <li><a href="tel:+14452147232">(445) 214-7232</a></li>
-            <li><a href="mailto:perfectplacepmu@gmail.com">perfectplacepmu@gmail.com</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&query=260%20Knowles%20Ave%2C%20Unit%20116%2C%20Southampton%2C%20PA%2C%2018966" target="_blank" rel="noopener">Google Maps</a> · <a href="https://maps.apple.com/?address=260+Knowles+Ave+Unit+116,Southampton,PA+18966" target="_blank" rel="noopener">Apple Maps</a></li>
-            <li><a href="https://share.google/uWT4hjPYwpWDGJSqI" target="_blank" rel="noopener">5.0 ★ Google (156 Reviews)</a></li>
-          </ul>
+        <div style="text-align:center">
+          <h4>@perfectplace.pmu</h4>
+          <a href="https://www.instagram.com/perfectplace.pmu/" target="_blank" rel="noopener" aria-label="View Perfect Place Studio on Instagram">
+            <div class="ig-phones">
+              <div class="ig-phone ig-phone--1"><img src="ph/pmu-nano-01-s.webp" width="480" height="640" alt="Nano Brows preview" loading="lazy"></div>
+              <div class="ig-phone ig-phone--2"><img src="ph/pmu-lips-02-s.webp" width="480" height="640" alt="Lip Blush preview" loading="lazy"></div>
+            </div>
+          </a>
+          <div style="font-size:12.5px;color:rgba(255,255,255,0.68)">
+            <a href="tel:+14452147232" style="color:#fff;font-weight:500">(445) 214-7232</a> · 260 Knowles Ave, Unit 116
+          </div>
         </div>
       </div>
 
-      <div class="v6-footer__legal">
-        <span>© 2024–2026 Perfect Place Studio · 260 Knowles Ave, Unit 116, Southampton, PA 18966</span>
+      <div class="footer__legal">
+        <span>© 2024–2026 Perfect Place Studio · Southampton, PA 18966</span>
         <span>Afterpay · Affirm · Klarna accepted. Individual treatment results vary.</span>
       </div>
     </div>
+    <div class="footer__wordmark" aria-hidden="true">PERFECT PLACE</div>
   </footer>
 
-  <script src="assets/site.js?v=9"></script>
-  <script src="assets/atelier-v6.js?v=9"></script>
+  <!-- PERSISTENT FLOATING MOBILE THUMB DOCK -->
+  <nav class="mbar" id="ppMbar" aria-label="Quick studio actions">
+    <a class="mbar__sec" href="tel:+14452147232">Call</a>
+    <button type="button" class="mbar__sec" data-open-drawer="Free Studio Consultation">$0 Consult</button>
+    <a class="mbar__pri" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book Online</a>
+  </nav>
+
+  <!-- GLOBAL SLIDE-OVER CONSULTATION / QUICK BOOKING DRAWER -->
+  <div class="drawer-bg" id="ppDrawerBg"></div>
+  <aside class="drawer" id="ppDrawer" aria-hidden="true" aria-label="Free Studio Consultation">
+    <div>
+      <div class="drawer__head">
+        <div>
+          <p class="eyebrow eyebrow--burgundy" style="margin-bottom:4px">Zero Deposit · Southampton, PA</p>
+          <strong style="font-family:var(--f-serif);font-size:22px">Free Consultation</strong>
+        </div>
+        <button type="button" class="drawer__close" id="ppDrawerClose" aria-label="Close">✕</button>
+      </div>
+
+      <div style="padding:14px 16px;border-radius:14px;background:var(--silk);border:1px solid var(--line-gold);margin-bottom:20px;font-size:13.5px">
+        <span style="color:var(--muted);display:block;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:2px">Selected Topic</span>
+        <strong id="ppDrawerContext" style="color:var(--ink)">Free Studio Consultation</strong>
+      </div>
+
+      <form id="ppDrawerForm">
+        <input type="hidden" id="drService" name="service" value="Free Studio Consultation">
+        <div class="field">
+          <label for="drName">Your Name</label>
+          <input id="drName" name="name" type="text" required placeholder="e.g., Rachel Carter">
+        </div>
+        <div class="field">
+          <label for="drContact">Phone Number or Email</label>
+          <input id="drContact" name="contact" type="text" required placeholder="(215) 555-0194 or email">
+        </div>
+        <div class="field">
+          <label for="drTime">Preferred Callback Window</label>
+          <select id="drTime" name="window">
+            <option>Morning (9:00 AM – 12:00 PM ET)</option>
+            <option>Afternoon (12:00 PM – 4:00 PM ET)</option>
+            <option>Evening (4:00 PM – 7:00 PM ET)</option>
+            <option>Text / SMS Preferred</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary" style="width:100%;margin-top:6px">Request Free Callback</button>
+        <p id="ppDrawerMsg" style="font-size:13px;color:var(--muted);margin-top:12px">No deposit required. We respond by call or text within 2 business hours.</p>
+      </form>
+    </div>
+
+    <div style="padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px">
+      <a class="btn btn--dark" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener" style="width:100%">Or Pick a Time Live on GlossGenius →</a>
+      <a class="btn btn--ghost" href="tel:+14452147232" style="width:100%">Call (445) 214-7232 Directly</a>
+    </div>
+  </aside>
+
+  <script src="assets/v7.js?v=10"></script>
+  <script type="module" src="assets/hero-3d.js?v=10"></script>
 </body>
 </html>

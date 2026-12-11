@@ -5,149 +5,221 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <title>3D Gift Atelier — Perfect Place Studio, Southampton PA</title>
-  <meta name="description" content="Design a bespoke digital or wax-sealed studio gift certificate for laser hair removal, permanent makeup, or beauty treatments at Perfect Place Studio in Southampton, PA.">
-  <meta name="theme-color" content="#1c1513">
+  <meta name="description" content="Design a bespoke digital or wax-sealed luxury gift certificate for diode laser hair removal, permanent makeup, or beauty treatments at Perfect Place Studio in Southampton, PA.">
+  <meta name="theme-color" content="#15100e">
   <link rel="icon" type="image/svg+xml" href="assets/logo-original.svg">
-  <link rel="stylesheet" href="assets/fonts.css?v=9">
-  <link rel="stylesheet" href="assets/site.css?v=9">
-  <link rel="stylesheet" href="assets/motion-pro.css?v=9">
-  <link rel="stylesheet" href="assets/gift.css?v=9">
+  <link rel="stylesheet" href="assets/fonts.css?v=10">
+  <link rel="stylesheet" href="assets/gift-v7.css?v=10">
 </head>
-<body class="ga-page" data-mat="silk">
-  <div class="ga-amb" aria-hidden="true"></div>
-  <div class="ga-lines" aria-hidden="true"></div>
+<body data-mat="silk">
+  <div class="ga-spot" aria-hidden="true"></div>
+  <div class="ga-grain" aria-hidden="true"></div>
+  <div class="ga-dust" id="gaDust" aria-hidden="true"></div>
+  <div class="ga-watermark" aria-hidden="true">PERFECT PLACE</div>
 
-  <!-- FLOATING MINIMAL 3-PART HEADER -->
-  <header class="ga-top">
-    <a class="ga-brand" href="index.html" aria-label="Return to Perfect Place Studio">
+  <!-- MINIMAL ATELIER HEADER -->
+  <header class="ga-hdr">
+    <a class="ga-brand" href="index.html">
       <img src="assets/logo-original.svg" width="38" height="27" alt="">
-      <span><b>Perfect Place</b><small>Gift Atelier</small></span>
+      <span><b>Perfect Place</b><small>3D Gift Atelier</small></span>
     </a>
 
-    <nav class="ga-tabs" aria-label="Gift Atelier steps">
-      <button type="button" class="is-on" data-gtab="0">01 Value</button>
-      <button type="button" data-gtab="1">02 Material</button>
-      <button type="button" data-gtab="2">03 Personalize</button>
-      <button type="button" data-gtab="3">04 Envelope</button>
-    </nav>
+    <div class="ga-prog-track" aria-hidden="true">
+      <div class="ga-prog-fill" id="gaProgFill"></div>
+    </div>
 
-    <div class="ga-top-r">
-      <button type="button" class="ga-pill-btn" id="gaFlip">Flip 3D</button>
-      <a class="ga-pill-btn ga-close" href="index.html" aria-label="Close Gift Atelier">✕</a>
+    <div class="ga-hdr-r">
+      <span class="ga-step-txt" id="gaStepTxt">Gift Atelier</span>
+      <button type="button" class="ga-pill" id="gaFlipBtn">Flip 3D</button>
+      <a class="ga-pill" href="index.html">← Studio</a>
     </div>
   </header>
 
-  <!-- CENTERPIECE 100vh JEWELRY SHOWCASE -->
-  <main class="ga-stage">
-    <div class="ga-title">
-      <span>Southampton, PA · Digital or Wax-Sealed Envelope</span>
-      <h1>Bespoke Studio <em>Gift Certificate</em></h1>
-    </div>
+  <main class="ga-main">
+    <!-- LEFT: 3D JEWELRY CARD + WATCHMAKER ORBITAL HALO + 4-STAGE ENVELOPE -->
+    <section class="ga-stage" aria-label="Live 3D Gift Certificate Preview">
+      <div class="ga-orbit-wrap" id="gaOrbitWrap">
+        <div class="ga-halo" aria-hidden="true">
+          <div class="r1"></div>
+          <div class="r2"></div>
+          <div class="r3"></div>
+        </div>
 
-    <div class="ga-scene">
-      <div class="ga-halo" aria-hidden="true"></div>
-
-      <div class="ga-tilt" id="gaTilt">
+        <!-- Interactive 3D Card -->
         <div class="ga-card3d" id="gaCard3d">
-          <div class="gface gface--silk">
-            <div class="gface__shine" aria-hidden="true"></div>
-            <div class="gface__top">
-              <div style="display:flex;align-items:center;gap:10px">
-                <img src="assets/logo-original.svg" width="36" height="25" alt="">
-                <span class="gface__brand">Perfect Place</span>
+          <div class="ga-face ga-face--front">
+            <div class="ga-stripe" aria-hidden="true"></div>
+            <div class="ga-shine" aria-hidden="true"></div>
+            <div class="ga-sweep" aria-hidden="true"></div>
+
+            <div class="ga-card-top">
+              <img src="assets/logo-original.svg" width="34" height="24" alt="">
+              <span>Gift Certificate</span>
+            </div>
+
+            <div>
+              <div class="ga-card-val" id="gaCardVal">$250</div>
+              <div class="ga-card-exp" id="gaCardExp">Custom Studio Credit</div>
+            </div>
+
+            <div class="ga-card-foot">
+              <div class="ga-card-for">
+                <small>Presented To</small>
+                <strong id="gaCardTo">Sarah</strong>
               </div>
-              <span class="gface__kind">Gift Certificate</span>
-            </div>
-            <div class="gface__val">
-              <small id="gaSub">Redeemable for Laser, PMU &amp; Studio Care</small>
-              <span id="gaVal">$250</span>
-            </div>
-            <div class="gface__bot">
-              <span id="gaTo">Perfect Place Guest</span>
-              <span>Southampton, PA</span>
+              <span style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;opacity:0.65">Southampton, PA</span>
             </div>
           </div>
 
-          <div class="gface gface--back gface--silk">
-            <div class="gface__shine" aria-hidden="true"></div>
-            <div class="gface__top">
-              <span class="gface__brand">Personal Note</span>
-              <span class="gface__kind">No. PP-2026</span>
-            </div>
-            <p class="gface__msg" id="gaMsg">“Time set aside just for you — calm care, natural beauty, and effortless mornings.”</p>
-            <div class="gface__bot">
-              <span id="gaFrom">Perfect Place Studio</span>
-              <span>(445) 214-7232</span>
-            </div>
+          <div class="ga-face ga-face--back">
+            <div class="ga-stripe" aria-hidden="true"></div>
+            <div class="ga-shine" aria-hidden="true"></div>
+            <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.65">Personal Note</span>
+            <div class="ga-back-msg" id="gaBackMsg">“Wishing you effortless mornings &amp; pure self-care at Perfect Place Studio.”</div>
+            <div class="ga-back-from" id="gaBackFrom">— With love</div>
+          </div>
+        </div>
+
+        <!-- 4-Stage 3D Wax-Sealed Envelope Finale -->
+        <div class="ga-env" id="gaEnv" aria-hidden="true">
+          <div class="ga-env__flap"></div>
+          <div class="ga-wax">PP</div>
+          <div class="ga-sparks" id="gaSparks"></div>
+          <div class="ga-env__to">
+            <div><span>Perfect Place Studio</span><br><strong id="gaEnvTo">For Sarah</strong></div>
+            <strong id="gaEnvVal" style="font-style:normal">$250</strong>
           </div>
         </div>
       </div>
 
-      <!-- Velvet Sleeve Envelope (slides up on Step 04) -->
-      <div class="ga-sleeve" id="gaSleeve" aria-live="polite">
-        <div class="ga-sleeve__txt">
-          <small>Presentation</small>
-          <b id="gaSleeveTitle">Instant Digital Certificate</b>
-          <span id="gaSleeveSub">Delivered via official GlossGenius portal in seconds</span>
-        </div>
-        <div class="ga-wax" aria-hidden="true">PP</div>
+      <div class="ga-horizon" aria-hidden="true"></div>
+
+      <div class="ga-recap">
+        <div class="ga-recap__item"><span>01 · For</span><strong>Sarah</strong></div>
+        <div class="ga-recap__item"><span>02 · Value</span><strong>$250</strong></div>
+        <div class="ga-recap__item"><span>03 · Finish</span><strong>Ivory Silk</strong></div>
+        <div class="ga-recap__item"><span>04 · Note</span><strong>Engraved</strong></div>
+        <div class="ga-recap__item"><span>05 · Seal</span><strong>—</strong></div>
       </div>
-    </div>
+    </section>
+
+    <!-- RIGHT: 5-STEP BESPOKE DESIGNER PANEL -->
+    <section class="ga-panel">
+      <!-- INTRO -->
+      <div class="ga-pane is-on" data-step="0">
+        <p class="ga-step-num">Bespoke Studio Gifting · Southampton, PA</p>
+        <h1 class="ga-h1">Gift radiant <em>confidence.</em></h1>
+        <p class="ga-sub">Craft a personalized digital GlossGenius gift card or a wax-sealed studio envelope in 60 seconds. Redeemable toward MED808 Max laser courses, permanent makeup, LED lashes, or makeup lessons.</p>
+        <div class="ga-actions">
+          <button type="button" class="ga-btn ga-btn--pri" data-go="1">Start Designing →</button>
+          <a class="ga-btn ga-btn--sec" href="https://perfectplacestudio.glossgenius.com/shop/gift-cards" target="_blank" rel="noopener">Quick Buy on GlossGenius</a>
+        </div>
+      </div>
+
+      <!-- STEP 1: RECIPIENT -->
+      <div class="ga-pane" data-step="1">
+        <p class="ga-step-num">01 / 05 · Recipient</p>
+        <h2 class="ga-h1">Who is this <em>gift for?</em></h2>
+        <p class="ga-sub">Watch their name appear live in foil typography on the 3D card.</p>
+        <input class="ga-input" id="gaToInput" type="text" value="Sarah" placeholder="Recipient’s name">
+        <div class="ga-chips">
+          <button type="button" class="ga-chip" data-to-chip="Mom">Mom</button>
+          <button type="button" class="ga-chip" data-to-chip="My Wife">My Wife</button>
+          <button type="button" class="ga-chip" data-to-chip="Best Friend">Best Friend</button>
+          <button type="button" class="ga-chip" data-to-chip="Self-Care Treat">Self-Care Treat</button>
+        </div>
+        <div class="ga-actions">
+          <button type="button" class="ga-btn ga-btn--pri" data-go="2">Choose Value →</button>
+          <button type="button" class="ga-btn ga-btn--sec" data-go="0">Back</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: VALUE OR EXPERIENCE -->
+      <div class="ga-pane" data-step="2">
+        <p class="ga-step-num">02 / 05 · Value or Signature Experience</p>
+        <h2 class="ga-h1">Select an <em>amount.</em></h2>
+        <p class="ga-sub">Pick a classic credit amount or match a signature Perfect Place treatment.</p>
+        <div class="ga-chips">
+          <button type="button" class="ga-chip" data-val-chip="50" data-exp-label="Studio Gift Credit">$50</button>
+          <button type="button" class="ga-chip" data-val-chip="100" data-exp-label="Studio Gift Credit">$100</button>
+          <button type="button" class="ga-chip is-on" data-val-chip="250" data-exp-label="Custom Studio Credit">$250</button>
+          <button type="button" class="ga-chip" data-val-chip="500" data-exp-label="Ombré Powder Brows or Lip Blush">$500</button>
+          <button type="button" class="ga-chip" data-val-chip="317" data-exp-label="Underarms 6-Session Laser (-20%)">Underarms Laser ($317)</button>
+          <button type="button" class="ga-chip" data-val-chip="600" data-exp-label="Machine Nano Brows by Iryna">Nano Brows ($600)</button>
+        </div>
+        <input class="ga-input" id="gaValInput" type="number" min="25" max="5000" value="250" placeholder="Custom amount ($)">
+        <div class="ga-actions">
+          <button type="button" class="ga-btn ga-btn--pri" data-go="3">Choose Material →</button>
+          <button type="button" class="ga-btn ga-btn--sec" data-go="1">Back</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: MATERIAL FINISH -->
+      <div class="ga-pane" data-step="3">
+        <p class="ga-step-num">03 / 05 · Card Finish</p>
+        <h2 class="ga-h1">Choose the <em>material.</em></h2>
+        <p class="ga-sub">Tap any palette finish from the Perfect Place studio aesthetic.</p>
+        <div class="ga-mats">
+          <button type="button" class="ga-mat is-on" data-mat-pick="silk">
+            <div class="ga-swatch" style="background:linear-gradient(135deg,#fff,#eadcc9)"></div>
+            <strong>Ivory Silk</strong><br><small style="color:var(--g-muted)">Pure studio white &amp; gold ribbon</small>
+          </button>
+          <button type="button" class="ga-mat" data-mat-pick="espresso">
+            <div class="ga-swatch" style="background:linear-gradient(135deg,#2a1f1c,#140f0d)"></div>
+            <strong>Espresso Noir</strong><br><small style="color:var(--g-muted)">Deep dark velvet &amp; champagne</small>
+          </button>
+          <button type="button" class="ga-mat" data-mat-pick="bordeaux">
+            <div class="ga-swatch" style="background:linear-gradient(135deg,#b51010,#5e0404)"></div>
+            <strong>Bordeaux Velvet</strong><br><small style="color:var(--g-muted)">Signature noble burgundy</small>
+          </button>
+          <button type="button" class="ga-mat" data-mat-pick="gold">
+            <div class="ga-swatch" style="background:linear-gradient(135deg,#ebd08c,#bc9645)"></div>
+            <strong>Brushed Champagne</strong><br><small style="color:var(--g-muted)">Metallic gold &amp; espresso ink</small>
+          </button>
+        </div>
+        <div class="ga-actions">
+          <button type="button" class="ga-btn ga-btn--pri" data-go="4">Engrave Personal Note →</button>
+          <button type="button" class="ga-btn ga-btn--sec" data-go="2">Back</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: PERSONAL NOTE (AUTO-FLIPS 3D CARD 180 DEG!) -->
+      <div class="ga-pane" data-step="4">
+        <p class="ga-step-num">04 / 05 · Back Engraving</p>
+        <h2 class="ga-h1">Write your <em>message.</em></h2>
+        <p class="ga-sub">The card automatically flipped 180° — your words engrave live in italic serif.</p>
+        <textarea class="ga-textarea" id="gaNoteInput" rows="3">Wishing you effortless mornings &amp; pure self-care at Perfect Place Studio.</textarea>
+        <input class="ga-input" id="gaFromInput" type="text" value="With love" placeholder="From (optional)">
+        <div class="ga-chips">
+          <button type="button" class="ga-chip" data-note-chip="Happy Birthday! Treat yourself to effortless mornings.">Birthday</button>
+          <button type="button" class="ga-chip" data-note-chip="Thank you for everything you do. Enjoy a serene afternoon at Perfect Place.">Thank You</button>
+          <button type="button" class="ga-chip" data-note-chip="You deserve the finest care in Southampton. With all my love.">Anniversary</button>
+        </div>
+        <div class="ga-actions">
+          <button type="button" class="ga-btn ga-btn--pri" data-go="5">Seal in 3D Envelope →</button>
+          <button type="button" class="ga-btn ga-btn--sec" data-go="3">Back</button>
+        </div>
+      </div>
+
+      <!-- STEP 5: SEALED 3D ENVELOPE FINALE -->
+      <div class="ga-pane" data-step="5">
+        <p class="ga-step-num">05 / 05 · Sealed &amp; Ready</p>
+        <h2 class="ga-h1">Your gift is <em>sealed.</em></h2>
+        <p class="ga-sub">Complete instant digital delivery online via GlossGenius, or call our Southampton studio to reserve a physical wax-sealed envelope for pickup at 260 Knowles Ave, Unit 116.</p>
+        <div class="ga-chips">
+          <button type="button" class="ga-chip is-on" data-deliv="GlossGenius Digital">Instant Digital (Email / SMS)</button>
+          <button type="button" class="ga-chip" data-deliv="Wax-Sealed Pickup">Wax-Sealed Studio Envelope (Southampton)</button>
+        </div>
+        <div class="ga-actions">
+          <a class="ga-btn ga-btn--pri" href="https://perfectplacestudio.glossgenius.com/shop/gift-cards" target="_blank" rel="noopener">Complete on GlossGenius →</a>
+          <a class="ga-btn ga-btn--sec" href="tel:+14452147232">Call (445) 214-7232</a>
+          <button type="button" class="ga-btn ga-btn--sec" data-go="1">Edit Card</button>
+        </div>
+        <p style="font-size:12px;color:var(--g-muted);margin-top:16px">Gift certificates are final sale and redeemable toward any service or package at Perfect Place Studio.</p>
+      </div>
+    </section>
   </main>
 
-  <!-- FLOATING APPLE/MACOS GLASS BOTTOM DOCK -->
-  <div class="ga-dock-wrap">
-    <div class="ga-dock" role="region" aria-label="Gift Card Configurator">
-      <!-- Panel 0: Value & Signature Experiences -->
-      <div class="ga-panel is-on" data-gpanel="0">
-        <div class="ga-chips">
-          <button type="button" class="ga-chip" data-val="$50" data-sub="Studio credit · lashes, brows, or sugaring">$50</button>
-          <button type="button" class="ga-chip" data-val="$100" data-sub="PMU touch-up or laser zone visit">$100</button>
-          <button type="button" class="ga-chip is-on" data-val="$250" data-sub="Redeemable for Laser, PMU &amp; Studio Care">$250</button>
-          <button type="button" class="ga-chip" data-val="$500" data-sub="Ombré Powder Brows or Lip Blush">$500</button>
-          <button type="button" class="ga-chip" data-val="Nano Brows · $600" data-sub="Gentle machine hair strokes · 120 min">Nano Brows · $600</button>
-          <button type="button" class="ga-chip" data-val="Braz + Underarms 6-Pkg · $864" data-sub="Women's MED808 Max diode course (Save $216)">Laser 6-Pkg · $864</button>
-          <button type="button" class="ga-chip" data-val="Makeup Lesson · $300" data-sub="2-hour 1-on-1 mastery with Maria">Makeup Lesson · $300</button>
-        </div>
-      </div>
-
-      <!-- Panel 1: Luxury Card Material -->
-      <div class="ga-panel" data-gpanel="1">
-        <div class="ga-chips">
-          <button type="button" class="ga-chip is-on" data-mat-pick="silk" data-mat-name="White Silk"><i class="sw" style="background:#f5efe6"></i>White Silk &amp; Gold</button>
-          <button type="button" class="ga-chip" data-mat-pick="espresso" data-mat-name="Espresso Noir"><i class="sw" style="background:#211917"></i>Espresso Noir #211917</button>
-          <button type="button" class="ga-chip" data-mat-pick="burgundy" data-mat-name="Burgundy Velvet"><i class="sw" style="background:#980808"></i>Burgundy Velvet #980808</button>
-          <button type="button" class="ga-chip" data-mat-pick="champagne" data-mat-name="Champagne Gold"><i class="sw" style="background:#d6bc84"></i>Champagne Gold Foil</button>
-        </div>
-      </div>
-
-      <!-- Panel 2: Personalize (Card flips 180° in 3D!) -->
-      <div class="ga-panel" data-gpanel="2">
-        <div class="ga-inputs">
-          <input class="ga-inp" id="gaInpTo" maxlength="26" placeholder="Recipient name (e.g. Elena)" aria-label="Recipient name">
-          <input class="ga-inp" id="gaInpFrom" maxlength="26" placeholder="From (e.g. With love, Alex)" aria-label="From">
-          <input class="ga-inp" id="gaInpMsg" maxlength="110" placeholder="Personal message on card back…" aria-label="Personal message">
-        </div>
-      </div>
-
-      <!-- Panel 3: Delivery & Envelope -->
-      <div class="ga-panel" data-gpanel="3">
-        <div class="ga-chips">
-          <button type="button" class="ga-chip is-on" data-del-pick="digital">Instant Digital Gift Card (GlossGenius)</button>
-          <button type="button" class="ga-chip" data-del-pick="studio">Wax-Sealed Studio Envelope (Southampton Pickup)</button>
-        </div>
-      </div>
-
-      <div class="ga-dock-foot">
-        <div class="ga-summary" id="gaSum"><b>$250</b> White Silk · Instant GlossGenius Digital</div>
-        <div class="btn-row">
-          <button type="button" class="btn btn--secondary btn--sm" style="color:#fff;border-color:rgba(255,255,255,.22)" data-gnext>Next Step →</button>
-          <a class="btn btn--primary btn--sm" href="https://perfectplacestudio.glossgenius.com/shop/gift-cards" target="_blank" rel="noopener">Buy on GlossGenius</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="assets/gift.js?v=9"></script>
+  <script src="assets/gift-v7.js?v=10"></script>
 </body>
 </html>
