@@ -81,9 +81,59 @@
     var themeIcon = isNoir ? '☀' : '☾';
     var themeTitle = isNoir ? 'Переключить на светлый алебастр' : 'Переключить на тёмный бархат';
 
-    var navHtml = navItems.map(function (n) {
-      return '<a href="' + n.href + '"' + (PAGE === n.id ? ' class="is-active"' : '') + '>' + n.label + '</a>';
-    }).join('');
+    var navHtml =
+      '<button type="button" class="nav-trigger" id="megaTrigger" aria-expanded="false" aria-controls="megaMenu">Направления <span class="nav-caret" aria-hidden="true">▾</span></button>' +
+      '<a href="' + (PAGE === 'home' ? '#enigma-lab' : 'laser.html') + '"' + (PAGE === 'laser' ? ' class="is-active"' : '') + '>ENIGMA&nbsp;5</a>' +
+      '<a href="' + (PAGE === 'home' ? '#protocol-quiz' : 'index.html#protocol-quiz') + '">Подбор&nbsp;30с</a>' +
+      '<a href="prices.html"' + (PAGE === 'prices' ? ' class="is-active"' : '') + '>Прайс</a>' +
+      '<a href="gift.html"' + (PAGE === 'gift' ? ' class="is-active"' : '') + '>Сертификаты</a>' +
+      '<a href="contacts.html"' + (PAGE === 'contacts' ? ' class="is-active"' : '') + '>Контакты</a>';
+
+    var megaHtml =
+      '<div class="mega-menu" id="megaMenu" aria-hidden="true">' +
+        '<div class="mega-grid">' +
+          '<div>' +
+            '<span class="mega-col-title">Направления и&nbsp;актуальные цены</span>' +
+            '<div class="mega-list">' +
+              '<a class="mega-item" href="prices.html#cat-laser5"><span><b>ENIGMA 2000W · «5&nbsp;сеансов»</b><small>Единственный в&nbsp;Долгопрудном · 70–90% после 1-го визита</small></span><span class="mega-item-r tnum">от&nbsp;2&nbsp;500&nbsp;₽<span class="mega-badge">−50%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-laser-classic"><span><b>Классическая ЛЭ ENIGMA</b><small>Мужской прайс +20% · утренние окна</small></span><span class="mega-item-r tnum">от&nbsp;2&nbsp;000&nbsp;₽<span class="mega-badge">−10%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-morpheus"><span><b>Morpheus&nbsp;8 · RF-лифтинг</b><small>Лицо, веки, шея, декольте · эффект 3–4&nbsp;года</small></span><span class="mega-item-r tnum">от&nbsp;17&nbsp;600&nbsp;₽<span class="mega-badge">−20%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-tattoo"><span><b>PERMANENT LASTIK M-PRO</b><small>Удаление ПМ и&nbsp;тату в&nbsp;режиме моноимпульс</small></span><span class="mega-item-r tnum">от&nbsp;1&nbsp;500&nbsp;₽<span class="mega-badge">−20%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-wax-w"><span><b>Полимерная депиляция</b><small>От&nbsp;Чемпиона Мира · жен. и&nbsp;муж.</small></span><span class="mega-item-r tnum">от&nbsp;800&nbsp;₽<span class="mega-badge">−10%</span></span></a>' +
+              '<a class="mega-item" href="prices.html#cat-cosmo"><span><b>Эстетическая косметология</b><small>УЗ-чистка 8&nbsp;этапов · EVASION · экзосомы · фотоомоложение</small></span><span class="mega-item-r tnum">от&nbsp;4&nbsp;500&nbsp;₽</span></a>' +
+              '<a class="mega-item" href="school.html"><span><b>Школа Натальи Трус</b><small>Курсы WAX-микс, бикини 15&nbsp;мин · модели 1&nbsp;000&nbsp;₽</small></span><span class="mega-item-r tnum">от&nbsp;8&nbsp;000&nbsp;₽</span></a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mega-spot">' +
+            '<span class="mega-col-title">Впервые у&nbsp;нас? Без&nbsp;риска</span>' +
+            '<button type="button" class="mega-card dark" data-open-book="new">' +
+              '<b>Бесплатный тест 10×10&nbsp;см · 0&nbsp;₽</b>' +
+              '<p>15&nbsp;минут на&nbsp;ENIGMA&nbsp;2000W + консультация специалиста. Проверьте ощущения на&nbsp;коже до&nbsp;покупки курса.</p>' +
+              '<span class="go">Записаться за 0 ₽ →</span>' +
+            '</button>' +
+            '<a class="mega-card" href="' + (PAGE === 'home' ? '#protocol-quiz' : 'index.html#protocol-quiz') + '">' +
+              '<b>Подбор протокола за&nbsp;30&nbsp;сек</b>' +
+              '<p>3&nbsp;коротких вопроса → точная процедура и&nbsp;ваша персональная скидка до&nbsp;−50%.</p>' +
+              '<span class="go">Запустить подбор →</span>' +
+            '</a>' +
+            '<div class="micro" style="color:var(--ink-subtle);margin-top:8px">5,0 ★ · 56 отзывов · Чемпион Мира Наталья Трус</div>' +
+          '</div>' +
+          '<div class="mega-reg">' +
+            '<span class="mega-col-title" style="margin-bottom:4px">Постоянным клиентам</span>' +
+            '<a class="btn btn-primary btn-sm" href="' + NT.yclients + '" target="_blank" rel="noopener">Онлайн-запись YCLIENTS</a>' +
+            '<div class="mega-reg-links">' +
+              '<a href="prices.html"><span>Полный прайс-лист (100+ услуг)</span><span>→</span></a>' +
+              '<a href="gift.html"><span>3D-ателье сертификатов</span><span>→</span></a>' +
+              '<a href="' + NT.tgChat + '" target="_blank" rel="noopener"><span>Telegram @trusnatalya</span><span>→</span></a>' +
+              '<a href="about.html"><span>Команда и&nbsp;стерилизация</span><span>→</span></a>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--ink-muted);line-height:1.48">' +
+              '<a class="tnum" href="' + NT.telHref + '" style="font-weight:600;color:var(--ink);display:block;margin-bottom:4px">' + NT.phone + '</a>' +
+              'Первомайская&nbsp;ул.,&nbsp;17 · Пн–Пт 09:00–22:00<br>Оплата в&nbsp;студии — наличными' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
 
     var drawerNavHtml = navItems.map(function (n, idx) {
       return '<a href="' + n.href + '"><b>' + n.label + '</b><span>0' + (idx + 1) + '</span></a>';
@@ -91,8 +141,9 @@
 
     var headerHtml =
       '<a class="skip-link" href="#main">Перейти к содержанию</a>' +
+      '<div class="mega-scrim" id="megaScrim" aria-hidden="true"></div>' +
       '<header class="site-header" id="siteHeader">' +
-        '<div class="wrap hdr-inner">' +
+        '<div class="hdr-shell">' +
           '<a class="brand" href="index.html" aria-label="Natalia Trus Studio — на главную">' +
             BRAND_SVG +
             '<span class="brand-text">' +
@@ -105,9 +156,11 @@
             '<span class="live-status" title="Текущий статус по Москве"><i class="live-dot"' + (st.open ? '' : ' style="background:var(--accent)"') + '></i>' + st.text + '</span>' +
             '<a class="hdr-tel tnum" href="' + NT.telHref + '">' + NT.phone + '</a>' +
             '<button type="button" class="theme-pill" id="themeToggle" title="' + themeTitle + '" aria-label="' + themeTitle + '">' + themeIcon + '</button>' +
-            '<button type="button" class="btn btn-primary hdr-cta" data-open-book="new">Записаться</button>' +
+            '<button type="button" class="btn btn-primary hdr-cta" data-magnetic data-open-book="new">Записаться</button>' +
             '<button type="button" class="burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="navDrawer" aria-label="Открыть меню"><span></span><span></span></button>' +
           '</div>' +
+          '<div class="hdr-progress-wrap" aria-hidden="true"><span data-scroll-progress></span></div>' +
+          megaHtml +
         '</div>' +
       '</header>' +
       '<div class="nav-drawer" id="navDrawer" aria-hidden="true">' +
@@ -334,6 +387,43 @@
       });
     }
 
+    /* Mega-Menu Hover + Click Intent + Scrim Backdrop */
+    var megaTrg = document.getElementById('megaTrigger');
+    var megaMenu = document.getElementById('megaMenu');
+    var megaScrim = document.getElementById('megaScrim');
+    var megaTimer = 0;
+    function setMega(open) {
+      if (!megaTrg || !megaMenu) return;
+      clearTimeout(megaTimer);
+      megaMenu.classList.toggle('open', open);
+      megaMenu.setAttribute('aria-hidden', String(!open));
+      megaTrg.setAttribute('aria-expanded', String(open));
+      if (megaScrim) megaScrim.classList.toggle('open', open);
+    }
+    if (megaScrim) megaScrim.addEventListener('click', function () { setMega(false); });
+    if (megaTrg && megaMenu) {
+      var megaOpenedAt = 0;
+      megaTrg.addEventListener('mouseenter', function () {
+        if (window.innerWidth > 1040 && !megaMenu.classList.contains('open')) {
+          megaOpenedAt = Date.now();
+          setMega(true);
+        }
+      });
+      megaTrg.addEventListener('click', function () {
+        if (megaMenu.classList.contains('open') && Date.now() - megaOpenedAt < 500) return;
+        setMega(!megaMenu.classList.contains('open'));
+      });
+      megaTrg.addEventListener('mouseleave', function () { megaTimer = setTimeout(function () { setMega(false); }, 220); });
+      megaMenu.addEventListener('mouseenter', function () { clearTimeout(megaTimer); });
+      megaMenu.addEventListener('mouseleave', function () { megaTimer = setTimeout(function () { setMega(false); }, 220); });
+      megaMenu.querySelectorAll('a, button').forEach(function (el) {
+        el.addEventListener('click', function () { setMega(false); });
+      });
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#megaMenu') && !e.target.closest('#megaTrigger')) setMega(false);
+      });
+    }
+
     /* Theme Toggle */
     var themeBtn = document.getElementById('themeToggle');
     if (themeBtn) {
@@ -401,6 +491,7 @@
         if (lb) lb.classList.remove('open');
         var aiP = document.getElementById('aiPanel');
         if (aiP) aiP.classList.remove('open');
+        setMega(false);
       }
     });
 
@@ -517,16 +608,16 @@
     }
     updateOfferModalLink();
 
-    /* Auto-trigger 5-Second Special Offer ONLY on homepage, when not ?nopopup=1, not seen, and user hasn't engaged */
+    /* Auto-trigger Smart Special Offer ONLY on homepage, when not ?nopopup=1, not seen, and user hasn't engaged */
     var noPopup = location.search.indexOf('nopopup=1') !== -1;
     var seen = false;
     try { seen = sessionStorage.getItem('nt_offer_seen') === '1'; } catch (e) {}
     if (PAGE === 'home' && !noPopup && !seen) {
       setTimeout(function () {
-        if (!userEngaged && !document.querySelector('.book-drawer.open, .ai-panel.open, .nav-drawer.open')) {
+        if (!userEngaged && !document.querySelector('.book-drawer.open, .ai-panel.open, .nav-drawer.open, .mega-menu.open')) {
           openOfferModal();
         }
-      }, 5200);
+      }, 16000);
     }
 
     /* Lightbox */
@@ -700,7 +791,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. HERO CHOREOGRAPHED ENTRANCE (ONE-TIME)
+     4. HERO CHOREOGRAPHED ENTRANCE & 3-SLIDE STUDIO SHOWCASE DOCK
      ------------------------------------------------------------------------ */
   function initHeroEntrance() {
     requestAnimationFrame(function () {
@@ -708,33 +799,52 @@
         document.documentElement.classList.add('is-entered');
       });
     });
+
+    var dockBtns = document.querySelectorAll('.hero-dock-btn');
+    var slides = document.querySelectorAll('.hero-slide-img');
+    var telLeft = document.getElementById('heroTelLeft');
+    var telRight = document.getElementById('heroTelRight');
+    var META = [
+      ['НАТАЛЬЯ ТРУС · ЧЕМПИОН МИРА', '41 ОТЗЫВ В YCLIENTS'],
+      ['ENIGMA 2000W · 3-Й В РОССИИ', 'ОХЛАЖДЕНИЕ −10 °C · 808 NM'],
+      ['ПЕРВОМАЙСКАЯ, 17 · ДОЛГОПРУДНЫЙ', 'ХОРОШЕЕ МЕСТО 2026 · 5,0 ★']
+    ];
+    if (dockBtns.length && slides.length) {
+      dockBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          dockBtns.forEach(function (b, i) { b.classList.toggle('on', i === idx); });
+          slides.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
+          if (telLeft) telLeft.textContent = META[idx][0];
+          if (telRight) telRight.textContent = META[idx][1];
+        });
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
-     5. SECTION 02: INTERACTIVE ENIGMA 2000W PROTOCOL LAB (5 VS 15)
+     5. SECTION 02: INTERACTIVE BODY-ZONE ENIGMA MAP + 5 VS 15 PROTOCOL LAB
      ------------------------------------------------------------------------ */
   function initEnigmaLab() {
-    var segWrap = document.getElementById('enigmaSeg');
-    if (!segWrap) return;
+    var mapStage = document.getElementById('bodyMapStage');
+    if (!mapStage) return;
 
     var ZONES = [
-      { id: 'underarms', name: 'Подмышки',        first: 2500, full: 5000,  course: 22500, classicRef: 2200, dur: '35 мин' },
-      { id: 'face',      name: 'Лицо',            first: 3000, full: 6000,  course: 27000, classicRef: 2500, dur: '25 мин' },
-      { id: 'shins',     name: 'Голень',          first: 4000, full: 8000,  course: 36000, classicRef: 3000, dur: '40 мин' },
-      { id: 'arms',      name: 'Руки полностью',  first: 6500, full: 13000, course: 58500, classicRef: 4200, dur: '1 ч 15 мин' },
-      { id: 'bikini',    name: 'Гл. бикини',      first: 7500, full: 15000, course: 67500, classicRef: 4800, dur: '50 мин' }
+      { id: 'face',      name: 'Лицо полностью',  first: 3000, full: 6000,  course: 27000, classicRef: 2400, dur: '25 мин',      x: 50, y: 12, benefit: '70–90% волос уходят после 1-го визита — 25 минут на ENIGMA 2000W вместо ежедневного раздражения.' },
+      { id: 'underarms', name: 'Подмышки',        first: 2500, full: 5000,  course: 22500, classicRef: 2200, dur: '35 мин',      x: 34, y: 29, benefit: 'Идеальная зона для старта: гладкость на 2–3 года за 5 сеансов вместо 15 на слабых аппаратах.' },
+      { id: 'arms',      name: 'Руки полностью',  first: 6500, full: 13000, course: 58500, classicRef: 4200, dur: '1 ч 15 мин',  x: 74, y: 40, benefit: 'Мощность 2000W равномерно обрабатывает всю поверхность рук — результат заметен уже после 1-го визита.' },
+      { id: 'bikini',    name: 'Глубокое бикини', first: 7500, full: 15000, course: 67500, classicRef: 4800, dur: '50 мин',      x: 50, y: 50, benefit: '5 визитов по 50 минут на 3-м аппарате ENIGMA в России — гладкость на 2–3 года без бесконечных курсов.' },
+      { id: 'thighs',    name: 'Бёдра',           first: 6500, full: 13000, course: 58500, classicRef: 4400, dur: '1 ч',         x: 38, y: 65, benefit: 'Ровная кожа бёдер за 1 час без переплат за 12–15 процедур — 70–90% волос уходят с 1-го визита.' },
+      { id: 'shins',     name: 'Голень',          first: 4000, full: 8000,  course: 36000, classicRef: 3000, dur: '40 мин',      x: 61, y: 82, benefit: '40 минут на единственном в Долгопрудном ENIGMA 2000W — курс полностью закрывается за 5 сеансов.' }
     ];
 
-    var activeZone = ZONES[0];
-    var pill = document.getElementById('enigmaPill');
-    var btns = Array.prototype.slice.call(segWrap.querySelectorAll('.seg-btn'));
+    var activeZone = ZONES[1]; // Default: Подмышки
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.bm-node'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.bm-chip'));
+    var reticle = document.getElementById('bmReticle');
 
-    function movePill(btn) {
-      if (!pill || !btn) return;
-      pill.style.width = btn.offsetWidth + 'px';
-      pill.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
-    }
-
+    var elTitle = document.getElementById('labZoneTitle');
+    var elDur = document.getElementById('labZoneDur');
+    var elBenefit = document.getElementById('labZoneBenefit');
     var elFirst = document.getElementById('labFirst');
     var elCourse = document.getElementById('labCourse');
     var elMonth = document.getElementById('labMonth');
@@ -755,72 +865,192 @@
       }
     }
 
-    function renderZone(z, btn) {
+    function selectZone(id) {
+      var z = ZONES.find(function (x) { return x.id === id; }) || ZONES[1];
       activeZone = z;
-      btns.forEach(function (b) { b.classList.toggle('on', b === btn); });
-      movePill(btn);
-
+      nodes.forEach(function (n) { n.classList.toggle('on', n.getAttribute('data-zone') === z.id); });
+      chips.forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-zone') === z.id); });
+      if (reticle) { reticle.style.left = z.x + '%'; reticle.style.top = z.y + '%'; }
+      if (elTitle) elTitle.textContent = z.name;
+      if (elDur) elDur.textContent = z.dur + ' · 5 сеансов';
+      if (elBenefit) elBenefit.textContent = z.benefit;
       if (elFirst) elFirst.innerHTML = fmt(z.first) + ' <s>' + fmt(z.full) + '</s>';
       if (elCourse) elCourse.textContent = fmt(z.course);
       if (elMonth) elMonth.textContent = fmt(Math.round(z.course / 36)) + '/мес';
       if (elFixBtn) {
         elFixBtn.href = tgHref('Здравствуйте! Хочу зафиксировать скидку −50% на 1-й визит ENIGMA 2000W «5 сеансов» — зона «' + z.name + '» (' + z.first.toLocaleString('ru-RU') + ' ₽ вместо ' + z.full.toLocaleString('ru-RU') + ' ₽).');
       }
-      if (salonRange) {
-        salonRange.value = z.classicRef;
-        updateSalonCompare();
-      }
+      if (salonRange) { salonRange.value = z.classicRef; updateSalonCompare(); }
     }
 
-    btns.forEach(function (b, idx) {
-      b.addEventListener('click', function () {
-        markEngaged();
-        renderZone(ZONES[idx], b);
-      });
-    });
+    nodes.forEach(function (n) { n.addEventListener('click', function () { markEngaged(); selectZone(n.getAttribute('data-zone')); }); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { markEngaged(); selectZone(c.getAttribute('data-zone')); }); });
     if (salonRange) salonRange.addEventListener('input', updateSalonCompare);
 
-    /* SVG Curve Scrubber (Sessions 1..15) */
     var scrub = document.getElementById('sessionScrub');
     var readout = document.getElementById('scrubReadout');
-    var pathE = document.getElementById('curveEnigma');
-    var pathC = document.getElementById('curveClassic');
     var dotE = document.getElementById('dotEnigma');
     var dotC = document.getElementById('dotClassic');
     var guideLine = document.getElementById('curveGuide');
-
-    // Verified clinical milestones: ENIGMA 2000W reaches 70-90% after visit 1, finishes by visit 5
     var pctEnigma = [0, 78, 88, 93, 96, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98];
     var pctClassic = [0, 14, 24, 34, 43, 51, 58, 64, 70, 75, 80, 84, 88, 91, 94, 96];
 
     function updateScrub(session) {
       var s = Math.max(1, Math.min(15, parseInt(session, 10) || 1));
       var x = 36 + ((s - 1) / 14) * 516;
-      if (guideLine) {
-        guideLine.setAttribute('x1', x.toFixed(1));
-        guideLine.setAttribute('x2', x.toFixed(1));
-      }
-      // Map session directly onto y coordinates matching SVG viewBox (y: 196 = 0%, y: 20 = 100%)
+      if (guideLine) { guideLine.setAttribute('x1', x.toFixed(1)); guideLine.setAttribute('x2', x.toFixed(1)); }
       var yE = 196 - (pctEnigma[s] / 100) * 176;
       var yC = 196 - (pctClassic[s] / 100) * 176;
       if (dotE) { dotE.setAttribute('cx', x.toFixed(1)); dotE.setAttribute('cy', yE.toFixed(1)); }
       if (dotC) { dotC.setAttribute('cx', x.toFixed(1)); dotC.setAttribute('cy', yC.toFixed(1)); }
       if (readout) {
-        var note = s <= 5 ? ('ENIGMA: ' + pctEnigma[s] + '% · Обычный: ' + pctClassic[s] + '%') : ('ENIGMA: курс завершён (5 визитов) · Обычный: ' + pctClassic[s] + '%');
-        readout.textContent = 'Сеанс ' + s + ' · ' + note;
+        readout.textContent = s <= 5
+          ? ('Сеанс ' + s + ' · ENIGMA: ' + pctEnigma[s] + '% · Обычный: ' + pctClassic[s] + '%')
+          : ('Сеанс ' + s + ' · ENIGMA: финиш (5 визитов) · Обычный: ' + pctClassic[s] + '%');
+      }
+    }
+    if (scrub) { scrub.addEventListener('input', function () { updateScrub(scrub.value); }); updateScrub(scrub.value || 1); }
+    selectZone('underarms');
+  }
+
+  /* ------------------------------------------------------------------------
+     5B. SECTION 03: 4-STEP CONCIERGE PROTOCOL QUIZ FUNNEL
+     ------------------------------------------------------------------------ */
+  function initProtocolQuiz() {
+    var root = document.getElementById('protocolQuiz');
+    if (!root) return;
+
+    var panes = Array.prototype.slice.call(root.querySelectorAll('.quiz-pane'));
+    var stepLbl = document.getElementById('quizStepLbl');
+    var progFill = document.getElementById('quizProgFill');
+    var backBtn = document.getElementById('quizBackBtn');
+    var resetBtn = document.getElementById('quizResetBtn');
+    var state = { step: 0, goal: 'enigma_5', fear: 'fear_pain', slot: 'quick_test' };
+
+    var BASE = {
+      enigma_5: {
+        id: 'NT-ENIGMA-5', title: 'ENIGMA 2000W · Метод «5 сеансов»', specialist: 'Наталья Трус / Александра Трус',
+        badge: '−50% на 1-й визит', price: 'Подмышки 2 500 ₽ · Голень 4 000 ₽ · Бикини 7 500 ₽',
+        why: {
+          fear_pain: 'Начнём с бесплатной тест-зоны 10×10 см (15 мин + консультация = 0 ₽), чтобы вы оценили ощущения на коже, и закрепим −50% на 1-й полноценный визит.',
+          fear_no_result: 'ENIGMA 2000W — 3-й аппарат в России и единственный в Долгопрудном: 70–90% волос уходят уже после 1-го визита, курс закрывается за 5 сеансов вместо 15.',
+          ready_pro: 'Фиксируем −50% на 1-й визит (подмышки 2 500 ₽, лицо 3 000 ₽, голень 4 000 ₽, гл. бикини 7 500 ₽). Гладкость сохраняется 2–3 года.'
+        }
+      },
+      morpheus8: {
+        id: 'NT-MORPH-8', title: 'Morpheus 8 · Микроигольчатый RF-лифтинг', specialist: 'Наталья Трус / Александра Трус',
+        badge: '−20% на 1-й визит', price: 'Лицо + веки 17 600 ₽ (вместо 22 000 ₽)',
+        why: {
+          fear_pain: 'Перед процедурой проведём консультацию, разберём противопоказания и подберём комфортные параметры глубины под вашу кожу.',
+          fear_no_result: 'Morpheus 8 запускает выработку собственного коллагена — плотность и чёткий контур сохраняются 3–4 года.',
+          ready_pro: 'На 1-й визит −20%: Лицо + веки 17 600 ₽, Шея + декольте 17 600 ₽, полный комплекс 28 000 ₽ (вместо 35 000 ₽).'
+        }
+      },
+      lastik: {
+        id: 'NT-LASTIK-M', title: 'PERMANENT LASTIK M-PRO · Удаление ПМ и тату', specialist: 'Наталья Трус',
+        badge: '−20% на 1-й сеанс', price: 'ПМ бровей 3 000 ₽ · проба тату 1×1 см 1 500 ₽',
+        why: {
+          fear_pain: 'Режим «моноимпульс» разрушает пигмент без перегрева кожи, рубцов и ожогов. Для тату можно начать с безопасной пробы 1×1 см за 1 500 ₽.',
+          fear_no_result: 'Неодимовый Q-Switch лазер прицельно разбивает старый пигмент без травматизации кожи — фиксируем −20% на 1-й сеанс.',
+          ready_pro: 'Чистое удаление без рубцов: ПМ бровей 3 000 ₽, ПМ губ от 3 500 ₽, проба тату 1×1 см — 1 500 ₽.'
+        }
+      },
+      cosmo: {
+        id: 'NT-COSMO', title: 'Эстетическая косметология · Александра Трус', specialist: 'Александра Трус (косметолог)',
+        badge: 'Фотоомоложение −14%', price: 'УЗ-чистка 4 500 ₽ · EVASION 5 500 ₽ · экзосомы 6 000 ₽',
+        why: {
+          fear_pain: 'Начнём с атравматичной 8-этапной УЗ-чистки (4 500 ₽) или ухода EVASION (5 500 ₽) — без реабилитации и покраснений.',
+          fear_no_result: 'Для заметного обновления тона — пилинги с экзосомами (6 000 ₽) или абонемент фотоомоложения 3 сеанса за 18 000 ₽ (−14%).',
+          ready_pro: 'Подберём точный уход под состояние кожи: УЗ-чистка 4 500 ₽, EVASION 5 500 ₽, флэш-уход 6 000 ₽, Dermapen + ISOV от 5 000 ₽.'
+        }
+      },
+      polymer: {
+        id: 'NT-POLYMER', title: 'Полимерная депиляция от Чемпиона Мира', specialist: 'Наталья Трус (Чемпион Мира)',
+        badge: 'До 12:00 −10%', price: 'Жен. от 800 ₽ (бикини 2 500 ₽) · Муж. от 1 000 ₽',
+        why: {
+          fear_pain: 'Скоростная авторская техника Чемпиона Мира минимизирует дискомфорт — кожа остаётся гладкой без раздражения.',
+          fear_no_result: 'Мгновенная гладкость за 1 визит к поездке или событию без ожидания курса.',
+          ready_pro: 'Открытый прайс: жен. бикини 2 500 ₽, ноги 4 000 ₽; муж. от 1 000 ₽ (спина 3 500 ₽, борода 3 000 ₽). Утром до 12:00 −10%.'
+        }
+      },
+      school: {
+        id: 'NT-ACADEMY', title: 'Школа Натальи Трус · Курсы и модели', specialist: 'Наталья Трус (технолог-преподаватель)',
+        badge: 'Модели 1 000 ₽', price: 'Бикини 15 мин 8 000 ₽ · WAX-микс 25 000 ₽',
+        why: {
+          fear_pain: 'Познакомьтесь со студией вживую: можно прийти моделью на отработку за 1 000 ₽ под контролем Чемпиона Мира.',
+          fear_no_result: 'Постановка скорости и техники: полимер ложкой (17–25 тыс. ₽), бикини за 15 мин (8 000 ₽), WAX-микс (25 000 ₽).',
+          ready_pro: 'Очные интенсивы с печатными пособиями и онлайн-курс «ФМ с 0».'
+        }
+      }
+    };
+
+    var SLOT_NOTE = {
+      morning_discount: 'Утренние окна Пн–Пт до 12:00 свободнее (плюс −10% на классическую ЛЭ и полимер).',
+      weekday_evening: 'Студия работает Пн–Пт до 22:00 — подберём удобное вечернее окно после работы.',
+      weekend_yclients: 'В выходные принимаем по предварительной записи в YCLIENTS — согласуем время.',
+      quick_test: 'Начнём с короткого очного теста / консультации (15 мин) без давления.'
+    };
+
+    function renderPrescription() {
+      var b = Object.assign({}, BASE[state.goal] || BASE.enigma_5);
+      if (state.goal === 'enigma_5' && (state.fear === 'fear_pain' || state.slot === 'quick_test')) {
+        b.id = 'NT-TEST-0';
+        b.title = 'Бесплатная тест-зона ENIGMA 2000W (10×10 см)';
+        b.badge = '0 ₽ · 15 мин + консультация';
+        b.price = '0 ₽ тест + бронь −50% на 1-й визит';
+      }
+      var why = b.why[state.fear] + ' ' + SLOT_NOTE[state.slot];
+      var elId = document.getElementById('rxId');
+      var elBadge = document.getElementById('rxBadge');
+      var elTitle = document.getElementById('rxTitle');
+      var elWhy = document.getElementById('rxWhy');
+      var elSpec = document.getElementById('rxSpec');
+      var elPrice = document.getElementById('rxPrice');
+      var elTg = document.getElementById('rxTgBtn');
+
+      if (elId) elId.textContent = 'PROTOCOL ID: ' + b.id;
+      if (elBadge) elBadge.textContent = b.badge;
+      if (elTitle) elTitle.textContent = b.title;
+      if (elWhy) elWhy.textContent = why;
+      if (elSpec) elSpec.textContent = b.specialist;
+      if (elPrice) elPrice.textContent = b.price;
+
+      var tgMsg = 'Здравствуйте! Прошла подбор протокола на сайте Natalia Trus Studio:\n' +
+        '• Рекомендация: ' + b.title + ' (' + b.badge + ')\n' +
+        '• Прайс: ' + b.price + '\n' +
+        'Подскажите ближайшие свободные окна.';
+      if (elTg) elTg.href = tgHref(tgMsg);
+
+      sendAdminHook({ event: 'quiz_protocol_completed', protocol_id: b.id, title: b.title, answers: state });
+    }
+
+    function goStep(idx) {
+      state.step = Math.max(0, Math.min(3, idx));
+      panes.forEach(function (p, i) { p.classList.toggle('on', i === state.step); });
+      if (stepLbl) stepLbl.textContent = state.step < 3 ? ('КОНСЬЕРЖ-ПРОТОКОЛ · ШАГ 0' + (state.step + 1) + ' / 04') : 'ВАШ ПЕРСОНАЛЬНЫЙ ПРОТОКОЛ ГОТОВ';
+      if (progFill) progFill.style.width = ((state.step + 1) * 25) + '%';
+      if (backBtn) backBtn.hidden = (state.step === 0);
+      if (state.step === 3) {
+        renderPrescription();
+        var mono = root.querySelector('.quiz-monolith');
+        if (mono && mono.scrollIntoView) mono.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
-    if (scrub) {
-      scrub.addEventListener('input', function () { updateScrub(scrub.value); });
-      updateScrub(scrub.value || 1);
-    }
-
-    renderZone(ZONES[0], btns[0]);
-    window.addEventListener('resize', function () {
-      var curBtn = segWrap.querySelector('.seg-btn.on');
-      if (curBtn) movePill(curBtn);
+    root.querySelectorAll('.quiz-opt').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        markEngaged();
+        var k = btn.getAttribute('data-qk');
+        var v = btn.getAttribute('data-qv');
+        state[k] = v;
+        btn.parentElement.querySelectorAll('.quiz-opt').forEach(function (x) { x.classList.toggle('on', x === btn); });
+        setTimeout(function () { goStep(state.step + 1); }, 180);
+      });
     });
+
+    if (backBtn) backBtn.addEventListener('click', function () { goStep(state.step - 1); });
+    if (resetBtn) resetBtn.addEventListener('click', function () { goStep(0); });
+    goStep(0);
   }
 
   /* ------------------------------------------------------------------------
@@ -970,6 +1200,10 @@
         }
       }
       if (elPrice) elPrice.href = d.priceHref;
+      var hud = document.getElementById('vault3dHud');
+      var HUDS = ['3D · ENIGMA 2000W · 808 NM · −10 °C', '3D · MORPHEUS 8 · FRACTIONAL RF 4 MM', '3D · LASTIK M-PRO · Q-SWITCH МОНОИМПУЛЬС'];
+      if (hud) hud.textContent = HUDS[idx] || HUDS[0];
+      if (window.NT3D && window.NT3D.setClinicalMode) window.NT3D.setClinicalMode(idx);
     }
 
     tabs.forEach(function (t, idx) {
@@ -1015,30 +1249,45 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. SECTION 06: BESPOKE 3D VELVET GIFT ATELIER PREVIEW
+     9. SECTION 06: 4-MATERIAL 180° FLIP 3D VELVET GIFT SHOWCASE
      ------------------------------------------------------------------------ */
   function initGiftPreview() {
-    var rig = document.getElementById('velvetRig');
+    var card3d = document.getElementById('giftCard3d');
     var stage = document.getElementById('giftStage3d');
     var realStage = document.getElementById('giftRealStage');
-    if (!rig || !stage) return;
+    if (!card3d || !stage) return;
 
     var gAmt = document.getElementById('gCardAmt');
+    var gAmtBack = document.getElementById('gCardAmtBack');
     var gSrv = document.getElementById('gCardSrv');
     var gTo = document.getElementById('gCardTo');
+    var gWish = document.getElementById('gCardWish');
+    var qrSvg = document.getElementById('gCardQr');
     var inpTo = document.getElementById('giftInpTo');
     var inpMsg = document.getElementById('giftInpMsg');
     var tgBtn = document.getElementById('giftOrderTg');
+    var flipBtn = document.getElementById('giftFlipBtn');
 
-    var state = { amt: '10 000 ₽', srv: 'На любые услуги студии', to: 'Для особенной', msg: '' };
+    var state = { amt: '10 000 ₽', srv: 'На любые услуги студии', mat: 'velvet', matLabel: 'Чёрный бархат', to: 'Для особенной', msg: 'Пусть каждый день дарит лёгкость, гладкость и уверенность.' };
+
+    function renderQr() {
+      if (qrSvg && window.NT3D && window.NT3D.buildSvgQr) {
+        qrSvg.innerHTML = window.NT3D.buildSvgQr(state.amt + '|' + state.to + '|' + state.mat);
+      }
+    }
 
     function syncGift() {
       if (gAmt) gAmt.textContent = state.amt;
+      if (gAmtBack) gAmtBack.textContent = state.amt;
       if (gSrv) gSrv.textContent = state.srv;
       if (gTo) gTo.textContent = state.to || 'Для особенной';
+      if (gWish) gWish.textContent = state.msg || 'Пусть каждый день дарит лёгкость, гладкость и уверенность.';
+      card3d.setAttribute('data-mat', state.mat);
+      renderQr();
       if (tgBtn) {
         var text = 'Здравствуйте! Хочу оформить подарочный сертификат Natalia Trus Studio:\n' +
           '• Номинал / услуга: ' + state.amt + ' (' + state.srv + ')\n' +
+          '• Фактура: ' + state.matLabel + '\n' +
           '• Получатель: ' + (state.to || 'без имени') +
           (state.msg ? '\n• Пожелание: ' + state.msg : '') +
           '\nПодскажите, как забрать в чёрном конверте или получить онлайн?';
@@ -1052,7 +1301,18 @@
         document.querySelectorAll('.gift-pill').forEach(function (x) { x.classList.toggle('on', x === p); });
         state.amt = p.getAttribute('data-amt');
         state.srv = p.getAttribute('data-srv');
-        rig.classList.add('is-open');
+        card3d.classList.remove('is-flipped');
+        if (flipBtn) flipBtn.textContent = '↻ Повернуть на оборот (QR)';
+        syncGift();
+      });
+    });
+
+    document.querySelectorAll('.mat-sw').forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        markEngaged();
+        document.querySelectorAll('.mat-sw').forEach(function (x) { x.classList.toggle('on', x === sw); });
+        state.mat = sw.getAttribute('data-mat');
+        state.matLabel = sw.getAttribute('data-mat-label');
         syncGift();
       });
     });
@@ -1060,18 +1320,27 @@
     if (inpTo) {
       inpTo.addEventListener('input', function () {
         state.to = inpTo.value.trim() || 'Для особенной';
-        rig.classList.add('is-open');
         syncGift();
       });
     }
     if (inpMsg) {
       inpMsg.addEventListener('input', function () {
-        state.msg = inpMsg.value.trim();
+        state.msg = inpMsg.value.trim() || 'Пусть каждый день дарит лёгкость, гладкость и уверенность.';
+        if (inpMsg.value.trim().length > 2) {
+          card3d.classList.add('is-flipped');
+          if (flipBtn) flipBtn.textContent = '↺ Лицевая сторона';
+        }
         syncGift();
       });
     }
 
-    /* View switcher: 3D vs Real Photos */
+    if (flipBtn) {
+      flipBtn.addEventListener('click', function () {
+        card3d.classList.toggle('is-flipped');
+        flipBtn.textContent = card3d.classList.contains('is-flipped') ? '↺ Лицевая сторона' : '↻ Повернуть на оборот (QR)';
+      });
+    }
+
     document.querySelectorAll('.gift-view-btn').forEach(function (b) {
       b.addEventListener('click', function () {
         var v = b.getAttribute('data-gview');
@@ -1081,36 +1350,24 @@
       });
     });
 
-    var openBtn = document.getElementById('giftToggleOpen');
-    if (openBtn) {
-      openBtn.addEventListener('click', function () {
-        rig.classList.toggle('is-open');
-        openBtn.textContent = rig.classList.contains('is-open') ? 'Убрать в конверт' : 'Выдвинуть карту';
-      });
-    }
-
-    /* Smooth Inertia 3D Tilt (±7deg) & Metallic Glare */
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.matchMedia('(pointer: fine)').matches) {
       var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
       var tick = function () {
         cx += (tx - cx) * 0.09;
         cy += (ty - cy) * 0.09;
-        rig.style.transform = 'rotateX(' + cy.toFixed(2) + 'deg) rotateY(' + cx.toFixed(2) + 'deg)';
-        if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) {
-          raf = requestAnimationFrame(tick);
-        } else {
-          raf = 0;
-        }
+        card3d.style.setProperty('--rx', cy.toFixed(2) + 'deg');
+        card3d.style.setProperty('--ry', cx.toFixed(2) + 'deg');
+        if (Math.abs(tx - cx) > 0.02 || Math.abs(ty - cy) > 0.02) raf = requestAnimationFrame(tick);
+        else raf = 0;
       };
       stage.addEventListener('mousemove', function (e) {
         var r = stage.getBoundingClientRect();
         var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
         var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-        tx = nx * 7;
-        ty = -ny * 6;
-        rig.style.setProperty('--gx', (((nx + 1) / 2) * 100).toFixed(1) + '%');
-        rig.style.setProperty('--gy', (((ny + 1) / 2) * 100).toFixed(1) + '%');
-        rig.classList.add('is-open');
+        tx = nx * 10;
+        ty = -ny * 8;
+        card3d.style.setProperty('--gx', (((nx + 1) / 2) * 100).toFixed(1) + '%');
+        card3d.style.setProperty('--gy', (((ny + 1) / 2) * 100).toFixed(1) + '%');
         if (!raf) raf = requestAnimationFrame(tick);
       });
       stage.addEventListener('mouseleave', function () {
@@ -1118,7 +1375,8 @@
         if (!raf) raf = requestAnimationFrame(tick);
       });
     }
-    syncGift();
+
+    setTimeout(syncGift, 60);
   }
 
   /* ------------------------------------------------------------------------
@@ -1545,6 +1803,7 @@
   initAiAdmin();
   initHeroEntrance();
   initEnigmaLab();
+  initProtocolQuiz();
   initIndexMatrix();
   initTechConsole();
   initSterility();
