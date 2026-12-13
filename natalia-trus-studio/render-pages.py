@@ -33,7 +33,7 @@ def render():
               const node=document.documentElement.cloneNode(true)
               node.querySelector('body').classList.remove('past')
               node.querySelector('header').classList.remove('scrolled')
-              node.querySelectorAll('.promo-tag,#welcome').forEach(el=>el.remove())
+              node.querySelectorAll('.promo-tag,#welcome,#nt-ask,#nt-assistant').forEach(el=>el.remove())
               node.querySelectorAll('#directory,#inside').forEach(el=>el.replaceChildren())
               node.querySelectorAll('dialog').forEach(el=>el.removeAttribute('open'))
               node.querySelectorAll('canvas').forEach(el=>{el.removeAttribute('width');el.removeAttribute('height')})

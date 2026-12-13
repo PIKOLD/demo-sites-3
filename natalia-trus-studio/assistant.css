@@ -1,0 +1,50 @@
+#nt-ask{position:fixed;z-index:9;right:2.5vw;bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 19px;min-height:56px;background:linear-gradient(120deg,#49271b,#23130e);color:#ffdfbb;border:1px solid #d09d72;border-radius:36px;box-shadow:0 6px 25px #39190b3d;font:700 14px Manrope,sans-serif}
+#nt-ask:hover{transform:translateY(-3px)}
+body:has(dialog[open]) #nt-ask,body.parcel #nt-ask{display:none}
+html:has(#nt-assistant[open]){overflow:hidden}
+#nt-assistant{padding:0;position:fixed;inset:auto 2.5vw 20px auto;width:min(420px,94vw);height:min(630px,91dvh);max-height:none;margin:0;box-shadow:0 26px 108px #3117084d;overflow:hidden}
+#nt-assistant[open]{animation:pass-enter .25s ease-out}
+#nt-assistant::backdrop{background:#1c100856;backdrop-filter:blur(3px)}
+.ai-window{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#f8f1e7}
+.ai-head,.ai-write form{display:flex;align-items:center}
+.ai-head{padding:14px 10px 14px 18px;gap:8px;background:#311d15;color:#ffead2;font:700 16px Manrope,sans-serif}
+.ai-head small{font:500 11px Manrope,sans-serif;letter-spacing:.12em;color:#e8b98d;text-transform:uppercase;margin-top:3px}
+.ai-head img{width:44px;height:44px;margin-right:4px}
+.ai-window button{min-width:44px;min-height:44px;border-radius:24px}
+.ai-new{margin-left:auto}
+.ai-head button{font-size:20px}
+.ai-head button:hover{background:#fff2}
+.ai-log{overflow:auto;overscroll-behavior:contain;padding:20px 16px}
+.ai-bubble{font-size:15px;line-height:1.46;color:#2e1b11;border-radius:20px 20px 20px 4px;background:#fffdf9;padding:14px 16px;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:12px;max-width:94%;width:fit-content;box-shadow:0 3px 16px #20130e06}
+.ai-bubble.mine{margin-left:auto;background:#42271c;color:#fff3e5;border-radius:20px 20px 4px 20px}
+.ai-bubble.waiting{color:#97634b}
+.ai-prompts,.ai-contact{display:flex;flex-wrap:wrap;gap:7px}
+.ai-prompts button,.ai-bubble a,.ai-contact a{border:1px solid #c59f80;padding:9px 13px;font-size:14px;font-weight:700;color:#5c2b15;min-height:44px;display:flex;align-items:center}
+.ai-prompts button:hover,.ai-bubble a:hover{background:#ffcc97}
+.ai-bubble a{margin-top:8px;border-radius:14px;justify-content:center;border:0;background:#f8d9b8}
+.ai-contact a{border:none;text-decoration:underline;text-underline-offset:4px;padding-left:2px;margin-top:7px}
+.ai-write{padding:12px 14px max(15px,env(safe-area-inset-bottom));border-top:1px solid #ddccba;background:#fffaf3}
+.ai-write form{background:#f3e9dc;border-radius:26px;padding:5px;gap:4px}
+.ai-write textarea{font:16px/22px Manrope,sans-serif;border:0;background:none;color:#2e1b11;resize:none;padding:8px 12px;border-radius:22px;min-width:0;flex:1}
+.ai-write button{background:#ffb576;color:#2f1a0f;font-size:21px}
+.ai-write button:disabled{opacity:.45}
+.ai-write small{font-size:11px;line-height:1.4;margin-top:9px;color:#72543f;text-align:center;text-wrap:balance}
+@media(max-width:810px){
+ #nt-ask{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0;width:52px;min-height:52px}
+ #nt-ask span{display:none}
+ body.past #nt-ask,body:has(#jump:not([hidden])) #nt-ask{bottom:calc(83px + env(safe-area-inset-bottom))}
+ .promo-tag{max-width:calc(100vw - 80px)}
+ .promo-tag button{min-width:0}
+ .promo-tag button+button{flex:none}
+ .promo-tag span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .promo-tag small{overflow:hidden;text-overflow:ellipsis}
+ #nt-assistant{inset:var(--chat-offset,0px) 0 auto auto;width:100%;height:var(--chat-height,100dvh);max-width:none;border-radius:0}
+ .ai-head{gap:2px;padding-left:12px;font-size:15px;padding-top:max(12px,env(safe-area-inset-top))}
+ .ai-head img{width:36px;height:36px;margin-right:8px}
+ .ai-log{padding:16px 12px}
+}
+@media(max-width:355px){.ai-head{font-size:13px}.ai-head small{font-size:9px}.promo-tag small{display:none}.promo-tag button{gap:4px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#nt-assistant[open]{animation:none}}
+
+[data-ask-nt]{min-height:44px;font-size:14px;color:#ffce9f;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:810px){body.has-offer-in-view .promo-tag{visibility:hidden;pointer-events:none}}
