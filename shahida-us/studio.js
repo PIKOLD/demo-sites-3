@@ -77,10 +77,30 @@ document.addEventListener('click',e=>{
  if('report'in d&&lead)show('Activity report','<p>One sample request in this tab. Nothing is stored after you leave the page.</p><div class="summary"><b>'+lead.origin+'</b>Requests &nbsp; 1<br>Contacted &nbsp; '+Number(lead.status>=2)+'<br>Booked &nbsp; '+Number(lead.status>=3)+'<br>Attended &nbsp; '+Number(lead.status===4)+'</div>'+go('Return to inbox','data-inbox'),'Owner workflow');
  if('restart'in d&&lead){lead.status=0;inbox()}
  if('edit'in d&&lead){plan();$('#timing').value=lead.time;$('#channel').value=lead.via}
- if(d.zone){switchZone(d.zone);mark(b,'[data-zone]');let o=options[zone];$('.focus').innerHTML='<img src="../assets/'+zone+'.webp" alt="Stock photograph"><strong>'+o[0]+'</strong><span>'+o[1]+' or '+o[2].toLowerCase()+'</span><a href="'+zone+'.html">Explore '+zone+' ↗</a>'}
+ if(d.zone){switchZone(d.zone);mark(b,'[data-zone]');let o=options[zone];$('.focus').innerHTML='<strong>'+o[0]+'</strong><span>'+o[1]+' or '+o[2].toLowerCase()+'</span><a href="'+zone+'.html">Explore '+zone+' ↗</a>'}
  if('tone'in d){mark(b,'[data-tone]');tone=b.getAttribute('aria-label');$('#tone').textContent=tone}
  if('shade'in d){preference=tone+' color study';show(tone,'<img src="../assets/swatches.webp" alt="Illustrative pigment swatches"><p>'+({Rosewood:'A muted pink with a brown base.',Terracotta:'A warm red with a hint of clay.',Mulberry:'A deep berry with a cool undertone.'})[tone]+' Use this as a conversation starter. It does not predict your healed color.</p>'+go('Add a shade card to my visit','data-offer="lips"')+link('About lip blush','lips.html'),'Color study')}
 });
+for(const book of all('.book')){
+ const fits=[...book.querySelectorAll('.fit')], tabs=[...book.querySelectorAll('[data-area]')];
+ function activate(tab){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));fits.forEach(f=>f.hidden=f.dataset.fit!==tab.dataset.area)}
+ if(tabs.length){activate(tabs[0]);tabs.forEach(t=>t.onclick=()=>activate(t))}
+ fits.forEach(f=>{
+  const opts=[...f.querySelectorAll('[data-opt]')],z=f.dataset.fit;
+  opts.forEach((o,i)=>o.onclick=()=>{
+   opts.forEach(t=>t.setAttribute('aria-pressed',String(t===o)));f.classList.toggle('alternate',i===1);
+   f.querySelector('.fit-tools span').textContent='0'+(i+1)+' / 02';
+  });
+  f.querySelector('[data-savefit]').onclick=()=>{switchZone(z);preference=options[z][f.classList.contains('alternate')?2:1];bonus='';source='Technique guide';plan()}
+ })
+}
+all('[data-notes]').forEach(btn=>btn.onclick=()=>{
+ const parent=btn.closest('.questions'),list=[...parent.querySelectorAll('input:checked')].map(el=>el.nextElementSibling.innerText);
+ if(!list.length){parent.querySelector('.saved').textContent='Choose a question above.';return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Consultation notes\r\n\r\n'+list.map(x=>'• '+x).join('\r\n')],{type:'text/plain;charset=utf-8'}));a.download='My-consultation.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);parent.querySelector('.saved').textContent='Your list is ready.'
+});
+
+
 if($('.sketch')){
  const frame=$('.portrait div'),art=$('.mapping');
  const align=()=>{let w=frame.clientWidth,h=frame.clientHeight,s=Math.max(w/620,h/413);Object.assign(art.style,{width:(620*s)+'px',height:(413*s)+'px',left:((w-620*s)*(matchMedia('(max-width:700px)').matches?.63:.61))+'px',top:((h-413*s)*.5)+'px'})};
