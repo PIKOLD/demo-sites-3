@@ -1,8 +1,17 @@
-// Production switches stay off until both report chats have been linked.
-const ntConnection={endpoint:'',assistant:''}
+const ntConnection={endpoint:'',assistant:'NataliaTrusAdminBot'}
+const reportService='https://functions.yandexcloud.net/d4ejd5v4ifa6u99g7uba'
+// Continue to the studio's direct chat until both recipients have activated reports.
+async function connectReports(){
+ if(ntConnection.endpoint||location.origin!=='https://pikold.github.io')return
+ try{
+  const r=await fetch(reportService+'?route=ready',{cache:'no-store',signal:AbortSignal.timeout(6500)})
+  if(r.ok&&(await r.json()).ready===true)ntConnection.endpoint=reportService
+ }catch{}
+}
+connectReports()
 function installAssistant(){
  if(!ntConnection.assistant)return
- for(const panel of document.querySelectorAll('#page .contacts>div:first-child,.directory-feature')){
+ for(const panel of document.querySelectorAll('#page .contacts>div:first-child')){
   if(panel.querySelector('.nt-chat'))continue
   panel.insertAdjacentHTML('beforeend',link('https://t.me/'+ntConnection.assistant+'?start=site','Спросить ИИ-администратора','line nt-chat'))
  }
@@ -41,7 +50,7 @@ function requestForm(event,order,summary){
   }
   submit.disabled=true;status.textContent='Отправляем…'
   try{
-   const r=await fetch(ntConnection.endpoint+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...order,contact,request,consent:true}),signal:AbortSignal.timeout(10000)})
+   const r=await fetch(ntConnection.endpoint===reportService?reportService+'?route=request':ntConnection.endpoint+'/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...order,contact,request,consent:true}),signal:AbortSignal.timeout(10000)})
    if(!r.ok)throw Error()
    const data=await r.json()
    if(!data.reference)throw Error()
