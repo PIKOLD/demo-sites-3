@@ -1,0 +1,152 @@
+/* Electronic certificate */
+.parcel header,.parcel footer,.parcel .dock{display:none}
+body.parcel{background:#1b110d;color:#fff7e9}
+.parcel #page{padding:0}
+.atelier{--paper:#fff4de;--gold:#f6bb80;--edge:#f9d4a838;min-height:100svh;position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 20% 48%,#65412b,transparent 47%),#1b100d}
+.nt-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 0%,#21130cef 59%,#170e0c 95%),linear-gradient(180deg,#1f100e 0%,transparent 34%,#23130b47 76%,#180d09 100%),url('assets/plate-gold.jpg') left center/cover;opacity:.73}
+.atelier [hidden]{display:none!important}
+.nt-top,.nt-body{width:min(92%,1620px);margin:auto;display:grid;align-items:center}
+.nt-top{grid-template-columns:1fr auto 1fr;height:88px;border-bottom:1px solid var(--edge)}
+.nt-home{display:flex;align-items:center;gap:12px;font:20px/1.3 Prata,Georgia;justify-self:start}
+.nt-home small{font:600 9px Manrope;letter-spacing:.43em;text-align:center}
+.monogram{width:44px;height:auto;display:block;color:var(--gold)}
+.nt-top h1{font:550 12px Manrope;letter-spacing:.2em;text-transform:uppercase}
+.nt-exit,.nt-prev{border:1px solid #ffffff66;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;justify-self:end;font-size:20px}
+.nt-exit:hover,.nt-prev:hover,.nt-flip:hover{background:#fff2}
+.nt-body{grid-template-columns:54% 42%;gap:4%;min-height:calc(100svh - 88px);padding:48px 0 60px}
+.nt-display{width:100%;position:relative;perspective:1400px;display:grid;justify-items:center;gap:64px;padding:12% 0 0}
+.nt-scene{width:80%;max-width:670px;aspect-ratio:1.69;position:relative;perspective:1200px;container-type:inline-size;animation:nt-open .85s cubic-bezier(.17,.78,.25,1) both}
+@keyframes nt-open{from{transform:translateY(12%) rotate(-7deg);opacity:0}}
+.nt-shadow{position:absolute;inset:80% 6% -7%;background:#160600ad;border-radius:100%;filter:blur(22px);transform:rotate(-4deg)}
+.nt-turn,.nt-spin,.nt-side{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:3.5cqw;transform-style:preserve-3d;text-align:left}
+.nt-turn{z-index:3;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-10deg)) rotateZ(-6deg);transition:transform .42s ease-out;outline-offset:8px}
+.nt-spin{transition:transform .85s cubic-bezier(.16,.72,.27,1)}
+.flipped .nt-spin{transform:rotateY(180deg)}
+[data-edition="0"]{--stock:linear-gradient(118deg,#311209,#954924 48%,#411c13 98%);--foil:#ffdfaa;--metal:#ca864c;--grain:.24}
+[data-edition="1"]{--stock:linear-gradient(140deg,#fff8ed,#eadac8,#fffbf6);--foil:#824d25;--metal:#b4844c;--grain:.24}
+[data-edition="2"]{--stock:linear-gradient(110deg,#f8cdb6,#cd8271,#facfb6);--foil:#5c2920;--metal:#953f28;--grain:.16}
+[data-edition="3"]{--stock:linear-gradient(115deg,#11100f,#262934,#0b0c13);--foil:#ffe9bd;--metal:#b98e5a;--grain:.12}
+.nt-side,.nt-swatch{overflow:hidden;background:var(--stock);color:var(--foil);isolation:isolate;box-shadow:inset 0 0 0 1px #fff9,0 2px var(--metal),0 3px #60381c,0 28px 40px -10px #14070166}
+.nt-side{backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(1.5px)}
+.nt-side:before,.nt-swatch:before{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/plate-silk.jpg) center/cover;opacity:var(--grain);mix-blend-mode:overlay}
+.nt-side:after{content:'';position:absolute;inset:1.65cqw;border:1px solid currentColor;opacity:.42;border-radius:2.3cqw;pointer-events:none}
+.nt-side .monogram,.nt-swatch .monogram{width:13%;height:auto;color:inherit}
+.face-a .monogram{position:absolute;top:50%;left:83%;transform:translate(-50%,-50%);border-radius:50%;background:var(--stock);box-shadow:0 1px 6px #0005}
+.nt-print{position:absolute;width:90%;aspect-ratio:1;left:83%;top:50%;transform:translate(-50%,-50%)}
+.etch{width:100%;height:100%;display:block;opacity:.75;animation:guilloche 90s linear infinite}
+@keyframes guilloche{to{transform:rotate(360deg)}}
+.nt-type{position:absolute;inset:6cqw 0 5cqw 6cqw;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 1px #48200020}
+.nt-name{font:500 2.15cqw Unbounded;letter-spacing:.09em}
+.nt-name small{font:650 1.55cqw Manrope;letter-spacing:.53em;margin-top:.25em}
+.nt-gold{font:5.65cqw/1.14 Prata;letter-spacing:-.045em}
+.nt-denom{font:480 4.5cqw Unbounded;letter-spacing:-.05em}
+.nt-glint{position:absolute;inset:-100%;transform:translateX(var(--shine,0%));background:linear-gradient(115deg,transparent 41%,#fff1 46%,#ffefd529 49%,transparent 56%);transition:transform .5s;animation:shine 1.65s .25s backwards;pointer-events:none}
+@keyframes shine{from{translate:-50%}to{translate:0}}
+.face-b{transform:rotateY(180deg) translateZ(1.5px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5cqw;gap:2.2cqw;overflow-wrap:anywhere}
+.face-b .monogram{width:7%;flex:none}
+.nt-to{font:4.4cqw/1.2 Prata;max-width:100%}
+.nt-note{font:3.45cqw/1.36 Manrope;white-space:pre-line;max-height:25cqw;overflow:auto;max-width:100%}
+.nt-note.dense{font-size:3cqw}
+.nt-from{font:2.8cqw Prata;max-width:100%}
+.nt-flip{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 19px;background:#23130fb0;border:1px solid #fff6;border-radius:30px;font-size:14px;backdrop-filter:blur(9px)}
+.nt-flip svg{font-size:20px}
+.nt-panel{width:100%;max-width:575px;justify-self:center}
+.nt-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.nt-track button{display:flex;gap:5px;flex-direction:column;align-items:flex-start;font:500 11px Unbounded;letter-spacing:.04em;color:var(--gold);padding:12px 0 0;border-top:2px solid currentColor;min-height:55px}
+.nt-track button[aria-current]{color:var(--paper)}
+.nt-track button:disabled{color:#bba99e;border-color:var(--edge);cursor:default}
+.nt-track button span{font:500 13px Manrope;letter-spacing:0}
+.nt-panel h2{font:clamp(34px,3vw,50px)/1.15 Prata;letter-spacing:-.05em;margin:38px 0 26px;outline:none}
+#giftFields{animation:nt-field .38s both}
+@keyframes nt-field{from{opacity:0;transform:translateY(8px)}}
+.nt-styles,.nt-sums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nt-styles button{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--edge);border-radius:17px;background:#ffffff08;text-align:left;padding:10px 10px 13px;font-size:15px}
+.nt-styles button>span:nth-child(2){padding-left:4px}
+.nt-styles .ui-icon{visibility:hidden;margin-right:6px}
+.nt-styles [aria-pressed=true] .ui-icon{visibility:visible}
+.nt-styles button[aria-pressed=true],.nt-sums button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#ffc27c11}
+.nt-swatch{grid-column:1/-1;position:relative;display:block;border-radius:9px;aspect-ratio:2.55;box-shadow:inset 0 0 0 1px #fff4}
+.nt-swatch .etch{position:absolute;right:-18%;width:90%;height:auto;top:50%;translate:0 -50%;animation:none}
+.nt-swatch .monogram{position:absolute;top:50%;left:9%;translate:0 -50%;width:21%}
+.nt-sums button,.nt-notes button{padding:12px 8px;border:1px solid var(--edge);border-radius:12px;min-height:48px}
+.nt-panel label{display:block;margin-top:16px;font:500 15px Manrope}
+.nt-panel input,.nt-panel textarea{display:block;width:100%;background:#ffead50d;padding:15px 16px;color:white;border:1px solid #ecd1b04d;border-radius:12px;margin-top:7px;font:500 16px Manrope;resize:vertical}
+.nt-panel input::placeholder,.nt-panel textarea::placeholder{color:#c4b2a7}
+.nt-panel input:focus,.nt-panel textarea:focus{outline:1px solid var(--gold)}
+.nt-panel output{float:right;color:#d7bda9}
+.nt-notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.nt-notes button{font-size:13px;border-radius:40px;padding:8px 12px;min-height:44px}
+.nt-styles button:hover,.nt-panel .nt-notes button:hover,.nt-sums button:hover{border-color:var(--gold)}
+.nt-commands{display:flex;align-items:center;gap:12px;margin-top:26px}
+.nt-commands .nt-prev{flex:none;width:52px;height:52px}
+.nt-next,.nt-order{display:flex;align-items:center;justify-content:space-between;flex:1;background:linear-gradient(106deg,#fabc7e,#ffdab0 45%,#f2ac67);border-radius:40px;color:#2c180d;font-size:16px;font-weight:750;height:54px;padding:0 20px 0 25px}
+.nt-next svg,.nt-order svg{font-size:23px}
+.nt-order:hover,.nt-next:hover{box-shadow:0 6px 26px #fcab5938;transform:translateY(-2px)}
+.nt-hint{font-size:14px;line-height:1.45;color:#d9c4b8;min-height:42px;margin-top:15px}
+.nt-check button{display:grid;grid-template-columns:90px 1fr 18px;text-align:left;width:100%;align-items:center;gap:10px;min-height:51px;border-bottom:1px solid var(--edge);padding:10px 0;overflow-wrap:anywhere;font-size:15px}
+.nt-check small,.nt-check svg,.nt-copy{color:var(--gold)}
+.nt-copy{font-size:14px;display:flex;align-items:center;gap:9px;min-height:44px;margin-top:8px}
+.nt-mail,.nt-wrap{position:absolute;inset:19% -6% -22%;border-radius:2cqw;pointer-events:none;opacity:0;transition:opacity .5s,transform .7s;transform:translateY(30%)}
+.nt-mail{background:linear-gradient(#492413,#ae6035);box-shadow:0 30px 45px #12090588}
+.nt-wrap{z-index:5}
+.nt-pocket{position:absolute;inset:0;clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);background:linear-gradient(32deg,#5c2b19,#ac6641 45%,#ebad71 45.4%,#824527 45.6%,#bd7142);border-radius:inherit}
+.nt-flap{position:absolute;inset:-58% 0 99%;clip-path:polygon(0 100%,50% 0,100% 100%);background:linear-gradient(#e9a266,#512314)}
+.nt-seal{background:radial-gradient(ellipse at 70% 30%,#ffe4a2,#b97836 60%,#f8c780 80%);border-radius:50%;width:16%;padding:1.2%;position:absolute;top:56%;left:42%;box-shadow:0 2px 0 #81491f,0 4px 16px #1b0908aa}
+.nt-seal .monogram{width:100%;color:#71401c}
+.packed:not(.flipped) .nt-mail,.packed:not(.flipped) .nt-wrap{opacity:1;transform:none}
+.packed:not(.flipped) .nt-turn{transform:translateY(-19%) rotate(-3deg) scale(.94)}
+.nt-display:has(.packed){padding-top:16%;gap:clamp(90px,8vw,135px)}
+@media(max-width:1050px){
+ .nt-top{height:70px}
+ .nt-body{min-height:calc(100svh - 70px);grid-template-columns:48% 49%;gap:3%}
+ .nt-panel h2{font-size:34px}
+ .nt-track button span{font-size:11px}
+ .nt-scene{width:86%}
+}
+@media(max-width:800px){
+ .nt-top{width:92%;height:60px;grid-template-columns:auto 1fr auto;gap:10px}
+ .nt-top h1{text-align:center;font-size:11px;letter-spacing:.08em}
+ .nt-home span{display:none}
+ .nt-home .monogram{width:36px}
+ .nt-exit{width:40px;height:40px}
+ .nt-veil{background:linear-gradient(180deg,#22130f 0,transparent 18%,#1c100d 40%),url('assets/plate-gold.jpg') top center/100% 44% no-repeat}
+ .nt-body{display:block;min-height:0;padding:0 0 calc(20px + env(safe-area-inset-bottom));max-width:530px}
+ .nt-display{padding-top:25px;gap:16px}
+ .nt-scene{width:min(83%,39svh);min-width:238px}
+ .nt-flip{font-size:12px;min-height:38px;padding:5px 13px;gap:7px}
+ .nt-flip svg{font-size:17px}
+ .nt-track{margin-top:16px;gap:5px}
+ .nt-track button{padding-top:7px;min-height:44px;gap:0;font-size:10px}
+ .nt-track button span{font-size:clamp(10px,2.9vw,13px)}
+ .nt-panel h2{margin:12px 0 17px;font-size:clamp(26px,7.3vw,34px)}
+ .nt-styles{gap:8px}
+ .nt-styles button{font-size:14px;padding:7px 7px 9px;border-radius:13px;gap:6px}
+ .nt-swatch{aspect-ratio:2.72}
+ .nt-commands{margin-top:16px}
+ .nt-hint{margin-top:10px;font-size:13px}
+ .nt-panel label{margin-top:10px;font-size:14px}
+ .nt-panel textarea,.nt-panel input{padding:11px 12px}
+ .nt-check button{grid-template-columns:76px 1fr 18px;font-size:14px;min-height:46px}
+ .nt-display:has(.packed){padding-top:50px;gap:52px}
+ .nt-notes button{font-size:12px}
+ .nt-next,.nt-order{font-size:15px;padding:0 17px}
+ .nt-track button:last-child{align-items:flex-end}
+}
+@media(max-height:710px) and (max-width:800px){
+ .nt-display{padding-top:17px;gap:9px}.nt-scene{width:68%;min-width:200px}
+ .nt-panel h2{margin:8px 0 12px;font-size:25px}.nt-track{margin-top:10px}
+ .nt-styles button{grid-template-columns:34% auto 13px;gap:4px;padding:12px 6px;font-size:12px}
+ .nt-swatch{grid-column:auto;aspect-ratio:1.45}.nt-styles button>span:nth-child(2){padding:0}
+ .nt-styles button .ui-icon{margin:0}
+}
+@media(prefers-reduced-motion:reduce){.nt-turn{transform:none}}
+
+.nt-panel form{display:block}
+.nt-note{overflow-wrap:anywhere;max-width:100%;scrollbar-width:thin}
+.face-b.full-note{gap:1.3cqw}
+.full-note .nt-to{font-size:3.2cqw}
+.full-note .nt-from{font-size:2.6cqw}
+.full-note .nt-note{font-size:2.95cqw}
+.nt-top .nt-exit{min-width:44px;min-height:44px}
+.nt-flip{min-height:44px}
+@media(max-width:360px){.nt-top h1{font-size:10px}.nt-track button span{font-size:10px}}

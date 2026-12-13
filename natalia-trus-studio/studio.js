@@ -17,7 +17,6 @@ const groups=[
  ['Косметология','cosmo morpheus','Уход за лицом, чистки, пилинги и аппаратные процедуры. Если вас беспокоят рубцы, шрамы или растяжки, начните с консультации.'],
  ['Депиляция воском','wax-w wax-m wax-warm','Полимерный и тёплый воск для лица и тела. Женский и мужской прайс, стоимость по зонам.'],
  ['Удаление тату и ПМ','tattoo','Отдельные варианты для бровей, век, губ и татуировок. Если сомневаетесь в размере, уточните его у Натальи до визита.']]
-const info={laser5:method,'laser-classic':'Выберите зону для обработки на аппарате ENIGMA. Если не знаете, какой метод выбрать, обсудите с Натальей свой предыдущий опыт и желаемый результат.',morpheus:'Перед записью на Morpheus 8 обсудите со специалистом ваши цели, ограничения и время на восстановление.',body:'Стоимость и продолжительность зависят от зоны и выбранной процедуры.',school:'Для начинающих есть базовый курс по восковой депиляции. Для практикующих мастеров — занятия по скоростным техникам.',brows:'Уточните доступность и время услуги в расписании.'}
 const coverArt=[['laser-classic',6,'Лазерная эпиляция'],['laser5',4,'Метод «5 сеансов»'],['wax-w',1,'Депиляция воском'],['cosmo',2,'Косметология'],['morpheus',3,'Morpheus 8'],['tattoo',5,'Удаление тату и ПМ']]
 const seal=id=>`<div class="seal">${photo('cover-'+coverArt.find(([k])=>k===id||k==='wax-w'&&id.startsWith('wax-'))[1],'')}</div>`
 const hero=()=>`<section class="intro"><div class="wrap spread">
@@ -26,7 +25,7 @@ const hero=()=>`<section class="intro"><div class="wrap spread">
 <h1><b>Лазерная</b><b>эпиляция</b><em>и косметология</em></h1>
 <p>Я Наталья Трус. Уже 6 лет помогаю ухаживать за кожей. Принимаю лично, от первой консультации до последней процедуры.</p>
 <div class="start"><a class="btn flare" href="#/uslugi">Услуги и цены <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 5l14 14M5 19h14V5"/></svg></span></a><button class="btn outline" data-quiz>Подобрать услугу</button></div>
-<div class="facts"><a href="${maps}" target="_blank" rel="noopener"><b>5,0 <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg></b> Яндекс Карты <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></a><button data-offer>Тест-зона <b>0 ₽</b> <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></button></div>
+<div class="facts"><a class="present-short" href="#/sertifikat">${ntIcon("gift")} Сертификат</a><a href="${maps}" target="_blank" rel="noopener"><b>5,0 <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg></b> Яндекс Карты <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></a><button data-offer>Тест-зона <b>0 ₽</b> <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 </div>
 <div class="folio">
 <div class="stack">
@@ -50,17 +49,40 @@ function services(){
 function offer(){return `<section class="silk">
 <video muted playsinline preload="metadata" poster="assets/world/scene-02-poster.jpg" aria-hidden="true"><source media="(max-width:760px)" src="assets/world/scene-02-mobile.mp4"><source src="assets/world/scene-02.mp4"></video>
 <div class="wrap">${label('Первый визит · 15 минут')}<h2>Тестовая зона <em>за 0 ₽</em></h2>
-<p>Попробуйте лазерную эпиляцию на участке 10 × 10 см.</p><button class="btn flare" data-offer>Хочу попробовать <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></span></button></div></section>`}
+<p>Попробуйте лазерную эпиляцию на участке 10 × 10 см.</p><button class="btn flare" data-offer>Хочу попробовать <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></span></button>${link('#/predlozheniya','Все предложения','line')}</div></section>`}
 function bio(){return `<section class="wrap split pad story"><div class="photo">${photo('natalya-4')}<em>Наталья Трус</em></div><div>${label('Наталья Трус · Основатель студии')}${title('Красота начинается','с доверия')}
 <p>Я занимаюсь лазерной эпиляцией и эстетической косметологией уже 6 лет. На первой встрече мы обсуждаем, что вас беспокоит и какого результата вы ждёте.</p>
 <blockquote>«Я не сторонник пустых обещаний и навязывания процедур. Для меня важно подобрать решение, которое подходит именно вам».</blockquote>
 <p>Помогу выбрать способ удаления волос, обсудить проблему вросших волос, уход за кожей или удаление татуировки и перманентного макияжа.</p>
-${row(ask('Хочу познакомиться и задать вопрос до визита.'),location.hash.includes('o-studii')?'':link('#/o-studii','Обо мне','line'))}</div></section>`}
-function voices(){return `<section class="wrap pad voices">${label('Отзывы · Яндекс Карты')}<div class="head">${title('Слова','клиентов')}${arrows('review')}</div><div id="reviews"></div>${row(link(maps,'Все отзывы на карте','line'),location.hash.includes('rezultaty')?'':link('#/rezultaty','Посмотреть результат','line'))}</section>`}
+${row(ask('Хочу познакомиться и задать вопрос до визита.'),pathAtLocation().includes('o-studii')?'':link('#/o-studii','Обо мне','line'))}</div></section>`}
+function voices(){return `<section class="wrap pad voices">${label('Отзывы · Яндекс Карты')}<div class="head">${title('Слова','клиентов')}${arrows('review')}</div><div id="reviews"></div>${row(link(maps,'Все отзывы на карте','line'),pathAtLocation().includes('rezultaty')?'':link('#/rezultaty','Посмотреть результат','line'))}</section>`}
 const contacts=()=>`<section class="wrap pad split contacts"><div>${label('Контакты')}${title('Долгопрудный,','Первомайская, 17')}<p>Пн–Пт с 09:00 до 22:00<br>В выходные по предварительной записи.</p><a class="phone" href="tel:+79671252508">+7 967 125-25-08</a>${row(book(),link(maps,'На карте','line'),link(tg('У меня вопрос о визите.'),'Telegram','line'))}</div><div class="photo">${photo('room','Кабинет на Первомайской')}</div></section>`
-function giftCard(){return `<div class="card" id="card"><div class="front"><div class="foil">NATALIA TRUS <small>STUDIO</small></div><div><em id="forName">Для вас</em><strong id="nominal">5 000 ₽</strong></div><small>Подарочный сертификат</small></div><div class="reverse"><small>NATALIA TRUS STUDIO</small><em id="cardWish">С заботой о вас</em></div></div>`}
-const gift=edit=>`<section class="gift"><div class="wrap split pad"><div class="stage">${giftCard()}${edit?'<button class="flip" type="button">Показать пожелание <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg></button>':''}</div><div>${label('Электронный сертификат')}${title('Время','для себя')}<p>Вы выбираете сумму и добавляете пожелание. Получатель сам решит, на какую процедуру прийти.</p>
-${edit?`<form id="giftForm"><label>Номинал, ₽<input id="sum" type="number" min="1" max="999999" required value="5000"></label><div class="chips">${[3000,5000,10000].map(n=>'<button type="button" data-money="'+n+'">'+cash(n)+'</button>').join('')}</div><label>Для кого<input id="person" maxlength="30" placeholder="Например, для Анны"></label><label>Пожелание<textarea id="wish" maxlength="250" placeholder="Напишите несколько слов"></textarea></label><button class="btn">Оформить в Telegram <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></button><p class="note">Откроется черновик сообщения. Отправьте его Наталье, чтобы согласовать оплату и получение сертификата. На экране — предварительный макет.</p></form>`:link('#/sertifikat','Создать сертификат')}</div></div></section>`
+const sampler=(n=0)=>`<div class="mini-print" data-edition="${n}"><span>NATALIA TRUS</span>${parcel.engraving(n)}<b>Подарочный<br>сертификат</b>${parcel.mark}</div>`
+const gift=()=>`<section class="showgift"><div class="wrap split">
+ <a class="samples" href="#/sertifikat" aria-label="Открыть конструктор сертификата">${sampler(1)}${sampler(3)}${sampler(0)}</a>
+ <div>${label('Электронный сертификат')}<h2>Подарите время<br><em>для себя</em></h2>
+ <p>Выберите оформление, сумму и добавьте пару тёплых слов. На что потратить подарок, решит получатель.</p>
+ ${link('#/sertifikat','Создать сертификат','btn flare')}</div></div></section>`
+const cuts=()=>coverArt.map(([id,num,name])=>`<a href="#/uslugi/${id}">${photo('cover-'+num,'')}<span>${name}</span>${ntIcon('arrow')}</a>`).join('')
+const strip=()=>`<div class="strip wrap">${cuts()}</div>`
+function installMenu(){
+ const panel=$('#directory')
+ panel.innerHTML=`<div class="directory-head"><a class="brand" href="#/">${$('.bar .brand').innerHTML}</a><button aria-label="Закрыть меню" data-dismiss>${ntIcon('close')}</button></div>
+ <div class="directory-grid">
+ <div class="directory-list">${[['uslugi','Все услуги'],['tseny','Цены и расчёт'],['perviy-vizit','Первый визит'],['predlozheniya','Предложения'],['o-studii','О Наталье'],['rezultaty','Работы и отзывы'],['uslugi/school','Обучение'],['kontakty','Контакты']].map(([path,name])=>`<a href="#/${path}">${name}${ntIcon('arrow')}</a>`).join('')}</div>
+ <div class="directory-feature"><a class="present" href="#/sertifikat">${sampler(0)}<span>Подарочный сертификат<small>Выбрать оформление</small></span>${ntIcon('arrow')}</a>
+ <div class="shortcuts">${cuts()}</div></div></div>
+ <div class="mapline">${link(maps,'Первомайская, 17','line')}${link('tel:+79671252508','+7 967 125-25-08','line')}${link(tg('Хочу уточнить детали визита.'),'Telegram','line')}${book()}</div>`
+ panel.oncancel=()=>menu(false)
+ panel.onclick=e=>{if(e.target===panel||e.target.closest('[data-dismiss]'))menu(false)}
+}
+function menu(on){
+ const panel=$('#directory')
+ if(on&&!panel.open){panel.showModal();panel.scrollTop=0}
+ if(!on&&panel.open)panel.close()
+ $('#menu').setAttribute('aria-expanded',on)
+}
+installMenu()
 const faq=()=>`<section class="wrap pad faq">${title('До','визита')}${[['Как выбрать процедуру?','Начните с подбора по цели. Если останутся вопросы, напишите мне в Telegram до записи.'],['Вы сами проводите процедуры?','Да, я принимаю лично в кабинете на Первомайской, 17.'],['Как подготовиться?','Подготовка зависит от процедуры. Уточните рекомендации и противопоказания у меня до визита.'],['Как оплатить визит?','В кабинете принимаю наличные. Стоимость выбранных услуг можно заранее рассчитать в прайсе.'],['Как изменить запись?','Откройте свою запись в YCLIENTS или напишите мне в Telegram, указав дату и время.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}${row(selectBtn,ask('Есть вопрос перед визитом.'))}</section>`
 
 const basket=new Set(), settings={first:false,men:false,morning:false}
@@ -76,8 +98,8 @@ const options=[['first','Первый визит'],['morning','До 12:00'],['me
 function prices(id){
  const c=get(id), group=groups.find(g=>g[1].split(' ').includes(id))
  const ids=c?group?group[1].split(' '):[id]:categories.map(c=>c.id)
- return `<section class="wrap pad prices">${label(c?'Услуги / '+c.short:'Стоимость и длительность')}
- ${c?`<div class="detail"><div><h1>${c.title}</h1><p>${info[id]||group?.[2]||''}</p>${row(book(),ask('Подскажите подробнее об услуге «'+c.title+'».'))}</div>${group?seal(id):photo(id==='school'?'natalya-3':'founder')}</div>`:'<h1>Услуги <em>и цены</em></h1>'}
+ return `<section class="wrap pad prices">${c?'':label('Стоимость и длительность')}
+ ${c?heading(id):'<h1>Услуги <em>и цены</em></h1><p>Найдите услугу и нажмите «+». Стоимость выбранных процедур появится в разделе «Мой визит».</p>'}
  <div class="pricegrid"><div><input id="search" type="search" aria-label="Поиск по услугам" placeholder="Найти услугу или зону">
  ${c?'':'<select aria-label="Направление">'+categories.map(item=>'<option value="'+item.id+'">'+item.short+'</option>').join('')+'</select>'}<div class="chips filters">${ids.map(k=>`<button data-filter="${k}" class="${k===id?'on':''}">${get(k).short}</button>`).join('')}${c?'<a href="#/tseny">Весь прайс <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></a>':''}</div>
  <div class="checks">${options.map(([k,t])=>`<label><input type="checkbox" data-opt="${k}" ${settings[k]?'checked':''}> ${t}</label>`).join('')}</div><div id="list"></div></div>
@@ -86,11 +108,12 @@ function prices(id){
 function setupPrices(id){
  const observer=new IntersectionObserver(([entry])=>entry.target.classList.toggle('inview',entry.isIntersecting))
  observer.observe($('#total'))
- window.addEventListener('hashchange',()=>observer.disconnect(),{once:true})
- let filter=id||'laser5'
+ window.addEventListener('nt-route',()=>observer.disconnect(),{once:true})
+ let filter=id||'laser-classic'
  const render=()=>{
- const q=$('#search').value.trim().toLowerCase()
- const show=entries.filter(i=>q?(i.n+' '+i.c.title).toLowerCase().includes(q):i.c.id===filter)
+ const clean=x=>x.toLowerCase().replaceAll('ё','е').replaceAll('×','x').replaceAll('х','x')
+ const q=clean($('#search').value.trim())
+ const show=entries.filter(i=>q?q.split(/ +/).every(part=>clean(i.n+' '+i.c.title+' '+i.c.short).includes(part)):i.c.id===filter)
  const current=get(filter)
  all('[data-opt]').forEach(el=>{
   const k=el.dataset.opt
@@ -107,9 +130,10 @@ function setupPrices(id){
  $('#jump').innerHTML='Мой визит · '+chosen.length+'  /  '+total+'  <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M12 3v18m-8-8 8 8 8-8"/></svg>'
  $('#jump').onclick=()=>$('#total').scrollIntoView({block:'center'})
  const msg='Хочу обсудить запись. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]&&chosen.some(({c})=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, точную стоимость и время.'
- $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(yc,'Выбрать время','line')+'<small>В YCLIENTS услуги нужно выбрать заново.</small>'
+ $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg.replace('. .','.')),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(yc,'Выбрать время','line')+'<small>В YCLIENTS услуги нужно выбрать заново.</small>'
  }
  const dropdown=$('.prices select')
+ if(dropdown)dropdown.value=filter
  if(dropdown)dropdown.onchange=()=>{filter=dropdown.value;$('#search').value='';render()}
  $('#search').oninput=()=>{
   if(dropdown)dropdown.selectedIndex=$('#search').value.trim()?-1:categories.findIndex(c=>c.id===filter)
@@ -119,7 +143,7 @@ function setupPrices(id){
  $('.pricegrid').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const {filter:f,add:k}=b.dataset
- if(f&&id&&f!==id){location.hash='#/uslugi/'+f;return}
+ if(f&&id&&f!==id){travel('uslugi/'+f);return}
  if(f){filter=f;if(dropdown)dropdown.value=f;$('#search').value=''}
  if(k){basket.has(k)?basket.delete(k):basket.add(k)}
  render()
@@ -144,13 +168,6 @@ function answer(key){
  const message=quiz[step][1][i]
  $('#inside').innerHTML=label('С чего начать')+'<h3>'+(key==='1:2'?'Тестовая зона 10 × 10 см · 0 ₽':key==='2:2'?'Консультация Натальи':get(id).title)+'</h3><p>'+get(id).note+'</p>'+row(link('#/uslugi/'+id,'Посмотреть цены'),ask('Меня интересует «'+message+'». Помогите выбрать процедуру.'))+'<button class="line" data-quiz>Пройти ещё раз</button>'
 }
-function setupGift(){
- const f=$('#giftForm'),sum=$('#sum'),who=$('#person')
- $('.flip').onclick=()=>{const reverse=$('#card').classList.toggle('turned');$('.flip').innerHTML=reverse?'Показать номинал <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>':'Показать пожелание <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>'}
- f.oninput=()=>{$('#cardWish').textContent=$('#wish').value||'С заботой о вас';$('#nominal').textContent=sum.validity.valid?cash(+sum.value):'—';$('#forName').textContent=who.value.trim()||'Для вас'}
- all('[data-money]').forEach(b=>b.onclick=()=>{sum.value=b.dataset.money;f.oninput()})
- f.onsubmit=e=>{e.preventDefault();location.href=tg('Хочу заказать электронный сертификат на '+cash(+sum.value)+'. '+(who.value?'Получатель: '+who.value+'. ':'')+$('#wish').value)}
-}
 let slide=0,review=0
 function turn(kind,dir){
  if(kind==='hero'){
@@ -161,7 +178,6 @@ function turn(kind,dir){
  $('#reviews').innerHTML=[0,1,2].map(i=>{const v=r[(review+i)%r.length];return `<article><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg></span><p>«${v.text}»</p><strong>${v.who}</strong><small>${v.date}</small></article>`}).join('')
  }
 }
-function menu(on){$('header').classList.toggle('open',on);$('#menu').setAttribute('aria-expanded',on)}
 document.onclick=e=>{
  const b=e.target.closest('button,a')
  if(e.target===$('#modal'))$('#modal').close()
@@ -172,22 +188,31 @@ document.onclick=e=>{
   all('[data-zones]').forEach(el=>el.hidden=d.area!=='0'&&!el.dataset.zones.includes(d.area))
   return
  }
- if(b.id==='menu')return menu(!$('header').classList.contains('open'))
- if(b.matches('a')){menu(false);$('#modal').close();if(b.hash&&b.hash===location.hash)scrollTo(0,0)}
+ if(b.id==='menu')return menu(!$('#directory').open)
+ if(b.matches('a')){
+  menu(false);$('#modal').close()
+  if(b.dataset.promo){
+   const option=specials[+b.dataset.promo][4]
+   settings[option]=true
+   const input=$('[data-opt="'+option+'"]')
+   if(input){input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}))}
+   if(pathAtLocation()===b.dataset.page){e.preventDefault();$('.pricegrid').scrollIntoView({behavior:motion()});return}
+  }
+  navigate(e,b);return
+ }
  if(b.matches('.close'))$('#modal').close()
- if(b.id==='up')scrollTo({top:0,behavior:'smooth'})
+ if(b.id==='up')scrollTo({top:0,behavior:motion()})
  if('offer' in d){
  $('#inside').innerHTML=label('Знакомство со студией')+'<h3>Тестовая зона 10 × 10 см бесплатно</h3><p>15 минут для знакомства с лазерной эпиляцией. Выберите время в расписании или отправьте готовый запрос Наталье.</p>'+row(link(tg('Хотела бы попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?'),'Запросить в Telegram'),link(yc,'Расписание','line'))
  $('#modal').showModal()
  }
  if(d.turn)turn(d.turn,+d.dir)
  if('quiz'in d)choose()
- if(d.answer)answer(d.answer)
+ if(d.answer){answer(d.answer);localLinks($('#inside'))}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const aliases={'lazernaya-epilyaciya':'laser5','morpheus-8':'morpheus','lastik-m-pro':'tattoo','depilyaciya-vosk':'wax-w'}
 const work=()=>`<section class="wrap split pad"><div class="photo proof">${photo('proof-chin','Фотографии до и после процедуры')}</div><div>${label('Пример работы')}${title('Лазерная','эпиляция')}<p>Два кадра с интервалом в 16 дней после первого визита. Результат индивидуален.</p><p>${method}</p>${link('#/uslugi/laser5','Зоны и цены')}</div></section>`
-const hygiene=()=>`<section class="wrap pad">${label('Кабинет')}${title('Внимание','к деталям')}<div class="gallery">${[['room-2','Кабинет студии'],['enigma','Лазер ENIGMA'],['steril-pouch','Упаковка инструментов']].map(([n,t])=>'<figure>'+photo(n,t)+'<figcaption>'+t+'</figcaption></figure>').join('')}</div></section>`
 // Reflective sections along two Bezier curves. Rasterise once at screen resolution.
 function cast(canvas){
  const ctx=canvas.getContext('2d')
@@ -215,7 +240,7 @@ function cast(canvas){
 }
 let teardown=()=>{}
 function animateStudio(){
- const frame=$('.stack'),silk=$('.silk video'),gift=$('.stage')
+ const frame=$('.stack'),silk=$('.silk video'),gift=$('.samples')
  const listeners=new AbortController(),opts={signal:listeners.signal,passive:true}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
  let raf=0,manual=false,previous=0
@@ -250,7 +275,7 @@ function animateStudio(){
     if(!silk.seeking&&Math.abs(silk.currentTime-target)>.045)silk.currentTime=target
    }
   }
-  if(gift&&!$('#giftForm')){
+  if(gift){
    const rect=gift.getBoundingClientRect()
    const p=clamp((h-rect.top)/(h*.6))
    gift.style.setProperty('--angle','translateY('+(1-p)*55+'px) rotateY('+(-44+p*34)+'deg) rotateZ('+(-12+p*10)+'deg)')
@@ -270,40 +295,107 @@ function animateStudio(){
 const visits=new Map()
 let lastUrl=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
+const siteRoot=new URL('.',document.currentScript.src)
+const paths={
+ '':'Наталья Трус — эпиляция и косметология в Долгопрудном',
+ 'uslugi':'Все услуги студии','tseny':'Прайс и расчёт визита','perviy-vizit':'Первый визит','o-studii':'Наталья Трус и её студия','rezultaty':'Работы и отзывы','sertifikat':'Электронный подарочный сертификат','kontakty':'Контакты и запись','protokol':'Подбор услуги','predlozheniya':'Предложения студии',
+ ...Object.fromEntries(categories.map(c=>['uslugi/'+c.id,c.title]))
+}
+function pathAtLocation(){
+ const hash=location.hash
+ let path=hash.startsWith('#/')?hash.slice(2):location.pathname.slice(siteRoot.pathname.length).replace(/(index\.html)?\/?$/,'').replace(/\/$/,'')
+ const [r,id]=path.split('/')
+ if(r==='uslugi'&&aliases[id])path=r+'/'+aliases[id]
+ return Object.hasOwn(paths,path)?path:''
+}
+function urlFor(path){return new URL(path?path+'/':'./',siteRoot).href}
+function localLinks(root){
+ for(const el of root.querySelectorAll('a[href^="#/"]')){
+  const path=el.getAttribute('href').slice(2)
+  el.setAttribute('href',path?path+'/':'./')
+  el.dataset.page=path
+ }
+}
+function travel(path,spot){
+ if(location.protocol==='file:'){location.hash='#/'+path;return}
+ history.pushState({spot},'',urlFor(path))
+ route()
+}
+function presentation(path){
+ const summary=path.startsWith('uslugi/')?guides[path.split('/')[1]][4]:(
+  {'tseny':'Поиск по услугам, длительность процедур и расчёт стоимости визита с учётом предложений студии.',
+  'perviy-vizit':'Как подготовиться к знакомству со студией, что обсудить с Натальей и как записаться на тестовую зону.',
+  'sertifikat':'Выберите оформление, сумму и пожелание. Электронный сертификат на услуги Натальи Трус в Долгопрудном.',
+  'kontakty':'Долгопрудный, Первомайская, 17. Телефон студии, расписание, маршрут и онлайн-запись.',
+  'predlozheniya':'Тестовая зона лазерной эпиляции, первый визит и утренние цены на процедуры.'}[path]||'Эпиляция, депиляция, уход за кожей и удаление тату. Наталья Трус принимает лично на Первомайской, 17 в Долгопрудном.')
+ document.title=paths[path]+(path?' · Natalia Trus Studio':'')
+ $('meta[name=description]').content=summary
+ $('link[rel=canonical]').href='https://pikold.github.io/demo-sites-3/natalia-trus-studio/'+(path?path+'/':'')
+ for(const a of all('header [data-page]')){
+  if(a.dataset.page===path||(path.startsWith('uslugi/')&&a.dataset.page==='uslugi'))a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
+}
+function navigate(e,b){
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ if(!b.hasAttribute('data-page')&&b.getAttribute('href')?.startsWith('#/'))localLinks(b.parentNode)
+ if(!b.hasAttribute('data-page'))return
+ e.preventDefault()
+ const path=b.dataset.page
+ if(path===pathAtLocation()&&b.dataset.spot==null){scrollTo({top:0,behavior:motion()});return}
+ travel(path,b.dataset.spot)
+}
 function route(){
  const fromHistory=history.state?.ntVisit
  const key=fromHistory||String(performance.now())
- if(!fromHistory)history.replaceState({ntVisit:key},'')
- if(lastUrl)visits.set(lastUrl,{y:scrollY,area:$('.tabs [aria-pressed=true]')?.dataset.area,filter:$('.filters .on')?.dataset.filter,query:$('#search')?.value})
+ if(!fromHistory)history.replaceState({...history.state,ntVisit:key},'')
+ if(lastUrl)visits.set(lastUrl,{y:scrollY,zone:$('.zones [aria-pressed=true]')?.dataset.zone,area:$('.tabs [aria-pressed=true]')?.dataset.area,filter:$('.filters .on')?.dataset.filter,query:$('#search')?.value})
  lastUrl=key
  const restore=visits.get(key)
+ window.dispatchEvent(new Event('nt-route'))
  teardown()
  slide=0
  menu(false);$('#modal').close()
- const [r,slug]=location.hash.replace(/^#\/?/,'').split('/')
+ const path=pathAtLocation()
+ if(location.protocol!=='file:'&&location.hash.startsWith('#/'))history.replaceState(history.state,'',urlFor(path))
+ const [r,slug]=path.split('/')
  const id=aliases[slug]||slug,selected=get(id)?id:null
- const pages={uslugi:()=>selected?prices(selected)+faq():services()+offer()+faq(),tseny:()=>prices(null),'o-studii':()=>bio()+hygiene()+work()+contacts(),rezultaty:()=>work()+voices()+contacts(),sertifikat:()=>gift(true)+contacts(),kontakty:()=>contacts()+faq(),protokol:()=>services()+faq()}
+ const pages={
+  uslugi:()=>selected?prices(selected)+followup(selected)+faq():services()+compare()+offer()+faq(),
+  tseny:()=>prices(null)+compare()+faq(),
+  'perviy-vizit':firstVisit,predlozheniya:specialList,
+  'o-studii':()=>bio()+collection(photoGrid,title('Внутри','студии'))+work()+contacts(),
+  rezultaty:()=>collection(works,title('Работы','Натальи'))+work()+voices()+contacts(),
+  sertifikat:parcel.html,kontakty:()=>contacts()+reception()+faq(),protokol:()=>services()+faq()
+ }
  const sub=Object.hasOwn(pages,r)
  document.body.classList.toggle('sub',sub)
- $('#page').innerHTML=sub?pages[r]():hero()+offer()+services()+bio()+voices()+gift(false)+faq()+contacts()
- document.title=sub?($('#page h1,#page h2').textContent+' · Natalia Trus Studio'):'Natalia Trus Studio — эпиляция и косметология в Долгопрудном'
+ document.body.classList.toggle('parcel',r==='sertifikat')
+ $('#page').innerHTML=sub?pages[r]():hero()+strip()+offer()+services()+compare()+bio()+reception()+voices()+gift()+faq()+contacts()
+ if(sub&&!$('#page h1')){
+  const el=$('#page h2'),h=document.createElement('h1')
+  h.innerHTML=el.innerHTML;el.replaceWith(h)
+ }
+ localLinks(document)
+ presentation(path)
+ campaign(path)
  if($('#reviews'))turn('review',0)
  if($('#list'))setupPrices(selected)
- if($('#giftForm'))setupGift()
+ if($('#giftForm'))parcel.bind()
  if(r==='protokol')choose()
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const stage=$('.stage')
- if(stage){
- stage.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=stage.getBoundingClientRect();$('#card').style.setProperty('--angle','rotateY('+((e.clientX-b.left)/b.width-.5)*28+'deg) rotateX('+(0.5-(e.clientY-b.top)/b.height)*24+'deg)')}
- stage.onpointerleave=()=>$('#card').style.removeProperty('--angle')
- }
- }
+ if(restore?.zone)$('[data-zone="'+restore.zone+'"]')?.click()
  if(restore?.area)$('[data-area="'+restore.area+'"]')?.click()
  if(restore?.filter&&!selected)$('[data-filter="'+restore.filter+'"]')?.click()
  if(restore?.query&&$('#search')){$('#search').value=restore.query;$('#search').oninput()}
  scrollTo(0,restore?.y||0)
+ const spot=history.state?.spot
+ if(spot!=null&&selected&&!restore){
+  const item=$('[data-add="'+selected+':'+Number(spot)+'"]')
+  if(item){item.classList.add('marked');item.scrollIntoView({block:'center'});item.focus({preventScroll:true})}
+ }
  animateStudio()
 }
-window.onhashchange=route
+window.onpopstate=route
+window.onhashchange=()=>{if(location.protocol==='file:')route()}
 window.onscroll=()=>$('header').classList.toggle('scrolled',scrollY>55)
 route()
