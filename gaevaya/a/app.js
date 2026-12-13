@@ -69,6 +69,7 @@ $$('.flt').forEach(f => $$('button', f).forEach(btn => btn.onclick = () => {
   const c = btn.dataset.f; all.forEach(b => b.hidden = c !== 'all' && !(b.dataset.cat || '').split(' ').includes(c));
   const n = $('.flt-n'); if (n) n.textContent = all.filter(b => !b.hidden).length;
 }));
+if (location.hash === '#areola') $('.flt [data-f="areola"]')?.click();
 $('.x', lb).onclick = () => lb.classList.remove('on');
 $('.pv', lb).onclick = () => show(li - 1); $('.nx', lb).onclick = () => show(li + 1);
 lb.onclick = e => { if (e.target === lb) lb.classList.remove('on') };
