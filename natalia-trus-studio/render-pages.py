@@ -33,7 +33,7 @@ def render():
               const node=document.documentElement.cloneNode(true)
               node.querySelector('body').classList.remove('past')
               node.querySelector('header').classList.remove('scrolled')
-              node.querySelectorAll('.promo-tag').forEach(el=>el.remove())
+              node.querySelectorAll('.promo-tag,#welcome').forEach(el=>el.remove())
               node.querySelectorAll('#directory,#inside').forEach(el=>el.replaceChildren())
               node.querySelectorAll('dialog').forEach(el=>el.removeAttribute('open'))
               node.querySelectorAll('canvas').forEach(el=>{el.removeAttribute('width');el.removeAttribute('height')})
@@ -45,7 +45,7 @@ def render():
             }""",name)
             if origin in source or 'localhost:' in source or '[object Object]' in source:
                 raise ValueError('Invalid route '+name)
-            results[name]=source
+            results[name]=re.sub(r'\n+</body>', '\n\n</body>', source)
         browser.close()
     server.shutdown()
     if errors: raise RuntimeError(errors)

@@ -114,27 +114,123 @@ function specialList(){
  return `<section class="wrap pad special-list">${label('Первый и повторный визит')}<h1>Предложения <em>студии</em></h1><p>Выберите предложение, чтобы увидеть стоимость процедур со скидкой. Условия уточните у Натальи до записи.</p>
  <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Посмотрите свободное время в расписании Натальи.</p>${book()}</div></div></section>`+compare()+contacts()
 }
-function campaign(path){
- const old=$('.promo-tag')
- if(old)old.remove()
- clearTimeout(campaign.timer)
- const [area,id]=path.split('/')
- if(!['','uslugi','perviy-vizit'].includes(area)||sessionStorageSafe('nt-closed'))return
- let n=specials.findIndex((s,i)=>i&&s[0]===id)
- if(!id||n<0)n=0
- if(id&&n===0&&!id.startsWith('wax-')&&!['brows','body'].includes(id))return
- if(id&&n===0)n=4
- const item=specials[n]
- const button=document.createElement('div')
- button.className='promo-tag'
- button.innerHTML=`<button data-preview="${n}"><b>${item[2]}</b><span>${item[1]}<small>Предложения студии</small></span></button><button aria-label="Скрыть предложения" data-dismiss-promo>${ntIcon('close')}</button>`
- button.onclick=e=>{
-  if(e.target.closest('[data-dismiss-promo]')){sessionStorageSafe('nt-closed','1');button.remove();return}
-  $('#inside').innerHTML=label('Предложение студии')+'<h3>'+item[1]+' · '+item[2]+'</h3><p>'+item[3]+'</p>'+row(n?'<a class="btn" data-promo="'+n+'" href="#/uslugi/'+(id||item[0])+'">Рассчитать визит</a>':link(tg('Хочу попробовать тестовую зону 10 × 10 см за 0 ₽. Когда есть время?'),'Запросить время'),link('#/predlozheniya','Все предложения','line'))
-  localLinks($('#inside'));$('#modal').showModal()
+// Count visible time across internal navigation. Never interrupt checkout or service selection.
+const welcome={elapsed:0, since:document.hidden?null:performance.now(), seen:false, hidden:false}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  if(welcome.since!==null)welcome.elapsed+=performance.now()-welcome.since
+  welcome.since=null
+  clearTimeout(welcome.timer)
+ }else{
+  welcome.since=performance.now()
+  welcome.schedule?.()
  }
- campaign.timer=setTimeout(()=>{document.body.append(button)},5000)
+})
+function campaign(path){
+ clearTimeout(welcome.timer)
+ welcome.schedule=null
+ $('.promo-tag')?.remove()
+ $('#welcome')?.remove()
+ const [area,id]=path.split('/')
+ if(!['','uslugi','perviy-vizit','o-studii','rezultaty','tseny'].includes(area)||welcome.hidden)return
+ let n=id?specials.findIndex((s,i)=>i&&s[0]===id):1
+ if(n<0&&get(id)?.note.includes('12:00'))n=4
+ if(n<0)return
+ const opener=document.createElement('div')
+ opener.className='promo-tag'
+ opener.innerHTML=`<button data-preview aria-haspopup="dialog"><b>${specials[n][2]}</b><span>Спецпредложение<small>${specials[n][1]}</small></span></button><button aria-label="Скрыть предложение" data-dismiss-promo>${ntIcon('close')}</button>`
+ opener.onclick=e=>{
+  if(e.target.closest('[data-dismiss-promo]')){welcome.hidden=true;opener.remove();return}
+  show()
+ }
+ function show(){
+  if($('#welcome')?.open)return
+  welcome.seen=true
+  if(!opener.isConnected)document.body.append(opener)
+  let dialog=$('#welcome')
+  if(!dialog){
+   dialog=document.createElement('dialog')
+   dialog.id='welcome'
+   dialog.setAttribute('aria-labelledby','pass-title')
+   document.body.append(dialog)
+   buildPass(dialog,n,id||specials[n][0])
+  }
+  dialog.showModal()
+  dialog.scrollTop=0
+ }
+ welcome.schedule=()=>{
+  clearTimeout(welcome.timer)
+  if(welcome.since===null||welcome.hidden)return
+  if(welcome.seen){
+   if(!opener.isConnected)document.body.append(opener)
+   return
+  }
+  const remaining=5000-welcome.elapsed-(performance.now()-welcome.since)
+  if(remaining>0){welcome.timer=setTimeout(welcome.schedule,Math.ceil(remaining));return}
+  if(basket.size||$('#search')?.value||settings.first||settings.morning||settings.men){welcome.seen=true;document.body.append(opener);return}
+  if($('dialog[open]')||document.activeElement?.matches('input,select,textarea')){
+   welcome.timer=setTimeout(welcome.schedule,500)
+   return
+  }
+  show()
+ }
+ welcome.schedule()
 }
-function sessionStorageSafe(k,v){
- try{if(v)sessionStorage.setItem(k,v);return sessionStorage.getItem(k)}catch{return null}
+
+function buildPass(dialog,n,id){
+ const c=get(id)
+ const zones=c.items.filter(i=>i.p>0&&!i.noPromo&&!i.label)
+ const captions=['Тестовая зона','Лазерная эпиляция','Morpheus 8','Удаление тату и ПМ','Утренние часы']
+ const notes=['Познакомьтесь с лазерной эпиляцией на небольшом участке кожи бесплатно.','Скидка на первую процедуру по методу «5 сеансов». Выберите зону, чтобы узнать цену.',specials[2][3],specials[3][3],'Скидка на визит до 12:00. Выберите услугу из этого раздела.']
+ const offer=n===4?'До 12:00':'Первый визит'
+ const art=Array.from({length:42},(_,i)=>'<ellipse rx="49" ry="92" transform="rotate('+i*180/42+') translate(0 23)"/>').join('')
+ dialog.innerHTML=`<div class="pass-grid">
+ <button class="pass-x" aria-label="Закрыть предложение" autofocus>${ntIcon('close')}</button>
+ <div class="pass-scene" aria-hidden="true"><div class="pass-card">
+ <svg viewBox="-120 -120 240 240" fill="none" stroke="currentColor" stroke-width=".5">${art}</svg>
+ <span>Natalia Trus <small>Studio</small></span><strong></strong><i></i><img src="nt.svg" alt=""></div></div>
+ <div class="pass-body"><div class="pass-eyebrow">Спецпредложение</div>
+ <h2 id="pass-title"></h2>
+ ${n===1?'<div class="pass-options"><button data-deal="1">Скидка 50%</button><button data-deal="0">Тест за 0 ₽</button></div>':''}
+ <p class="pass-copy"></p>
+ <div class="pass-test" hidden><span>Размер участка</span><b>10 × 10 см</b><span>Время</span><b>15 минут</b></div>
+ <div class="pass-pick" ${zones.length?'':'hidden'}><label for="pass-zone">${n===1?'Зона':'Услуга'}</label>
+ <select id="pass-zone">${zones.map((z,i)=>'<option value="'+i+'">'+z.n+'</option>').join('')}</select>
+ <div class="pass-cost" aria-live="polite"></div></div>
+ <a class="btn pass-request" target="_blank" rel="noopener"></a>
+ <small>Откроется черновик сообщения Наталье в Telegram</small>
+ <div class="pass-links"><a data-more href="#/uslugi/${id}">К ценам</a><a href="#/predlozheniya">Все предложения ${ntIcon('arrow')}</a></div>
+ </div></div>`
+ localLinks(dialog)
+ const find=s=>dialog.querySelector(s)
+ const picker=find('#pass-zone')
+ function update(deal){
+  const [,,amount]=specials[deal]
+  const test=deal===0
+  const z=test?null:zones[picker.selectedIndex]
+  find('.pass-card strong').textContent=amount
+  find('.pass-card i').textContent=test?'Тестовая зона':offer
+  find('#pass-title').textContent=captions[deal]
+  dialog.querySelectorAll('[data-deal]').forEach(el=>el.setAttribute('aria-pressed',Number(el.dataset.deal)===deal))
+  find('.pass-copy').textContent=notes[deal]
+  find('.pass-pick').hidden=!z
+  find('.pass-test').hidden=!test
+  const quote=discount=>money(price({...z,c},{men:settings.men,[specials[deal][4]]:discount}))
+  const cost=z?quote(true):''
+  find('.pass-cost').innerHTML=z?'<span>'+z.d+'</span><s>'+quote(false)+'</s><b>'+cost+'</b>':''
+  const req=find('.pass-request')
+  req.innerHTML=(test?'Запросить тест-зону':'Запросить скидку')+ntIcon('send')
+  req.href=tg(test?'Хочу попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?':
+   'Хочу записаться по спецпредложению '+amount+' ('+offer.toLowerCase()+'). '+c.title+(z?' — '+z.n+', '+cost:'')+'. Подскажите, пожалуйста, ближайшее время и подтвердите стоимость.')
+  const more=find('[data-more]')
+  if(test){delete more.dataset.spot;delete more.dataset.promo;more.textContent='О процедуре'}
+  else{if(z)more.dataset.spot=c.items.indexOf(z);more.dataset.promo=String(deal);more.textContent='Цены со скидкой'}
+ }
+ picker.onchange=()=>update(n)
+ dialog.onclick=e=>{
+  const choice=e.target.closest('[data-deal]')
+  if(choice)update(Number(choice.dataset.deal))
+  if(e.target===dialog||e.target.closest('.pass-x,a'))dialog.close()
+ }
+ update(n)
 }

@@ -87,10 +87,10 @@ const faq=()=>`<section class="wrap pad faq">${title('До','визита')}${[[
 
 const basket=new Set(), settings={first:false,men:false,morning:false}
 const entries=categories.flatMap(c=>c.items.map((item,i)=>({...item,c,key:c.id+':'+i})))
-function price(item){
+function price(item,opts=settings){
  const c=item.c
- const promo=settings.first&&c.promoFirst&&!item.noPromo?c.promoFirst:settings.morning&&c.note.includes('12:00') ? 0.1 : 0
- const rate=(1-promo)*(settings.men&&c.menPlus?1+c.menPlus:1)
+ const promo=opts.first&&c.promoFirst&&!item.noPromo?c.promoFirst:opts.morning&&c.note.includes('12:00') ? 0.1 : 0
+ const rate=(1-promo)*(opts.men&&c.menPlus?1+c.menPlus:1)
  return [item.p,item.max||item.p].map(n=>Math.round(n*rate))
 }
 function money([a,b]){return a===b?cash(a):cash(a).slice(0,-2)+'–'+cash(b)}
@@ -196,7 +196,7 @@ document.onclick=e=>{
    settings[option]=true
    const input=$('[data-opt="'+option+'"]')
    if(input){input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}))}
-   if(pathAtLocation()===b.dataset.page){e.preventDefault();$('.pricegrid').scrollIntoView({behavior:motion()});return}
+   if(pathAtLocation()===b.dataset.page&&b.dataset.spot==null){e.preventDefault();$('.pricegrid').scrollIntoView({behavior:motion()});return}
   }
   navigate(e,b);return
  }
