@@ -2,15 +2,15 @@ const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const cash=n=>n.toLocaleString('ru-RU')+' ₽', categories=catalog.categories, get=id=>categories.find(c=>c.id===id)
 const tg=text=>'https://t.me/trusnatalya?text='+encodeURIComponent('Наталья, здравствуйте! '+text)
 const maps='https://yandex.ru/maps/-/CHQCB4YG', yc='https://n1303685.yclients.ru/'
-const link=(url,t,cls='btn')=>`<a class="${cls}" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>${t}<span aria-hidden="true">↗</span></a>`
+const link=(url,t,cls='btn')=>`<a class="${cls}" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>${t}<span aria-hidden="true"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></span></a>`
 const photo=(n,alt='Наталья Трус')=>`<img loading="lazy" src="assets/photo/${n+(n.startsWith('natalya-')?'.webp':'.jpg')}" alt="${alt}">`
 const label=t=>`<div class="label">${t}</div>`
 const title=(a,b)=>`<h2>${a} <em>${b}</em></h2>`
 const row=(...buttons)=>'<div class="buttons">'+buttons.join('')+'</div>'
 const ask=t=>link(tg(t),'Написать Наталье','line')
 const book=()=>link(yc,'Записаться онлайн')
-const selectBtn='<button class="btn outline" data-quiz>Подобрать услугу <span>→</span></button>'
-const arrows=name=>`<div class="controls"><button class="round" aria-label="Назад" data-turn="${name}" data-dir="-1">←</button><button class="round" aria-label="Вперёд" data-turn="${name}" data-dir="1">→</button></div>`
+const selectBtn='<button class="btn outline" data-quiz>Подобрать услугу <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></span></button>'
+const arrows=name=>`<div class="controls"><button class="round" aria-label="Назад" data-turn="${name}" data-dir="-1"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M21 12H3m8-8-8 8 8 8"/></svg></button><button class="round" aria-label="Вперёд" data-turn="${name}" data-dir="1"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>`
 const method='Я работаю по запатентованной методике «5 сеансов» и вхожу в базу мастеров, которые ею владеют. Название методики не гарантирует конкретный результат за пять визитов.'
 const groups=[
  ['Лазерная эпиляция','laser5 laser-classic','Классическая эпиляция и метод «5 сеансов» на диодном лазере ENIGMA. Можно начать с бесплатной тестовой зоны 10 × 10 см.'],
@@ -22,11 +22,11 @@ const coverArt=[['laser-classic',6,'Лазерная эпиляция'],['laser5
 const seal=id=>`<div class="seal">${photo('cover-'+coverArt.find(([k])=>k===id||k==='wax-w'&&id.startsWith('wax-'))[1],'')}</div>`
 const hero=()=>`<section class="intro"><div class="wrap spread">
 <div class="lead">
-<a href="${maps}" target="_blank" rel="noopener" class="pin"><i></i>Долгопрудный · Первомайская, 17 ↗</a>
+<a href="${maps}" target="_blank" rel="noopener" class="pin"><i></i>Долгопрудный · Первомайская, 17 <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></a>
 <h1><b>Лазерная</b><b>эпиляция</b><em>и косметология</em></h1>
 <p>Я Наталья Трус. Уже 6 лет помогаю ухаживать за кожей. Принимаю лично, от первой консультации до последней процедуры.</p>
-<div class="start"><a class="btn flare" href="#/uslugi">Услуги и цены <span>↘</span></a><button class="btn outline" data-quiz>Подобрать услугу</button></div>
-<div class="facts"><a href="${maps}" target="_blank" rel="noopener"><b>5,0 ★</b> Яндекс Карты ↗</a><button data-offer>Тест-зона <b>0 ₽</b> ↗</button></div>
+<div class="start"><a class="btn flare" href="#/uslugi">Услуги и цены <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 5l14 14M5 19h14V5"/></svg></span></a><button class="btn outline" data-quiz>Подобрать услугу</button></div>
+<div class="facts"><a href="${maps}" target="_blank" rel="noopener"><b>5,0 <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg></b> Яндекс Карты <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></a><button data-offer>Тест-зона <b>0 ₽</b> <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></button></div>
 </div>
 <div class="folio">
 <div class="stack">
@@ -43,14 +43,14 @@ function services(){
  <div class="choices">${ids.map((id,i)=>{
  const c=get(id),name=coverArt[i]?.[2]||['Мужская депиляция','Коррекция фигуры','Брови','Обучение'][i-6]
  const cost=Math.min(...c.items.filter(x=>x.p>0&&!/бритьё|оплата по минутам|пробный|доп\. зона|консультация/i.test(x.n)).map(x=>x.p))
- return `<a data-zones="${['13','13','13','2','23','234','13','3','2','5'][i]}" href="#/uslugi/${id}">${i<6?seal(id):'<i class="glyph">'+['♂','◑','◠','✧'][i-6]+'</i>'}<div><b>${name}</b><small>${isFinite(cost)?'от '+cash(cost):'Смотреть цены'}</small></div><span>↗</span></a>`
+ return `<a data-zones="${['13','13','13','2','23','234','13','3','2','5'][i]}" href="#/uslugi/${id}">${i<6?seal(id):'<i class="glyph">'+['<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M14 15a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-1.4-3.6L20 4m-6 0h6v6"/></svg>','<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M7 2c4 8-5 11-1 20M17 2c-4 8 5 11 1 20M11 14q1 1 2 0"/></svg>','<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M2 13Q8 4 22 10 12 8 6 14ZM5 17q5-4 11-1"/></svg>','<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M2 9l10-5 10 5-10 5zM6 12v5q6 5 12 0v-5M22 9v7"/></svg>'][i-6]+'</i>'}<div><b>${name}</b><small>${isFinite(cost)?'от '+cash(cost):'Смотреть цены'}</small></div><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></span></a>`
  }).join('')}</div></div>
  <div class="help">Не знаете, с чего начать? ${selectBtn}</div></section>`
 }
 function offer(){return `<section class="silk">
 <video muted playsinline preload="metadata" poster="assets/world/scene-02-poster.jpg" aria-hidden="true"><source media="(max-width:760px)" src="assets/world/scene-02-mobile.mp4"><source src="assets/world/scene-02.mp4"></video>
 <div class="wrap">${label('Первый визит · 15 минут')}<h2>Тестовая зона <em>за 0 ₽</em></h2>
-<p>Попробуйте лазерную эпиляцию на участке 10 × 10 см.</p><button class="btn flare" data-offer>Хочу попробовать <span>↗</span></button></div></section>`}
+<p>Попробуйте лазерную эпиляцию на участке 10 × 10 см.</p><button class="btn flare" data-offer>Хочу попробовать <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></span></button></div></section>`}
 function bio(){return `<section class="wrap split pad story"><div class="photo">${photo('natalya-4')}<em>Наталья Трус</em></div><div>${label('Наталья Трус · Основатель студии')}${title('Красота начинается','с доверия')}
 <p>Я занимаюсь лазерной эпиляцией и эстетической косметологией уже 6 лет. На первой встрече мы обсуждаем, что вас беспокоит и какого результата вы ждёте.</p>
 <blockquote>«Я не сторонник пустых обещаний и навязывания процедур. Для меня важно подобрать решение, которое подходит именно вам».</blockquote>
@@ -59,8 +59,8 @@ ${row(ask('Хочу познакомиться и задать вопрос до
 function voices(){return `<section class="wrap pad voices">${label('Отзывы · Яндекс Карты')}<div class="head">${title('Слова','клиентов')}${arrows('review')}</div><div id="reviews"></div>${row(link(maps,'Все отзывы на карте','line'),location.hash.includes('rezultaty')?'':link('#/rezultaty','Посмотреть результат','line'))}</section>`}
 const contacts=()=>`<section class="wrap pad split contacts"><div>${label('Контакты')}${title('Долгопрудный,','Первомайская, 17')}<p>Пн–Пт с 09:00 до 22:00<br>В выходные по предварительной записи.</p><a class="phone" href="tel:+79671252508">+7 967 125-25-08</a>${row(book(),link(maps,'На карте','line'),link(tg('У меня вопрос о визите.'),'Telegram','line'))}</div><div class="photo">${photo('room','Кабинет на Первомайской')}</div></section>`
 function giftCard(){return `<div class="card" id="card"><div class="front"><div class="foil">NATALIA TRUS <small>STUDIO</small></div><div><em id="forName">Для вас</em><strong id="nominal">5 000 ₽</strong></div><small>Подарочный сертификат</small></div><div class="reverse"><small>NATALIA TRUS STUDIO</small><em id="cardWish">С заботой о вас</em></div></div>`}
-const gift=edit=>`<section class="gift"><div class="wrap split pad"><div class="stage">${giftCard()}${edit?'<button class="flip" type="button">Показать пожелание ↻</button>':''}</div><div>${label('Электронный сертификат')}${title('Время','для себя')}<p>Вы выбираете сумму и добавляете пожелание. Получатель сам решит, на какую процедуру прийти.</p>
-${edit?`<form id="giftForm"><label>Номинал, ₽<input id="sum" type="number" min="1" max="999999" required value="5000"></label><div class="chips">${[3000,5000,10000].map(n=>'<button type="button" data-money="'+n+'">'+cash(n)+'</button>').join('')}</div><label>Для кого<input id="person" maxlength="30" placeholder="Например, для Анны"></label><label>Пожелание<textarea id="wish" maxlength="250" placeholder="Напишите несколько слов"></textarea></label><button class="btn">Оформить в Telegram ↗</button><p class="note">Откроется черновик сообщения. Отправьте его Наталье, чтобы согласовать оплату и получение сертификата. На экране — предварительный макет.</p></form>`:link('#/sertifikat','Создать сертификат')}</div></div></section>`
+const gift=edit=>`<section class="gift"><div class="wrap split pad"><div class="stage">${giftCard()}${edit?'<button class="flip" type="button">Показать пожелание <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg></button>':''}</div><div>${label('Электронный сертификат')}${title('Время','для себя')}<p>Вы выбираете сумму и добавляете пожелание. Получатель сам решит, на какую процедуру прийти.</p>
+${edit?`<form id="giftForm"><label>Номинал, ₽<input id="sum" type="number" min="1" max="999999" required value="5000"></label><div class="chips">${[3000,5000,10000].map(n=>'<button type="button" data-money="'+n+'">'+cash(n)+'</button>').join('')}</div><label>Для кого<input id="person" maxlength="30" placeholder="Например, для Анны"></label><label>Пожелание<textarea id="wish" maxlength="250" placeholder="Напишите несколько слов"></textarea></label><button class="btn">Оформить в Telegram <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></button><p class="note">Откроется черновик сообщения. Отправьте его Наталье, чтобы согласовать оплату и получение сертификата. На экране — предварительный макет.</p></form>`:link('#/sertifikat','Создать сертификат')}</div></div></section>`
 const faq=()=>`<section class="wrap pad faq">${title('До','визита')}${[['Как выбрать процедуру?','Начните с подбора по цели. Если останутся вопросы, напишите мне в Telegram до записи.'],['Вы сами проводите процедуры?','Да, я принимаю лично в кабинете на Первомайской, 17.'],['Как подготовиться?','Подготовка зависит от процедуры. Уточните рекомендации и противопоказания у меня до визита.'],['Как оплатить визит?','В кабинете принимаю наличные. Стоимость выбранных услуг можно заранее рассчитать в прайсе.'],['Как изменить запись?','Откройте свою запись в YCLIENTS или напишите мне в Telegram, указав дату и время.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')}${row(selectBtn,ask('Есть вопрос перед визитом.'))}</section>`
 
 const basket=new Set(), settings={first:false,men:false,morning:false}
@@ -79,7 +79,7 @@ function prices(id){
  return `<section class="wrap pad prices">${label(c?'Услуги / '+c.short:'Стоимость и длительность')}
  ${c?`<div class="detail"><div><h1>${c.title}</h1><p>${info[id]||group?.[2]||''}</p>${row(book(),ask('Подскажите подробнее об услуге «'+c.title+'».'))}</div>${group?seal(id):photo(id==='school'?'natalya-3':'founder')}</div>`:'<h1>Услуги <em>и цены</em></h1>'}
  <div class="pricegrid"><div><input id="search" type="search" aria-label="Поиск по услугам" placeholder="Найти услугу или зону">
- ${c?'':'<select aria-label="Направление">'+categories.map(item=>'<option value="'+item.id+'">'+item.short+'</option>').join('')+'</select>'}<div class="chips filters">${ids.map(k=>`<button data-filter="${k}" class="${k===id?'on':''}">${get(k).short}</button>`).join('')}${c?'<a href="#/tseny">Весь прайс ↗</a>':''}</div>
+ ${c?'':'<select aria-label="Направление">'+categories.map(item=>'<option value="'+item.id+'">'+item.short+'</option>').join('')+'</select>'}<div class="chips filters">${ids.map(k=>`<button data-filter="${k}" class="${k===id?'on':''}">${get(k).short}</button>`).join('')}${c?'<a href="#/tseny">Весь прайс <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></a>':''}</div>
  <div class="checks">${options.map(([k,t])=>`<label><input type="checkbox" data-opt="${k}" ${settings[k]?'checked':''}> ${t}</label>`).join('')}</div><div id="list"></div></div>
  <aside id="total"></aside><button id="jump" class="btn" hidden></button></div></section>`
 }
@@ -98,13 +98,13 @@ function setupPrices(id){
  })
  $('#list').innerHTML=categories.map(c=>{
  const items=show.filter(i=>i.c===c)
- return items.length?`${id===c.id&&!q?'':'<h3>'+c.title+'</h3>'}<p class="note">${c.note}</p>`+items.map(i=>`<button class="service" data-add="${i.key}" aria-pressed="${basket.has(i.key)}"><span>${i.n}<small>${i.d}</small></span><b>${i.label||money(price(i))}</b><i>${basket.has(i.key)?'✓':'+'}</i></button>`).join(''):''
+ return items.length?`${id===c.id&&!q?'':'<h3>'+c.title+'</h3>'}<p class="note">${c.note}</p>`+items.map(i=>`<button class="service" data-add="${i.key}" aria-pressed="${basket.has(i.key)}"><span>${i.n}<small>${i.d}</small></span><b>${i.label||money(price(i))}</b><i>${basket.has(i.key)?'<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M4 13l5 5L20 6"/></svg>':'+'}</i></button>`).join(''):''
  }).join('')||'<p>Совпадений нет. Попробуйте название зоны или другую услугу.</p>'
  all('[data-filter]').forEach(b=>b.classList.toggle('on',!q&&b.dataset.filter===filter))
  const chosen=entries.filter(i=>basket.has(i.key))
  const total=money(chosen.reduce((s,i)=>price(i).map((v,j)=>v+s[j]),[0,0]))
  $('#jump').hidden=!chosen.length
- $('#jump').textContent='Мой визит · '+chosen.length+'  /  '+total+'  ↓'
+ $('#jump').innerHTML='Мой визит · '+chosen.length+'  /  '+total+'  <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M12 3v18m-8-8 8 8 8-8"/></svg>'
  $('#jump').onclick=()=>$('#total').scrollIntoView({block:'center'})
  const msg='Хочу обсудить запись. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]&&chosen.some(({c})=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, точную стоимость и время.'
  $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(yc,'Выбрать время','line')+'<small>В YCLIENTS услуги нужно выбрать заново.</small>'
@@ -134,7 +134,7 @@ const quiz=[
 ]
 function choose(step=0){
  const [q,answers]=quiz[step]
- $('#inside').innerHTML=label('Подбор услуги')+'<h3>'+q+'</h3>'+answers.map((a,i)=>`<button class="choice" data-answer="${step}:${i}">${a}<span>→</span></button>`).join('')+(step?'<button class="line" data-quiz>← В начало</button>':'')
+ $('#inside').innerHTML=label('Подбор услуги')+'<h3>'+q+'</h3>'+answers.map((a,i)=>`<button class="choice" data-answer="${step}:${i}">${a}<span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></span></button>`).join('')+(step?'<button class="line" data-quiz><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M21 12H3m8-8-8 8 8 8"/></svg> В начало</button>':'')
  if(!$('#modal').open)$('#modal').showModal()
 }
 function answer(key){
@@ -146,7 +146,7 @@ function answer(key){
 }
 function setupGift(){
  const f=$('#giftForm'),sum=$('#sum'),who=$('#person')
- $('.flip').onclick=()=>{const reverse=$('#card').classList.toggle('turned');$('.flip').textContent=reverse?'Показать номинал ↻':'Показать пожелание ↻'}
+ $('.flip').onclick=()=>{const reverse=$('#card').classList.toggle('turned');$('.flip').innerHTML=reverse?'Показать номинал <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>':'Показать пожелание <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5"/></svg>'}
  f.oninput=()=>{$('#cardWish').textContent=$('#wish').value||'С заботой о вас';$('#nominal').textContent=sum.validity.valid?cash(+sum.value):'—';$('#forName').textContent=who.value.trim()||'Для вас'}
  all('[data-money]').forEach(b=>b.onclick=()=>{sum.value=b.dataset.money;f.oninput()})
  f.onsubmit=e=>{e.preventDefault();location.href=tg('Хочу заказать электронный сертификат на '+cash(+sum.value)+'. '+(who.value?'Получатель: '+who.value+'. ':'')+$('#wish').value)}
@@ -158,7 +158,7 @@ function turn(kind,dir){
  all('.prints img').forEach((el,i)=>{el.dataset.order=(i-slide+3)%3;el.classList.toggle('arrival',slide===i)})
  }else{
  const r=catalog.reviews;review=(review+dir+r.length)%r.length
- $('#reviews').innerHTML=[0,1,2].map(i=>{const v=r[(review+i)%r.length];return `<article><span>★★★★★</span><p>«${v.text}»</p><strong>${v.who}</strong><small>${v.date}</small></article>`}).join('')
+ $('#reviews').innerHTML=[0,1,2].map(i=>{const v=r[(review+i)%r.length];return `<article><span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 15 9 22 9.5 16.5 14.5 18 22 12 18 6 22 7.5 14.5 2 9.5 9 9Z"/></svg></span><p>«${v.text}»</p><strong>${v.who}</strong><small>${v.date}</small></article>`}).join('')
  }
 }
 function menu(on){$('header').classList.toggle('open',on);$('#menu').setAttribute('aria-expanded',on)}

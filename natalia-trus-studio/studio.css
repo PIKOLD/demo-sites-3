@@ -300,3 +300,8 @@ h2,.detail h1{letter-spacing:-.047em}
  .dock a:first-child{flex:1.2}
 }
 @media(max-width:360px){.finder .head{display:flex}}
+
+.ui-icon{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;pointer-events:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.glyph .ui-icon{stroke-width:1.2}
+article .ui-icon{margin-right:3px;width:.95em}
+.round .ui-icon,.choices .ui-icon,.flare .ui-icon,.book .ui-icon{width:.92em;height:.92em;vertical-align:middle}
