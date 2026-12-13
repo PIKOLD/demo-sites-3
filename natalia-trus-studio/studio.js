@@ -18,28 +18,44 @@ const groups=[
  ['Депиляция воском','wax-w wax-m wax-warm','Полимерный и тёплый воск для лица и тела. Женский и мужской прайс, стоимость по зонам.'],
  ['Удаление тату и ПМ','tattoo','Отдельные варианты для бровей, век, губ и татуировок. Если сомневаетесь в размере, уточните его у Натальи до визита.']]
 const info={laser5:method,'laser-classic':'Выберите зону для обработки на аппарате ENIGMA. Если не знаете, какой метод выбрать, обсудите с Натальей свой предыдущий опыт и желаемый результат.',morpheus:'Перед записью на Morpheus 8 обсудите со специалистом ваши цели, ограничения и время на восстановление.',body:'Стоимость и продолжительность зависят от зоны и выбранной процедуры.',school:'Для начинающих есть базовый курс по восковой депиляции. Для практикующих мастеров — занятия по скоростным техникам.',brows:'Уточните доступность и время услуги в расписании.'}
-const hero=()=>`<section class="hero">
-<div class="portraits">${['natalya-1','natalya-2','natalya-5'].map((n,i)=>`<img class="${i?'':'visible'}" src="assets/photo/${n}.webp" alt="Наталья Трус" fetchpriority="${i?'low':'high'}">`).join('')}</div>
-<svg class="orbit" viewBox="0 0 800 800" aria-hidden="true"><ellipse cx="400" cy="400" rx="354" ry="345" fill="none" stroke="currentColor" stroke-width="1"/><path fill="currentColor" d="M97 580q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24M675 164q0 20 20 20-20 0-20 20 0-20-20-20 20 0 20-20"/></svg>
-<div class="wrap intro"><div class="copy">${label('Долгопрудный · Первомайская, 17')}
-<h1>Лазерная <br>эпиляция<br><em>и косметология</em></h1>
-<p>Я Наталья Трус. Уже 6 лет помогаю ухаживать за кожей. Принимаю лично, от первой консультации до последнего сеанса.</p>
-${row(link(yc,'Записаться онлайн','btn light'),selectBtn)}</div>
-<button class="bonus" data-offer>Первая тестовая зона · 0 ₽ <span>↗</span></button><div class="bottom"><a class="rating" href="${maps}" target="_blank" rel="noopener"><b>5,0</b><div><span>★★★★★</span><small>56 отзывов на Яндекс Картах ↗</small></div></a><div class="pager"><span id="counter">01 / 03</span>${arrows('hero')}</div></div></div></section>`
-const covers=[
- ['laser-classic',6,'Лазерная эпиляция'],['laser5',4,'Метод «5 сеансов»'],['wax-w',1,'Депиляция воском'],
- ['cosmo',2,'Уход за лицом'],['morpheus',3,'Morpheus 8'],['tattoo',5,'Удаление тату и ПМ']
-]
-const seal=id=>`<div class="seal">${photo('cover-'+covers.find(([k])=>k===id||k==='wax-w'&&id.startsWith('wax-'))[1],'')}</div>`
-function services(){return `<section class="wrap pad">${label('Услуги студии')}<div class="head">${title('Выберите','направление')}${link('#/tseny','Все цены','line')}</div>
-<div class="seals">${covers.map(([id,,name])=>`<a href="#/uslugi/${id}">${seal(id)}<strong>${name} <span aria-hidden="true">↗</span></strong></a>`).join('')}</div>
-<div class="more">${[['wax-m','Мужская депиляция'],['body','Коррекция фигуры'],['brows','Брови'],['school','Обучение']].map(([id,t])=>link('#/uslugi/'+id,t,'line')).join('')}</div></section>`}
-function bio(){return `<section class="wrap split pad"><div class="photo">${photo('natalya-4')}</div><div>${label('Наталья Трус · Основатель студии')}${title('Красота начинается','с доверия')}
-<p>Я специалист по лазерной эпиляции и эстетической косметологии. Для меня важно, чтобы вы чувствовали себя комфортно и понимали, зачем нужна каждая процедура.</p>
+const coverArt=[['laser-classic',6,'Лазерная эпиляция'],['laser5',4,'Метод «5 сеансов»'],['wax-w',1,'Депиляция воском'],['cosmo',2,'Косметология'],['morpheus',3,'Morpheus 8'],['tattoo',5,'Удаление тату и ПМ']]
+const seal=id=>`<div class="seal">${photo('cover-'+coverArt.find(([k])=>k===id||k==='wax-w'&&id.startsWith('wax-'))[1],'')}</div>`
+const hero=()=>`<section class="intro"><div class="wrap spread">
+<div class="lead">
+<a href="${maps}" target="_blank" rel="noopener" class="pin"><i></i>Долгопрудный · Первомайская, 17 ↗</a>
+<h1><b>Лазерная</b><b>эпиляция</b><em>и косметология</em></h1>
+<p>Я Наталья Трус. Уже 6 лет помогаю ухаживать за кожей. Принимаю лично, от первой консультации до последней процедуры.</p>
+<div class="start"><a class="btn flare" href="#/uslugi">Услуги и цены <span>↘</span></a><button class="btn outline" data-quiz>Подобрать услугу</button></div>
+<div class="facts"><a href="${maps}" target="_blank" rel="noopener"><b>5,0 ★</b> Яндекс Карты ↗</a><button data-offer>Тест-зона <b>0 ₽</b> ↗</button></div>
+</div>
+<div class="folio">
+<div class="stack">
+<div class="prints">${[1,2,5].map((n,i)=>`<img src="assets/photo/natalya-${n}.webp" alt="${i?'':'Наталья Трус'}" fetchpriority="${i?'low':'high'}" data-order="${i}">`).join('')}</div>
+<canvas class="coil" aria-hidden="true"></canvas>
+<div class="stamp"><b>6 лет</b>практики</div>
+<div class="plate"><div><em>Наталья Трус</em><small>Основатель студии</small></div>${arrows('hero')}</div>
+</div></div>
+</div></section>`
+function services(){
+ const ids=[...coverArt.map(a=>a[0]),'wax-m','body','brows','school']
+ return `<section class="wrap pad finder">${label('Услуги и цены')}<div class="head">${title('Выберите','процедуру')}${link('#/tseny','Весь прайс','line')}</div>
+ <div class="pick"><div class="tabs">${['Все','Эпиляция','Лицо','Тело','Тату и ПМ','Обучение'].map((s,i)=>`<button data-area="${i}" aria-pressed="${!i}">${s}</button>`).join('')}</div>
+ <div class="choices">${ids.map((id,i)=>{
+ const c=get(id),name=coverArt[i]?.[2]||['Мужская депиляция','Коррекция фигуры','Брови','Обучение'][i-6]
+ const cost=Math.min(...c.items.filter(x=>x.p>0&&!/бритьё|оплата по минутам|пробный|доп\. зона|консультация/i.test(x.n)).map(x=>x.p))
+ return `<a data-zones="${['13','13','13','2','23','234','13','3','2','5'][i]}" href="#/uslugi/${id}">${i<6?seal(id):'<i class="glyph">'+['♂','◑','◠','✧'][i-6]+'</i>'}<div><b>${name}</b><small>${isFinite(cost)?'от '+cash(cost):'Смотреть цены'}</small></div><span>↗</span></a>`
+ }).join('')}</div></div>
+ <div class="help">Не знаете, с чего начать? ${selectBtn}</div></section>`
+}
+function offer(){return `<section class="silk">
+<video muted playsinline preload="metadata" poster="assets/world/scene-02-poster.jpg" aria-hidden="true"><source media="(max-width:760px)" src="assets/world/scene-02-mobile.mp4"><source src="assets/world/scene-02.mp4"></video>
+<div class="wrap">${label('Первый визит · 15 минут')}<h2>Тестовая зона <em>за 0 ₽</em></h2>
+<p>Попробуйте лазерную эпиляцию на участке 10 × 10 см.</p><button class="btn flare" data-offer>Хочу попробовать <span>↗</span></button></div></section>`}
+function bio(){return `<section class="wrap split pad story"><div class="photo">${photo('natalya-4')}<em>Наталья Трус</em></div><div>${label('Наталья Трус · Основатель студии')}${title('Красота начинается','с доверия')}
+<p>Я занимаюсь лазерной эпиляцией и эстетической косметологией уже 6 лет. На первой встрече мы обсуждаем, что вас беспокоит и какого результата вы ждёте.</p>
 <blockquote>«Я не сторонник пустых обещаний и навязывания процедур. Для меня важно подобрать решение, которое подходит именно вам».</blockquote>
 <p>Помогу выбрать способ удаления волос, обсудить проблему вросших волос, уход за кожей или удаление татуировки и перманентного макияжа.</p>
 ${row(ask('Хочу познакомиться и задать вопрос до визита.'),location.hash.includes('o-studii')?'':link('#/o-studii','Обо мне','line'))}</div></section>`}
-function offer(){return `<section class="silk"><div class="ripple" aria-hidden="true"></div><div class="wrap">${label('Первое знакомство')}<h2>Тестовая зона <em>за 0 ₽</em></h2><p>Попробуйте лазерную эпиляцию на участке 10 × 10 см. В расписании на знакомство отведено 15 минут.</p>${row(link(tg('Хочу записаться на бесплатную тестовую зону 10 × 10 см. Подскажите свободное время.'),'Хочу попробовать','btn light'),link('#/uslugi/laser5','Метод «5 сеансов»','line'))}</div></section>`}
 function voices(){return `<section class="wrap pad voices">${label('Отзывы · Яндекс Карты')}<div class="head">${title('Слова','клиентов')}${arrows('review')}</div><div id="reviews"></div>${row(link(maps,'Все отзывы на карте','line'),location.hash.includes('rezultaty')?'':link('#/rezultaty','Посмотреть результат','line'))}</section>`}
 const contacts=()=>`<section class="wrap pad split contacts"><div>${label('Контакты')}${title('Долгопрудный,','Первомайская, 17')}<p>Пн–Пт с 09:00 до 22:00<br>В выходные по предварительной записи.</p><a class="phone" href="tel:+79671252508">+7 967 125-25-08</a>${row(book(),link(maps,'На карте','line'),link(tg('У меня вопрос о визите.'),'Telegram','line'))}</div><div class="photo">${photo('room','Кабинет на Первомайской')}</div></section>`
 function giftCard(){return `<div class="card" id="card"><div class="front"><div class="foil">NATALIA TRUS <small>STUDIO</small></div><div><em id="forName">Для вас</em><strong id="nominal">5 000 ₽</strong></div><small>Подарочный сертификат</small></div><div class="reverse"><small>NATALIA TRUS STUDIO</small><em id="cardWish">С заботой о вас</em></div></div>`}
@@ -63,7 +79,7 @@ function prices(id){
  return `<section class="wrap pad prices">${label(c?'Услуги / '+c.short:'Стоимость и длительность')}
  ${c?`<div class="detail"><div><h1>${c.title}</h1><p>${info[id]||group?.[2]||''}</p>${row(book(),ask('Подскажите подробнее об услуге «'+c.title+'».'))}</div>${group?seal(id):photo(id==='school'?'natalya-3':'founder')}</div>`:'<h1>Услуги <em>и цены</em></h1>'}
  <div class="pricegrid"><div><input id="search" type="search" aria-label="Поиск по услугам" placeholder="Найти услугу или зону">
- <div class="chips filters">${ids.map(k=>`<button data-filter="${k}" class="${k===id?'on':''}">${get(k).short}</button>`).join('')}${c?'<a href="#/tseny">Весь прайс ↗</a>':''}</div>
+ ${c?'':'<select aria-label="Направление">'+categories.map(item=>'<option value="'+item.id+'">'+item.short+'</option>').join('')+'</select>'}<div class="chips filters">${ids.map(k=>`<button data-filter="${k}" class="${k===id?'on':''}">${get(k).short}</button>`).join('')}${c?'<a href="#/tseny">Весь прайс ↗</a>':''}</div>
  <div class="checks">${options.map(([k,t])=>`<label><input type="checkbox" data-opt="${k}" ${settings[k]?'checked':''}> ${t}</label>`).join('')}</div><div id="list"></div></div>
  <aside id="total"></aside><button id="jump" class="btn" hidden></button></div></section>`
 }
@@ -75,9 +91,14 @@ function setupPrices(id){
  const render=()=>{
  const q=$('#search').value.trim().toLowerCase()
  const show=entries.filter(i=>q?(i.n+' '+i.c.title).toLowerCase().includes(q):i.c.id===filter)
+ const current=get(filter)
+ all('[data-opt]').forEach(el=>{
+  const k=el.dataset.opt
+  el.closest('label').hidden=!(q?show.map(i=>i.c):[current]).some(c=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])
+ })
  $('#list').innerHTML=categories.map(c=>{
  const items=show.filter(i=>i.c===c)
- return items.length?`<h3>${c.title}</h3><p class="note">${c.note}</p>`+items.map(i=>`<button class="service" data-add="${i.key}" aria-pressed="${basket.has(i.key)}"><span>${i.n}<small>${i.d}</small></span><b>${i.label||money(price(i))}</b><i>${basket.has(i.key)?'✓':'+'}</i></button>`).join(''):''
+ return items.length?`${id===c.id&&!q?'':'<h3>'+c.title+'</h3>'}<p class="note">${c.note}</p>`+items.map(i=>`<button class="service" data-add="${i.key}" aria-pressed="${basket.has(i.key)}"><span>${i.n}<small>${i.d}</small></span><b>${i.label||money(price(i))}</b><i>${basket.has(i.key)?'✓':'+'}</i></button>`).join(''):''
  }).join('')||'<p>Совпадений нет. Попробуйте название зоны или другую услугу.</p>'
  all('[data-filter]').forEach(b=>b.classList.toggle('on',!q&&b.dataset.filter===filter))
  const chosen=entries.filter(i=>basket.has(i.key))
@@ -85,16 +106,21 @@ function setupPrices(id){
  $('#jump').hidden=!chosen.length
  $('#jump').textContent='Мой визит · '+chosen.length+'  /  '+total+'  ↓'
  $('#jump').onclick=()=>$('#total').scrollIntoView({block:'center'})
- const msg='Хочу обсудить запись. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, точную стоимость и время.'
+ const msg='Хочу обсудить запись. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]&&chosen.some(({c})=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, точную стоимость и время.'
  $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(yc,'Выбрать время','line')+'<small>В YCLIENTS услуги нужно выбрать заново.</small>'
  }
- $('#search').oninput=render
+ const dropdown=$('.prices select')
+ if(dropdown)dropdown.onchange=()=>{filter=dropdown.value;$('#search').value='';render()}
+ $('#search').oninput=()=>{
+  if(dropdown)dropdown.selectedIndex=$('#search').value.trim()?-1:categories.findIndex(c=>c.id===filter)
+  render()
+ }
  $('.pricegrid').onchange=e=>{if(e.target.dataset.opt){settings[e.target.dataset.opt]=e.target.checked;render()}}
  $('.pricegrid').onclick=e=>{
  const b=e.target.closest('button');if(!b)return
  const {filter:f,add:k}=b.dataset
  if(f&&id&&f!==id){location.hash='#/uslugi/'+f;return}
- if(f){filter=f;$('#search').value=''}
+ if(f){filter=f;if(dropdown)dropdown.value=f;$('#search').value=''}
  if(k){basket.has(k)?basket.delete(k):basket.add(k)}
  render()
  if(k)$(`[data-add="${k}"]`)?.focus({preventScroll:true})
@@ -129,8 +155,7 @@ let slide=0,review=0
 function turn(kind,dir){
  if(kind==='hero'){
  slide=(slide+dir+3)%3
- all('.portraits img').forEach((el,i)=>el.classList.toggle('visible',slide===i))
- $('#counter').textContent='0'+(slide+1)+' / 03'
+ all('.prints img').forEach((el,i)=>{el.dataset.order=(i-slide+3)%3;el.classList.toggle('arrival',slide===i)})
  }else{
  const r=catalog.reviews;review=(review+dir+r.length)%r.length
  $('#reviews').innerHTML=[0,1,2].map(i=>{const v=r[(review+i)%r.length];return `<article><span>★★★★★</span><p>«${v.text}»</p><strong>${v.who}</strong><small>${v.date}</small></article>`}).join('')
@@ -142,6 +167,11 @@ document.onclick=e=>{
  if(e.target===$('#modal'))$('#modal').close()
  if(!b)return
  const d=b.dataset
+ if(d.area){
+  all('[data-area]').forEach(el=>el.setAttribute('aria-pressed',el===b))
+  all('[data-zones]').forEach(el=>el.hidden=d.area!=='0'&&!el.dataset.zones.includes(d.area))
+  return
+ }
  if(b.id==='menu')return menu(!$('header').classList.contains('open'))
  if(b.matches('a')){menu(false);$('#modal').close();if(b.hash&&b.hash===location.hash)scrollTo(0,0)}
  if(b.matches('.close'))$('#modal').close()
@@ -158,7 +188,96 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const aliases={'lazernaya-epilyaciya':'laser5','morpheus-8':'morpheus','lastik-m-pro':'tattoo','depilyaciya-vosk':'wax-w'}
 const work=()=>`<section class="wrap split pad"><div class="photo proof">${photo('proof-chin','Фотографии до и после процедуры')}</div><div>${label('Пример работы')}${title('Лазерная','эпиляция')}<p>Два кадра с интервалом в 16 дней после первого визита. Результат индивидуален.</p><p>${method}</p>${link('#/uslugi/laser5','Зоны и цены')}</div></section>`
 const hygiene=()=>`<section class="wrap pad">${label('Кабинет')}${title('Внимание','к деталям')}<div class="gallery">${[['room-2','Кабинет студии'],['enigma','Лазер ENIGMA'],['steril-pouch','Упаковка инструментов']].map(([n,t])=>'<figure>'+photo(n,t)+'<figcaption>'+t+'</figcaption></figure>').join('')}</div></section>`
+// Reflective sections along two Bezier curves. Rasterise once at screen resolution.
+function cast(canvas){
+ const ctx=canvas.getContext('2d')
+ if(!ctx)return
+ canvas.width=canvas.height= Math.min(1720,Math.ceil(canvas.clientWidth*Math.min(devicePixelRatio,2)))
+ ctx.scale(canvas.width/140,canvas.height/140)
+ function curve(points,size){
+  const at=t=>{
+   const z=1-t
+   return [0,1].map(d=>points[d]*z**3+3*points[d+2]*t*z*z+3*points[d+4]*t*t*z+points[d+6]*t**3)
+  }
+  for(let i=0;i<=900;i++){
+   const t=i/900,[x,y]=at(t),[a,b]=at(t+.001),angle=Math.atan2(b-y,a-x)
+   const r=size*(.83+.23*Math.sin(t*5))*(.18+.82*Math.sqrt(Math.max(0,1-Math.pow(2*t-1,16))))
+   ctx.save();ctx.translate(x,y);ctx.rotate(angle)
+   const g=ctx.createLinearGradient(0,-r,0,r),s=.36+.18*Math.sin(angle*2.3)
+   const colors=['#69351b','#ffdfad','#b46c3d','#ffe1aa','#fffdf3','#efb775','#ac5c27','#69321b','#421f10','#c99056','#ffe2ae','#854221']
+   ;[0,.055,s*.61,s*.95,s,s+.08,s+.2,.775,.82,.91,.98,1].forEach((p,j)=>g.addColorStop(p,colors[j]))
+   ctx.fillStyle=g;ctx.fillRect(-.32,-r,.64,2*r)
+   ctx.restore()
+  }
+ }
+ curve([76,19,116,0,145,15,106,59],5)
+ curve([10,64,-8,108,52,143,75,109],6)
+}
+let teardown=()=>{}
+function animateStudio(){
+ const frame=$('.stack'),silk=$('.silk video'),gift=$('.stage')
+ const listeners=new AbortController(),opts={signal:listeners.signal,passive:true}
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let raf=0,manual=false,previous=0
+ if(frame){
+  cast($('.coil'))
+  let down
+  frame.addEventListener('touchstart',e=>{down=e.touches[0]},opts)
+  frame.addEventListener('touchend',e=>{
+   const p=e.changedTouches[0],dx=down.clientX-p.clientX
+   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(p.clientY-down.clientY)*1.5){manual=true;turn('hero',Math.sign(dx))}
+  },opts)
+  frame.addEventListener('click',()=>manual=true,opts)
+ }
+ function paint(){
+  raf=0
+  const h=innerHeight, clamp=n=>Math.max(0,Math.min(1,n))
+  document.body.classList.toggle('past',scrollY>320)
+  if(reduced)return
+  if(frame&&scrollY<h*2){
+
+   const p=clamp(scrollY/(frame.offsetHeight*.48+frame.parentElement.offsetTop*.72))
+   frame.style.setProperty('--p',p)
+   if(!manual&&previous!==Number(p>.64)){
+    previous=Number(p>.64)
+    turn('hero',previous-slide)
+   }
+  }
+  if(silk){
+   const rect=silk.parentElement.getBoundingClientRect()
+   if(rect.bottom>0&&rect.top<h&&silk.readyState>=1){
+    const target=clamp((h-rect.top)/(h+rect.height))*4.9
+    if(!silk.seeking&&Math.abs(silk.currentTime-target)>.045)silk.currentTime=target
+   }
+  }
+  if(gift&&!$('#giftForm')){
+   const rect=gift.getBoundingClientRect()
+   const p=clamp((h-rect.top)/(h*.6))
+   gift.style.setProperty('--angle','translateY('+(1-p)*55+'px) rotateY('+(-44+p*34)+'deg) rotateZ('+(-12+p*10)+'deg)')
+  }
+ }
+ function update(){if(!raf)raf=requestAnimationFrame(paint)}
+ window.addEventListener('scroll',update,opts)
+ window.addEventListener('resize',update,opts)
+ if(silk&&!reduced){
+  silk.addEventListener('loadedmetadata',update,opts)
+  silk.addEventListener('seeked',update,opts)
+ }
+ paint()
+ teardown=()=>{listeners.abort();cancelAnimationFrame(raf)}
+}
+
+const visits=new Map()
+let lastUrl=''
+if('scrollRestoration' in history)history.scrollRestoration='manual'
 function route(){
+ const fromHistory=history.state?.ntVisit
+ const key=fromHistory||String(performance.now())
+ if(!fromHistory)history.replaceState({ntVisit:key},'')
+ if(lastUrl)visits.set(lastUrl,{y:scrollY,area:$('.tabs [aria-pressed=true]')?.dataset.area,filter:$('.filters .on')?.dataset.filter,query:$('#search')?.value})
+ lastUrl=key
+ const restore=visits.get(key)
+ teardown()
  slide=0
  menu(false);$('#modal').close()
  const [r,slug]=location.hash.replace(/^#\/?/,'').split('/')
@@ -166,19 +285,12 @@ function route(){
  const pages={uslugi:()=>selected?prices(selected)+faq():services()+offer()+faq(),tseny:()=>prices(null),'o-studii':()=>bio()+hygiene()+work()+contacts(),rezultaty:()=>work()+voices()+contacts(),sertifikat:()=>gift(true)+contacts(),kontakty:()=>contacts()+faq(),protokol:()=>services()+faq()}
  const sub=Object.hasOwn(pages,r)
  document.body.classList.toggle('sub',sub)
- $('#page').innerHTML=sub?pages[r]():hero()+services()+offer()+bio()+voices()+gift(false)+faq()+contacts()
+ $('#page').innerHTML=sub?pages[r]():hero()+offer()+services()+bio()+voices()+gift(false)+faq()+contacts()
  document.title=sub?($('#page h1,#page h2').textContent+' · Natalia Trus Studio'):'Natalia Trus Studio — эпиляция и косметология в Долгопрудном'
  if($('#reviews'))turn('review',0)
  if($('#list'))setupPrices(selected)
  if($('#giftForm'))setupGift()
  if(r==='protokol')choose()
- const bonus=$('.bonus')
- if(bonus)setTimeout(()=>bonus.classList.add('show'),5000)
- if($('.hero')){
- let x=0
- $('.hero').ontouchstart=e=>x=e.touches[0].clientX
- $('.hero').ontouchend=e=>{const dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>65)turn('hero',Math.sign(dx))}
- }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const stage=$('.stage')
  if(stage){
@@ -186,7 +298,11 @@ function route(){
  stage.onpointerleave=()=>$('#card').style.removeProperty('--angle')
  }
  }
- scrollTo(0,0)
+ if(restore?.area)$('[data-area="'+restore.area+'"]')?.click()
+ if(restore?.filter&&!selected)$('[data-filter="'+restore.filter+'"]')?.click()
+ if(restore?.query&&$('#search')){$('#search').value=restore.query;$('#search').oninput()}
+ scrollTo(0,restore?.y||0)
+ animateStudio()
 }
 window.onhashchange=route
 window.onscroll=()=>$('header').classList.toggle('scrolled',scrollY>55)
