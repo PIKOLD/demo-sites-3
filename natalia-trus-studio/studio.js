@@ -202,10 +202,7 @@ document.onclick=e=>{
  }
  if(b.matches('.close'))$('#modal').close()
  if(b.id==='up')scrollTo({top:0,behavior:motion()})
- if('offer' in d){
- $('#inside').innerHTML=label('Знакомство со студией')+'<h3>Тестовая зона 10 × 10 см бесплатно</h3><p>15 минут для знакомства с лазерной эпиляцией. Выберите время в расписании или отправьте готовый запрос Наталье.</p>'+row(link(tg('Хотела бы попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?'),'Запросить в Telegram'),link(yc,'Расписание','line'))
- $('#modal').showModal()
- }
+ if('offer' in d){openSpecial(Number(d.offer||0));return}
  if(d.turn)turn(d.turn,+d.dir)
  if('quiz'in d)choose()
  if(d.answer){answer(d.answer);localLinks($('#inside'))}

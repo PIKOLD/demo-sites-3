@@ -4,13 +4,13 @@
  const opener=document.createElement('button')
  opener.id='nt-ask'
  opener.setAttribute('aria-haspopup','dialog')
- opener.setAttribute('aria-label','ИИ-администратор. Задать вопрос')
- opener.innerHTML='<svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M23 14a10 10 0 0 1-13.8 9.3L4 25l1.6-5.1A10 10 0 0 1 15.5 4"/><path d="M21 1c0 5-2 7-6 7 4 0 6 2 6 6 0-4 2-6 6-6-4 0-6-2-6-7Z"/><path stroke-linecap="round" d="M10 14h5m-5 4h7"/></svg><span>Спросить ИИ</span>'
+ opener.setAttribute('aria-label','Спросить у администратора')
+ opener.innerHTML='<svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M23 14a10 10 0 0 1-13.8 9.3L4 25l1.6-5.1A10 10 0 0 1 15.5 4"/><path d="M21 1c0 5-2 7-6 7 4 0 6 2 6 6 0-4 2-6 6-6-4 0-6-2-6-7Z"/><path stroke-linecap="round" d="M10 14h5m-5 4h7"/></svg><span>Спросить у администратора</span>'
  const panel=document.createElement('dialog')
  panel.id='nt-assistant'
  panel.setAttribute('aria-label','ИИ-администратор Natalia Trus Studio')
  panel.innerHTML=`<div class="ai-window">
- <div class="ai-head"><img src="nt.svg" alt=""><div>ИИ-администратор<small>Natalia Trus Studio</small></div>
+ <div class="ai-head"><img src="nt.svg" alt=""><div>Администратор<small>Natalia Trus Studio</small></div>
  <button class="ai-new" title="Очистить диалог" aria-label="Очистить диалог">${ntIcon('flip')}</button>
  <button class="ai-close" autofocus aria-label="Закрыть чат">${ntIcon('close')}</button></div>
  <div class="ai-log" role="log" aria-live="polite"></div>
@@ -44,7 +44,7 @@
   }
   log.append(prompts)
   const connect=document.createElement('div');connect.className='ai-contact'
-  if(ntConnection.assistant)addLink(connect,'ИИ в Telegram','https://t.me/'+ntConnection.assistant+'?start=site')
+  if(ntConnection.assistant)addLink(connect,'Администратор в Telegram','https://t.me/'+ntConnection.assistant+'?start=site')
   addLink(connect,'Написать Наталье',tg('У меня вопрос о визите.'))
   log.append(connect)
  }

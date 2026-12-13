@@ -52,7 +52,7 @@ const parcel=(()=>{
  <div class="nt-commands"><button type="button" class="nt-prev" aria-label="Предыдущий шаг">${ntIcon('back')}</button>
  <button class="nt-next">Далее ${ntIcon('arrow')}</button>
  <a class="nt-order" target="_blank" rel="noopener">Открыть Telegram ${ntIcon('send')}</a></div>
- <div class="nt-hint"></div><button type="button" data-ask-nt>Задать вопрос ИИ-администратору</button></form></div></div></div>`
+ <div class="nt-hint"></div><button type="button" data-ask-nt>Спросить у администратора</button></form></div></div></div>`
  function preview(){
   const root=$('.nt-scene')
   root.dataset.edition=state.design

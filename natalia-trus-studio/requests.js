@@ -13,7 +13,7 @@ function installAssistant(){
  if(!ntConnection.assistant)return
  for(const panel of document.querySelectorAll('#page .contacts>div:first-child')){
   if(panel.querySelector('.nt-chat'))continue
-  panel.insertAdjacentHTML('beforeend',link('https://t.me/'+ntConnection.assistant+'?start=site','Спросить ИИ-администратора','line nt-chat'))
+  panel.insertAdjacentHTML('beforeend',link('https://t.me/'+ntConnection.assistant+'?start=site','Спросить у администратора','line nt-chat'))
  }
 }
 function requestForm(event,order,summary){
@@ -62,4 +62,42 @@ function requestForm(event,order,summary){
   }
  }
  d.showModal()
+}
+
+function initOffer(form,dialog,selection){
+ const {name,phone,email}=form.elements
+ const send=form.querySelector('[type=submit]'),notice=form.querySelector('[role=status]')
+ const rid=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')
+ form.oninput=e=>{e.target.setCustomValidity?.('');notice.textContent=''}
+ function fail(el,text){el.setCustomValidity(text);el.reportValidity()}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(send.disabled)return
+  const person=name.value.trim(),number=phone.value.replace(/[ ()-]/g,''),address=email.value.trim()
+  if(person.length<2||!/^\p{L}[\p{L} .’'-]*$/u.test(person))return fail(name,'Укажите имя буквами.')
+  if(!/^(?:\+?7|8)\d{10}$/.test(number))return fail(phone,'Укажите номер с +7 или 8 и десятью цифрами.')
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(address)||address.includes('..'))return fail(email,'Проверьте адрес электронной почты.')
+  const payload={...selection(),phone:'+7'+number.slice(-10),name:person,email:address,request:rid,consent:true}
+  const controls=dialog.querySelectorAll('.nt-offer input,.pass-request,[data-deal],#pass-zone')
+  controls.forEach(el=>el.disabled=true)
+  notice.textContent='Отправляем…'
+  try{
+   const url=ntConnection.endpoint&&ntConnection.endpoint!==reportService?ntConnection.endpoint+'/request':reportService+'?route=request'
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)})
+   if(!r.ok)throw Error(r.status)
+   const data=await r.json()
+   if(!data.reference)throw Error()
+   form.reset()
+   const area=dialog.querySelector('.pass-body')
+   area.innerHTML='<div class="pass-eyebrow">Natalia Trus Studio</div><h2 id="pass-title">Заявка принята</h2><p class="pass-copy" role="status"></p><button class="btn pass-request" type="button">Готово</button>'
+   area.querySelector('p').textContent='Номер заявки '+data.reference+'. Наталья свяжется с вами, чтобы обсудить время визита. Запись нужно подтвердить отдельно.'
+   const done=area.querySelector('button')
+   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+   done.onclick=()=>dialog.close()
+   done.focus();dialog.scrollTop=0
+  }catch(err){
+   controls.forEach(el=>el.disabled=false)
+   notice.textContent=err.message==='429'?'Слишком много попыток. Напишите Наталье напрямую.':'Не удалось подтвердить отправку. Попробуйте ещё раз или напишите Наталье.'
+  }
+ }
 }

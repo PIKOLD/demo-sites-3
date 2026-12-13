@@ -398,3 +398,40 @@ html:has(#welcome[open]){overflow:hidden}
 @media(max-width:810px){.nt-plans{grid-template-columns:1fr;gap:22px}.nt-plans article p{font-size:14px}.nt-lead{padding-inline:18px}}
 
 .nt-plans article+article .line span{color:var(--accent)}
+
+.nt-offer{display:grid;gap:10px;border-top:1px solid #693c242e;padding-top:12px}
+.nt-fields{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:8px 10px}
+.nt-fields label{display:grid;gap:4px;font:700 12px Manrope}
+.nt-fields label:last-child{grid-column:1/-1}
+.nt-fields input{appearance:none;background:#fffdf9;border:1px solid #dac6b6;border-radius:12px;min-width:0;width:100%;color:var(--ink);font:500 16px Manrope;padding:10px 12px;height:44px}
+.nt-fields input:focus-visible{outline:2px solid #91502e;outline-offset:1px}
+.nt-offer .nt-consent{line-height:1.4;font:500 12px/1.4 Manrope;margin:1px 0;cursor:pointer}
+.nt-offer .nt-consent input{margin:1px 0}
+.nt-offer .pass-request{width:100%}
+.nt-offer [role=status]{font:600 13px/1.5 Manrope;color:#833613}
+.nt-offer [role=status]:empty{display:none}
+.pass-direct{font:600 13px Manrope;text-align:center;color:#7b4a36;text-decoration:underline;text-underline-offset:3px}
+#welcome .pass-grid{grid-template-columns: .94fr 1.06fr}
+#welcome .pass-body{padding:32px 28px 10px}
+#welcome .pass-body:has(.nt-offer) .pass-options{margin-top:11px}
+#welcome .pass-copy{margin:10px 0;font-size:14px}
+#welcome .pass-cost{margin:9px 0 12px}
+@media(max-width:810px),(max-height:550px){
+ #welcome .pass-grid{grid-template-columns:100%}
+ #welcome .pass-body{padding:16px 18px 6px}
+ #welcome .pass-scene{height:clamp(105px,16vh,154px);min-height:0}
+ #welcome .pass-card{width:clamp(140px,21vh,188px)}
+ #welcome .pass-body:has(.nt-offer) #pass-title{font-size:clamp(22px,6vw,28px)}
+ #welcome .pass-x{top:5px;right:6px}
+ .nt-fields{gap:7px}
+ .nt-fields input{padding:9px}
+ .nt-offer .nt-consent{font-size:11.5px}
+}
+@media(max-height:735px) and (max-width:810px){
+ #welcome .pass-scene{display:none}
+ #welcome .pass-eyebrow{padding-right:32px}
+ #welcome .pass-body{padding:19px 13px 5px}
+}
+@media(max-width:360px){.nt-fields{grid-template-columns:minmax(0,1fr)}}
+
+.special-tiles [data-offer]+a.line{margin-top:10px;font-size:13px;color:var(--brown)}

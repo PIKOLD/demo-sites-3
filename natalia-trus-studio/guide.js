@@ -112,7 +112,7 @@ const specials=[
 ]
 function specialList(){
  return `<section class="wrap pad special-list">${label('Первый и повторный визит')}<h1>Предложения <em>студии</em></h1><p>Выберите предложение, чтобы увидеть стоимость процедур со скидкой. Условия уточните у Натальи до записи.</p>
- <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Посмотрите свободное время в расписании Натальи.</p>${book()}</div></div></section>`+compare()+contacts()
+ <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<button type="button" class="line" data-offer="'+i+'">Оставить заявку '+ntIcon('send')+'</button><a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Посмотрите свободное время в расписании Натальи.</p>${book()}</div></div></section>`+compare()+contacts()
 }
 // Count visible time across internal navigation. Never interrupt checkout or service selection.
 const welcome={elapsed:0, since:document.hidden?null:performance.now(), seen:false, hidden:false}
@@ -177,6 +177,19 @@ function campaign(path){
  welcome.schedule()
 }
 
+function openSpecial(n){
+ welcome.seen=true
+ clearTimeout(welcome.timer)
+ $('#welcome')?.remove()
+ const dialog=document.createElement('dialog')
+ dialog.id='welcome'
+ dialog.setAttribute('aria-labelledby','pass-title')
+ document.body.append(dialog)
+ buildPass(dialog,n,specials[n][0])
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+ dialog.showModal()
+}
+
 function buildPass(dialog,n,id){
  const c=get(id)
  const zones=c.items.filter(i=>i.p>0&&!i.noPromo&&!i.label)
@@ -197,13 +210,25 @@ function buildPass(dialog,n,id){
  <div class="pass-pick" ${zones.length?'':'hidden'}><label for="pass-zone">${n===1?'Зона':'Услуга'}</label>
  <select id="pass-zone">${zones.map((z,i)=>'<option value="'+i+'">'+z.n+'</option>').join('')}</select>
  <div class="pass-cost" aria-live="polite"></div></div>
- <a class="btn pass-request" target="_blank" rel="noopener"></a>
- <small>Откроется черновик сообщения Наталье в Telegram</small>
+ <form class="nt-offer" autocomplete="on">
+ <div class="nt-fields">
+ <label>Имя<input name="name" placeholder="Анна" minlength="2" maxlength="60" required autocomplete="given-name"></label>
+ <label>Телефон<input type="tel" name="phone" required maxlength="32" placeholder="+7 900 000-00-00" autocomplete="tel"></label>
+ <label>Электронная почта<input type="email" name="email" required maxlength="160" placeholder="name@example.ru" autocomplete="email"></label>
+ </div>
+ <label class="nt-consent"><input type="checkbox" name="consent" required><span>Соглашаюсь на обработку данных и передачу заявки Наталье и администратору сайта через Telegram для связи со мной.</span></label>
+ <button type="submit" class="btn pass-request">Отправить заявку ${ntIcon('send')}</button>
+ <div role="status" aria-live="polite"></div>
+ <a class="pass-direct" target="_blank" rel="noopener">Написать Наталье напрямую</a>
+ </form>
  <div class="pass-links"><a data-more href="#/uslugi/${id}">К ценам</a><a href="#/predlozheniya">Все предложения ${ntIcon('arrow')}</a></div>
  </div></div>`
  localLinks(dialog)
  const find=s=>dialog.querySelector(s)
  const picker=find('#pass-zone')
+ const form=find('.nt-offer')
+ let order
+ initOffer(form,dialog,()=>order)
  function update(deal){
   const [,,amount]=specials[deal]
   const test=deal===0
@@ -218,11 +243,10 @@ function buildPass(dialog,n,id){
   const quote=discount=>money(price({...z,c},{men:settings.men,[specials[deal][4]]:discount}))
   const cost=z?quote(true):''
   find('.pass-cost').innerHTML=z?'<span>'+z.d+'</span><s>'+quote(false)+'</s><b>'+cost+'</b>':''
-  const req=find('.pass-request')
-  req.innerHTML=(test?'Запросить тест-зону':'Запросить скидку')+ntIcon('send')
+  const req=find('.pass-direct')
   req.href=tg(test?'Хочу попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?':
    'Хочу записаться по спецпредложению '+amount+' ('+offer.toLowerCase()+'). '+c.title+(z?' — '+z.n+', '+cost:'')+'. Подскажите, пожалуйста, ближайшее время и подтвердите стоимость.')
-  req.onclick=e=>requestForm(e,{kind:'offer',category:id,service:test?c.items.findIndex(r=>r.p===0):c.items.indexOf(z),men:!!settings.men},test?'Лазерная эпиляция · тестовая зона 10 × 10 см за 0 ₽':c.title+' · '+z.n+' · '+cost)
+  order={kind:'offer',category:id,service:test?c.items.findIndex(r=>r.p===0):c.items.indexOf(z),men:!!settings.men}
   const more=find('[data-more]')
   if(test){delete more.dataset.spot;delete more.dataset.promo;more.textContent='О процедуре'}
   else{if(z)more.dataset.spot=c.items.indexOf(z);more.dataset.promo=String(deal);more.textContent='Цены со скидкой'}
