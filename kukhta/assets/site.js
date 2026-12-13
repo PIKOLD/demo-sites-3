@@ -1,27 +1,9 @@
-/* KUKHTA — демо-концепт. Все данные — с сайта студии и Яндекс Карт. Ничего никуда не отправляется. */
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-
-/* ---------- loader ---------- */
-(function(){
- var ld=$('#ld'),H=document.documentElement;if(!ld)return;
- if(H.classList.contains('ld-skip')){ld.remove();return}
- var bar=$('.ld-bar i',ld),num=$('.ld-n',ld),t0=performance.now(),MIN=1900,MAX=3600,ok=document.readyState==='complete',done=false;
- window.addEventListener('load',function(){ok=true});
- H.style.overflow='hidden';
- var tick=function(now){
-  var e=now-t0,p=Math.min(1,e/MIN);p=1-Math.pow(1-p,2.2);if(!ok&&e<MAX)p=Math.min(p,.9);
-  bar.style.setProperty('--p',p);num.textContent=Math.round(p*100);
-  if(p>=1||e>=MAX){if(done)return;done=true;bar.style.setProperty('--p',1);num.textContent='100';
-   setTimeout(function(){ld.classList.add('out');H.style.overflow='';setTimeout(function(){ld.remove()},1150)},220);return}
-  requestAnimationFrame(tick);
- };
- requestAnimationFrame(tick);
-})();
 
 /* ---------- data ---------- */
 var M={
@@ -64,7 +46,7 @@ var nav=$('.nav');
 var onS=function(){if(nav)nav.classList.toggle('sc',scrollY>8)};onS();addEventListener('scroll',onS,{passive:true});
 var bg=$('.burger');
 if(bg)bg.addEventListener('click',function(){var o=document.body.classList.toggle('menu-open');bg.setAttribute('aria-expanded',o)});
-$$('.mmenu a').forEach(function(a,i){a.style.transitionDelay=(.04*i)+'s';a.addEventListener('click',function(){document.body.classList.remove('menu-open')})});
+$$('.mmenu a').forEach(function(a,i){a.style.transitionDelay=(.04*i)+'s';a.addEventListener('click',function(){document.body.classList.remove('menu-open');bg.setAttribute('aria-expanded','false')})});
 
 /* ---------- hero glow follows cursor ---------- */
 var hero=$('.hero');
@@ -144,14 +126,15 @@ $$('[data-filter]').forEach(function(f){
 var lb,lbI,lbList=[],lbIdx=0,lbLast;
 function lbBuild(){
  lb=document.createElement('div');lb.className='lbx';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Просмотр фото');
- lb.innerHTML='<span class="cnt"></span><button class="x" aria-label="Закрыть">✕</button><button class="pv" aria-label="Предыдущее">‹</button><button class="nx" aria-label="Следующее">›</button><figure><img alt=""><figcaption></figcaption></figure>';
+ lb.innerHTML='<span class="cnt"></span><button class="x" aria-label="Закрыть">✕</button><button class="pv" aria-label="Предыдущее">‹</button><button class="nx" aria-label="Следующее">›</button><figure><img alt=""><figcaption></figcaption><button class="btn btn-o" data-work>Хочу похожий результат</button></figure>';
  document.body.appendChild(lb);lbI=$('img',lb);
+ $('[data-work]',lb).onclick=lbClose;
  $('.x',lb).onclick=lbClose;$('.pv',lb).onclick=function(){lbGo(-1)};$('.nx',lb).onclick=function(){lbGo(1)};
  lb.addEventListener('click',function(e){if(e.target===lb)lbClose()});
  var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
  lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)lbGo(d<0?1:-1)});
 }
-function lbShow(){var it=lbList[lbIdx];lbI.src=it.dataset.full;lbI.alt=it.dataset.alt||'';$('figcaption',lb).textContent=it.dataset.cap||'';$('.cnt',lb).textContent=(lbIdx+1)+' / '+lbList.length;var one=lbList.length<2;$('.pv',lb).hidden=one;$('.nx',lb).hidden=one}
+function lbShow(){var it=lbList[lbIdx];lbI.src=it.dataset.full;var ask=$('[data-work]',lb);ask.hidden=!it.dataset.full.includes('/w-');ask.dataset.work=lbI.src;lbI.alt=it.dataset.alt||'';$('figcaption',lb).textContent=it.dataset.cap||'';$('.cnt',lb).textContent=(lbIdx+1)+' / '+lbList.length;var one=lbList.length<2;$('.pv',lb).hidden=one;$('.nx',lb).hidden=one}
 function lbGo(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;lbShow()}
 function lbClose(){lb.classList.remove('open');document.body.style.overflow='';if(lbLast)lbLast.focus()}
 document.addEventListener('click',function(e){
@@ -187,7 +170,7 @@ if(qz){
   var z=A[0],e=A[1],m=A[2];
   if(z==='fix')return{s:m==='ek'?'rm-laser':'rm-remover',m:m==='ek'?'ek':'li',img:'w-removal-02',why:'Сначала мастер оценит старый пигмент: часто хватает осветления, иногда нужно удаление. Затем — перекрытие или новая работа.',fix:1};
   var t={brows:{soft:['brows-real','brows-powder'],bold:['brows-powder','brows-powder']},lips:{soft:['lips-aqua','lips-aqua'],bold:['lips-3d','lips-lip']},eyes:{soft:['eyes-inter','eyes-inter'],bold:['eyes-shade','eyes-inter']}}[z][e];
-  var s=m==='ek'?t[0]:t[1],mm=m==='ek'?'ek':(S[s].p.ar&&S[s].p.ar>=(S[s].p.li||0)?'ar':'li');
+  var s=m==='ek'?t[0]:t[1],mm=m==='ek'?'ek':(S[s].p.ar&&S[s].p.ar<=(S[s].p.li||Infinity)?'ar':'li');
   if(m!=='ek'&&!S[s].p[mm])mm=S[s].p.ar?'ar':'li';
   var img={brows:e==='soft'?'w-brows-05':'w-brows-02',lips:e==='soft'?'w-lips-04':'w-lips-01',eyes:e==='soft'?'w-eyes-05':'w-eyes-02'}[z];
   var why={'brows-real':'Авторская техника Екатерины: прорисованные волоски, которые не отличить от своих.','brows-powder':'Мягкая дымка с прозрачным началом — брови выглядят ухоженными, а не нарисованными.','lips-aqua':'Лёгкий прозрачный прокрас: губы свежее, контур ровнее, без эффекта помады.','lips-3d':'Насыщенный цвет и визуальный объём за счёт игры оттенков.','lips-lip':'Плотный бархатный цвет — как любимая помада, только 24/7.','eyes-inter':'Прокрас между ресницами: взгляд выразительнее, а макияжа не видно.','eyes-shade':'Стрелка с мягкой растушёвкой — вечерний акцент без ежедневного рисования.'}[s];
@@ -206,7 +189,7 @@ if(qz){
    var r=pick(),sv=S[r.s],p=sv.p[r.m]||sv.p.any,mm=M[r.m];
    body.innerHTML='<div class="q-res q-fade"><div class="ph"><img src="ph/'+r.img+'-s.webp" width="600" height="800" alt="Работа студии"></div><div>'+
     '<div class="k">Подходит вам</div><h3>'+(r.fix?'Консультация и план исправления':sv.z+': '+sv.n.toLowerCase())+'</h3><p class="mute">'+r.why+'</p>'+
-    '<dl><dt>Мастер</dt><dd>'+mm.f+'</dd><dt>'+(r.fix?'Сеанс':'Стоимость')+'</dt><dd><b>'+(r.fix?'от '+fmt(4000):fmt(Math.round(p*.9)))+'</b>'+(r.fix?'':'<s>'+fmt(p)+'</s>')+'</dd>'+(r.fix?'':'<dt>Включено</dt><dd>Эскиз тенями и −10% на первый визит</dd>')+'</dl>'+
+    '<dl><dt>Мастер</dt><dd>'+mm.f+'</dd><dt>'+(r.fix?'Сеанс':'Стоимость')+'</dt><dd><b>'+(r.fix?fmt(p):fmt(Math.round(p*.9)))+'</b>'+(r.fix?'':'<s>'+fmt(p)+'</s>')+'</dd>'+(r.fix?'':'<dt>Включено</dt><dd>Эскиз тенями и −10% на первый визит</dd>')+'</dl>'+
     '<div class="btns"><button class="btn btn-o" data-book="'+(r.fix?'consult':r.s)+'" data-master="'+r.m+'">Записаться</button><button class="btn btn-g q-again">Пройти заново</button></div></div></div>';
    $('.q-again',body).onclick=function(){A=[];step=0;render()};
   }
@@ -233,13 +216,15 @@ if(calc){
    if(cb.checked){tot+=p;cor+=S[sv.c].p[cm]||0;lines.push(sv.z+': '+sv.n.toLowerCase())}
   });
   var sum=$('.sum',calc);
-  $('.tot',sum).textContent=tot?fmt(Math.round(tot*.9)):fmt(0);
-  $('.old',sum).textContent=tot?fmt(tot):'';
-  $('.sel',sum).textContent=lines.length?lines.join(' · '):'Отметьте зоны слева';
-  $('[data-o=disc]',sum).textContent=tot?'−'+fmt(Math.round(tot*.1)):'—';
+  var single=lines.length===1;
+  $('.eb',sum).textContent=single?'Первый визит':'По прайсу';
+  $('.tot',sum).textContent=single?fmt(Math.round(tot*.9)):fmt(tot);
+  $('.old',sum).textContent=single?fmt(tot):'';
+  $('.sel',sum).textContent=lines.length?lines.join(' · '):'Отметьте зоны';
+  $('[data-o=disc]',sum).textContent=single?'−'+fmt(Math.round(tot*.1)):'—';
   $('[data-o=corr]',sum).textContent=cor?fmt(cor):'—';
   $('[data-o=m]',sum).textContent=M[cm].f;
-  var b=$('.btn',sum);var first=rows.filter(function(r){return $('input',r).checked})[0];b.dataset.book=first?$('select',first).value:'consult';b.dataset.master=cm;
+  var b=$('.btn',sum);var first=rows.filter(function(r){return $('input',r).checked})[0];b.dataset.book=first?$('select',first).value:'consult';b.dataset.master=cm;b.disabled=!first;b.dataset.calc=lines.join(' · ');b.dataset.total=tot;
  };
  rows.forEach(function(r){$('input',r).addEventListener('change',upd);$('select',r).addEventListener('change',function(){$('input',r).checked=true;upd()})});
  document.addEventListener('seg:calc-m',function(e){cm=e.detail;upd()});
@@ -259,9 +244,15 @@ if(lz){
   else h.hidden=true;
   $('.tot',sum).textContent=fmt(t);
   $('.sel',sum).textContent=n?names.join(' · '):'Отметьте зоны';
-  $('[data-o=first]',sum).textContent=t?fmt(Math.round(t*.9)):'—';
+  $('[data-o=first]',sum).textContent=pkg?'Уточните в студии':t?fmt(Math.round(t*.9)):'—';
+  $('.btn',sum).dataset.calc=names.join(' · ');$('.btn',sum).dataset.total=t;$('.btn',sum).dataset.first=n&&!pkg?'true':'';
  };
- $$('input[data-p]',lz).forEach(function(c){c.addEventListener('change',lu)});lu();
+ $$('input[data-p]',lz).forEach(function(c){c.addEventListener('change',function(){
+   if(c.checked){
+    var exclusive=[['бикини глубокое','бикини классическое'],['ноги полностью','голени','бёдра'],['руки полностью','руки до локтя'],['лицо полностью','подбородок','верхняя губа','щёки'],['живот полностью','живот, дорожка'],['спина полностью','поясница']];
+    exclusive.forEach(function(g){if(g.includes(c.dataset.n))$$('input[data-p]:checked',lz).forEach(function(x){if(x!==c&&g.includes(x.dataset.n)&&(x.dataset.n===g[0]||c.dataset.n===g[0]))x.checked=false})})
+   }lu()
+  })});lu();
 }
 
 /* ---------- healing timeline ---------- */
@@ -284,7 +275,7 @@ if(cal){
  var inp=$('input',cal),out=$('.dates',cal),dl=$('[data-ics]',cal);
  var MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
  var DW=['вс','пн','вт','ср','чт','пт','сб'];
- var add=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x};
+ var addDay=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x};
  var f=function(d){return d.getDate()+' '+MO[d.getMonth()]+', '+DW[d.getDay()]};
  var ev=[],cp='brows';
  var EV={
@@ -293,16 +284,16 @@ if(cal){
   eyes:[[0,'Процедура · межресничка','Эскиз кистями или карандашом — согласуем с вами, потом начинаем.'],[2,'Корочки сходят','Первые ~2 дня возможны «проплешинки» — корочка ярче пигмента в коже.'],[14,'Пигмент проявился','За 14 дней цвет постепенно становится ярче — но не так, как сразу после процедуры.'],[28,'Оцениваем итог','Итог — через 2–4 недели. В коже остаётся 30–50% пигмента.'],[45,'Окно коррекции — если нужна','Коррекция — через 1,5–2,5 месяца. Если всё устраивает — она не требуется.'],[75,'Последний срок коррекции','Позже — уже по цене обновления.']]};
  document.addEventListener('seg:cal-p',function(e){cp=e.detail;run()});
  var run=function(){
-  var d=inp.value?new Date(inp.value+'T12:00:00'):null;if(!d||isNaN(d))return;
+  var d=inp.value?new Date(inp.value+'T12:00:00'):null;if(!d||isNaN(d)){dl.hidden=true;out.replaceChildren();return}
   ev=EV[cp];
-  out.innerHTML=ev.map(function(e){return'<li><b>'+f(add(d,e[0]))+'</b><span><strong>'+e[1]+'</strong>'+e[2]+'</span></li>'}).join('');
+  out.innerHTML=ev.map(function(e){return'<li><b>'+f(addDay(d,e[0]))+'</b><span><strong>'+e[1]+'</strong>'+e[2]+'</span></li>'}).join('');
   dl.hidden=false;dl._d=d;
  };
  inp.addEventListener('change',run);
- var t=new Date();inp.value=t.toISOString().slice(0,10);run();
+ var t=new Date(Date.now()+10800000);inp.value=t.toISOString().slice(0,10);run();
  dl.addEventListener('click',function(){
   var d=dl._d,p=function(n){return(n<10?'0':'')+n},ds=function(x){return x.getFullYear()+p(x.getMonth()+1)+p(x.getDate())};
-  var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//KUKHTA//care//RU\r\n'+ev.map(function(e,i){var x=add(d,e[0]);return'BEGIN:VEVENT\r\nUID:kukhta-'+ds(x)+'-'+i+'\r\nDTSTAMP:'+ds(new Date())+'T000000Z\r\nDTSTART;VALUE=DATE:'+ds(x)+'\r\nDTEND;VALUE=DATE:'+ds(add(x,1))+'\r\nSUMMARY:KUKHTA · '+e[1]+'\r\nDESCRIPTION:'+e[2]+'\r\nEND:VEVENT'}).join('\r\n')+'\r\nEND:VCALENDAR';
+  var s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//KUKHTA//care//RU\r\n'+ev.map(function(e,i){var x=addDay(d,e[0]);return'BEGIN:VEVENT\r\nUID:kukhta-'+ds(x)+'-'+i+'\r\nDTSTAMP:'+ds(new Date())+'T000000Z\r\nDTSTART;VALUE=DATE:'+ds(x)+'\r\nDTEND;VALUE=DATE:'+ds(addDay(x,1))+'\r\nSUMMARY:KUKHTA · '+e[1]+'\r\nDESCRIPTION:'+e[2]+'\r\nEND:VEVENT'}).join('\r\n')+'\r\nEND:VCALENDAR';
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download='kukhta-'+cp+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
  });
 }
@@ -327,9 +318,9 @@ function bkStep(n){
  if(n===0){
   bd.innerHTML='<h3>Что делаем?</h3><p class="sub">Не уверены — выберите консультацию: она бесплатна, вместе с эскизом тенями.</p>'+GROUPS.map(function(g){return'<div class="grp"><span>'+g[0]+'</span><div class="ch full">'+g[1].map(function(id){return'<button data-s="'+id+'" aria-pressed="'+(BK.svc===id)+'">'+S[id].n+'<em>'+minP(id)+'</em></button>'}).join('')+'</div></div>'}).join('');
   ft.innerHTML='<button class="btn btn-o" data-next disabled>Дальше</button>';
-  $$('[data-s]',bd).forEach(function(b){b.onclick=function(){BK.svc=b.dataset.s;$$('[data-s]',bd).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('[data-next]',ft).disabled=false}});
+  $$('[data-s]',bd).forEach(function(b){b.onclick=function(){if(BK.svc!==b.dataset.s){BK.calc='';BK.total=0;BK.laserFirst=false;BK.kind='booking'}BK.svc=b.dataset.s;$$('[data-s]',bd).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('[data-next]',ft).disabled=false}});
   $('[data-next]',ft).disabled=!BK.svc;
-  $('[data-next]',ft).onclick=function(){var ms=mastersFor(BK.svc);if(!ms.length){BK.m=null;bkStep(2)}else{if(ms.indexOf(BK.m)<0)BK.m=ms.length===1?ms[0]:null;bkStep(1)}};
+  $('[data-next]',ft).onclick=function(){if(['school','school-free','model'].includes(BK.svc)){bkClose();document.dispatchEvent(new CustomEvent('ku:academy',{detail:BK.svc}));return}var ms=mastersFor(BK.svc);if(!ms.length){BK.m=null;bkStep(2)}else{if(ms.indexOf(BK.m)<0)BK.m=ms.length===1?ms[0]:null;bkStep(1)}};
  }
  if(n===1){
   var ms=mastersFor(BK.svc);
@@ -339,13 +330,13 @@ function bkStep(n){
   $('[data-next]',ft).disabled=!BK.m;$('[data-next]',ft).onclick=function(){bkStep(2)};
  }
  if(n===2){
-  var days=[],t=new Date();for(var i=1;i<=14;i++){var d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}
+  var days=[],t=new Date(new Date(Date.now()+10800000).toISOString().slice(0,10)+'T12:00:00');for(var i=1;i<=14;i++){var d=new Date(t);d.setDate(t.getDate()+i);days.push(d)}
   var DW=['вс','пн','вт','ср','чт','пт','сб'],MO=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
   if(BK.day==null)BK.day=0;
   var slots=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
-  var busy=function(di,si){return((di*7+si*3+(BK.m||'x').charCodeAt(0))%5)<2};
-  var drawT=function(){return slots.map(function(s,si){var b=busy(BK.day,si);return'<button data-t="'+s+'" '+(b?'disabled aria-label="'+s+' занято"':'')+' aria-pressed="'+(BK.time===s)+'">'+s+'</button>'}).join('')};
-  bd.innerHTML='<h3>Когда удобно?</h3><p class="sub">Студия работает ежедневно, 10:00–20:00. Администратор подтвердит время.</p><div class="grp"><span>'+MO[days[BK.day].getMonth()]+' · ближайшие 2 недели</span><div class="days">'+days.map(function(d,i){return'<button data-d="'+i+'" aria-pressed="'+(BK.day===i)+'">'+DW[d.getDay()]+'<b>'+d.getDate()+'</b></button>'}).join('')+'</div></div><div class="grp"><span>Время</span><div class="times">'+drawT()+'</div></div>';
+
+  var drawT=function(){return slots.map(function(s){return'<button data-t="'+s+'" aria-pressed="'+(BK.time===s)+'">'+s+'</button>'}).join('')};
+  bd.innerHTML='<h3>Когда удобно?</h3><p class="sub">Укажите желаемое время по Москве. Администратор проверит расписание и подтвердит запись.</p><div class="grp"><span>'+MO[days[BK.day].getMonth()]+' · ближайшие 2 недели</span><div class="days">'+days.map(function(d,i){return'<button data-d="'+i+'" aria-label="'+d.getDate()+' '+MO[d.getMonth()]+'" aria-pressed="'+(BK.day===i)+'">'+DW[d.getDay()]+'<b>'+d.getDate()+'</b></button>'}).join('')+'</div></div><div class="grp"><span>Время</span><div class="times">'+drawT()+'</div></div>';
   ft.innerHTML=back+'<button class="btn btn-o" data-next>Дальше</button>';
   var bindT=function(){$$('[data-t]',bd).forEach(function(b){b.onclick=function(){BK.time=b.dataset.t;$$('[data-t]',bd).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('[data-next]',ft).disabled=false}})};
   $$('[data-d]',bd).forEach(function(b){b.onclick=function(){BK.day=+b.dataset.d;BK.time=null;$$('[data-d]',bd).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('.times',bd).innerHTML=drawT();bindT();$('[data-next]',ft).disabled=true;$('.grp>span',bd).textContent=MO[days[BK.day].getMonth()]+' · ближайшие 2 недели'}});
@@ -355,41 +346,53 @@ function bkStep(n){
  if(n===3){
   var sv=S[BK.svc],d=BK._days[BK.day],pr=BK.m?sv.p[BK.m]:(sv.p.any!=null?sv.p.any:null);
   var MO2=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  bd.innerHTML='<h3>Почти готово</h3><p class="sub">Оставьте контакты — администратор подтвердит запись и пришлёт памятку.</p>'+
-   '<div class="recap"><div><span>Услуга</span><b>'+sv.n+'</b></div><div><span>Мастер</span><b>'+(BK.m?M[BK.m].f:'Подберём')+'</b></div><div><span>Когда</span><b>'+d.getDate()+' '+MO2[d.getMonth()]+', '+BK.time+'</b></div><div><span>Стоимость</span><b>'+(sv.free?'Бесплатно':pr!=null?(sv.from?'от ':'')+fmt(pr):sv.note)+'</b></div></div>'+
-   '<div class="field"><label for="bk-n">Имя</label><input class="inp" id="bk-n" autocomplete="given-name" placeholder="Как к вам обращаться"></div>'+
-   '<div class="field"><label for="bk-p">Телефон</label><input class="inp" id="bk-p" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>'+
-   '<label class="check"><input type="checkbox" id="bk-c" checked> Первый визит — применить скидку 10% и сделать эскиз тенями</label>'+
-   '<label class="check"><input type="checkbox" id="bk-a"> Согласна на обработку персональных данных</label><div class="err" aria-live="polite"></div>';
-  ft.innerHTML=back+'<button class="btn btn-o" data-next>Записаться</button>';
-  var ph=$('#bk-p',bd);
-  ph.addEventListener('input',function(){var v=ph.value.replace(/\D/g,'');if(v[0]==='8')v='7'+v.slice(1);if(v[0]!=='7')v='7'+v;v=v.slice(0,11);var o='+7';if(v.length>1)o+=' ('+v.slice(1,4);if(v.length>=4)o+=')';if(v.length>4)o+=' '+v.slice(4,7);if(v.length>7)o+='-'+v.slice(7,9);if(v.length>9)o+='-'+v.slice(9,11);ph.value=o});
-  $('[data-next]',ft).onclick=function(){
-   var e=$('.err',bd);
-   if(!$('#bk-n',bd).value.trim()){e.textContent='Напишите, как к вам обращаться';$('#bk-n',bd).focus();return}
-   if(ph.value.replace(/\D/g,'').length<11){e.textContent='Проверьте номер телефона';ph.focus();return}
-   if(!$('#bk-a',bd).checked){e.textContent='Нужно согласие на обработку данных';return}
-   BK.name=$('#bk-n',bd).value.trim();bkStep(4);
+  var when=d.getDate()+' '+MO2[d.getMonth()]+' '+d.getFullYear()+', '+BK.time+' МСК';
+  var title=BK.calc||sv.n, master=BK.m?M[BK.m].f:'Подберём';
+  var promo=BK.laserFirst||(/^(brows|eyes|lips)-/.test(BK.svc)&&(!BK.calc||!BK.calc.includes(' · ')));
+  if(BK.total)pr=BK.total;
+  bd.innerHTML='<div class="bk-form"><h3>Проверьте заявку</h3><p class="sub">Администратор согласует время и стоимость.</p>'+
+   '<div class="recap"><div><span>Услуга</span><b>'+esc(title)+'</b></div><div><span>Мастер</span><b>'+master+'</b></div><div><span>Когда</span><b>'+when+'</b></div><div><span>Стоимость</span><b id="bk-price"></b></div></div>'+
+   '<div class="field"><label for="bk-n">Имя</label><input class="inp" id="bk-n" maxlength="60" autocomplete="given-name" placeholder="Как к вам обращаться"></div>'+
+   '<div class="field"><label for="bk-p">Телефон</label><input class="inp" id="bk-p" maxlength="24" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div>'+
+   (promo?'<label class="check"><input type="checkbox" id="bk-c" checked> Первый визит — скидка 10%'+(BK.laserFirst?'':' и эскиз тенями')+'</label>':'')+
+   '<label class="check"><input type="checkbox" id="bk-a"><span>Даю согласие на '+Studio.policy+' для связи со мной</span></label><div class="err" role="alert"></div></div>';
+  ft.innerHTML=back+'<button class="btn btn-o" data-next>Оставить заявку</button>';
+  var ph=$('#bk-p',bd),nm=$('#bk-n',bd),ck=$('#bk-c',bd),price=$('#bk-price',bd),root=$('.bk-form',bd);
+  nm.value=BK.name||'';ph.value=BK.phone||'';
+  if(ck)ck.checked=BK.first!==false;
+  var recalc=function(){price.textContent=sv.free?'Бесплатно':pr!=null?(sv.from?'от ':'')+fmt(Math.round(pr*(ck&&ck.checked ? .9 : 1))):sv.note};
+  recalc();
+  root.oninput=function(){BK.name=nm.value;BK.phone=ph.value;BK.first=ck&&ck.checked;BK.key=Studio.id();recalc()};
+  var key=Studio.id();BK.key=key;
+  $('[data-next]',ft).onclick=async function(){
+   var err=$('.err',bd),ok=$('#bk-a',bd).checked;
+   err.textContent=Studio.validate(nm.value,ph.value,ok);
+   if(err.textContent){err.scrollIntoView({block:'nearest'});return}
+   var msg='Хочу записаться. '+title+' · '+master+'. Удобно '+when+'. '+price.textContent+'.'+(ck&&ck.checked?' Первый визит, хочу получить −10%'+(BK.laserFirst?'.':' и эскиз.'):'');
+   var btn=this;btn.disabled=true;var prev=$('[data-back]',ft);prev.disabled=true;
+   try{
+    await Studio.submit({id:BK.key,kind:BK.kind,name:nm.value.trim(),phone:ph.value,consent:true,detail:msg},root,msg);
+    if(!root.isConnected)return;
+    ft.innerHTML='<button class="btn btn-w" data-close>Закрыть</button>';$('[data-close]',ft).onclick=bkClose;bd.scrollTop=0;
+   }catch(x){err.textContent=x.message;btn.disabled=prev.disabled=false;err.scrollIntoView({block:'nearest'})}
   };
-  setTimeout(function(){$('#bk-n',bd).focus()},50);
  }
- if(n===4){
-  bd.innerHTML='<div class="done"><div class="ok"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#140700" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>'+esc(BK.name)+', спасибо!</h3><p>Заявка принята. Администратор напишет в течение 15 минут в рабочее время и подтвердит запись.</p><p style="font-size:13px;margin-top:22px">Демо-версия сайта: заявка никуда не отправлена.</p></div>';
-  ft.innerHTML='<button class="btn btn-w" data-close>Готово</button>';$('[data-close]',ft).onclick=bkClose;
- }
- var bb=$('[data-back]',ft);if(bb)bb.onclick=function(){var p=n-1;if(p===1&&!mastersFor(BK.svc).length)p=0;bkStep(p)};
+ if(n===3)bd.querySelector('.bk-form').onkeydown=function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT')$('[data-next]',ft).click()};
+ var bb=$('[data-back]',ft);if(bb)bb.onclick=function(){var p=n-1;if(p===1&&BK.calc){bkClose();return}if(p===1&&!mastersFor(BK.svc).length)p=0;bkStep(p)};
  bd.scrollTop=0;
 }
-function bkOpen(svc,m){
+function bkOpen(svc,m,trigger){
  if(!bk)bkBuild();bkLast=document.activeElement;
- BK={svc:svc&&S[svc]?svc:null,m:m&&M[m]?m:null,day:null,time:null};
+ BK={svc:svc&&S[svc]?svc:null,m:m&&M[m]?m:null,day:null,time:null,
+ laserFirst:trigger?.dataset.first==='true',calc:trigger?.dataset.calc||'',total:Number(trigger?.dataset.total)||0,
+ kind:trigger?.closest('#quiz')?'quiz':trigger?.closest('#calc')?'calc':svc==='laser'?'laser':'booking'};
  var start=0;if(BK.svc){var ms=mastersFor(BK.svc);if(!ms.length){BK.m=null;start=2}else if(BK.m&&ms.indexOf(BK.m)>=0)start=2;else{BK.m=ms.length===1?ms[0]:null;start=BK.m?2:1}}
  bkStep(start);
  bk.classList.add('open');document.body.style.overflow='hidden';
  setTimeout(function(){$('.x',bk).focus()},60);
 }
 function bkClose(){bk.classList.remove('open');document.body.style.overflow='';if(bkLast&&bkLast.focus)bkLast.focus()}
-document.addEventListener('click',function(e){var t=e.target.closest('[data-book]');if(!t)return;e.preventDefault();document.body.classList.remove('menu-open');bkOpen(t.dataset.book,t.dataset.master)});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-book]');if(!t)return;e.preventDefault();document.body.classList.remove('menu-open');bg.setAttribute('aria-expanded','false');bkOpen(t.dataset.book,t.dataset.master,t)});
 if(location.hash==='#book')setTimeout(function(){bkOpen()},300);
 
 /* ---------- responsive image sizes ---------- */

@@ -285,3 +285,9 @@
  .qto{margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){.halo i,.sk i,.ghostw{animation:none}}
+.gift .scene.out{pointer-events:none}
+.gift .card3d .c-no{display:none}
+.gift .card3d.issued .c-no{display:block;position:absolute;right:-4%;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(8px,2.4cqw,13px);opacity:.85}
+.gift .card3d.issued .sk{display:none}
+.gift .card3d.issued .c-to{max-width:72%}
+.gift .card3d.issued .c-lbl{overflow-wrap:anywhere}

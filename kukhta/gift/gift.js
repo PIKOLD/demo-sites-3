@@ -5,18 +5,11 @@ var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' �
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-var MS={ek:'Екатерина Кухта',ar:'Арина',li:'Лиза'};
-var PROC=[
- ['brows-powder','Пудровые брови',{ek:19000,ar:12000,li:8000}],
- ['brows-real','Волоски «Реализм»',{ek:30000}],
- ['lips-aqua','Акварельные губы',{ek:25000,ar:12000,li:8000}],
- ['lips-3d','Губы 3D',{ek:25000,ar:12000}],
- ['eyes-inter','Межресничка',{ek:15000,ar:10000,li:8000}],
- ['eyes-shade','Стрелка с растушёвкой',{ek:27000}]
-];
-var COURSES=[['LIPS','Курс по губам',90000],['BROWS 1','Курс по бровям',100000],['BASE','Базовый курс',110000],['VIP','Курс VIP',210000]];
+var MS=GIFT_CATALOG.masters;
+var PROC=Object.entries(GIFT_CATALOG.services).map(([k,[name,p]])=>[k,name,p]);
+var COURSES=Object.entries(GIFT_CATALOG.courses).map(([k,p])=>[k,'Курс '+k,p]);
 var SUMS=[5000,10000,15000,20000,30000];
-var DEL={online:'Онлайн, в мессенджер',studio:'В студии, в конверте',courier:'Курьером по СПб'};
+var DEL={online:'Электронный',studio:'В студии, в конверте',courier:'Курьером по СПб'};
 var DES={noir:'Noir',ember:'Ember',graphite:'Graphite',champagne:'Champagne'};
 
 var st={to:'',type:'',sum:0,proc:'',m:'',course:'',des:'noir',msg:'',from:'',del:''};
@@ -134,7 +127,7 @@ function next(){
  go(cur+1);
 }
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-next],[data-skip],[data-back],[data-finish],[data-again]');if(!t)return;
+ var t=e.target.closest('[data-next],[data-skip],[data-back],[data-finish],[data-again]');if(!t||busy||sending)return;
  if(t.hasAttribute('data-next'))next();
  else if(t.hasAttribute('data-skip')){$('#g-to').value='';st.to='';drawTo();go(2)}
  else if(t.hasAttribute('data-back'))go(cur-1);
@@ -167,7 +160,7 @@ function buildSub(){
  var h='';
  if(st.type==='sum'){
   h='<div class="lbl">Номинал</div>'+chips(SUMS.map(function(s){return [s,fmt(s)]}))+
-   '<div class="own"><input class="inp" id="g-own" inputmode="numeric" placeholder="Своя сумма" aria-label="Своя сумма"><span>от 3 000 ₽</span></div>';
+   '<div class="own"><input class="inp" id="g-own" inputmode="numeric" placeholder="Своя сумма" aria-label="Своя сумма"><span>3 000–500 000 ₽</span></div>';
  }else if(st.type==='proc'){
   h='<div class="lbl">Процедура</div>'+chips(PROC.map(function(p){return [p[0],p[1]]}))+'<div id="g-m"></div>';
  }else if(st.type==='course'){
@@ -178,7 +171,7 @@ function buildSub(){
  if(own)own.addEventListener('input',function(){
   var v=parseInt(this.value.replace(/\D/g,''),10)||0;this.value=v?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' '):'';
   $$('.ch button',sub).forEach(function(b){b.setAttribute('aria-pressed','false')});
-  st.sum=v>=3000?Math.min(v,500000):0;drawVal();ready2();
+  st.sum=v>=3000&&v<=500000?v:0;drawVal();ready2();
  });
 }
 sub.addEventListener('click',function(e){
@@ -210,11 +203,17 @@ var n5=$('[data-next]',scenes[5]);
 $('#g-del').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;press(this,b);st.del=b.dataset.v;n5.disabled=false});
 
 /* scene 6: recap + contacts */
-var no='KU-2026-'+String(Math.floor(1000+Math.random()*9000));
+var sending=false,previousOrder='',orderId='',pay=false;
 function recap(){
  var v=value(),rows=[['Для',st.to||'Без имени'],['Внутри',v?v.v+(st.type==='proc'&&st.m?' · '+MS[st.m]:''):'—'],['Отделка',DES[st.des]],['Вручение',DEL[st.del]||'—'],['Итого',fmt(price())+(st.del==='courier'?' + доставка':'')]];
  $('#g-sum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'}).join('');
- if(el.no.textContent.indexOf('·')>0){el.no.textContent='№ '+no;el.no.classList.add('stamp')}
+ const button=$('[data-finish]');
+ button.disabled=true;
+ Studio.ready.then(c=>{
+  pay=Boolean(c?.pay&&st.del==='online');
+  button.textContent=pay?(c.test?'Тестовая оплата':'Оплатить')+' · '+fmt(price()):'Обсудить оформление';
+  button.disabled=false;
+ });
 }
 var tel=$('#g-tel');
 tel.addEventListener('input',function(){
@@ -222,14 +221,26 @@ tel.addEventListener('input',function(){
  var o='+7';if(d.length>1)o+=' ('+d.slice(1,4);if(d.length>=4)o+=')';if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);
  this.value=o;
 });
-function finish(){
- var er=$('.err',scenes[6]),nm=$('#g-name').value.trim(),d=tel.value.replace(/\D/g,'');
- if(!nm){er.textContent='Как к вам обращаться?';$('#g-name').focus();return}
- if(d.length<11){er.textContent='Проверьте номер телефона';tel.focus();return}
- if(!$('#g-ok').checked){er.textContent='Нужно согласие на обработку данных';return}
- er.textContent='';
- var how={online:'Пришлём его в мессенджер',studio:'Он будет ждать вас в студии в конверте',courier:'Курьер привезёт его в удобное время'}[st.del]||'';
- $('#g-fin').innerHTML='Сертификат <b>№ '+no+'</b> собран. '+how+' — администратор позвонит '+esc(nm)+' в течение 15 минут, чтобы подтвердить детали.';
+async function finish(){
+ if(sending)return;
+ const err=$('.err',scenes[6]),name=$('#g-name').value.trim(),phone=tel.value;
+ err.textContent=Studio.validate(name,phone,$('#g-ok').checked);
+ if(err.textContent)return;
+ const b=$('[data-finish]');
+ sending=b.disabled=true;
+ const data={...st,amount:price(),name,phone,consent:true,source:Studio.source(),pay};
+ const hash=JSON.stringify(data);
+ if(hash!==previousOrder){previousOrder=hash;orderId=Studio.id()}
+ try{
+  const cfg=await Studio.ready;
+  const r=cfg?await Studio.post('gift',{...data,id:orderId}):null;
+  if(r?.url){location.assign(r.url);return}
+  const ok=cfg?.reports&&r?.id;
+  $('#g-fin').textContent=(ok?'Заявка №'+r.id+' принята. ':'Напишите в студию, чтобы оформить заказ. ')+'Оплата не проводилась. Согласуйте детали с администратором.';
+  $('.fin .eb',scenes[7]).textContent='Оформление сертификата';
+  Studio.contacts($('#g-options'),'Здравствуйте! Меня зовут '+name+'. Хочу оформить сертификат KUKHTA'+(ok?' по заявке №'+r.id:'')+'. '+value().v+(st.m?' · '+MS[st.m]:'')+(st.type==='sum'?'':' · '+fmt(price()))+'. '+DEL[st.del]+'. Дизайн '+DES[st.des]+'.'+(st.to?' Для '+st.to+'.':'')+(st.msg?' '+st.msg:'')+(st.from?' — '+st.from:''));
+ }catch(x){err.textContent=x.message;sending=b.disabled=false;return}
+ sending=b.disabled=false;
  card.classList.remove('flip');tilt.style.transform='';
  $('.env-front').innerHTML='<span class="env-name">'+esc(st.to?(st.rel?'Для '+st.to:st.to):'С любовью')+'</span>';
  body.classList.add('fin');go(7);
@@ -253,5 +264,42 @@ function sparks(){
 
 /* start */
 card.classList.add('ghost');
-go(0);
+async function showGift(secret,attempt=0){
+ if(!attempt){
+   go(7);
+   $('.strip').hidden=true;
+   $('.fin .eb',scenes[7]).textContent='Подарочный сертификат';
+   $('.fin h2',scenes[7]).textContent='Проверяем оплату…';
+   el.step.textContent='KUKHTA';
+ }
+ const h=$('.fin h2',scenes[7]),note=$('#g-fin'),opts=$('#g-options');
+ try{
+   const r=await Studio.post('card',{secret});
+   if(r.state==='pending'){
+     h.textContent='Ждём подтверждения';
+     note.textContent='Сохраните эту ссылку. Сертификат появится здесь после подтверждения оплаты.';
+     if(attempt<10){setTimeout(()=>showGift(secret,attempt+1),4000);return}
+     opts.innerHTML='<button class="btn btn-g" data-again>Проверить ещё раз</button>';return
+   }
+   if(r.state!=='paid'){
+     h.textContent=r.state==='refund'?'Оформлен возврат':'Платёж отменён';
+     note.textContent='Этот сертификат недействителен. Свяжитесь со студией по номеру +7 911 159-59-36.';return
+   }
+   Object.assign(st,r);drawTo();drawDes();drawMsg(false);
+   el.no.textContent=r.code;card.classList.add('issued');el.lbl.textContent=r.item;el.lbl.classList.add('on');el.val.textContent=fmt(r.amount);el.val.classList.add('on');
+   h.textContent=r.test?'Тестовый сертификат':r.balance?'Сертификат активен':'Сертификат использован';
+   note.textContent=[r.item+' · '+fmt(r.amount),r.msg,r.from?'— '+r.from:'',r.code+' · Остаток '+fmt(r.balance),r.test?'Для проверки, оплатить услуги им нельзя.':'Покажите код в студии. Передавайте ссылку только получателю подарка.'].filter(Boolean).join('\n');
+   opts.innerHTML='<button class="btn btn-o">Поделиться подарком</button> <button class="btn btn-g">Перевернуть</button>';
+   opts.lastChild.onclick=()=>card.classList.toggle('flip');
+   opts.firstChild.onclick=async()=>{
+     try{if(navigator.share)await navigator.share({title:'Подарок KUKHTA',url:location.href});
+     else{await navigator.clipboard.writeText(location.href);opts.firstChild.textContent='Ссылка скопирована'}}
+     catch(e){if(e.name!=='AbortError')prompt('Скопируйте ссылку',location.href)}
+   }
+ }catch(e){h.textContent='Не удалось проверить оплату';note.textContent='Обновите страницу или уточните статус у администратора. Повторно оплачивать не нужно.'}
+}
+const secret=new URLSearchParams(location.hash.slice(1)).get('card');
+if(secret)showGift(secret);else go(0);
+$('.fin [data-again]',scenes[7]).onclick=e=>{e.stopPropagation();if(secret)location.replace('./?new=1');else location.reload()};
+addEventListener('pageshow',()=>{if(cur===6){sending=false;recap()}});
 })();
