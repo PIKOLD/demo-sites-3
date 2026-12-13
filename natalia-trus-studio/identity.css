@@ -435,3 +435,29 @@ html:has(#welcome[open]){overflow:hidden}
 @media(max-width:360px){.nt-fields{grid-template-columns:minmax(0,1fr)}}
 
 .special-tiles [data-offer]+a.line{margin-top:10px;font-size:13px;color:var(--brown)}
+
+.nt-next-note{font:500 12px/1.4 Manrope;text-align:center;text-wrap:balance;color:#624434}
+.nt-offer [role=status]:empty + .pass-direct{display:none}
+#welcome .pass-body.nt-followup{padding-block:42px 12px}
+.nt-followup #pass-title{outline:none;font-size:clamp(25px,2.3vw,34px)}
+.nt-draft{background:#fffcf7;border:1px solid #6e47382b;border-radius:18px;padding:16px 17px 0;margin:5px 0 16px;min-width:0}
+.nt-draft p{white-space:pre-line;font:550 14px/1.45 Manrope;color:var(--ink);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:0 0 12px}
+.nt-draft button,.nt-channels a,.nt-finish{min-height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font:750 14px Manrope}
+.nt-draft button{border-top:1px solid #693c2426;width:100%;color:#834321}
+.nt-channels{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.nt-channels a{padding:10px 4px;color:white;border-radius:28px;min-height:50px;transition:filter .2s}
+.nt-channels a:hover{filter:brightness(1.15)}
+.nt-tg{background:#175f8d}
+.nt-wa{background:#146649}
+.nt-followup .ui-icon{width:19px;height:19px;flex-shrink:0}
+.nt-finish{align-self:center;color:#684937;padding:0 16px;margin-top:4px}
+@media(max-width:760px){
+ #welcome .pass-body.nt-followup{padding:20px 16px 4px}
+ .nt-draft{padding:12px 13px 0;margin:3px 0 12px}
+ .nt-channels a{font-size:13px;gap:5px}
+}
+@media(max-width:360px),(max-height:555px){
+ #welcome .pass-body.nt-followup{padding:18px 11px 4px}
+ .nt-channels{gap:5px}
+ .nt-channels .ui-icon{width:16px}
+}

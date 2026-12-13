@@ -77,7 +77,8 @@ function initOffer(form,dialog,selection){
   if(person.length<2||!/^\p{L}[\p{L} .’'-]*$/u.test(person))return fail(name,'Укажите имя буквами.')
   if(!/^(?:\+?7|8)\d{10}$/.test(number))return fail(phone,'Укажите номер с +7 или 8 и десятью цифрами.')
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(address)||address.includes('..'))return fail(email,'Проверьте адрес электронной почты.')
-  const payload={...selection(),phone:'+7'+number.slice(-10),name:person,email:address,request:rid,consent:true}
+  const {order,details}=selection()
+  const payload={...order,phone:'+7'+number.slice(-10),name:person,email:address,request:rid,consent:true}
   const controls=dialog.querySelectorAll('.nt-offer input,.pass-request,[data-deal],#pass-zone')
   controls.forEach(el=>el.disabled=true)
   notice.textContent='Отправляем…'
@@ -88,16 +89,48 @@ function initOffer(form,dialog,selection){
    const data=await r.json()
    if(!data.reference)throw Error()
    form.reset()
-   const area=dialog.querySelector('.pass-body')
-   area.innerHTML='<div class="pass-eyebrow">Natalia Trus Studio</div><h2 id="pass-title">Заявка принята</h2><p class="pass-copy" role="status"></p><button class="btn pass-request" type="button">Готово</button>'
-   area.querySelector('p').textContent='Номер заявки '+data.reference+'. Наталья свяжется с вами, чтобы обсудить время визита. Запись нужно подтвердить отдельно.'
-   const done=area.querySelector('button')
-   dialog.addEventListener('close',()=>dialog.remove(),{once:true})
-   done.onclick=()=>dialog.close()
-   done.focus();dialog.scrollTop=0
+   showOfferDraft(dialog,data.reference,person,details)
   }catch(err){
    controls.forEach(el=>el.disabled=false)
    notice.textContent=err.message==='429'?'Слишком много попыток. Напишите Наталье напрямую.':'Не удалось подтвердить отправку. Попробуйте ещё раз или напишите Наталье.'
   }
  }
+}
+
+function showOfferDraft(dialog,reference,person,details){
+ const message='Наталья, здравствуйте! Меня зовут '+person+'.\n\n'+details+'\n\nЗаявка № '+reference
+ const area=dialog.querySelector('.pass-body')
+ area.classList.add('nt-followup')
+ area.innerHTML=`<div class="pass-eyebrow" role="status"></div>
+  <h2 id="pass-title" tabindex="-1">Напишите Наталье</h2>
+  <p class="pass-copy">Выберите мессенджер и отправьте готовое сообщение, чтобы согласовать время визита.</p>
+  <div class="nt-draft"><p></p><button type="button">${ntIcon('copy')}<span aria-live="polite">Скопировать текст</span></button></div>
+  <div class="nt-channels">
+   <a target="_blank" rel="noopener noreferrer" class="nt-tg">${ntIcon('send')}Telegram</a>
+   <a target="_blank" rel="noopener noreferrer" class="nt-wa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.6 17A9.7 9.7 0 1 1 7 20.4L2 22Z"/><path fill="currentColor" stroke="none" d="M8.4 6.6q.7-.3 1 .4l1 2.2q.2.5-.7 1.5-.3.3.1.9 1.2 1.9 3.3 2.7.5.2 1-.5l.6-.8q.3-.4.9-.1l2 1q.6.2.3 1.3-.6 2.3-3.4 1.7-4.7-1.1-7.1-5.4Q5.7 8.3 8.4 6.6Z"/></svg>WhatsApp</a>
+  </div>
+  <button type="button" class="nt-finish">Закрыть</button>`
+ area.querySelector('.pass-eyebrow').textContent='Заявка № '+reference+' сохранена'
+ const preview=area.querySelector('.nt-draft p')
+ preview.textContent=message
+ const copy=area.querySelector('.nt-draft button')
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(message)
+   copy.querySelector('span').textContent='Текст скопирован'
+  }catch{
+   const range=document.createRange(),selection=window.getSelection()
+   range.selectNodeContents(preview)
+   selection.removeAllRanges()
+   selection.addRange(range)
+   copy.querySelector('span').textContent='Скопируйте выделенный текст'
+  }
+ }
+ const encoded=encodeURIComponent(message)
+ area.querySelector('.nt-tg').href='https://t.me/trusnatalya?text='+encoded
+ area.querySelector('.nt-wa').href='https://wa.me/79671252508?text='+encoded
+ area.querySelector('.nt-finish').onclick=()=>dialog.close()
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true})
+ area.querySelector('h2').focus({preventScroll:true})
+ dialog.scrollTop=0
 }

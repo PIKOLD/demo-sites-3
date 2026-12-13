@@ -217,6 +217,7 @@ function buildPass(dialog,n,id){
  <label>Электронная почта<input type="email" name="email" required maxlength="160" placeholder="name@example.ru" autocomplete="email"></label>
  </div>
  <label class="nt-consent"><input type="checkbox" name="consent" required><span>Соглашаюсь на обработку данных и передачу заявки Наталье и администратору сайта через Telegram для связи со мной.</span></label>
+ <div class="nt-next-note">Дальше — выбор Telegram или WhatsApp.</div>
  <button type="submit" class="btn pass-request">Отправить заявку ${ntIcon('send')}</button>
  <div role="status" aria-live="polite"></div>
  <a class="pass-direct" target="_blank" rel="noopener">Написать Наталье напрямую</a>
@@ -227,8 +228,8 @@ function buildPass(dialog,n,id){
  const find=s=>dialog.querySelector(s)
  const picker=find('#pass-zone')
  const form=find('.nt-offer')
- let order
- initOffer(form,dialog,()=>order)
+ let order,details
+ initOffer(form,dialog,()=>({order,details}))
  function update(deal){
   const [,,amount]=specials[deal]
   const test=deal===0
@@ -244,8 +245,9 @@ function buildPass(dialog,n,id){
   const cost=z?quote(true):''
   find('.pass-cost').innerHTML=z?'<span>'+z.d+'</span><s>'+quote(false)+'</s><b>'+cost+'</b>':''
   const req=find('.pass-direct')
-  req.href=tg(test?'Хочу попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?':
-   'Хочу записаться по спецпредложению '+amount+' ('+offer.toLowerCase()+'). '+c.title+(z?' — '+z.n+', '+cost:'')+'. Подскажите, пожалуйста, ближайшее время и подтвердите стоимость.')
+  details=test?'Хочу попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?':
+   'Хочу записаться по акции '+amount+' ('+offer.toLowerCase()+').\n'+c.title+(z?' · '+z.n+(settings.men&&c.menPlus?' (мужской прайс)':'')+' — '+cost:'')+'.\nКогда у вас есть свободное время?'
+  req.href=tg(details)
   order={kind:'offer',category:id,service:test?c.items.findIndex(r=>r.p===0):c.items.indexOf(z),men:!!settings.men}
   const more=find('[data-more]')
   if(test){delete more.dataset.spot;delete more.dataset.promo;more.textContent='О процедуре'}
@@ -255,7 +257,7 @@ function buildPass(dialog,n,id){
  dialog.onclick=e=>{
   const choice=e.target.closest('[data-deal]')
   if(choice)update(Number(choice.dataset.deal))
-  if(e.target===dialog||e.target.closest('.pass-x,a'))dialog.close()
+  if(e.target===dialog||e.target.closest('.pass-x,.pass-links a,.pass-direct'))dialog.close()
  }
  update(n)
 }
