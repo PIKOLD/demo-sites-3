@@ -91,8 +91,14 @@ const parcel=(()=>{
   $('.nt-prev').hidden=!step
   $('.nt-next').hidden=done
   $('.nt-order').hidden=!done
-  if(done)$('.nt-order').href=tg(orderText())
+  if(done){
+   const send=$('.nt-order')
+   send.href=tg(orderText())
+   send.onclick=e=>requestForm(e,{...state,design:editions[state.design],kind:'gift',amount:Number(state.amount)},'Сертификат «'+editions[state.design]+'» · '+value())
+   if(ntConnection.endpoint)send.innerHTML='Заказать сертификат '+ntIcon('send')
+  }
   $('.nt-hint').textContent=['Электронный сертификат. Оплату и получение согласуем в Telegram.','Получатель сам выберет процедуру в студии.','Имена появятся на обороте. Можно оставить поля пустыми.','Пожелание можно пропустить.','В Telegram откроется черновик. Отправьте его Наталье, чтобы согласовать оплату и получить сертификат.'][step]
+  if(done&&ntConnection.endpoint)$('.nt-hint').textContent='Оставьте контакт для согласования оплаты и получения сертификата.'
   $('.nt-scene').classList.toggle('packed',done)
   preview()
   flip(step===2||step===3)

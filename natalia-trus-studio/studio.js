@@ -366,7 +366,7 @@ function route(){
   'perviy-vizit':firstVisit,predlozheniya:specialList,
   'o-studii':()=>bio()+collection(photoGrid,title('Внутри','студии'))+work()+contacts(),
   rezultaty:()=>collection(works,title('Работы','Натальи'))+work()+voices()+contacts(),
-  sertifikat:parcel.html,kontakty:()=>contacts()+reception()+faq(),protokol:()=>services()+faq()
+  sertifikat:parcel.html,kontakty:()=>contacts()+verifiedVisit()+reception()+faq(),protokol:()=>services()+faq()
  }
  const sub=Object.hasOwn(pages,r)
  document.body.classList.toggle('sub',sub)
@@ -378,6 +378,7 @@ function route(){
  }
  localLinks(document)
  presentation(path)
+ installAssistant()
  campaign(path)
  if($('#reviews'))turn('review',0)
  if($('#list'))setupPrices(selected)
