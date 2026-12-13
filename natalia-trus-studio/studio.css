@@ -126,3 +126,17 @@ body:has(aside.inview) #jump{display:none}
 @media(max-width:374px){.tile strong{font-size:4.15vw}.pager .round{width:39px;height:39px}}
 @media(min-width:1750px){.portraits{width:710px;right:calc(50% - 710px)}.orbit{width:840px;right:calc(50% - 770px)}}
 @media(min-width:761px){.bonus{position:static;align-self:start;margin-top:18px}.intro{padding-bottom:114px}}
+
+.portraits img:nth-child(1),.portraits img:nth-child(3),.photo img[src*="natalya"]{object-position:50% 0%}
+.portraits img:nth-child(2){object-position:50% 12%}
+.seals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.65vw,30px)}
+.seal{border-radius:50%;aspect-ratio:1;overflow:hidden;box-shadow:0 10px 24px #5c311526,0 0 0 1px #cca874;background:#472f25}
+.seal img,.detail .seal img{width:100%;height:100%;border-radius:0;transform:scale(1.026);transition:transform .5s}
+.seals a{text-align:center;border-radius:50% 50% 8px 8px}
+.seals strong{display:block;margin-top:16px;letter-spacing:-.035em;font-size:clamp(14px,1.16vw,18px);font-weight:500;text-wrap:balance}
+.seals span{color:#914d23}
+.seals a:is(:hover,:focus-visible) img{transform:scale(1.085)}
+.detail .seal{width:min(100%,355px);justify-self:center}
+@media(max-width:1150px){.seals{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 5%}.seals .seal{max-width:235px;margin:auto}}
+@media(max-width:760px){.detail .seal{display:none}.seals strong{margin-top:10px}}
+@media(max-width:620px){.seals{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 6%}.seals strong{font-size:clamp(13px,3.6vw,16px)}}

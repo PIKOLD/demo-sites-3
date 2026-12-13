@@ -3,7 +3,7 @@ const cash=n=>n.toLocaleString('ru-RU')+' ₽', categories=catalog.categories, g
 const tg=text=>'https://t.me/trusnatalya?text='+encodeURIComponent('Наталья, здравствуйте! '+text)
 const maps='https://yandex.ru/maps/-/CHQCB4YG', yc='https://n1303685.yclients.ru/'
 const link=(url,t,cls='btn')=>`<a class="${cls}" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>${t}<span aria-hidden="true">↗</span></a>`
-const photo=(n,alt='Наталья Трус')=>`<img loading="lazy" src="assets/photo/${n+'.jpg'}" alt="${alt}">`
+const photo=(n,alt='Наталья Трус')=>`<img loading="lazy" src="assets/photo/${n+(n.startsWith('natalya-')?'.webp':'.jpg')}" alt="${alt}">`
 const label=t=>`<div class="label">${t}</div>`
 const title=(a,b)=>`<h2>${a} <em>${b}</em></h2>`
 const row=(...buttons)=>'<div class="buttons">'+buttons.join('')+'</div>'
@@ -19,18 +19,22 @@ const groups=[
  ['Удаление тату и ПМ','tattoo','Отдельные варианты для бровей, век, губ и татуировок. Если сомневаетесь в размере, уточните его у Натальи до визита.']]
 const info={laser5:method,'laser-classic':'Выберите зону для обработки на аппарате ENIGMA. Если не знаете, какой метод выбрать, обсудите с Натальей свой предыдущий опыт и желаемый результат.',morpheus:'Перед записью на Morpheus 8 обсудите со специалистом ваши цели, ограничения и время на восстановление.',body:'Стоимость и продолжительность зависят от зоны и выбранной процедуры.',school:'Для начинающих есть базовый курс по восковой депиляции. Для практикующих мастеров — занятия по скоростным техникам.',brows:'Уточните доступность и время услуги в расписании.'}
 const hero=()=>`<section class="hero">
-<div class="portraits">${['founder','enigma-2','room-2'].map((n,i)=>`<img class="${i?'':'visible'}" src="assets/photo/${n}.jpg" alt="${['Наталья Трус','Наталья с лазером ENIGMA','Кабинет студии'][i]}" fetchpriority="${i?'low':'high'}">`).join('')}</div>
+<div class="portraits">${['natalya-1','natalya-2','natalya-5'].map((n,i)=>`<img class="${i?'':'visible'}" src="assets/photo/${n}.webp" alt="Наталья Трус" fetchpriority="${i?'low':'high'}">`).join('')}</div>
 <svg class="orbit" viewBox="0 0 800 800" aria-hidden="true"><ellipse cx="400" cy="400" rx="354" ry="345" fill="none" stroke="currentColor" stroke-width="1"/><path fill="currentColor" d="M97 580q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24M675 164q0 20 20 20-20 0-20 20 0-20-20-20 20 0 20-20"/></svg>
 <div class="wrap intro"><div class="copy">${label('Долгопрудный · Первомайская, 17')}
 <h1>Лазерная <br>эпиляция<br><em>и косметология</em></h1>
 <p>Я Наталья Трус. Уже 6 лет помогаю ухаживать за кожей. Принимаю лично, от первой консультации до последнего сеанса.</p>
 ${row(link(yc,'Записаться онлайн','btn light'),selectBtn)}</div>
 <button class="bonus" data-offer>Первая тестовая зона · 0 ₽ <span>↗</span></button><div class="bottom"><a class="rating" href="${maps}" target="_blank" rel="noopener"><b>5,0</b><div><span>★★★★★</span><small>56 отзывов на Яндекс Картах ↗</small></div></a><div class="pager"><span id="counter">01 / 03</span>${arrows('hero')}</div></div></div></section>`
-const art=i=>`<div class="art a${i}">${i===3?'<span class="inkmark" aria-hidden="true">ПМ</span>':''}</div>`
+const covers=[
+ ['laser-classic',6,'Лазерная эпиляция'],['laser5',4,'Метод «5 сеансов»'],['wax-w',1,'Депиляция воском'],
+ ['cosmo',2,'Уход за лицом'],['morpheus',3,'Morpheus 8'],['tattoo',5,'Удаление тату и ПМ']
+]
+const seal=id=>`<div class="seal">${photo('cover-'+covers.find(([k])=>k===id||k==='wax-w'&&id.startsWith('wax-'))[1],'')}</div>`
 function services(){return `<section class="wrap pad">${label('Услуги студии')}<div class="head">${title('Выберите','направление')}${link('#/tseny','Все цены','line')}</div>
-<div class="tiles">${groups.map(([name,ids],i)=>`<a class="tile" href="#/uslugi/${ids.split(' ')[0]}">${art(i)}<small>0${i+1}</small><strong>${name}</strong><span class="round">↗</span></a>`).join('')}</div>
-<div class="more">${[['morpheus','Morpheus 8'],['body','Коррекция фигуры'],['brows','Брови'],['school','Обучение']].map(([id,t])=>link('#/uslugi/'+id,t,'line')).join('')}</div></section>`}
-function bio(){return `<section class="wrap split pad"><div class="photo">${photo("enigma-2","Наталья Трус и ENIGMA")}</div><div>${label('Наталья Трус · Основатель студии')}${title('Красота начинается','с доверия')}
+<div class="seals">${covers.map(([id,,name])=>`<a href="#/uslugi/${id}">${seal(id)}<strong>${name} <span aria-hidden="true">↗</span></strong></a>`).join('')}</div>
+<div class="more">${[['wax-m','Мужская депиляция'],['body','Коррекция фигуры'],['brows','Брови'],['school','Обучение']].map(([id,t])=>link('#/uslugi/'+id,t,'line')).join('')}</div></section>`}
+function bio(){return `<section class="wrap split pad"><div class="photo">${photo('natalya-4')}</div><div>${label('Наталья Трус · Основатель студии')}${title('Красота начинается','с доверия')}
 <p>Я специалист по лазерной эпиляции и эстетической косметологии. Для меня важно, чтобы вы чувствовали себя комфортно и понимали, зачем нужна каждая процедура.</p>
 <blockquote>«Я не сторонник пустых обещаний и навязывания процедур. Для меня важно подобрать решение, которое подходит именно вам».</blockquote>
 <p>Помогу выбрать способ удаления волос, обсудить проблему вросших волос, уход за кожей или удаление татуировки и перманентного макияжа.</p>
@@ -57,7 +61,7 @@ function prices(id){
  const c=get(id), group=groups.find(g=>g[1].split(' ').includes(id))
  const ids=c?group?group[1].split(' '):[id]:categories.map(c=>c.id)
  return `<section class="wrap pad prices">${label(c?'Услуги / '+c.short:'Стоимость и длительность')}
- ${c?`<div class="detail"><div><h1>${c.title}</h1><p>${info[id]||group?.[2]||''}</p>${row(book(),ask('Подскажите подробнее об услуге «'+c.title+'».'))}</div>${group?art(groups.indexOf(group)):photo("founder")}</div>`:'<h1>Услуги <em>и цены</em></h1>'}
+ ${c?`<div class="detail"><div><h1>${c.title}</h1><p>${info[id]||group?.[2]||''}</p>${row(book(),ask('Подскажите подробнее об услуге «'+c.title+'».'))}</div>${group?seal(id):photo(id==='school'?'natalya-3':'founder')}</div>`:'<h1>Услуги <em>и цены</em></h1>'}
  <div class="pricegrid"><div><input id="search" type="search" aria-label="Поиск по услугам" placeholder="Найти услугу или зону">
  <div class="chips filters">${ids.map(k=>`<button data-filter="${k}" class="${k===id?'on':''}">${get(k).short}</button>`).join('')}${c?'<a href="#/tseny">Весь прайс ↗</a>':''}</div>
  <div class="checks">${options.map(([k,t])=>`<label><input type="checkbox" data-opt="${k}" ${settings[k]?'checked':''}> ${t}</label>`).join('')}</div><div id="list"></div></div>
@@ -155,6 +159,7 @@ const aliases={'lazernaya-epilyaciya':'laser5','morpheus-8':'morpheus','lastik-m
 const work=()=>`<section class="wrap split pad"><div class="photo proof">${photo('proof-chin','Фотографии до и после процедуры')}</div><div>${label('Пример работы')}${title('Лазерная','эпиляция')}<p>Два кадра с интервалом в 16 дней после первого визита. Результат индивидуален.</p><p>${method}</p>${link('#/uslugi/laser5','Зоны и цены')}</div></section>`
 const hygiene=()=>`<section class="wrap pad">${label('Кабинет')}${title('Внимание','к деталям')}<div class="gallery">${[['room-2','Кабинет студии'],['enigma','Лазер ENIGMA'],['steril-pouch','Упаковка инструментов']].map(([n,t])=>'<figure>'+photo(n,t)+'<figcaption>'+t+'</figcaption></figure>').join('')}</div></section>`
 function route(){
+ slide=0
  menu(false);$('#modal').close()
  const [r,slug]=location.hash.replace(/^#\/?/,'').split('/')
  const id=aliases[slug]||slug,selected=get(id)?id:null
