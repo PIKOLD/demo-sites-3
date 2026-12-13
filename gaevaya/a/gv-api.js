@@ -101,7 +101,7 @@
     if (!tel || digits(tel.value).length < 10) return;
     const nameEl = $('input[autocomplete=name]', f) || $('input[name=nm]', f) || $$('input:not([type=tel]):not([type=hidden])', f).find(i => /имя|name/i.test(labelOf(i) + i.id));
     const data = {};
-    $$('input,textarea,select', f).forEach(i => { if (i === tel || i === nameEl || i.type === 'hidden' || i.type === 'submit') return; if ((i.type === 'checkbox' || i.type === 'radio') && !i.checked) return; if (i.value) data[labelOf(i)] = i.value });
+    $$('input,textarea,select', f).forEach(i => { if (i.name === "tariff") { if (i.checked) data["Формат обучения"] = i.value; return } if (i === tel || i === nameEl || i.type === 'hidden' || i.type === 'submit') return; if ((i.type === 'checkbox' || i.type === 'radio') && !i.checked) return; if (i.value) data[labelOf(i)] = i.value });
     const sel = $$('.chip.sel,.opt.sel,.tl.sel,[aria-pressed=true]', f).map(txt).filter(Boolean);
     if (sel.length) data['Выбрано'] = sel.join(' · ');
     const qz = f.closest('#pick,.quiz,[data-quiz]');
