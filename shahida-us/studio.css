@@ -49,3 +49,9 @@ header .logo .sculpt{width:1.28em;height:1.28em;object-fit:contain}.b header .lo
 @media(max-width:700px){.promo .wrap{padding-right:0}.c .hero .sculpt{left:-5vw;top:min(23svh,51vw);width:22vw;height:23vw}.c .p1{left:0}.b .hero .feature-link{top:29svh;bottom:auto}.help{padding:0 11px;gap:4px;font-size:13px}.c .hero .btn{min-width:42%}.a .hero h1{font-size:12.5vw}.a .hero .copy{overflow:visible}.b .hero h1{font-size:16.8vw}.copy small{font-size:10px}.a .shortcut img{width:37px;height:37px}}
 @media(max-width:370px){.b .hero .feature-link{top:31svh;right:3vw}.feature-link span{font-size:14px}.b .hero .feature-link img{width:40px;height:40px}.a .shortcut img{width:31px;height:31px}.b .hero .copy{padding-top:42svh}.c .hero .btn{min-width:auto}}
 .help.busy{opacity:0;pointer-events:none}
+.c .samplecard,.card[data-style="2"]>div{background:linear-gradient(145deg,#062b8f,#2254bf,#1c3c80);color:white}
+.c .hero .sculpt{left:-3.8%;width:11vw;bottom:-2.5%}
+@media(min-width:1101px){.b .hero>.wrap{min-height:max(700px,82svh)}.b .hero .copy{padding:36px 0}}
+@media(min-width:701px) and (max-aspect-ratio:1/1){.c .hero .sculpt{left:14%;top:35%}}
+@media(max-width:700px){.a .hero .sculpt{left:-2%}.c .hero .sculpt{left:-1vw;width:19vw;top:min(23svh,51vw)}.story.is-live .mo-ph__panel{bottom:24px!important}.b .hero .copy{padding-top:42svh}}
+@media(max-width:360px){.b .hero .feature-link{right:4vw;top:32svh}}

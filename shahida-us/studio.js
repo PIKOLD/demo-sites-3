@@ -105,7 +105,7 @@ if($('#builder')){
 })();
 (()=>{
 const help=document.querySelector('.help');if(!help)return;
-const controls=[...document.querySelectorAll('main button, main a, summary, main input, main select')];
+const controls=[...document.querySelectorAll('main button, main a, summary, main input, main select, main p, main h2, main h3, main .notice, .samplecard')];
 let pending=false;
 function checkChat(){pending=false;const box=help.getBoundingClientRect();
 const hit=controls.some(el=>{const b=el.getBoundingClientRect();return b.width&&b.left<box.right+4&&b.right>box.left-4&&b.top<box.bottom+4&&b.bottom>box.top-4});
@@ -113,3 +113,4 @@ help.classList.toggle('busy',hit);help.inert=hit}
 function refresh(){if(!pending){pending=true;requestAnimationFrame(checkChat)}}
 addEventListener('resize',refresh);addEventListener('scroll',refresh,{passive:true});addEventListener('load',refresh);document.fonts.ready.then(refresh);document.addEventListener('click',refresh);
 })();
+
