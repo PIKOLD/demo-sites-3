@@ -23,8 +23,8 @@ function show(title,html,kicker='Studio preview'){menu(false);
 }
 $('.close').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()};
 const pick=(text,attr)=>'<button class="pick" '+attr+'>'+text+'</button>';
-const go=(text,attr)=>'<button class="btn" '+attr+'>'+text+'<span>↗</span></button>';
-const link=(text,url)=>'<a class="textlink" href="'+url+'">'+text+' ↗</a>';
+const go=(text,attr)=>'<button class="btn" '+attr+'>'+text+'</button>';
+const link=(text,url)=>'<a class="textlink" href="'+url+'">'+text+'</a>';
 function switchZone(x){if(options[x]&&x!==zone){zone=x;bonus='';preference=''}}
 function quiz(x){
  if(!x)return show('What do you reach for?', ['Brow pencil','Tinted balm','Eyeliner'].map((v,i)=>pick('<img class=optionpic alt src=../assets/sizes/'+Object.keys(options)[i]+'-192.webp>'+v,'data-quiz="'+Object.keys(options)[i]+'"')).join('')+go('I’m not sure','data-undecided'),'Style finder / 01');
@@ -78,7 +78,7 @@ document.addEventListener('click',e=>{
  if('report'in d&&lead)show('Activity report','<p>One sample request in this tab. Your visit preferences stay in this tab for this preview.</p><div class="summary"><b>'+lead.origin+'</b>Requests &nbsp; 1<br>Contacted &nbsp; '+Number(lead.status>=2)+'<br>Booked &nbsp; '+Number(lead.status>=3)+'<br>Attended &nbsp; '+Number(lead.status===4)+'</div>'+go('Return to inbox','data-inbox'),'Owner workflow');
  if('restart'in d&&lead){lead.status=0;inbox()}
  if('edit'in d&&lead){switchZone(Object.keys(options).find(z=>options[z][0]===lead.topic));preference=lead.style.split(' · ')[0];bonus=lead.extra;plan();$('#timing').value=lead.time;$('#channel').value=lead.via}
- if(d.zone){switchZone(d.zone);mark(b,'[data-zone]');let o=options[zone];$('.focus').innerHTML='<strong>'+o[0]+'</strong><span>'+o[1]+' or '+o[2].toLowerCase()+'</span><a href="'+zone+'.html">Explore '+zone+' ↗</a>'}
+ if(d.zone){switchZone(d.zone);mark(b,'[data-zone]');let o=options[zone];$('.focus').innerHTML='<strong>'+o[0]+'</strong><span>'+o[1]+' or '+o[2].toLowerCase()+'</span><a href="'+zone+'.html">Explore '+zone+'</a>'}
  if('tone'in d){switchZone('lips');mark(b,'[data-tone]');tone=b.getAttribute('aria-label');$('#tone').textContent=tone}
  if('shade'in d){switchZone('lips');preference=tone+' color study';show(tone,'<img src="../assets/swatches.webp" alt="Illustrative pigment swatches"><p>'+({Rosewood:'A muted pink with a brown base.',Terracotta:'A warm red with a hint of clay.',Mulberry:'A deep berry with a cool undertone.'})[tone]+' Use this as a conversation starter. It does not predict your healed color.</p>'+go('Add a shade card to my visit','data-offer="lips"')+link('About lip blush','lips.html'),'Color study')}
 });
@@ -110,9 +110,9 @@ if($('#builder')){
  $('#recipient').oninput=e=>{$('#to').textContent=e.target.value.trim()||'you';front();$('#to').style.fontSize=$('#to').textContent.length>11?'6cqw':'9cqw'};
  $('#message').oninput=e=>{$('#note').textContent=e.target.value.trim()||'With love';card.classList.add('turned')};
  $('#builder').onsubmit=e=>{e.preventDefault();
- show($('#delivery').selectedIndex?'Print preview':'Email preview','<button class="envelope" aria-label="Open gift preview" aria-pressed="false"><span class="letter"><b id="gname"></b><span id="gnote"></span><b id="gvalue"></b></span><span class="pocket"></span><span class="flap"></span><span class="seal">S</span></button><button class="unseal">Open gift ↓</button><p>Demo only. No purchase, email or redeemable code.</p>'+go('Preview checkout','data-checkout')+pick('Edit my card','data-back'),'Gift card');
+ show($('#delivery').selectedIndex?'Print preview':'Email preview','<button class="envelope" aria-label="Open gift preview" aria-pressed="false"><span class="letter"><b id="gname"></b><span id="gnote"></span><b id="gvalue"></b></span><span class="pocket"></span><span class="flap"></span><span class="seal">S</span></button><button class="unseal">Open gift</button><p>Demo only. No purchase, email or redeemable code.</p>'+go('Preview checkout','data-checkout')+pick('Edit my card','data-back'),'Gift card');
  $('#gname').textContent='For '+$('#to').textContent;$('#gnote').textContent=$('#note').textContent;$('#gvalue').textContent=$('#value').textContent+' · '+$('[data-color][aria-pressed=true]').textContent;
- const openGift=()=>{let on=$('.envelope').classList.toggle('opened');$('.envelope').setAttribute('aria-pressed',String(on));$('.unseal').textContent=on?'Close gift ↑':'Open gift ↓'};
+ const openGift=()=>{let on=$('.envelope').classList.toggle('opened');$('.envelope').setAttribute('aria-pressed',String(on));$('.unseal').textContent=on?'Close gift':'Open gift'};
  $('.envelope').onclick=openGift;$('.unseal').onclick=openGift;
  $('[data-back]').onclick=()=>panel.close();$('[data-checkout]').onclick=()=>{show('Order preview','<div class="summary">Digital gift card · '+$('#delivery').value+'<b>Total · '+$('#value').textContent+' USD</b></div><p>At launch, a secure checkout would open here. A card would only be issued after verified payment. This preview cannot charge you.</p>'+pick('Return to designer','data-end'),'Checkout');$('[data-end]').onclick=()=>panel.close()}
  }
