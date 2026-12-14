@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="page-type" content="place">
+<meta name="site-kind" content="other">
+<meta name="page-kind" content="place">
+<meta name="theme-color" content="#111110">
+<title>Бриф для мастера — Больно и Прикольно</title>
+<meta name="description" content="Собери сообщение для мастера о татуировке, пирсинге или украшении. Текст можно скопировать и отправить самостоятельно.">
+<meta property="og:title" content="Бриф для мастера — Больно и Прикольно">
+<meta property="og:description" content="Собери сообщение для мастера о татуировке, пирсинге или украшении. Текст можно скопировать и отправить самостоятельно.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/p1.jpg">
+<link rel="icon" href="art/face.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
+
+</head>
+<body id="top" class="page-brief">
+<a class="skip" href="#content">К содержанию</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19M12 3l9 9-9 9"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M3 12l9 9 9-9"/></symbol>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6" stroke-width="6.5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M3 3l18 18M21 3 3 21"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.96 3.1C21 2.5 3.2 10.15 1.81 10.8c-1.4.64-1.36 1.49 0 1.87l5.29 1.61 11.18-7.04c.55-.33.85-.09.45.28l-9.05 8.31-.3 4.56c.54 0 .79-.25 1.08-.54l2.61-2.53 5.23 3.89c.89.48 1.53.24 1.76-.83L23 4.85c.25-1.14-.13-1.96-1.04-1.75Z"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M16 5V3H3v13h2"/></symbol>
+</svg>
+<header><div class="wrap topbar">
+<a class="logo" href="index.html" aria-label="Больно и Прикольно — главная"><img width="54" height="55" src="art/face.svg" alt=""><img width="105" height="49" src="art/type.svg" alt=""></a>
+<nav id="menu" aria-label="Основное меню">
+<a href="works.html">Работы</a><a href="piercing.html">Пирсинг</a><a href="studio.html">Студия</a><a href="brief.html" aria-current="page">Бриф</a><a href="studio.html#contacts">Контакты</a>
+</nav>
+<a class="btn outline chat" href="https://t.me/c_v_tattoo" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#plane"/></svg><span>Написать<span class="wide"> мастеру</span></span></a>
+<button class="toggle round" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+<main id="content">
+
+<section class="wrap inside" data-enter>
+<div class="crumb tag"><a href="index.html">Главная</a><span>/</span>Бриф</div>
+<div class="intro"><h1>Твой бриф</h1><p>Выбирай детали и проверяй текст. Отправить сообщение сможешь в чате с мастером.</p></div>
+<div class="desk">
+<form id="idea" autocomplete="off">
+<fieldset><legend class="tag">Что тебя интересует?</legend>
+<div class="options types"><label><input type="radio" name="kind" value="tattoo" checked><span class="chip">Тату</span></label><label><input type="radio" name="kind" value="piercing" ><span class="chip">Пирсинг</span></label><label><input type="radio" name="kind" value="jewelry" ><span class="chip">Украшения</span></label></div>
+</fieldset>
+<div id="tattoo">
+<div class="reference-row">
+<button type="button" class="pick" aria-haspopup="dialog"><span class="empty-image"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span><img alt="" hidden><span class="ref-label"><b>Выбрать работу</b><span>Или опиши свою идею ниже</span></span></button>
+<button class="round remove" type="button" hidden aria-label="Убрать работу"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button>
+</div>
+<fieldset><legend>Где будет татуировка?</legend><div class="options"><label><input type="radio" name="place" value="Пока не знаю" checked><span class="chip">Пока не знаю</span></label><label><input type="radio" name="place" value="Рука"><span class="chip">Рука</span></label><label><input type="radio" name="place" value="Нога"><span class="chip">Нога</span></label><label><input type="radio" name="place" value="Спина"><span class="chip">Спина</span></label><label><input type="radio" name="place" value="Грудь"><span class="chip">Грудь</span></label><label><input type="radio" name="place" value="Другое"><span class="chip">Другое</span></label></div></fieldset>
+<label class="field" id="custom-place" hidden>Уточни место<input name="other" type="text" maxlength="72" placeholder="Например, ключица"></label>
+<fieldset><legend>Цвет</legend><div class="options"><label><input type="radio" name="color" value="Обсудим" checked><span class="chip">Обсудим</span></label><label><input type="radio" name="color" value="В цвете"><span class="chip">В цвете</span></label><label><input type="radio" name="color" value="Чёрно-белая"><span class="chip">Чёрно-белая</span></label></div></fieldset>
+<label class="field">Примерный размер<input type="text" name="size" maxlength="48" placeholder="Например, 8 × 12 см"></label>
+</div>
+<div id="pierce" hidden><fieldset><legend>Место прокола</legend><div class="options"><label><input type="radio" name="zone" value="Мочка уха" checked><span class="chip">Мочка уха</span></label><label><input type="radio" name="zone" value="Хрящ уха"><span class="chip">Хрящ уха</span></label><label><input type="radio" name="zone" value="Крыло носа"><span class="chip">Крыло носа</span></label><label><input type="radio" name="zone" value="Септум"><span class="chip">Септум</span></label><label><input type="radio" name="zone" value="Пупок"><span class="chip">Пупок</span></label><label><input type="radio" name="zone" value="Язык"><span class="chip">Язык</span></label><label><input type="radio" name="zone" value="Уточню"><span class="chip">Уточню</span></label></div></fieldset>
+<label id="jewel-ask" class="tick"><input type="checkbox" name="jewels">Хочу подобрать украшение</label>
+</div>
+<label class="field"><span id="note-label">Твоя идея</span><textarea name="details" rows="4" maxlength="600" placeholder="Что нравится в работе? Что хочется изменить?"></textarea></label>
+<a class="jump btn primary" href="#draft">Посмотреть сообщение <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+</form>
+<aside id="draft" class="draft">
+<div class="note">
+<div class="note-head tag"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>Сообщение мастеру</div>
+<p id="result" aria-live="polite"></p>
+<a class="save" id="save-photo" href="img/p1.jpg" download hidden>Скачать фото для чата <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+<button id="copy" class="btn dark">Скопировать текст <svg class="icon" aria-hidden="true"><use href="#ic-copy"/></svg></button>
+<p role="status" id="status"></p>
+</div>
+<p class="hint">Вставь текст в Telegram или открой WhatsApp с готовым сообщением. Фото приложи в чате. Запись и стоимость согласуй с мастером.</p>
+<div class="contacts"><a class="btn primary" href="https://t.me/c_v_tattoo" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn outline" id="wa" href="https://wa.me/79099210942" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</aside>
+</div></section>
+<dialog id="picker" aria-labelledby="pick-title">
+<div class="picker-content"><div class="section-line"><h2 id="pick-title">Выбор работы</h2><button class="round close" aria-label="Закрыть выбор" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<div class="picker-grid"><button class="shot" data-pick="bird"><img loading="lazy" src="img/p1.jpg" alt="Птица и магнолии"></button>
+<button class="shot" data-pick="rose"><img loading="lazy" src="img/p12.jpg" alt="Синяя роза"></button>
+<button class="shot" data-pick="cat"><img loading="lazy" src="img/p6.jpg" alt="Чеширский кот"></button>
+<button class="shot" data-pick="lion"><img loading="lazy" src="img/p9.jpg" alt="Львёнок"></button>
+<button class="shot" data-pick="poppy"><img loading="lazy" src="img/p3.jpg" alt="Мак и полевые цветы"></button>
+<button class="shot" data-pick="mask"><img loading="lazy" src="img/p13.jpg" alt="Дэдпул"></button>
+<button class="shot" data-pick="fire"><img loading="lazy" src="img/p2.jpg" alt="Огненная птица"></button>
+<button class="shot" data-pick="kitten"><img loading="lazy" src="img/p8.jpg" alt="Кот на руке"></button>
+<button class="shot" data-pick="phoenix"><img loading="lazy" src="img/p10.jpg" alt="Феникс"></button>
+<button class="shot" data-pick="space"><img loading="lazy" src="img/p14.jpg" alt="Атлант"></button></div>
+</div></dialog>
+</main>
+<footer id="contacts"><div class="wrap">
+<div class="footer-top"><h2>На связи<svg class="icon" aria-hidden="true"><use href="#star"/></svg></h2><a class="tel" href="tel:+79099210942">+7 909 921-09-42</a></div>
+<div class="footer-mid"><div><p class="tag">Москва · Дорогомилово</p><a class="street" href="studio.html#visit">Студенческая улица, 22 к1 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><p>Цокольный этаж, офис 5</p></div>
+<div><p class="tag">Каждый день</p><p class="hours">10:00–19:00</p><a class="line" href="https://2gis.ru/moscow/firm/70000001089530852" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div><p class="tag">Написать мастеру</p><div class="socials"><a href="https://t.me/c_v_tattoo" target="_blank" rel="noopener noreferrer">Telegram <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://wa.me/79099210942" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a href="https://vk.com/crazy_violet" target="_blank" rel="noopener noreferrer">VK <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div><a class="line" href="https://t.me/bolno_i_prikolno" target="_blank" rel="noopener noreferrer">Канал студии <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="footer-base"><a class="logo" href="index.html" aria-label="Больно и Прикольно — главная"><img width="54" height="55" src="art/face.svg" alt=""><img width="105" height="49" src="art/type.svg" alt=""></a><span>Концепция K&amp;D</span><a class="round up" href="#top" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+</div></footer>
+</body>
+</html>

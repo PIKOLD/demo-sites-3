@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 500" stroke="#111110" fill="#f6f4e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V8" stroke-width="3"/></pattern></defs>
+<path fill="#111110" d="M62 58Q62 108 100 108Q62 108 62 148Q62 108 24 108Q62 108 62 58M378 33Q378 89 420 89Q378 89 378 142Q378 89 336 89Q378 89 378 33Z"/>
+<path fill="none" d="M39 345L78 384M39 383L79 345M320 420L345 445M320 445L345 420"/>
+<g transform="rotate(-23 220 230)"><path d="M85 271A120 120 0 1 1 264 271L244 247A92 92 0 1 0 105 247Z"/><circle cx="95" cy="262" r="28"/><circle cx="255" cy="262" r="28"/></g>
+<g transform="rotate(26 312 285)"><rect x="300" y="153" width="28" height="240" rx="8"/><circle cx="314" cy="176" r="38"/><circle cx="314" cy="387" r="38"/><path fill="url(#lines)" stroke-width="2" d="M281 387Q322 413 347 372Q344 425 310 424Q282 422 281 387M282 174Q322 199 347 158Q344 210 310 212Q282 210 282 174"/></g>
+<path d="M172 440Q21 320 126 302Q157 294 172 323Q220 264 251 329Q267 366 172 440Z"/>
+</svg>

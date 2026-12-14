@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 500" stroke="#111110" fill="#f6f4e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V8" stroke-width="3"/></pattern></defs>
+<path fill="#111110" d="M62 58Q62 108 100 108Q62 108 62 148Q62 108 24 108Q62 108 62 58M378 33Q378 89 420 89Q378 89 378 142Q378 89 336 89Q378 89 378 33Z"/>
+<path fill="none" d="M39 345L78 384M39 383L79 345M320 420L345 445M320 445L345 420"/>
+<path d="M171 58L157 142Q65 140 67 223Q70 283 153 278Q179 312 227 308Q264 310 300 279Q386 276 383 217Q383 148 309 141L289 62"/>
+<path d="M158 117L131 209M302 125L315 191"/>
+<path fill="url(#lines)" stroke-width="2" d="M91 209Q98 286 178 245Q213 293 269 245Q334 269 358 210Q365 274 295 275Q227 333 154 275Q85 274 91 209"/>
+<path fill="#111110" d="M110 251C115 222 164 218 198 274Q162 250 110 251M339 249C316 216 269 233 251 275Q272 256 339 249"/><path d="M95 199C26 291 136 326 152 250L134 246C113 305 63 258 106 211Z" fill="#c5ff31"/><circle cx="102" cy="202" r="15" fill="#c5ff31"/><path fill="#111110" d="M111 385Q163 361 187 344Q227 362 264 345Q308 379 341 385Q217 471 111 385Z"/><path d="M135 384Q214 354 311 384Q210 412 135 384Z"/>
+</svg>
