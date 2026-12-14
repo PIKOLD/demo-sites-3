@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru" data-type="service">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#fff1bf"><meta name="robots" content="noindex,nofollow">
+<title>Алло, Laque! Студия маникюра и педикюра</title>
+<meta name="description" content="Выберите маникюр по фотографии, соберите визит и посмотрите стоимость со снятием и дизайном. Демо студии Laque от K&D.">
+<meta property="og:title" content="Laque — маникюр и педикюр"><meta property="og:image" content="https://pikold.github.io/demo-sites-3/atelier-dec/laque-club/og.jpg">
+<link rel="preload" as="image" href="call.webp">
+<link rel="stylesheet" href="club.css">
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 570 214">
+<g fill="currentColor" fill-rule="evenodd">
+<path d="M10 148C25 136 28 119 39 86C54 39 79 4 127 4C165 4 167 38 142 65C132 77 116 83 99 82L104 68C118 68 136 37 135 26C134 13 118 24 108 43C91 74 86 113 60 134C104 135 135 183 224 170L222 181C110 214 70 143 25 165C10 174 -3 160 10 148Z"/>
+<path d="M125 107C136 75 158 51 184 52Q201 52 204 66L209 55H249L221 132Q217 149 239 122L245 131C216 175 183 170 180 146Q166 166 146 164C122 162 114 140 125 107ZM164 122C157 151 176 142 183 122L197 85C204 54 173 85 164 122Z"/>
+<path d="M236 109C246 74 271 50 295 52Q310 52 314 66L319 55H360L317 177C309 204 290 212 256 208L256 201Q268 199 276 173L285 146C258 183 218 158 236 109ZM275 119C265 149 284 146 295 116L307 84C312 56 284 84 275 119Z"/>
+<path d="M355 55H395L368 129C364 142 376 140 384 120L408 55H448L421 131C414 151 438 120 439 118L445 130C422 169 386 175 381 146C354 180 314 161 328 126Z" transform="translate(10 0)"/>
+<path d="M433 104C452 51 512 37 528 66C541 95 496 121 470 124C466 151 504 144 524 113L535 121C501 182 409 183 433 104ZM474 109C500 101 509 59 495 72Q483 82 474 109Z" transform="translate(26 0)"/>
+</g></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path fill="currentColor" d="M1.5 7Q11-1 22.5 7L23 13Q21 15 16 14L15 10Q12 9 9 10L8 14Q3 15 1 13Z"/><path stroke="currentColor" fill="none" stroke-width="1.7" d="M20 13Q23 21 16 20Q13 20 14 17Q16 16 16 19Q15 23 9 21"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12H21M12 3l9 9-9 9"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" d="M12 21S2 14.5 2 8A5.5 5.5 0 0 1 12 5 5.5 5.5 0 0 1 22 8C22 14 12 21 12 21Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">К содержанию</a>
+<header>
+<a class="mark" href="#home" aria-label="Laque — начало"><svg><use href="#logo"/></svg></a>
+<nav id="links"><a href="#looks">Подобрать цвет</a><a href="#prices">Услуги и цены</a><a href="#quick">По времени</a><a href="#gift">Сертификаты</a><a href="#questions">Первый визит</a></nav>
+<button class="saved" data-fav aria-label="Мои оттенки"><svg><use href="#heart"/></svg><span id="howmany">0</span></button>
+<button class="topbook" data-book>Записаться <svg><use href="#arr"/></svg></button>
+<button id="burger" aria-label="Меню" aria-expanded="false" aria-controls="links"><span></span></button></header>
+<main id="main">
+<section class="hero" id="home">
+<div class="cover"><img src="call.webp" alt="Вишнёвый маникюр в тон красной телефонной трубке" fetchpriority="high" width="1122" height="1402">
+<button class="hot" data-look="0" aria-label="Показать маникюр с обложки"><i></i><span>Хочу этот цвет</span></button>
+</div>
+<div class="intro">
+<div class="heroTitle"><div class="hello"><svg><use href="#phone"/></svg> Алло, это</div>
+<h1><svg role="img" aria-label="Laque"><use href="#logo"/></svg><span>Студия маникюра и педикюра</span></h1></div>
+<div class="heroBottom">
+<div class="cta"><button class="red" data-book>Записаться онлайн <svg><use href="#arr"/></svg></button><a class="textLink" href="#prices">Все цены</a></div>
+<div class="swatches"><div><p>Выберите<br>свой оттенок</p><a href="#looks">Вся палитра <svg><use href="#arr"/></svg></a></div><div id="mini"></div></div>
+</div></div>
+</section>
+<section id="looks">
+<div class="cap"><span>01 &nbsp; / &nbsp; Палитра</span><span>Концепты оттенков</span></div>
+<div class="line"><h2>Маникюр <em>по фото</em></h2><p>Сохраните любимые оттенки. Когда решитесь, покажите свой выбор мастеру.</p></div>
+<div id="tiles"></div>
+</section>
+<section id="prices"><div class="cap"><span>02 &nbsp; / &nbsp; Прайс</span><span>Время и стоимость</span></div>
+<div class="line"><h2>Что <em>делаем?</em></h2><div class="modes" id="modes"><button>Маникюр</button><button>Педикюр</button></div></div>
+<div class="priceBody"><div class="sheet"><div id="rates"></div><p>Снятие геля добавит 15 минут и 300 ₽, френч — 25 минут и 500 ₽. Можно выбрать в следующем шаге.</p></div>
+<aside class="nailbox"><div class="bottle"><div class="lid"></div><div class="glass"><svg><use href="#logo"/></svg><small>NAIL COLOUR</small></div></div><span id="sample"></span><div id="chips"></div></aside>
+</div></section>
+<section id="quick">
+<div class="dial" aria-hidden="true"><svg viewBox="0 0 300 300" id="watch"><g id="ticks"></g><path d="M150 37A113 113 0 1 1 37 150" fill="none" stroke="#fcd6ab" stroke-width="9" stroke-linecap="round" id="arc" pathLength="150"/><path id="hand" fill="currentColor" d="M146 171 148 53Q150 43 152 53L154 171Z"/><circle cx="150" cy="150" r="8" fill="currentColor"/><circle cx="150" cy="150" r="3" fill="#fae3cb"/></svg>
+<div class="digital" id="digital"></div></div>
+<div class="timing"><h2>Сколько у вас <em>времени?</em></h2><p>Между делами или на весь вечер? Подберём услугу, которая поместится в ваш перерыв.</p>
+<div class="base" id="limit"></div>
+<label class="check"><input type="checkbox" id="peel">Нужно снять гель</label>
+<div id="fit" aria-live="polite"></div></div></section>
+<section id="gift"><div class="envelope" aria-hidden="true"><div class="envback"></div><div class="card"><span>ДЛЯ ТЕБЯ</span><svg><use href="#logo"/></svg><small>ПОДАРОЧНЫЙ СЕРТИФИКАТ</small></div><div class="front"></div><b>♥</b></div>
+<div class="giftcopy"><div class="cap">03 &nbsp; / &nbsp; Электронный сертификат</div><h2>Тебе <em>письмо!</em></h2><p>Подруге, маме или коллеге. Вы выбираете сумму и пишете пару слов, а цвет она выберет сама.</p><button class="red" id="makegift">Собрать открытку <svg><use href="#arr"/></svg></button></div></section>
+<section id="questions"><div class="cap">04 &nbsp; / &nbsp; На связи</div><div class="qs"><h2>До <em>визита</em></h2><div>
+<details><summary>Можно решить с цветом на месте?</summary><p>Да. При записи выберите «Решу в студии». Если планируете френч, добавьте его сразу, чтобы оставить время на дизайн.</p></details>
+<details><summary>Как понять, сколько займёт запись?</summary><p>Отметьте услугу, снятие и дизайн. Внизу появится общее время. Например, на маникюр с покрытием, снятием и френчем понадобится 2 часа 10 минут.</p></details>
+<details><summary>Как показать мастеру два варианта?</summary><p>Нажмите сердечко рядом с каждым цветом. Откройте избранное в верхнем меню с этого же устройства, чтобы показать оба варианта.</p></details>
+<details><summary>Как изменить выбранную услугу?</summary><p>Вернитесь на первый шаг записи, выберите другую услугу и проверьте новый итог. Перед сохранением можно изменить и время.</p></details></div></div></section>
+</main>
+<footer><a href="#home" class="mark" aria-label="Laque — наверх"><svg><use href="#logo"/></svg></a><p>Концепция K&amp;D для студии маникюра. Образы созданы с помощью ИИ для демонстрации дизайна. Цены и свободное время приведены для примера. Запись и оплата отключены.</p><a href="#home">Наверх ↑</a></footer>
+<div class="dock"><button data-fav>Мои цвета <span id="num"></span></button><button data-book>Записаться <svg><use href="#arr"/></svg></button></div>
+<dialog id="panel" aria-labelledby="headline"><div class="paneltop"><button id="prev" aria-label="Назад">←</button><span id="progress"></span><button id="exit" aria-label="Закрыть">×</button></div><div id="body"></div></dialog>
+<script src="club.js"></script></body></html>
