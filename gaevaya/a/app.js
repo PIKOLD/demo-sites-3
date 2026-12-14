@@ -76,7 +76,7 @@ lb.onclick = e => { if (e.target === lb) lb.classList.remove('on') };
 document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') show(li - 1); if (e.key === 'ArrowRight') show(li + 1) });
 
 /* simple forms */
-$$('form.form').forEach(f => f.onsubmit = e => { e.preventDefault(); f.classList.add('sent') });
+$$('form.form').forEach(f => f.onsubmit = e => e.preventDefault());
 
 /* generic chips (single select within group) */
 $$('.chips').forEach(g => $$('.chip', g).forEach(c => c.onclick = () => { $$('.chip', g).forEach(x => x.classList.remove('sel')); c.classList.add('sel'); g.dataset.v = c.textContent }));
@@ -111,11 +111,11 @@ if (qz) {
   });
   $('.back', qz).onclick = () => go(Math.max(0, cur - 1));
   const qf = $('.qform', qz);
-  if (qf) qf.onsubmit = e => {
-    e.preventDefault();
+  if (qf) qf.onsubmit = e => e.preventDefault();
+  if (qf) qf.addEventListener('gv-request-saved', () => {
     const r = $(`.pl li[data-k="c"]`, qz); r.classList.add('ok'); $('em', r).textContent = (qf.nm.value || 'Заявка') + ' · ' + ($('.chips', qf).dataset.v || 'звонок');
     go(n - 1); $('.done-c', qz).textContent = recommend()[0];
-  };
+  });
   go(0);
 }
 
@@ -133,14 +133,14 @@ if (gx) {
     steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('ok', k < i) });
     prev.style.visibility = i > 0 && i < 5 ? 'visible' : 'hidden';
     next.style.display = i >= 4 ? 'none' : '';
-    card.classList.toggle('flip', i === 5);
+    card.classList.remove('flip');
     if (innerWidth < 860 && i) gx.scrollIntoView({ behavior: 'smooth' });
   };
   // step 1
   const occChips = $$('[data-occ] .chip', gx);
   const setOcc = t => { st.occ = t; fly('.f-occ,.s-occ', t) };
   occChips.forEach(c => c.addEventListener('click', () => { occChips.forEach(x => x.classList.toggle('sel', x === c)); setOcc(c.textContent) }));
-  $$('.seg button', gx).forEach(b => b.onclick = () => { $$('.seg button', gx).forEach(x => x.classList.toggle('sel', x === b)); $$('[data-pane]', gx).forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab) });
+  $$('.seg button', gx).forEach(b => b.onclick = () => { $$('.seg button', gx).forEach(x => x.classList.toggle('sel', x === b)); $$('[data-pane]', gx).forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab); const pane = $('[data-pane]:not([hidden])', gx); if (pane && !$('.tl.sel', pane)) $('.tl', pane).click() });
   $$('.tl', gx).forEach(t => t.onclick = () => { $$('.tl', gx).forEach(x => x.classList.remove('sel')); t.classList.add('sel'); st.am = t.dataset.am; st.sv = t.dataset.sv; fly('.f-am,.s-am', st.am); fly('.f-sv,.s-sv', st.sv) });
   // step 2
   $$('.dz button', gx).forEach(d => d.onclick = () => { $$('.dz button', gx).forEach(x => x.classList.remove('sel')); d.classList.add('sel'); card.classList.remove('d-chrome', 'd-esp', 'd-lime', 'd-pearl'); card.classList.add('d-' + d.dataset.d); const f = $('.front .fc', gx); f.classList.remove('land'); void f.offsetWidth; f.classList.add('land') });
@@ -161,33 +161,24 @@ if (gx) {
   const whenChips = $$('[data-when] .chip', gx);
   whenChips.forEach((c, k) => c.addEventListener('click', () => { whenChips.forEach(x => x.classList.toggle('sel', x === c)); dw.hidden = !k; fly('.f-dt', k ? (dd.value ? 'вручить ' + dd.value.split('-').reverse().join('.') : '') : '') }));
   dd.onchange = () => fly('.f-dt', 'вручить ' + dd.value.split('-').reverse().join('.'));
-  // payment methods
-  const payChips = $$('[data-pay] .chip', gx);
-  payChips.forEach(c => c.addEventListener('click', () => payChips.forEach(x => x.classList.toggle('sel', x === c))));
   // initial selected states
   if (occChips[0]) setOcc(occChips[0].textContent);
   if (dlChips[0]) st.dl = dlChips[0].textContent;
   if (whenChips[0]) whenChips[0].classList.add('sel');
-  if (payChips[0]) payChips[0].classList.add('sel');
   // nav
   next.onclick = () => {
-    if (cur === 2 && !to.value) { to.value = 'Анна'; to.oninput(); fly('.f-to', 'Анна') }
+    if (cur >= 4) return;
+    if (cur === 3) {
+      if (!dw.hidden && !dd.value) { dd.required = true; dd.reportValidity(); return }
+      const phone = $('#g-ph');
+      phone.required = true;
+      phone.pattern = '(?:[^0-9]*[0-9]){10,15}[^0-9]*';
+      if (!phone.reportValidity()) return;
+    }
     go(cur + 1);
   };
   prev.onclick = () => go(Math.max(0, cur - 1));
-  // QR
-  const qr = () => {
-    const n = 21; let h = ''; const fin = (x, y) => { h += `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>` };
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12); if (!inF && Math.random() > .52) h += `<rect x="${x}" y="${y}" width="1" height="1"/>` }
-    fin(0, 0); fin(14, 0); fin(0, 14);
-    $('.qr', gx).innerHTML = `<g fill="#2A1C16">${h}</g>`;
-  };
-  $('.pay', gx).onclick = e => {
-    const b = e.currentTarget; b.classList.add('paying'); b.firstChild.textContent = 'Проводим оплату… ';
-    const code = 'GV-' + (1000 + Math.floor(Math.random() * 9000)) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    $('.bk-no', gx).textContent = code; qr();
-    setTimeout(() => { b.classList.remove('paying'); b.firstChild.textContent = 'Оплатить онлайн'; go(5) }, 1400);
-  };
+  gx.addEventListener('gv-request-saved', () => go(5));
   $('.turn', gx).onclick = () => card.classList.toggle('flip');
   // 3D tilt
   const setT = (rx, ry, mx, my) => { tilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; $$('.glare', gx).forEach(g => { g.style.setProperty('--mx', mx + '%'); g.style.setProperty('--my', my + '%') }) };
@@ -242,7 +233,7 @@ const A = {
   prep: 'Коротко о подготовке: за 2–3 дня — без алкоголя и кофе, за 24 часа — без пилингов и скрабов в зоне, в день процедуры — без макияжа. Если есть герпес или аллергия — предупредите мастера. Подробнее — в статье журнала.',
   after: 'После ПМ первые 24 часа не мочим зону, не снимаем корочки, не ходим в баню и бассейн, не наносим декоративную косметику. Увлажняем средством, которое порекомендовал мастер. Полная памятка — в журнале.',
   pain: 'Перманент делается с анестезией — чаще всего это терпимо, но чувствительность у всех разная. Если вы принимаете лекарства, беременны или есть герпес — обязательно скажите на консультации.',
-  pay: 'Оплата: картой на сайте, СБП, наличными или по договору до начала обучения. Предоплата возвращается при отмене не менее чем за 24 часа. Рассрочку и детали лучше уточнить у администратора.',
+  pay: 'Для обучения сначала согласуйте с Евгенией дату и формат. Место подтверждается полной предоплатой или по договору. Условия рассрочки и возврата уточните до оплаты.',
   masters: 'В студии работают мастер перманентного макияжа, косметик-эстетист с медицинским образованием и Евгения Гаевая — мастер-тренер с опытом 12+ лет, амбассадор A.Sivak. Можно выбрать уровень мастера при записи.',
   birthday: 'Если оставите дату рождения в карте привилегий, мы поздравим и подарим подарок. Это демо-механика — в рабочей версии можно настроить автоматические поздравления.',
   article: 'В журнале есть три статьи: подготовка к ПМ, уход после и как выбрать мастера. Что открыть?',

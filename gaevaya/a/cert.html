@@ -80,6 +80,7 @@ a{color:inherit}
   }).catch(s => fail(s === 404 ? 'Сертификат не найден' : 'Сервер сертификатов недоступен'));
   const ST = { paid: ['Активен', ''], delivered: ['Активен', ''], used: ['Использован', 'bad'], void: ['Аннулирован', 'bad'], expired: ['Срок истёк', 'bad'], pending: ['Ждём оплату…', 'wait'] };
   const render = d => {
+    if (d.test) return fail('Тестовый сертификат. Для оплаты услуг не действует.');
     const st = ST[d.status] || [d.status, 'wait'], left = d.balance != null ? d.balance : d.amount, partial = d.amount && left < d.amount;
     document.title = `Сертификат ${d.code} — Beauty Home`;
     app.innerHTML = `<div class="wrap">
