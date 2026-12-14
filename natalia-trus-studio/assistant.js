@@ -68,7 +68,8 @@
    if(!reply.answer)throw Error()
    box.textContent=reply.answer
    if(reply.turn)context=[...context,reply.turn].slice(-3)
-   if(['info','map','book'].includes(reply.action))addLink(box,bookLabel,yc)
+   if(['info','map','book','offers'].includes(reply.action))addLink(box,bookLabel,yc)
+   if(reply.action==='offers')addLink(box,'Все предложения','#/predlozheniya')
    if(reply.action==='gift')addLink(box,'Оформить сертификат','#/sertifikat')
    if(reply.action==='map')addLink(box,'Открыть карту',maps)
    if(reply.action==='info'&&get(reply.category))addLink(box,'Цены и подробности','#/uslugi/'+reply.category)

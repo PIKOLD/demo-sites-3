@@ -179,6 +179,10 @@ h1 em,h2 em{font-size:1.09em;letter-spacing:-.05em}
 .pathway h3{font-size:clamp(19px,1.85vw,29px)}
 .pathway p{margin:0}
 .film{display:grid;grid-auto-flow:column;grid-auto-columns:29%;overflow:auto;gap:18px;scroll-snap-type:x mandatory;scrollbar-width:none}
+@media(min-width:761px){
+ .collection:has(.film>figure:nth-child(2):last-child) .controls{display:none}
+ .film:has(>figure:nth-child(2):last-child){grid-auto-columns:min(40%,420px)}
+}
 .film figure{scroll-snap-align:start;min-width:0}
 .film button{position:relative;width:100%;aspect-ratio:.83;display:block;overflow:hidden;border-radius:24px}
 .film button img{transition:transform .7s}
