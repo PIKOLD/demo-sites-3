@@ -17,7 +17,7 @@ const parcel=(()=>{
  let step=0
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const value=()=>cash(Number(state.amount)||0)
- const mark='<svg class="monogram" viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="40" cy="40" r="38"/><circle cx="40" cy="40" r="34" stroke-width=".5"/><path d="M16 60h14m-7 0V21l29 39V21M17 21h9l23 31M36 30V20h31v10M45 60h14M20 21l30 40" stroke-width="1.65"/></svg>'
+ const mark='<img class="monogram" src="nt.svg?v=25" alt="">'
  // Four engraved motifs share a circular foil die.
  const motifs=[
  'M0 0C80-3 85-111 1-157C-70-95-71-32 0 0Z',
@@ -40,7 +40,7 @@ const parcel=(()=>{
  </div>`
  const html=()=>`<div class="atelier">
  <div class="nt-veil"></div>
- <div class="nt-top"><a href="#/" class="nt-home">${mark}<span>Natalia Trus<small>STUDIO</small></span></a>
+ <div class="nt-top"><a href="#/" class="nt-home"><img src="natalia-trus.svg" alt="Natalia Trus Studio"></a>
  <h1>Подарочный сертификат</h1>
  <a href="#/" class="nt-exit" aria-label="На главную">${ntIcon('close')}</a></div>
  <div class="nt-body"><div class="nt-display">${scene()}

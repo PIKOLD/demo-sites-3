@@ -10,7 +10,7 @@
  panel.id='nt-assistant'
  panel.setAttribute('aria-label','ИИ-администратор Natalia Trus Studio')
  panel.innerHTML=`<div class="ai-window">
- <div class="ai-head"><img src="nt.svg" alt=""><div>Администратор<small>Natalia Trus Studio</small></div>
+ <div class="ai-head"><img src="nt.svg?v=25" alt=""><div>Администратор<small>Natalia Trus Studio</small></div>
  <button class="ai-new" title="Очистить диалог" aria-label="Очистить диалог">${ntIcon('flip')}</button>
  <button class="ai-close" autofocus aria-label="Закрыть чат">${ntIcon('close')}</button></div>
  <div class="ai-log" role="log" aria-live="polite"></div>
@@ -67,7 +67,7 @@
    if(!reply.answer)throw Error()
    box.textContent=reply.answer
    if(reply.turn)context=[...context,reply.turn].slice(-3)
-   if(reply.action==='book')addLink(box,'Выбрать время в YCLIENTS',yc)
+   if(reply.action==='book'){addLink(box,'Запись через Telegram',bookingUrl(reply.category));addLink(box,'Без Telegram · YCLIENTS',yc)}
    if(reply.action==='gift')addLink(box,'Оформить сертификат','#/sertifikat')
    if(reply.action==='map')addLink(box,'Открыть карту',maps)
    if(get(reply.category))addLink(box,'Цены и подробности','#/uslugi/'+reply.category)

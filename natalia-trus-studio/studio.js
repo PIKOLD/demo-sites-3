@@ -8,7 +8,8 @@ const label=t=>`<div class="label">${t}</div>`
 const title=(a,b)=>`<h2>${a} <em>${b}</em></h2>`
 const row=(...buttons)=>'<div class="buttons">'+buttons.join('')+'</div>'
 const ask=t=>link(tg(t),'Написать Наталье','line')
-const book=()=>link(yc,'Записаться онлайн')
+const bookingUrl=(id='')=>'https://t.me/'+ntConnection.assistant+'?start=book'+(get(id)?'_'+id:'')
+const book=()=>link(bookingUrl(),'Запись в Telegram')
 const selectBtn='<button class="btn outline" data-quiz>Подобрать услугу <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></span></button>'
 const arrows=name=>`<div class="controls"><button class="round" aria-label="Назад" data-turn="${name}" data-dir="-1"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M21 12H3m8-8-8 8 8 8"/></svg></button><button class="round" aria-label="Вперёд" data-turn="${name}" data-dir="1"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>`
 const method='Я работаю по запатентованной методике «5 сеансов» и вхожу в базу мастеров, которые ею владеют. Название методики не гарантирует конкретный результат за пять визитов.'
@@ -72,7 +73,7 @@ function installMenu(){
  <div class="directory-list">${[['uslugi','Все услуги'],['tseny','Цены и расчёт'],['perviy-vizit','Первый визит'],['predlozheniya','Предложения'],['o-studii','О Наталье'],['rezultaty','Работы и отзывы'],['uslugi/school','Обучение'],['kontakty','Контакты']].map(([path,name])=>`<a href="#/${path}">${name}${ntIcon('arrow')}</a>`).join('')}</div>
  <div class="directory-feature"><a class="present" href="#/sertifikat">${sampler(0)}<span>Подарочный сертификат<small>Выбрать оформление</small></span>${ntIcon('arrow')}</a>
  <div class="shortcuts">${cuts()}</div></div></div>
- <div class="mapline">${link(maps,'Первомайская, 17','line')}${link('tel:+79671252508','+7 967 125-25-08','line')}${link(tg('Хочу уточнить детали визита.'),'Telegram','line')}${book()}</div>`
+ <div class="mapline">${link(maps,'Первомайская, 17','line')}${link('tel:+79671252508','+7 967 125-25-08','line')}${link(yc,'Без Telegram · YCLIENTS','line')}${book()}</div>`
  panel.oncancel=()=>menu(false)
  panel.onclick=e=>{if(e.target===panel||e.target.closest('[data-dismiss]'))menu(false)}
 }
@@ -130,7 +131,7 @@ function setupPrices(id){
  $('#jump').innerHTML='Мой визит · '+chosen.length+'  /  '+total+'  <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M12 3v18m-8-8 8 8 8-8"/></svg>'
  $('#jump').onclick=()=>$('#total').scrollIntoView({block:'center'})
  const msg='Хочу обсудить запись. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]&&chosen.some(({c})=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, точную стоимость и время.'
- $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg.replace('. .','.')),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(yc,'Выбрать время','line')+'<small>В YCLIENTS услуги нужно выбрать заново.</small>'
+ $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg.replace('. .','.')),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(bookingUrl(chosen.length===1?chosen[0].c.id:pathAtLocation().split('/')[1]),'Запись в Telegram','line')+'<small>Нажмите «Старт» в боте. Затем выберите услуги и время в YCLIENTS.</small>'
  }
  const dropdown=$('.prices select')
  if(dropdown)dropdown.value=filter
@@ -354,6 +355,7 @@ function route(){
  slide=0
  menu(false);$('#modal').close()
  const path=pathAtLocation()
+ for(const a of all('header .book,.dock a:last-child'))a.href=bookingUrl(path.split('/')[1])
  if(location.protocol!=='file:'&&location.hash.startsWith('#/'))history.replaceState(history.state,'',urlFor(path))
  const [r,slug]=path.split('/')
  const id=aliases[slug]||slug,selected=get(id)?id:null

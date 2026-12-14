@@ -103,16 +103,18 @@ function moreControls(e){
 const motion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
 document.addEventListener('click',moreControls)
 // All offers are derived from the same rates as the calculator.
+const laserMethod=catalog.categories.find(c=>c.id==='laser5')
+const firstPercent=Math.round(laserMethod.promoFirst*100)+'%'
+const firstZone=laserMethod.items.find(item=>item.n==='Подмышки')
 const specials=[
  ['laser5','Тестовая зона','0 ₽','Участок 10 × 10 см, 15 минут. Можно познакомиться с лазером до выбора зоны.',null],
- ['laser5','Метод «5 сеансов»','−50%','На первую процедуру по методу. Например, подмышки — 2 500 ₽ вместо 5 000 ₽.','first'],
+ ['laser5','Метод «5 сеансов»','−'+firstPercent,`На первую процедуру по методу. Например, подмышки — ${Math.round(firstZone.p*(1-laserMethod.promoFirst)).toLocaleString('ru-RU')} ₽ вместо ${firstZone.p.toLocaleString('ru-RU')} ₽.`,'first'],
  ['morpheus','Morpheus 8','−20%','На первую процедуру. До визита обсудите с Натальей зону и время на восстановление.','first'],
- ['tattoo','Удаление тату и ПМ','−20%','На первый сеанс. Пробный участок татуировки 1 × 1 см стоит 1 500 ₽ и в предложение не входит.','first'],
  ['laser-classic','Утренние часы','−10%','До 12:00 на классический лазер, депиляцию воском, уход за бровями и коррекцию фигуры.','morning']
 ]
 function specialList(){
  return `<section class="wrap pad special-list">${label('Первый и повторный визит')}<h1>Предложения <em>студии</em></h1><p>Выберите предложение, чтобы увидеть стоимость процедур со скидкой. Условия уточните у Натальи до записи.</p>
- <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<button type="button" class="line" data-offer="'+i+'">Оставить заявку '+ntIcon('send')+'</button><a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Посмотрите свободное время в расписании Натальи.</p>${book()}</div></div></section>`+compare()+contacts()
+ <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<button type="button" class="line" data-offer="'+i+'">Оставить заявку '+ntIcon('send')+'</button><a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Откройте Telegram и нажмите «Старт». Бот пришлёт ссылку на расписание Натальи.</p>${book()}</div></div></section>`+compare()+contacts()
 }
 // Count visible time across internal navigation. Never interrupt checkout or service selection.
 const welcome={elapsed:0, since:document.hidden?null:performance.now(), seen:false, hidden:false}
@@ -134,7 +136,7 @@ function campaign(path){
  const [area,id]=path.split('/')
  if(!['','uslugi','perviy-vizit','o-studii','rezultaty','tseny'].includes(area)||welcome.hidden)return
  let n=id?specials.findIndex((s,i)=>i&&s[0]===id):1
- if(n<0&&get(id)?.note.includes('12:00'))n=4
+ if(n<0&&get(id)?.note.includes('12:00'))n=specials.findIndex(s=>s[4]==='morning')
  if(n<0)return
  const opener=document.createElement('div')
  opener.className='promo-tag'
@@ -193,18 +195,18 @@ function openSpecial(n){
 function buildPass(dialog,n,id){
  const c=get(id)
  const zones=c.items.filter(i=>i.p>0&&!i.noPromo&&!i.label)
- const captions=['Тестовая зона','Лазерная эпиляция','Morpheus 8','Удаление тату и ПМ','Утренние часы']
- const notes=['Познакомьтесь с лазерной эпиляцией на небольшом участке кожи бесплатно.','Скидка на первую процедуру по методу «5 сеансов». Выберите зону, чтобы узнать цену.',specials[2][3],specials[3][3],'Скидка на визит до 12:00. Выберите услугу из этого раздела.']
- const offer=n===4?'До 12:00':'Первый визит'
+ const captions=['Тестовая зона','Лазерная эпиляция','Morpheus 8','Утренние часы']
+ const notes=['Познакомьтесь с лазерной эпиляцией на небольшом участке кожи бесплатно.','Скидка на первую процедуру по методу «5 сеансов». Выберите зону, чтобы узнать цену.',specials[2][3],'Скидка на визит до 12:00. Выберите услугу из этого раздела.']
+ const offer=specials[n][4]==='morning'?'До 12:00':'Первый визит'
  const art=Array.from({length:42},(_,i)=>'<ellipse rx="49" ry="92" transform="rotate('+i*180/42+') translate(0 23)"/>').join('')
  dialog.innerHTML=`<div class="pass-grid">
  <button class="pass-x" aria-label="Закрыть предложение" autofocus>${ntIcon('close')}</button>
  <div class="pass-scene" aria-hidden="true"><div class="pass-card">
  <svg viewBox="-120 -120 240 240" fill="none" stroke="currentColor" stroke-width=".5">${art}</svg>
- <span>Natalia Trus <small>Studio</small></span><strong></strong><i></i><img src="nt.svg" alt=""></div></div>
+ <span>Natalia Trus <small>Studio</small></span><strong></strong><i></i><img src="nt.svg?v=25" alt=""></div></div>
  <div class="pass-body"><div class="pass-eyebrow">Спецпредложение</div>
  <h2 id="pass-title"></h2>
- ${n===1?'<div class="pass-options"><button data-deal="1">Скидка 50%</button><button data-deal="0">Тест за 0 ₽</button></div>':''}
+ ${n===1?'<div class="pass-options"><button data-deal="1">Скидка '+firstPercent+'</button><button data-deal="0">Тест за 0 ₽</button></div>':''}
  <p class="pass-copy"></p>
  <div class="pass-test" hidden><span>Размер участка</span><b>10 × 10 см</b><span>Время</span><b>15 минут</b></div>
  <div class="pass-pick" ${zones.length?'':'hidden'}><label for="pass-zone">${n===1?'Зона':'Услуга'}</label>

@@ -9,7 +9,7 @@ body.parcel{background:var(--ground);color:#fff7e9}
 .nt-top{grid-template-columns:1fr auto 1fr;height:88px;border-bottom:1px solid var(--edge)}
 .nt-home{display:flex;align-items:center;gap:12px;font:20px/1.3 Prata,Georgia;justify-self:start}
 .nt-home small{font:600 9px Manrope;letter-spacing:.43em;text-align:center}
-.monogram{width:44px;height:auto;display:block;color:var(--gold)}
+.monogram{width:44px;height:auto;aspect-ratio:1;display:block;border-radius:50%}
 .nt-top h1{font:550 12px Manrope;letter-spacing:.2em;text-transform:uppercase}
 .nt-exit,.nt-prev{border:1px solid #ffffff66;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;justify-self:end;font-size:20px}
 .nt-exit:hover,.nt-prev:hover,.nt-flip:hover{background:#fff2}
