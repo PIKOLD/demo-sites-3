@@ -55,7 +55,8 @@ function requestForm(event,order,summary){
    const data=await r.json()
    if(!data.reference)throw Error()
    form.replaceChildren(status)
-   status.textContent='Заявка № '+data.reference+' принята. '+(order.kind==='gift'?'Оплату и отправку сертификата согласуйте с Натальей.':'Дождитесь ответа Натальи, чтобы согласовать время.')
+   status.textContent='Заявка № '+data.reference+' принята. '+(order.kind==='gift'?'Оплату и отправку сертификата согласуйте с Натальей.':'Выберите время и подтвердите запись в YCLIENTS.')
+   if(order.kind!=='gift')form.insertAdjacentHTML('beforeend',book())
    parent?.close()
   }catch{
    submit.disabled=false;status.textContent='Не удалось подтвердить отправку. Повторите попытку или напишите Наталье напрямую.'
@@ -102,13 +103,16 @@ function showOfferDraft(dialog,reference,person,details){
  const area=dialog.querySelector('.pass-body')
  area.classList.add('nt-followup')
  area.innerHTML=`<div class="pass-eyebrow" role="status"></div>
-  <h2 id="pass-title" tabindex="-1">Напишите Наталье</h2>
-  <p class="pass-copy">Выберите мессенджер и отправьте готовое сообщение, чтобы согласовать время визита.</p>
+  <h2 id="pass-title" tabindex="-1">Запись на визит</h2>
+  <p class="pass-copy">Время пока не забронировано. В календаре укажите дату, время и услугу, затем подтвердите запись.</p>
+  ${book()}
+  <details class="nt-questions"><summary>Задать вопрос Наталье</summary>
   <div class="nt-draft"><p></p><button type="button">${ntIcon('copy')}<span aria-live="polite">Скопировать текст</span></button></div>
   <div class="nt-channels">
    <a target="_blank" rel="noopener noreferrer" class="nt-tg">${ntIcon('send')}Telegram</a>
    <a target="_blank" rel="noopener noreferrer" class="nt-wa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.6 17A9.7 9.7 0 1 1 7 20.4L2 22Z"/><path fill="currentColor" stroke="none" d="M8.4 6.6q.7-.3 1 .4l1 2.2q.2.5-.7 1.5-.3.3.1.9 1.2 1.9 3.3 2.7.5.2 1-.5l.6-.8q.3-.4.9-.1l2 1q.6.2.3 1.3-.6 2.3-3.4 1.7-4.7-1.1-7.1-5.4Q5.7 8.3 8.4 6.6Z"/></svg>WhatsApp</a>
   </div>
+  </details>
   <button type="button" class="nt-finish">Закрыть</button>`
  area.querySelector('.pass-eyebrow').textContent='Заявка № '+reference+' сохранена'
  const preview=area.querySelector('.nt-draft p')

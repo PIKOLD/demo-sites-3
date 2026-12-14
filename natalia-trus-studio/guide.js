@@ -66,7 +66,7 @@ function firstVisit(){
  return `<section class="wrap pad chapter first"><div>${label('Наталья Трус · Долгопрудный')}<h1>Впервые в студии</h1>
  <p>Я сама отвечу на вопросы и встречу вас на Первомайской, 17. Можно заранее обсудить стоимость и подготовку, даже если вы пока не выбрали процедуру.</p>${row(selectBtn,ask('Я впервые планирую визит. Помогите выбрать процедуру.'))}</div><div class="cover">${photo('natalya-2')}</div></section>
  <section class="wrap pad pathway">${title('Как проходит','визит')}
- ${[['Перед записью','Выберите направление и отметьте интересующие зоны в прайсе. Список можно отправить мне в Telegram для уточнения цены и времени.'],['До встречи','Уточните у меня подготовку и противопоказания именно для вашей процедуры. Сверьте адрес и время визита в подтверждении записи.'],['В кабинете','Обсудим ваши ожидания, предыдущий опыт и вопросы. Уточним объём работы и стоимость до начала процедуры.'],['После визита','Если остались вопросы по уходу или вы хотите обсудить следующую встречу, напишите мне. Для повторной записи можно сразу открыть расписание.']].map(([a,b],i)=>`<div><em>0${i+1}</em><h3>${a}</h3><p>${b}</p></div>`).join('')}</section>`+offer()+collection(photoGrid,title('Внутри','студии'))+verifiedVisit()+faq()+contacts()
+ ${[['Перед записью','Выберите направление и отметьте интересующие зоны в прайсе. Затем выберите время и услугу в YCLIENTS.'],['До встречи','Уточните у меня подготовку и противопоказания именно для вашей процедуры. Сверьте адрес и время визита в подтверждении записи.'],['В кабинете','Обсудим ваши ожидания, предыдущий опыт и вопросы. Уточним объём работы и стоимость до начала процедуры.'],['После визита','Если остались вопросы по уходу или вы хотите обсудить следующую встречу, напишите мне. Для повторной записи можно сразу открыть расписание.']].map(([a,b],i)=>`<div><em>0${i+1}</em><h3>${a}</h3><p>${b}</p></div>`).join('')}</section>`+offer()+collection(photoGrid,title('Внутри','студии'))+verifiedVisit()+faq()+contacts()
 }
 function followup(id){
  const c=get(id),g=guides[id]
@@ -114,7 +114,7 @@ const specials=[
 ]
 function specialList(){
  return `<section class="wrap pad special-list">${label('Первый и повторный визит')}<h1>Предложения <em>студии</em></h1><p>Выберите предложение, чтобы увидеть стоимость процедур со скидкой. Условия уточните у Натальи до записи.</p>
- <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<button type="button" class="line" data-offer="'+i+'">Оставить заявку '+ntIcon('send')+'</button><a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Откройте Telegram и нажмите «Старт». Бот пришлёт ссылку на расписание Натальи.</p>${book()}</div></div></section>`+compare()+contacts()
+ <div class="special-tiles">${specials.map(([id,title,amount,details,option],i)=>`<div><em>${amount}</em><h3>${title}</h3><p>${details}</p>${i?'<button type="button" class="line" data-offer="'+i+'">Оставить заявку '+ntIcon('send')+'</button><a class="line" data-promo="'+i+'" href="#/uslugi/'+id+'">Рассчитать визит '+ntIcon('arrow')+'</a>':'<button class="line" data-offer>Попробовать '+ntIcon('arrow')+'</button>'}</div>`).join('')}<div class="ask-special"><h3>Уже знаете, когда удобно?</h3><p>Выберите удобное время в календаре и подтвердите запись.</p>${book()}</div></div></section>`+compare()+contacts()
 }
 // Count visible time across internal navigation. Never interrupt checkout or service selection.
 const welcome={elapsed:0, since:document.hidden?null:performance.now(), seen:false, hidden:false}
@@ -219,7 +219,7 @@ function buildPass(dialog,n,id){
  <label>Электронная почта<input type="email" name="email" required maxlength="160" placeholder="name@example.ru" autocomplete="email"></label>
  </div>
  <label class="nt-consent"><input type="checkbox" name="consent" required><span>Соглашаюсь на обработку данных и передачу заявки Наталье и администратору сайта через Telegram для связи со мной.</span></label>
- <div class="nt-next-note">Дальше — выбор Telegram или WhatsApp.</div>
+ <div class="nt-next-note">После заявки выберите время в YCLIENTS.</div>
  <button type="submit" class="btn pass-request">Отправить заявку ${ntIcon('send')}</button>
  <div role="status" aria-live="polite"></div>
  <a class="pass-direct" target="_blank" rel="noopener">Написать Наталье напрямую</a>
@@ -247,8 +247,8 @@ function buildPass(dialog,n,id){
   const cost=z?quote(true):''
   find('.pass-cost').innerHTML=z?'<span>'+z.d+'</span><s>'+quote(false)+'</s><b>'+cost+'</b>':''
   const req=find('.pass-direct')
-  details=test?'Хочу попробовать бесплатную тестовую зону 10 × 10 см. Когда можно прийти?':
-   'Хочу записаться по акции '+amount+' ('+offer.toLowerCase()+').\n'+c.title+(z?' · '+z.n+(settings.men&&c.menPlus?' (мужской прайс)':'')+' — '+cost:'')+'.\nКогда у вас есть свободное время?'
+  details=test?'Хочу уточнить условия бесплатной тестовой зоны 10 × 10 см.':
+   'Хочу уточнить условия акции '+amount+' ('+offer.toLowerCase()+').\n'+c.title+(z?' · '+z.n+(settings.men&&c.menPlus?' (мужской прайс)':'')+' — '+cost:'')+'.'
   req.href=tg(details)
   order={kind:'offer',category:id,service:test?c.items.findIndex(r=>r.p===0):c.items.indexOf(z),men:!!settings.men}
   const more=find('[data-more]')

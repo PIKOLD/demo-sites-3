@@ -64,6 +64,7 @@ h1 em,h2 em{font-size:1.09em;letter-spacing:-.05em}
 @keyframes sheet{from{opacity:0;transform:translateY(-16px)}}
 .directory-head,.directory-list a,.present,.mapline{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .directory-head{padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.directory-head .book{margin-left:auto}
 .directory-head button{width:44px;height:44px;background:var(--accent);color:var(--ink);font-size:23px;border-radius:50%}
 .directory-grid{display:grid;grid-template-columns:40% 54%;gap:6%;padding-block:26px}
 .directory-list a{min-height:54px;font:470 clamp(16px,1.6vw,26px) Unbounded;letter-spacing:-.045em;border-bottom:1px solid var(--rule)}
@@ -105,7 +106,10 @@ h1 em,h2 em{font-size:1.09em;letter-spacing:-.05em}
  .showgift:before{background:linear-gradient(0deg,#24120afa 42%,#3e1a0b44)}
  .showgift .samples{max-width:440px;width:100%;margin:auto}
  #directory{max-width:100%;max-height:100dvh;min-height:100dvh;border-radius:0;padding:12px 5% 28px}
- .directory-head{padding-bottom:10px}
+ .directory-head{padding-bottom:10px;gap:8px}
+ .directory-head .book{font-size:14px;padding:10px 12px;min-height:40px}
+ .directory-head .book span{display:none}
+ .mapline .line:last-child{grid-column:1/-1}
  .directory-grid{grid-template-columns:1fr;gap:16px;padding:12px 0}
  .directory-list{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
  .directory-list a{font-size:clamp(12px,3.35vw,17px);gap:4px;min-height:46px}
@@ -447,6 +451,10 @@ html:has(#welcome[open]){overflow:hidden}
 .nt-next-note{font:500 12px/1.4 Manrope;text-align:center;text-wrap:balance;color:var(--copy)}
 .nt-offer [role=status]:empty + .pass-direct{display:none}
 #welcome .pass-body.nt-followup{padding-block:42px 12px}
+.nt-followup>.btn{width:100%;margin:0 0 8px}
+.nt-questions{padding:12px 0}
+.nt-questions summary{font:600 15px Manrope;align-items:center}
+.nt-questions[open] summary{margin-bottom:10px}
 .nt-followup #pass-title{outline:none;font-size:clamp(25px,2.3vw,34px)}
 .nt-draft{background:var(--deep);border:1px solid var(--rule);border-radius:18px;padding:16px 17px 0;margin:5px 0 16px;min-width:0}
 .nt-draft p{white-space:pre-line;font:550 14px/1.45 Manrope;color:var(--ivory);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:0 0 12px}

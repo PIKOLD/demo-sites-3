@@ -1,15 +1,15 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const cash=n=>n.toLocaleString('ru-RU')+' ₽', categories=catalog.categories, get=id=>categories.find(c=>c.id===id)
 const tg=text=>'https://t.me/trusnatalya?text='+encodeURIComponent('Наталья, здравствуйте! '+text)
-const maps='https://yandex.ru/maps/-/CHQCB4YG', yc='https://n1303685.yclients.ru/'
+const maps='https://yandex.ru/maps/-/CHQCB4YG', yc='https://n1303685.yclients.ru/company/1188355/personal/select-time?o='
 const link=(url,t,cls='btn')=>`<a class="${cls}" href="${url}" ${url.startsWith('#')?'':'target="_blank" rel="noopener"'}>${t}<span aria-hidden="true"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M5 19 19 5M5 5h14v14"/></svg></span></a>`
 const photo=(n,alt='Наталья Трус')=>`<img loading="lazy" src="assets/photo/${n+(n.startsWith('natalya-')?'.webp':'.jpg')}" alt="${alt}">`
 const label=t=>`<div class="label">${t}</div>`
 const title=(a,b)=>`<h2>${a} <em>${b}</em></h2>`
 const row=(...buttons)=>'<div class="buttons">'+buttons.join('')+'</div>'
 const ask=t=>link(tg(t),'Написать Наталье','line')
-const bookingUrl=(id='')=>'https://t.me/'+ntConnection.assistant+'?start=book'+(get(id)?'_'+id:'')
-const book=()=>link(bookingUrl(),'Запись в Telegram')
+const bookLabel='Выбрать время в YCLIENTS'
+const book=()=>link(yc,bookLabel)
 const selectBtn='<button class="btn outline" data-quiz>Подобрать услугу <span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></span></button>'
 const arrows=name=>`<div class="controls"><button class="round" aria-label="Назад" data-turn="${name}" data-dir="-1"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M21 12H3m8-8-8 8 8 8"/></svg></button><button class="round" aria-label="Вперёд" data-turn="${name}" data-dir="1"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>`
 const method='Я работаю по запатентованной методике «5 сеансов» и вхожу в базу мастеров, которые ею владеют. Название методики не гарантирует конкретный результат за пять визитов.'
@@ -68,12 +68,12 @@ const cuts=()=>coverArt.map(([id,num,name])=>`<a href="#/uslugi/${id}">${photo('
 const strip=()=>`<div class="strip wrap">${cuts()}</div>`
 function installMenu(){
  const panel=$('#directory')
- panel.innerHTML=`<div class="directory-head"><a class="brand" href="#/">${$('.bar .brand').innerHTML}</a><button aria-label="Закрыть меню" data-dismiss>${ntIcon('close')}</button></div>
+ panel.innerHTML=`<div class="directory-head"><a class="brand" href="#/">${$('.bar .brand').innerHTML}</a>${$('.bar .book').outerHTML}<button aria-label="Закрыть меню" data-dismiss>${ntIcon('close')}</button></div>
  <div class="directory-grid">
  <div class="directory-list">${[['uslugi','Все услуги'],['tseny','Цены и расчёт'],['perviy-vizit','Первый визит'],['predlozheniya','Предложения'],['o-studii','О Наталье'],['rezultaty','Работы и отзывы'],['uslugi/school','Обучение'],['kontakty','Контакты']].map(([path,name])=>`<a href="#/${path}">${name}${ntIcon('arrow')}</a>`).join('')}</div>
  <div class="directory-feature"><a class="present" href="#/sertifikat">${sampler(0)}<span>Подарочный сертификат<small>Выбрать оформление</small></span>${ntIcon('arrow')}</a>
  <div class="shortcuts">${cuts()}</div></div></div>
- <div class="mapline">${link(maps,'Первомайская, 17','line')}${link('tel:+79671252508','+7 967 125-25-08','line')}${link(yc,'Без Telegram · YCLIENTS','line')}${book()}</div>`
+ <div class="mapline">${link(maps,'Первомайская, 17','line')}${link('tel:+79671252508','+7 967 125-25-08','line')}${link(tg('У меня вопрос об услуге.'),'Спросить Наталью','line')}</div>`
  panel.oncancel=()=>menu(false)
  panel.onclick=e=>{if(e.target===panel||e.target.closest('[data-dismiss]'))menu(false)}
 }
@@ -130,8 +130,9 @@ function setupPrices(id){
  $('#jump').hidden=!chosen.length
  $('#jump').innerHTML='Мой визит · '+chosen.length+'  /  '+total+'  <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" d="M12 3v18m-8-8 8 8 8-8"/></svg>'
  $('#jump').onclick=()=>$('#total').scrollIntoView({block:'center'})
- const msg='Хочу обсудить запись. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]&&chosen.some(({c})=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, точную стоимость и время.'
- $('#total').innerHTML=label('Мой визит')+(chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Предварительный расчёт. Условия скидок и совместимость процедур уточните у Натальи.</p>${link(tg(msg.replace('. .','.')),'Отправить подбор','btn light')}`:'<p>Добавляйте услуги кнопкой «+», чтобы рассчитать стоимость визита.</p>')+link(bookingUrl(chosen.length===1?chosen[0].c.id:pathAtLocation().split('/')[1]),'Запись в Telegram','line')+'<small>Нажмите «Старт» в боте. Затем выберите услуги и время в YCLIENTS.</small>'
+ const msg='У меня вопрос о выбранных услугах. '+chosen.map(i=>i.c.short+' — '+i.n+' ('+(i.label||money(price(i)))+')').join(', ')+'. '+options.filter(([k])=>settings[k]&&chosen.some(({c})=>({first:c.promoFirst,men:c.menPlus,morning:c.note.includes('12:00')})[k])).map(x=>x[1]).join(', ')+'. Ориентировочно '+total+'. Подскажите, пожалуйста, итоговую стоимость.'
+ const summary=chosen.length?chosen.map(i=>`<button class="remove" data-add="${i.key}" aria-label="Убрать ${i.n}">${i.c.short} · ${i.n}<span>×</span></button>`).join('')+`<h3>Итого ≈ ${total}</h3><p class="note">Это предварительный расчёт. В YCLIENTS выберите время и укажите выбранные услуги.</p>`:'<p>Добавьте услуги кнопкой «+» для расчёта или сразу выберите время.</p>'
+ $('#total').innerHTML=label('Мой визит')+summary+book()+(chosen.length?link(tg(msg.replace('. .','.')),'Уточнить стоимость','line'):'')
  }
  const dropdown=$('.prices select')
  if(dropdown)dropdown.value=filter
@@ -167,7 +168,7 @@ function answer(key){
  if(!step&&i<2)return choose(i+1)
  const id=[[null,null,'tattoo','body','school'],['laser-classic','wax-w','laser5'],['cosmo','morpheus','cosmo']][step][i]
  const message=quiz[step][1][i]
- $('#inside').innerHTML=label('С чего начать')+'<h3>'+(key==='1:2'?'Тестовая зона 10 × 10 см · 0 ₽':key==='2:2'?'Консультация Натальи':get(id).title)+'</h3><p>'+get(id).note+'</p>'+row(link('#/uslugi/'+id,'Посмотреть цены'),ask('Меня интересует «'+message+'». Помогите выбрать процедуру.'))+'<button class="line" data-quiz>Пройти ещё раз</button>'
+ $('#inside').innerHTML=label('С чего начать')+'<h3>'+(key==='1:2'?'Тестовая зона 10 × 10 см · 0 ₽':key==='2:2'?'Консультация Натальи':get(id).title)+'</h3><p>'+get(id).note+'</p>'+row(book(),link('#/uslugi/'+id,'Посмотреть цены','line'),ask('Меня интересует «'+message+'». Помогите выбрать процедуру.'))+'<button class="line" data-quiz>Пройти ещё раз</button>'
 }
 let slide=0,review=0
 function turn(kind,dir){
@@ -191,6 +192,11 @@ document.onclick=e=>{
  }
  if(b.id==='menu')return menu(!$('#directory').open)
  if(b.matches('a')){
+  if(b.href===yc){
+   welcome.hidden=true
+   clearTimeout(welcome.timer)
+   $('.promo-tag')?.remove()
+  }
   menu(false);$('#modal').close()
   if(b.dataset.promo){
    const option=specials[+b.dataset.promo][4]
@@ -355,7 +361,6 @@ function route(){
  slide=0
  menu(false);$('#modal').close()
  const path=pathAtLocation()
- for(const a of all('header .book,.dock a:last-child'))a.href=bookingUrl(path.split('/')[1])
  if(location.protocol!=='file:'&&location.hash.startsWith('#/'))history.replaceState(history.state,'',urlFor(path))
  const [r,slug]=path.split('/')
  const id=aliases[slug]||slug,selected=get(id)?id:null

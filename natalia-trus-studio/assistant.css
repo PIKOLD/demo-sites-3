@@ -22,6 +22,8 @@ html:has(#nt-assistant[open]){overflow:hidden}
 .ai-prompts button,.ai-bubble a,.ai-contact a{border:1px solid #c59f80;padding:9px 13px;font-size:14px;font-weight:700;color:var(--peach);min-height:44px;display:flex;align-items:center}
 .ai-prompts button:hover,.ai-bubble a:hover{background:var(--peach);color:var(--ink)}
 .ai-bubble a{margin-top:8px;border-radius:14px;justify-content:center;border:0;background:var(--accent);color:var(--ink)}
+.ai-bubble a+a{background:transparent;color:var(--peach);border:1px solid var(--edge)}
+.ai-bubble a+a:hover{color:var(--ink);background:var(--peach)}
 .ai-contact a{border:none;text-decoration:underline;text-underline-offset:4px;padding-left:2px;margin-top:7px}
 .ai-write{padding:12px 14px max(15px,env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--deep)}
 .ai-write form{background:var(--panel);border-radius:26px;padding:5px;gap:4px}
@@ -50,3 +52,8 @@ html:has(#nt-assistant[open]){overflow:hidden}
 
 [data-ask-nt]{min-height:44px;font-size:14px;color:#ffce9f;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:810px){body.has-offer-in-view .promo-tag{visibility:hidden;pointer-events:none}}
+
+@media(max-width:760px){
+ body:has(#jump:not([hidden])) #nt-ask{bottom:calc(12px + env(safe-area-inset-bottom))}
+ #jump:not([hidden]){left:calc(50% - 29px);max-width:calc(100% - 86px);padding-inline:12px;gap:6px}
+}

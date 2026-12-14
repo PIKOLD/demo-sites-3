@@ -35,10 +35,11 @@
  function start(){
   pending?.abort();pending=null;send.disabled=false;context=[]
   log.replaceChildren();input.value='';input.style.height=''
-  msg('Здравствуйте! Я ИИ-помощник Натальи Трус. Помогу сравнить процедуры, рассчитать стоимость или найти запись.')
+  const welcome=msg('Здравствуйте! Я ИИ-помощник Натальи. Подскажу цены и помогу выбрать процедуру. Для записи сразу откройте календарь.')
+  addLink(welcome,bookLabel,yc)
   const prompts=document.createElement('div')
   prompts.className='ai-prompts'
-  for(const [title,q] of [['Первый визит','Впервые хочу попробовать лазер. С чего начать?'],['Сравнить цены','Сколько стоят подмышки по классике, методу «5 сеансов» и воском?'],['Сертификат','Как подарить электронный сертификат?'],['Запись','Хочу выбрать время. Где расписание?']]){
+  for(const [title,q] of [['Первый визит','Впервые хочу попробовать лазер. С чего начать?'],['Сравнить цены','Сколько стоят подмышки по классике, методу «5 сеансов» и воском?'],['Сертификат','Как подарить электронный сертификат?']]){
    const b=document.createElement('button')
    b.type='button';b.textContent=title;b.onclick=()=>ask(q);prompts.append(b)
   }
@@ -67,15 +68,15 @@
    if(!reply.answer)throw Error()
    box.textContent=reply.answer
    if(reply.turn)context=[...context,reply.turn].slice(-3)
-   if(reply.action==='book'){addLink(box,'Запись через Telegram',bookingUrl(reply.category));addLink(box,'Без Telegram · YCLIENTS',yc)}
+   if(['info','map','book'].includes(reply.action))addLink(box,bookLabel,yc)
    if(reply.action==='gift')addLink(box,'Оформить сертификат','#/sertifikat')
    if(reply.action==='map')addLink(box,'Открыть карту',maps)
-   if(get(reply.category))addLink(box,'Цены и подробности','#/uslugi/'+reply.category)
+   if(reply.action==='info'&&get(reply.category))addLink(box,'Цены и подробности','#/uslugi/'+reply.category)
    if(reply.action==='human'||!box.querySelector('a'))addLink(box,'Написать Наталье',tg('У меня вопрос о визите.'))
   }catch(err){
    if(ctrl!==pending)return
    box.textContent=err.message==='429'?'Сейчас достигнут лимит вопросов. Попробуйте позже или напишите Наталье.':'Не получилось получить ответ. Попробуйте ещё раз или напишите Наталье.'
-   addLink(box,'Открыть прайс','#/tseny');addLink(box,'Связаться с Натальей',tg('У меня вопрос о визите.'))
+   addLink(box,bookLabel,yc);addLink(box,'Открыть прайс','#/tseny');addLink(box,'Связаться с Натальей',tg('У меня вопрос о визите.'))
   }finally{
    clearTimeout(timer)
    if(ctrl===pending){box.classList.remove('waiting');pending=null;send.disabled=false;log.scrollTop=log.scrollHeight}
