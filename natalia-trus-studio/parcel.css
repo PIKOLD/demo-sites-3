@@ -1,9 +1,9 @@
 /* Electronic certificate */
 .parcel header,.parcel footer,.parcel .dock{display:none}
-body.parcel{background:#1b110d;color:#fff7e9}
+body.parcel{background:var(--ground);color:#fff7e9}
 .parcel #page{padding:0}
-.atelier{--paper:#fff4de;--gold:#f6bb80;--edge:#f9d4a838;min-height:100svh;position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 20% 48%,#65412b,transparent 47%),#1b100d}
-.nt-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 0%,#21130cef 59%,#170e0c 95%),linear-gradient(180deg,#1f100e 0%,transparent 34%,#23130b47 76%,#180d09 100%),url('assets/plate-gold.jpg') left center/cover;opacity:.73}
+.atelier{--paper:#fff4de;--gold:#f6bb80;--edge:#f9d4a838;min-height:100svh;position:relative;isolation:isolate;overflow:clip;background:radial-gradient(ellipse at 20% 48%,#65412b,transparent 47%),var(--ground)}
+.nt-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 0%,#40261def 59%,var(--deep) 95%),linear-gradient(180deg,var(--deep) 0%,transparent 34%,#23130b47 76%,var(--deep) 100%),url('assets/plate-gold.jpg') left center/cover;opacity:.73}
 .atelier [hidden]{display:none!important}
 .nt-top,.nt-body{width:min(92%,1620px);margin:auto;display:grid;align-items:center}
 .nt-top{grid-template-columns:1fr auto 1fr;height:88px;border-bottom:1px solid var(--edge)}
@@ -109,7 +109,7 @@ body.parcel{background:#1b110d;color:#fff7e9}
  .nt-home span{display:none}
  .nt-home .monogram{width:36px}
  .nt-exit{width:40px;height:40px}
- .nt-veil{background:linear-gradient(180deg,#22130f 0,transparent 18%,#1c100d 40%),url('assets/plate-gold.jpg') top center/100% 44% no-repeat}
+ .nt-veil{background:linear-gradient(180deg,var(--deep) 0,transparent 18%,var(--ground) 40%),url('assets/plate-gold.jpg') top center/100% 44% no-repeat}
  .nt-body{display:block;min-height:0;padding:0 0 calc(20px + env(safe-area-inset-bottom));max-width:530px}
  .nt-display{padding-top:25px;gap:16px}
  .nt-scene{width:min(83%,39svh);min-width:238px}
