@@ -15,6 +15,21 @@
     } else ad = sessionStorage.getItem(sourceKey) || '';
   } catch {}
   if (ad) document.querySelector('.demo')?.remove();
+  // Переход из поиска сразу к #pm пропускает основную кнопку в шапке прайса.
+  const group = /^pmu_\d+\/(brows|lips|eyes)_\d+$/.exec(ad)?.[1];
+  const intro = document.querySelector('#pm aside p');
+  if (group && intro && location.hash === '#pm') {
+    const service = {brows:'ПМ бровей', lips:'ПМ губ', eyes:'Межресничка'}[group];
+    const row = [...document.querySelectorAll('#pm .plist li')].find(li => li.querySelector('span')?.textContent === service);
+    const booking = document.querySelector('.phero .cta a.btn-lime')?.cloneNode(true);
+    if (booking && row) {
+      const price = document.createElement('strong');
+      price.style.cssText = 'display:block;margin:16px 0 10px;font-size:17px';
+      price.textContent = service + ' · ' + row.querySelector('b').textContent;
+      booking.classList.add('btn-sm');
+      intro.after(price, booking);
+    }
+  }
   const id = Number(window.GV_METRIKA_ID);
   if (Number.isSafeInteger(id) && id > 0) {
     window.ym = window.ym || function () { (window.ym.a = window.ym.a || []).push(arguments) };
