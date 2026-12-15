@@ -102,7 +102,9 @@ input::placeholder,textarea::placeholder{color:#e7cfc9a6}
 .gx-options svg{display:none}
 .gx-options button[aria-pressed=true] svg{display:block;position:absolute;right:7px;bottom:7px;background:var(--gold);color:#23101a;border-radius:50%;padding:4px;stroke-width:3}
 .gx-actions{margin-top:21px}
-.gx-next,.finalPlay{flex:1;justify-content:space-between;width:100%}
+.gx-next{flex:1;justify-content:space-between;width:100%}
+[data-edit="2"] .gx-body{padding-top:clamp(16px,2.5vh,24px)}
+.finalPlay{width:100%;justify-content:center;gap:10px}
 .gx-prev{width:52px;height:52px;border-radius:50%}
 .gx-status,.gx-body p,.gx-reset{font-size:14px;color:var(--dim);margin-top:12px}
 .gx-status:empty{display:none}
