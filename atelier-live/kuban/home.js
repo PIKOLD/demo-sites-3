@@ -8,7 +8,7 @@
   notes.forEach((p,k)=>p.hidden=k!==id);
   picture.style.transformOrigin=selected.dataset.x+'% '+selected.dataset.y+'%';
   picture.style.transform=zoomed?'scale(1.94)':'scale(1)';
-  all.textContent=zoomed?'Весь скутер':'Увеличить деталь'
+  all.classList.toggle('fullPhoto',!zoomed);all.textContent=zoomed?'Весь скутер':'Увеличить'
  }
  tabs.forEach((b,i)=>b.onclick=()=>focus(i));all.onclick=()=>focus(active,!zoomed);focus(0);
  const inputs=$$('.bagItems input'), box=$('#basketInfo');
