@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru" data-type="service"><head><meta charset="utf-8">
+<title>Сайты для клиники и студий — K&amp;D Code Atelier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="page-type" content="service"><meta name="site-kind" content="other">
+<meta name="description" content="Три проекта K&D Code Atelier. Посмотрите, как выбрать процедуру, сравнить цены у мастеров или подобрать курс.">
+<meta property="og:title" content="K&D Code Atelier · Избранные проекты"><meta property="og:description" content="Клиника Soi Éclat, студия KUKHTA и школа Евгении Гаевой.">
+<meta property="og:image" content="https://pikold.github.io/demo-sites-3/selected-work/soi.webp"><link rel="icon" href="kd.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#list">Выбрать проект</a>
+<svg style="display:none" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol></svg>
+<header><a href="https://kd-code.ru/" class="title"><img src="kd.png" width="46" height="46" alt="K&amp;D">Code Atelier</a>
+<a class="studio" href="https://kd-code.ru/" target="_blank" rel="noopener">Сайт студии <svg aria-hidden="true"><use href="#arr"/></svg></a></header>
+<main data-enter><div class="bar"><h1>Избранные проекты</h1><span>Веб-дизайн и разработка</span></div>
+<div class="work"><nav id="list" aria-label="Проекты">
+<a href="#soi" aria-current="true"><span>Soi Éclat</span><small>Клиника эстетической медицины</small></a>
+<a href="#kukhta"><span>KUKHTA</span><small>Студия перманентного макияжа</small></a>
+<a href="#gaevaya"><span>Евгения Гаевая</span><small>Школа и студия</small></a></nav>
+<div class="project">
+<a id="image" href="../soi-eclat/" target="_blank" rel="noopener"><img src="soi.webp" alt="Открыть главную страницу Soi Éclat" width="1440" height="910" fetchpriority="high"></a>
+<div id="pages" role="group" aria-label="Посмотреть страницы проекта"></div></div>
+<div class="desc" aria-live="polite"><strong id="name">Soi Éclat · Демо</strong><p id="details">Пациент выбирает зону на карте лица, смотрит процедуры и цены. Документы клиники вынесли в отдельный раздел.</p>
+<a class="enter" href="../soi-eclat/" target="_blank" rel="noopener">Открыть сайт <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
+</div></main>
+<script>
+const data={
+soi:['soi-eclat/','Soi Éclat · Демо','Пациент выбирает зону на карте лица, смотрит процедуры и цены. Документы клиники вынесли в отдельный раздел.',{procedures:'Процедуры',prices:'Цены',docs:'Документы'}],
+kukhta:['kukhta/','KUKHTA · Студия','Можно посмотреть работы по зонам и сравнить цены у разных мастеров. Для постоянных клиентов запись доступна сразу с главной.',{works:'Работы',prices:'Цены'}],
+gaevaya:['gaevaya/a/','Евгения Гаевая · Школа и студия','Два разных пути с первого экрана. Будущий ученик подбирает курс по опыту, клиент студии выбирает процедуру и смотрит работы мастера.',{school:'Школа',works:'Работы'}]};
+function show(){
+ let [key,part='']=location.hash.slice(1).split('/');
+ if(!Object.hasOwn(data,key))key='soi';
+ const [folder,title,desc,links]=data[key],target='../'+folder;
+ const items={'':'Главная',...links};
+ if(!Object.hasOwn(items,part))part='';
+ const get=s=>document.querySelector(s);
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+key));
+ get('#name').textContent=title;get('#details').textContent=desc;
+ const page=target+(part?part+'.html':'');
+ const img=get('#image img'),src=key+(part?'-'+part:'')+'.webp';
+ get('#image').href=get('.enter').href=page;
+ get('.enter').firstChild.nodeValue=part?'Открыть раздел ':'Открыть сайт ';
+ img.alt=title+' — '+items[part]+'. Открыть в новой вкладке';
+ if(img.getAttribute('src')!==src){
+  img.src=src;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)img.animate([{clipPath:'inset(0 0 85% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:350,easing:'cubic-bezier(.2,.6,.1,1)'});
+ }
+ const focus=get('#pages').contains(document.activeElement);
+ const blocks=Object.entries(items).map(([id,label])=>{
+  let a=document.createElement('a');a.href='#'+key+(id?'/'+id:'');a.textContent=label;a.setAttribute('aria-current',id===part);return a});
+ get('#pages').replaceChildren(...blocks);
+ if(focus)get('#pages [aria-current=true]').focus({preventScroll:true})
+}
+window.addEventListener('hashchange',show);show()
+</script></body></html>
