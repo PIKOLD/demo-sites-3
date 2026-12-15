@@ -11,6 +11,7 @@ function review(on){
   $('summary').hidden=!on;
   if(on){
     const chosen=[group,treatment,$('language')].map(el=>el.selectedOptions[0].text);
+    if(!$('visualRef').hidden)chosen.push($('visualRef').textContent);
     if($('first').checked)chosen.push($('first').parentElement.textContent);
     $('request').textContent=chosen.join('\n');
   }
@@ -32,15 +33,16 @@ document.querySelectorAll('dialog').forEach(d=>{
   });
 });
 $('ask').onclick=()=>show($('help'));
-group.onchange=updateProcedures;
-document.querySelectorAll('[data-visit]').forEach(button=>button.onclick=()=>{
-  let key=button.dataset.visit;
+group.onchange=()=>{updateProcedures();$('visualRef').hidden=true};
+window.startVisit=(key='')=>{
+  $('visualRef').hidden=true;
   group.value=key.replace(/-\d+$/,'')||'general';
   updateProcedures();
   if(key && procedures.some(o=>o.value===key))treatment.value=key;
   review(false);
   show(visit);
-});
+};
+document.querySelectorAll('[data-visit]').forEach(button=>button.onclick=()=>window.startVisit(button.dataset.visit));
 $('review').onclick=()=>{review(true);$('change').focus()};
 $('change').onclick=()=>{review(false);group.focus()};
 function setLanguageLink(){
@@ -66,13 +68,20 @@ if(photos.length){
   img.onload=()=>{if(img.isConnected)status.textContent=''};
   img.onerror=()=>{if(img.isConnected){status.textContent=ru?'Фото не загрузилось. Откройте оригинал.':'Photo unavailable. Try the original.';img.remove()}};
   $('frame').replaceChildren(img);
-  img.src=source.href;
+  img.src=source.querySelector('img').src;
  }
  photos.forEach((a,i)=>a.onclick=e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();display(i);show(modal);
  });
  $('nextPhoto').onclick=()=>display((position+1)%photos.length);
+ $('bookPhoto').onclick=()=>{
+  const selected=photos[position];
+  window.startVisit('permanent-makeup');
+  const box=$('visualRef');
+  box.hidden=false;
+  box.replaceChildren(selected.querySelector('img').cloneNode(),(document.documentElement.lang==='ru'?'Пример из галереи · ':'Gallery reference · ')+selected.textContent.trim());
+ };
  modal.onclose=()=>$('frame').replaceChildren();
 }
 const search=$('find');
@@ -104,4 +113,20 @@ if(search){
  search.oninput=filter;
  clear.onclick=()=>{search.value='';filter();search.focus()};
  filter();
+}
+const flower=document.getElementById('bloom');
+if(flower){
+ let angle=0;
+ flower.addEventListener('click',()=>{
+   if(!flower.classList.contains('live'))flower.querySelector('img').style.transform='rotate('+(angle+=35)+'deg)';
+ });
+}
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const reveal=new IntersectionObserver(entries=>{
+   for (const entry of entries)if(entry.isIntersecting){
+     entry.target.classList.add('unfold');
+     reveal.unobserve(entry.target);
+   }
+ },{threshold:0.22});
+ document.querySelectorAll('.tinyGift,.choices,.gallery').forEach(el=>reveal.observe(el));
 }
