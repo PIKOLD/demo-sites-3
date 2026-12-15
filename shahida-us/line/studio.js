@@ -52,15 +52,15 @@ function setLanguageLink(){
 setLanguageLink();
 addEventListener('hashchange',setLanguageLink);
 document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>show($('help')));
-const photos=Array.from(document.querySelectorAll('.gallery a'));
+const photos=Array.from(document.querySelectorAll('.folio a, .gallery a'));
 if(photos.length){
  const modal=$('photo'),status=modal.querySelector('[role=status]');
  let position=0;
  function display(i){
   position=i;
-  const source=photos[i], img=new Image();
+  const source=photos[i], img=new Image(), pool=photos.filter(x=>!x.hidden);
   const ru=document.documentElement.lang==='ru';
-  $('photoTitle').textContent=source.textContent.trim()+' · '+(i+1)+' / '+photos.length;
+  $('photoTitle').textContent=source.textContent.trim().replace(/ · [0-9]+$/,'')+' · '+(pool.indexOf(source)+1)+' / '+pool.length;
   modal.querySelector('a').href=source.href;
   status.textContent=ru?'Загружаем фото студии…':'Loading studio photo…';
   img.alt=source.textContent;
@@ -74,39 +74,22 @@ if(photos.length){
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();display(i);show(modal);
  });
- $('nextPhoto').onclick=()=>display((position+1)%photos.length);
+ $('nextPhoto').onclick=()=>{const pool=photos.filter(x=>!x.hidden);display(photos.indexOf(pool[(pool.indexOf(photos[position])+1)%pool.length]))};
  $('bookPhoto').onclick=()=>{
   const selected=photos[position];
-  window.startVisit('permanent-makeup');
+  window.startVisit(selected.dataset.dept||'permanent-makeup');
   const box=$('visualRef');
   box.hidden=false;
   box.replaceChildren(selected.querySelector('img').cloneNode(),(document.documentElement.lang==='ru'?'Пример из галереи · ':'Gallery reference · ')+selected.textContent.trim());
  };
- modal.onclose=()=>$('frame').replaceChildren();
+ if($('prevPhoto'))$('prevPhoto').onclick=()=>{const pool=photos.filter(x=>!x.hidden);display(photos.indexOf(pool[(pool.indexOf(photos[position])+pool.length-1)%pool.length]))};modal.onclose=()=>$('frame').replaceChildren();
 }
 if($('focusarea')){
  const ru=document.documentElement.lang==='ru', t=(a,b)=>ru?b:a;
  const area=$('focusarea'), expand=$('expand');
  const tables=[...document.querySelectorAll('.table')];
- const labels=[...document.querySelectorAll('.gallery a')];
- const preview=$('openFeature');
- let extended=false,selected=0;
+ let extended=false;
  const reset=()=>{extended=false; $('find').oninput();};
- const redraw=()=>{
-  preview.querySelector('img').src=labels[selected].querySelector('img').src;
-  preview.querySelector('img').alt=labels[selected].textContent.trim();
-  labels.forEach((a,i)=>a.setAttribute('aria-pressed',String(i===selected)));
- };
- preview.onclick=()=>{labels[selected].onclick(new MouseEvent('click',{cancelable:true}))};
- labels.forEach((a,i)=>{
-  a.setAttribute('role','button');
-  a.addEventListener('click',e=>{
-    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-    if(i===selected)return;
-    e.stopImmediatePropagation();e.preventDefault();selected=i;redraw();
-  },true);
- });
- redraw();
  area.value='facials';
  for(const el of tables)if(location.hash==='#'+el.id)area.value=el.id;
  area.onchange=()=>{$('find').value='';reset()};
