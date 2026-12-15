@@ -14,7 +14,7 @@ button:disabled{opacity:.5;cursor:default}
 [hidden],dialog,header,footer{display:none!important}
 svg{flex:none}
 .gx-icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
-#giftStudio{--gold:#ffd3a9;--dim:#ead1c9;--rule:#efd3bd4a;--cream:#ffecd8;isolation:isolate;overflow:clip;position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:env(safe-area-inset-top) 5.3% env(safe-area-inset-bottom);background:#20050b url(assets/velvet.webp) center / 100% 100%}
+#giftStudio{--gold:#ffd3a9;--dim:#ead1c9;--rule:#efd3bd4a;--cream:#ffecd8;isolation:isolate;overflow:clip;position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:env(safe-area-inset-top) 5.3% env(safe-area-inset-bottom);background:#20050b linear-gradient(#21040c88,#22050ddb),url(assets/drape1800.webp) center / cover}
 #giftStudio[data-edition=bloom]{--gold:#ffd6bc;--cream:#ffe8dd}
 .light,.air{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .light{background:radial-gradient(ellipse 34% 48% at 27% 47%,#fb9c5852,transparent 84%),linear-gradient(90deg,#0e000400 31%,#0b000347 80%);transition:transform .85s}
@@ -176,3 +176,5 @@ input::placeholder,textarea::placeholder{color:#e7cfc9a6}
 @keyframes glints{0%{opacity:0;transform:translate(0,0)}14%{opacity:.8}100%{opacity:0;transform:translate(var(--a),var(--b)) rotate(233deg) scale(.15)}}
 @media(max-width:385px){.bar{gap:10px}.word .signature svg{width:73px}}
 @media(min-width:871px){[data-stage=movie] .scene{height:min(65svh,960px)}.dedication{top:12%;font-size:min(5.5svh,64px)}}
+
+#giftStudio :is(.air,.burst){display:none}

@@ -29,13 +29,6 @@
   const lines = Array.from({length:29}, (_, i) =>
     '<path d="M' + (138+i*4.2) + ' -8C' + (372-i*1.8) + ' ' + (66-i*3) + ' ' + (50+i*2) + ' ' + (119+i*1.8) + ' ' + (176+i*6) + ' 222"/>'
   ).join('');
-  const artwork = '<div class="fv-art" aria-hidden="true"><div class="fv-stock"><div class="fv-card">'+
-    '<svg viewBox="0 0 344 206" fill="none" stroke="currentColor" stroke-width=".7" preserveAspectRatio="none">'+lines+'</svg>'+
-    '<span>Sense <i>of</i> Beauty</span><strong>20<span>%</span></strong><small>Brooklyn &nbsp; NYC</small></div></div></div>';
-  banner.setAttribute('aria-labelledby','fvHeading');
-  banner.innerHTML = '<div class="wrap fv-layout"><div class="fv-copy"><span class="fv-tag">'+caption+'</span>'+
-    '<h2 id="fvHeading">'+t('20% off your first treatment','Скидка 20% на первую процедуру')+'</h2>'+
-    '<p>'+terms+'</p><button type="button" class="fv-cta" data-first>'+t('Check the offer','Уточнить условия')+arrow+'</button></div>'+artwork+'</div>';
   const box = document.createElement('dialog');
   box.id = 'firstVisitDialog';
   box.setAttribute('aria-labelledby','fvQuestion');
@@ -98,13 +91,4 @@
       window.startVisit(button.dataset.fvKey);
     }
   });
-  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    const art = banner.querySelector('.fv-art');
-    art.addEventListener('pointermove', e => {
-      const bounds = art.getBoundingClientRect();
-      art.style.setProperty('--fv-x', (0.5-(e.clientY-bounds.top)/bounds.height)*16+'deg');
-      art.style.setProperty('--fv-y', ((e.clientX-bounds.left)/bounds.width-0.5)*24+'deg');
-    }, {passive:true});
-    art.onpointerleave = () => {art.style.removeProperty('--fv-x');art.style.removeProperty('--fv-y')};
-  }
 })();

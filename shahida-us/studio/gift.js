@@ -6,14 +6,14 @@ const ru=document.documentElement.lang==='ru',L=(a,b)=>ru?b:a;
 const kind=root.dataset.edition||'line',noir=kind==='noir',line=kind==='line';
 const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
 const themeList=[
- [L('Peony','Пион'),'#530e30','#c33860','#fff2ec','#ffbad1','#ae194b','#f6d9df'],
- [L('Magnolia','Магнолия'),'#fbf9f0','#f6dbcd','#192137','#fffaf5','#7a7796','#e7e6eb'],
- [L('Eclipse','Затмение'),'#151115','#382a27','#ffecce','#f5c283','#986334','#ddc8ae'],
- [L('Camellia','Камелия'),'#430611','#bc002a','#fffbef','#ffd1c9','#ac1230','#efdbd3']
+ [L('Rose','Роза'),'#530e30','#c33860','#fff2ec','#ffbad1','#ae194b','#f6d9df'],
+ [L('Ivory','Айвори'),'#fbf9f0','#f6dbcd','#192137','#fffaf5','#7a7796','#e7e6eb'],
+ [L('Espresso','Эспрессо'),'#151115','#382a27','#ffecce','#f5c283','#986334','#ddc8ae'],
+ [L('Bordeaux','Бордо'),'#430611','#870e27','#fffbef','#ffd1c9','#ac1230','#efdbd3']
 ];
 const recipient=L('For you','Для вас'),sample=L('SAMPLE ONLY','ОБРАЗЕЦ'),currency=L('Gift card','Сертификат');
 const wishes=[L('A little time just for you.','Пусть это будет время только для тебя.'),L('Happy birthday! Enjoy a day of your own.','С днём рождения! Побалуй себя тем, о чём давно мечтала.'),L('Thank you for being there for me.','Спасибо, что ты рядом.'),L('With love, just because.','Просто так. С любовью!')];
-const first=()=>({amt:150,look:line?3:noir?2:1,step:0,name:'',from:'',wish:0,text:'',mode:0,ref:0});
+const first=()=>({amt:150,look:3,step:0,name:'',from:'',wish:0,text:'',mode:0,ref:0});
 let state=first(),back=false,grab=null;
 const storeKey='sense:gift13:'+kind;
 try{
@@ -29,64 +29,19 @@ const W=1500,H=900;
 const canvas=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
 const metal=(d,x1,y1,x2,y2,col)=>{const r=d.createLinearGradient(x1,y1,x2,y2);col.forEach((v,i)=>r.addColorStop(i/(col.length-1),v));return r};
 function bg(i,rear=false){
- const c=canvas(),d=c.getContext('2d'),[,lo,hi,ink,light,mid]=themeList[i];
- const grad=(x0,y0,x1,y1,colors)=>metal(d,x0,y0,x1,y1,colors);
- const metallic=i===1?['#93574b','#ac6a47','#ce865d','#73392a','#b6744d']:['#a46544','#fde3c4','#d59668','#fffadc','#c18454','#fff8ce'];
- const foil=grad(240,50,1360,820,metallic);
- d.fillStyle=grad(0,0,W,H,[lo,hi,lo]);d.fillRect(0,0,W,H);
- d.save();
- if(rear){d.globalAlpha=.18;d.translate(630,530);d.scale(.82,.82)}
- const centerX=i===0?1270:1190;
- d.translate(centerX,410);
- if(i===2){
-  for(let j=0;j<23;j++){
-   d.save();d.rotate(j*.143);
-   d.beginPath();d.ellipse(56,0,540-j*3,365-j*1.45,.4,0,2*Math.PI);
-   d.strokeStyle=grad(-380,-420,310,350,metallic);d.lineWidth=j%6===1?7:1.6;d.stroke();d.restore()
-  }
-  for(let j=0;j<400;j++){
-   let r=248+160*Math.pow(Math.sin(7*j),2);let a=37*j;
-   d.fillStyle=foil;d.beginPath();d.arc(Math.cos(a)*r,Math.sin(a)*r,1+j%3,0,7);d.fill()
-  }
-  const halo=d.createRadialGradient(0,0,0,0,0,304);
-  ['#fffcda','#ffedc8','#f1ae67','#b26832','#452615'].forEach((s,j)=>halo.addColorStop(j/4,s));
-  d.fillStyle=halo;d.beginPath();d.arc(0,0,241,0,7);d.fill();
-  d.fillStyle=grad(-160,-210,190,260,['#644132','#201718','#100d11']);d.beginPath();d.arc(-33,-11,219,0,7);d.fill();
- }else{
-  const petals=i===3?['#35000e','#79001c','#db1837','#fd8680','#ab072a','#41000e']:i===1?['#c4998a','#f3cebf','#fffefb','#fff6f0','#f0c4af','#bd968c']:['#611a34','#9b3750','#e8858e','#ffddc4','#bd5f75','#641631'];
-  const count=i===0?9:i===1?7:6;
-  for(let y=0;y<5;y++){
-   for(let j=0;j<count;j++){
-    const r=(i===0?662:552)*Math.pow(.715,y),dx=r*(i===0?.4:.32);
-    d.save();d.rotate((j/count+.05*y)*Math.PI*2+(i===1?.4:.05));d.scale(dx/170,r/500);
-    d.beginPath();d.moveTo(-3,2);
-    d.bezierCurveTo(-155,-108,-298,-393,-124,-477);
-    d.bezierCurveTo(29,-549,225,-431,143,-246);
-    d.bezierCurveTo(104,-144,57,-85,-3,2);d.closePath();
-    d.fillStyle=grad(-223,-271,158,-356,petals);d.shadowColor='#2a000943';d.shadowBlur=29;d.shadowOffsetY=13;d.fill();d.shadowColor='transparent';
-    d.strokeStyle=grad(-205,-499,87,-10,metallic);d.lineWidth=3;d.stroke();
-    d.clip();d.globalAlpha*=i===1?.4:.58;
-    for(let z=-52;z<=52;z++){
-     d.beginPath();d.moveTo(0,8);d.bezierCurveTo(z*1.5-88,-86,z*4-93,-248,z*5.6,-537);d.lineWidth=z%4===0?1.9:.85;d.stroke()
-    }
-    d.restore()
-   }
-  }
-  const pearl=d.createRadialGradient(-22,-28,1,0,0,73);
-  ['#fff','#f2d4b1','#a65e3b','#fdeccd'].forEach((c,k)=>pearl.addColorStop([0,.45,.87,1][k],c));
-  d.fillStyle=pearl;d.beginPath();d.arc(0,0,72,0,7);d.fill()
- }
- d.restore();
+ const c=canvas(),d=c.getContext('2d'),[,lo,hi]=themeList[i];
+ d.fillStyle=metal(d,0,180,W,760,[lo,hi,lo]);d.fillRect(0,0,W,H);
+ const foil=i===1?['#834a2f','#b26d45','#9c5942','#814129']:['#ce936c','#fde8bf','#c68250','#ffedce','#f5c597'];
+ d.strokeStyle=metal(d,100,100,1320,840,foil);d.globalAlpha=.74;d.lineWidth=2;d.strokeRect(38,38,W-76,H-76);
  if(!rear){
-  d.fillStyle=grad(430,0,899,0,[lo+'ef',lo+'b9',lo+'00']);d.fillRect(0,0,950,H);
-  d.fillStyle=grad(0,646,0,900,[lo+'00',lo+'ea']);d.fillRect(0,646,W,260);
+  d.translate(905,70);d.scale(9,9);
+  d.strokeStyle=metal(d,0,5,40,77,foil);
+  d.globalAlpha=1;d.lineWidth=1.12;d.lineCap='round';
+  d.shadowColor='#20010766';d.shadowOffsetY=3;d.shadowBlur=5;
+  d.stroke(new Path2D('M46 9C50-8 13 9 6 26c-5 14 37 7 23 31C19 73 1 82 6 71c5-11 20-21 39-31'));
  }
- d.strokeStyle=foil;d.lineWidth=2;d.beginPath();d.roundRect(25,25,W-50,H-50,38);d.stroke();
- d.fillStyle=foil;d.fillRect(91,rear?163:591,rear?1318:530,2);
- if(rear)d.fillRect(91,740,1318,2);
- return c
+ return c;
 }
-
 const cache=new Map();
 function base(i,b){const key=i+'-'+b;if(!cache.has(key))cache.set(key,bg(i,b));return cache.get(key)}
 function draw(c,i,b,mini=false){
@@ -135,7 +90,7 @@ const playIcon='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="tru
 root.innerHTML='<div class="light"></div><div class="air" aria-hidden="true"></div>'+
 '<div class="bar"><div class="word"></div><div class="hair"><i></i></div><div class="tongue"></div><a class="exit" href="./" aria-label="'+L('Back to the studio','Вернуться в студию')+'"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path d="m5 5 14 14M19 5 5 19"/></svg></a></div>'+
 '<div class="show"><section class="view">'+
-'<button class="scene" type="button"><div class="visual"></div><div class="standin"><img src="'+(ru?'../':'')+'assets/coffret.webp" alt=""><div class="duplex"><canvas class="gx-front" width="1500" height="900"></canvas><canvas class="gx-back" width="1500" height="900"></canvas></div></div></button>'+
+'<button class="scene" type="button"><div class="visual"></div><div class="standin"><img src="'+(ru?'../':'')+'assets/box-red.webp" alt=""><div class="duplex"><canvas class="gx-front" width="1500" height="900"></canvas><canvas class="gx-back" width="1500" height="900"></canvas></div></div></button>'+
 '<div class="tools"><button class="gx-flip">'+ic('flip')+'<span></span></button><button class="preview">'+playIcon+L('Play unboxing','Смотреть вручение')+'</button></div></section>'+
 '<section class="intro"><div class="tag">'+L('Digital gift card','Подарочный сертификат')+'</div><h1>'+L('Give the gift <em>of time.</em>','Подарите <em>время для себя</em>')+'</h1><p>'+L('Choose the amount and design, then write a few words just for them.','Выберите сумму и дизайн, добавьте имя и несколько тёплых слов.')+'</p>'+
 '<button class="begin">'+L('Create a gift','Собрать подарок')+ic('arrow')+'</button><button class="play">'+playIcon+L('Play unboxing','Смотреть вручение')+'</button></section>'+
@@ -339,7 +294,7 @@ const preset=Number(new URLSearchParams(location.search).get('amount'));
 if(state.step===0&&state.amt===150&&preset>0&&preset<=9999&&Number.isInteger(preset))state.amt=preset;
 stage('intro');render();
 try{
- engine=SenseFilm.cinema($('.visual'),$('.gx-front'),$('.gx-back'),srcLogo.querySelector('path').getAttribute('d'),kind,reduced);
+ engine=SenseFilm.cinema($('.visual'),$('.gx-front'),$('.gx-back'),srcLogo.querySelector('path').getAttribute('d'),'line',reduced);
  scene.classList.add('hasModel');
 }catch(e){$('.visual').replaceChildren()}
 if(preset||state.resumed)begin(true);

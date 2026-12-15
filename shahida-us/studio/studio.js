@@ -84,42 +84,6 @@ if(photos.length){
  };
  if($('prevPhoto'))$('prevPhoto').onclick=()=>{const pool=photos.filter(x=>!x.hidden);display(photos.indexOf(pool[(pool.indexOf(photos[position])+pool.length-1)%pool.length]))};modal.onclose=()=>$('frame').replaceChildren();
 }
-if($('focusarea')){
- const ru=document.documentElement.lang==='ru', t=(a,b)=>ru?b:a;
- const area=$('focusarea'), expand=$('expand');
- const tables=[...document.querySelectorAll('.table')];
- let extended=false;
- const reset=()=>{extended=false; $('find').oninput();};
- area.value='facials';
- for(const el of tables)if(location.hash==='#'+el.id)area.value=el.id;
- area.onchange=()=>{$('find').value='';reset()};
- $('find').addEventListener('input',()=>extended=false);
- $('compare').setAttribute('aria-expanded','false');
- expand.onclick=()=>{
-   extended=!extended;
-   $('find').oninput();
-   if(!extended)$('services').scrollIntoView({block:'start'});
- };
- window.smallList=term=>{
-  const limit=extended?Infinity:5;
-  let total=0;
-  for(const table of tables){
-    if(!term&&table.id!==area.value){table.hidden=true;continue}
-    const hits=[...table.querySelectorAll('button:not([hidden])')];
-    hits.forEach(row=>{row.hidden=++total>limit});
-    table.hidden=!hits.some(row=>!row.hidden);
-    table.querySelectorAll('.subhead').forEach(h=>h.hidden=!!term||h.nextElementSibling.hidden);
-    const note=table.querySelector('.footnote');
-    if(note)note.hidden=table.querySelector('[data-visit="technology-5"]').hidden;
-  }
-  expand.hidden=total<=5;
-  expand.setAttribute('aria-expanded',String(extended));
-  expand.textContent=extended?t('Show less','Свернуть'):t('Show more treatments','Показать ещё процедуры');
-  if(!extended)expand.onclick=()=>{extended=true;$('find').oninput()};
-  if(extended)expand.onclick=()=>{extended=false;$('find').oninput();$('services').scrollIntoView()};
- };
-}
-
 const search=$('find');
 if(search){
  const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/[-·/]/g,' ').trim();
@@ -144,7 +108,7 @@ if(search){
   }
   clear.hidden=!term;
   if(categories)categories.hidden=!!term;
-  if($('focusarea'))window.smallList(term);
+
   status.textContent=!term?'':count?(localized?'Найдено · ':'Matches · ')+count:(localized?'Совпадений нет. Попробуйте одно слово или выберите консультацию.':'No matches. Try one word or choose a consultation.');
  }
  const tempKey='sense-lang-'+location.pathname.replace('/ru/','/');
@@ -200,7 +164,7 @@ if($('compare')){
   }
   $('compare').onclick=()=>{
     if(inline&&!panel.hidden){panel.close();return}
-    const preferred=rows.filter(row=>!row.hidden&&!row.closest('.table').hidden);
+    const preferred=rows.filter(row=>row.getClientRects().length && !row.closest('details:not([open])'));
     selects.forEach((select,i)=>{
       select.selectedIndex=rows.indexOf(preferred[i]||rows.find(r=>r!==preferred[0]&&r!==rows[selects[0].selectedIndex])||rows[i]);
       select.onchange();
