@@ -1,0 +1,107 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const menu=$('nav'), visit=$('visit'), group=$('group'), treatment=$('treatment');
+const procedures=Array.from(treatment.options);
+function updateProcedures(){
+  treatment.replaceChildren(...procedures.filter(o=>!o.dataset.group || o.dataset.group===group.value));
+  treatment.selectedIndex=0;
+}
+function review(on){
+  $('steps').hidden=on;
+  $('summary').hidden=!on;
+  if(on){
+    const chosen=[group,treatment,$('language')].map(el=>el.selectedOptions[0].text);
+    if($('first').checked)chosen.push($('first').parentElement.textContent);
+    $('request').textContent=chosen.join('\n');
+  }
+}
+function show(dialog){
+  document.querySelector('dialog[open]')?.close();
+  dialog.showModal();
+  dialog.scrollTop=0;
+}
+$('menu').onclick=()=>{show(menu);$('menu').setAttribute('aria-expanded','true')};
+menu.onclose=()=>$('menu').setAttribute('aria-expanded','false');
+document.querySelectorAll('dialog').forEach(d=>{
+  d.addEventListener('click',e=>{
+    if(e.target.closest('[data-close],a')) d.close();
+    if(e.target===d){
+      const box=d.getBoundingClientRect();
+      if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)d.close();
+    }
+  });
+});
+$('ask').onclick=()=>show($('help'));
+group.onchange=updateProcedures;
+document.querySelectorAll('[data-visit]').forEach(button=>button.onclick=()=>{
+  let key=button.dataset.visit;
+  group.value=key.replace(/-\d+$/,'')||'general';
+  updateProcedures();
+  if(key && procedures.some(o=>o.value===key))treatment.value=key;
+  review(false);
+  show(visit);
+});
+$('review').onclick=()=>{review(true);$('change').focus()};
+$('change').onclick=()=>{review(false);group.focus()};
+function setLanguageLink(){
+  const a=document.querySelector('[data-switch]');
+  a.hash=location.hash;
+}
+setLanguageLink();
+addEventListener('hashchange',setLanguageLink);
+document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>show($('help')));
+const photos=Array.from(document.querySelectorAll('.gallery a'));
+if(photos.length){
+ const modal=$('photo'),status=modal.querySelector('[role=status]');
+ let position=0;
+ function display(i){
+  position=i;
+  const source=photos[i], img=new Image();
+  const ru=document.documentElement.lang==='ru';
+  $('photoTitle').textContent=source.textContent.trim()+' · '+(i+1)+' / '+photos.length;
+  modal.querySelector('a').href=source.href;
+  status.textContent=ru?'Загружаем фото студии…':'Loading studio photo…';
+  img.alt=source.textContent;
+  img.referrerPolicy='no-referrer';
+  img.onload=()=>{if(img.isConnected)status.textContent=''};
+  img.onerror=()=>{if(img.isConnected){status.textContent=ru?'Фото не загрузилось. Откройте оригинал.':'Photo unavailable. Try the original.';img.remove()}};
+  $('frame').replaceChildren(img);
+  img.src=source.href;
+ }
+ photos.forEach((a,i)=>a.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();display(i);show(modal);
+ });
+ $('nextPhoto').onclick=()=>display((position+1)%photos.length);
+ modal.onclose=()=>$('frame').replaceChildren();
+}
+const search=$('find');
+if(search){
+ const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/[-·/]/g,' ').trim();
+ const status=document.querySelector('.count'),clear=$('clear');
+ const tableRows=Array.from(document.querySelectorAll('.table button'));
+ const localized=document.documentElement.lang==='ru';
+ const langLink=document.querySelector('[data-switch]');
+ const categories=document.querySelector('.brief .cats');
+ function filter(){
+  const term=clean(search.value);
+  let count=0;
+  for(const row of tableRows){
+    const haystack=clean(row.textContent+' '+row.dataset.keys);
+    row.hidden=!term.split(/\s+/).every(w=>haystack.includes(w));
+    if(!row.hidden)count++;
+  }
+  for(const section of document.querySelectorAll('.table')){
+    section.hidden=!section.querySelector('button:not([hidden])');
+    section.querySelectorAll('.subhead').forEach(h=>h.hidden=!!term);
+    const note=section.querySelector('.footnote');
+    if(note)note.hidden=section.querySelector('[data-visit="technology-5"]').hidden;
+  }
+  clear.hidden=!term;
+  categories.hidden=!!term;
+  status.textContent=!term?'':count?(localized?'Найдено · ':'Matches · ')+count:(localized?'Совпадений нет. Попробуйте одно слово или выберите консультацию.':'No matches. Try one word or choose a consultation.');
+ }
+ search.oninput=filter;
+ clear.onclick=()=>{search.value='';filter();search.focus()};
+ filter();
+}
