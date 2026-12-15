@@ -101,7 +101,7 @@ if($('focusarea')){
    if(!extended)$('services').scrollIntoView({block:'start'});
  };
  window.smallList=term=>{
-  const limit=extended?15:5;
+  const limit=extended?Infinity:5;
   let total=0;
   for(const table of tables){
     if(!term&&table.id!==area.value){table.hidden=true;continue}
@@ -115,12 +115,8 @@ if($('focusarea')){
   expand.hidden=total<=5;
   expand.setAttribute('aria-expanded',String(extended));
   expand.textContent=extended?t('Show less','Свернуть'):t('Show more treatments','Показать ещё процедуры');
-  if(total>15&&extended){
-    expand.textContent=t('Open all prices','Открыть весь прайс');
-    expand.onclick=()=>{location.assign('prices.html')};
-  }
   if(!extended)expand.onclick=()=>{extended=true;$('find').oninput()};
-  if(extended&&total<=15)expand.onclick=()=>{extended=false;$('find').oninput();$('services').scrollIntoView()};
+  if(extended)expand.onclick=()=>{extended=false;$('find').oninput();$('services').scrollIntoView()};
  };
 }
 
