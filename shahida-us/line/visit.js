@@ -75,7 +75,8 @@
       e.preventDefault();
       document.querySelector('dialog[open]')?.close();
       box.showModal();
-      showGroups();
+      const group = groups.find(g=>g.key===(trigger.dataset.interest||document.body.dataset.category));
+      if(group)showGroup(group);else showGroups();
     });
   });
   part('.fv-close').onclick = () => box.close();

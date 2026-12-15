@@ -143,3 +143,53 @@ if(search){
  };
  document.getElementById('review').addEventListener('click',()=>n.textContent=label);
 })();
+
+if($('compare')){
+  const ru=document.documentElement.lang==='ru';
+  const t=(en,rus)=>ru?rus:en;
+  const inline=$('inlineDuo');const panel=document.createElement(inline?'section':'dialog');
+  panel.id='duo';if(inline){panel.hidden=true;panel.close=()=>{panel.hidden=true;$('compare').setAttribute('aria-expanded','false')}}
+  panel.setAttribute('aria-labelledby','duotitle');
+  const top=document.querySelector('#visit .dtop').cloneNode(true);
+  top.querySelector('h2').id='duotitle';
+  top.querySelector('h2').textContent=t('Compare prices','Сравнить цены');
+  top.querySelector('button').onclick=()=>panel.close();
+  const note=document.createElement('p');
+  note.className='note';
+  note.textContent=t('Compare two services. Check whether a price is per unit, syringe or hour before booking.','Выберите две процедуры. Обратите внимание на цены за единицу, шприц или час.');
+  panel.append(top,note);
+  (inline||document.body).append(panel);
+  const rows=[...document.querySelectorAll('.table button')];
+  const selects=[];
+  for(const i of [0,1]){
+    const pair=document.createElement('div');
+    pair.className='pair';
+    const label=document.createElement('label');
+    label.textContent=t('Treatment ','Процедура ')+(i+1);
+    const pick=document.createElement('select');
+    const price=document.createElement('p');
+    const name=document.createElement('div');
+    const plan=document.createElement('button');
+    plan.className='line';
+    plan.textContent=t('Choose for my visit','Выбрать для записи');
+    rows.forEach((row,j)=>pick.add(new Option(row.querySelector('span').textContent,j)));
+    pick.onchange=()=>{
+      const row=rows[pick.selectedIndex];
+      price.textContent=row.querySelector('strong').textContent;
+      name.textContent=row.querySelector('span').textContent;
+      plan.onclick=()=>{panel.close();window.startVisit(row.dataset.visit)};
+    };
+    label.append(pick);pair.append(label,name,price,plan);panel.append(pair);
+    selects.push(pick);
+  }
+  $('compare').onclick=()=>{
+    if(inline&&!panel.hidden){panel.close();return}
+    const preferred=rows.filter(row=>!row.hidden&&!row.closest('.table').hidden);
+    selects.forEach((select,i)=>{
+      select.selectedIndex=rows.indexOf(preferred[i]||rows.find(r=>r!==preferred[0]&&r!==rows[selects[0].selectedIndex])||rows[i]);
+      select.onchange();
+    });
+    if(inline){panel.hidden=false;$('compare').setAttribute('aria-expanded','true');panel.scrollIntoView({block:'nearest'})}else show(panel);
+  };
+  if(!inline)panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)panel.close()}};
+}
