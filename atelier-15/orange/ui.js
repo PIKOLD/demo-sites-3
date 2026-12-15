@@ -18,7 +18,7 @@ if($('[data-copy]'))$('[data-copy]').onclick=async()=>{
 };
 function selectChoice(el,chosen){$$('button',el).forEach(b=>b.setAttribute('aria-pressed',String(b===chosen)))}
 const scene=$('[data-scene]');function refresh(){scene?.dispatchEvent(new Event('render'))}
-if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){scene.classList.add('fallback');return}
+if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){const local=document.createElement('script');local.src='offline.js';local.onerror=()=>scene.classList.add('fallback');document.head.append(local);return}
  import('./model.js').catch(()=>scene.classList.add('fallback'))}},{rootMargin:'320px'});io.observe(scene)}
 if(!reduce){
  const layers=$$('[data-drift]');let tick=false;
@@ -43,9 +43,12 @@ if(scene){
  const p=params.get('place');if(Array.from(controls.elements.place.options).some(o=>o.value===p))controls.elements.place.value=p;
  controls.oninput=apply;apply()
  }
+ let goal=.97,anim;
  flip.onclick=()=>{
- const current=+(scene.dataset.open||.83),goal=current>.1?0:.83;scene.dataset.open=String(goal);
- $('span',flip).textContent=goal?'Закрыть створку':'Открыть створку';refresh()
+ const current=+(scene.dataset.open||.97),start=performance.now();goal=goal?0:.97;
+ $('span',flip).textContent=goal?'Закрыть створку':'Открыть створку';cancelAnimationFrame(anim);
+ function move(t){const f=reduce?1:Math.min(1,(t-start)/550);scene.dataset.open=String(current+(goal-current)*(.5-.5*Math.cos(f*Math.PI)));scene.dispatchEvent(new Event('pose'));if(f<1)anim=requestAnimationFrame(move)}
+ move(start)
  }
 }
 $$('[data-watch]').forEach(b=>b.onclick=()=>{selectChoice(b.parentNode,b);$$('[data-case]').forEach(entry=>entry.hidden=b.dataset.watch!=='all'&&b.dataset.watch!==entry.dataset.case)});

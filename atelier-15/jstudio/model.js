@@ -25,6 +25,7 @@ function mount(build,orient,dist){
  function draw(t){busy=0;if(dirty){clear();build();dirty=false}
  let a=reduced?1:Math.min(1,(t-start)/1800);cam.position.z=dist()/Math.min(1,cam.aspect);
  orient(yaw,tilt,(1-a)**3);r.render(scene,cam);el.classList.add('ready');if(a<1)order()}
+ el.addEventListener('pose',order);
  el.addEventListener('render',()=>{dirty=true;order()});
  el.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,tilt];el.setPointerCapture(e.pointerId)};
  el.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.011;tilt=Math.max(-.6,Math.min(.6,drag[3]+(e.clientY-drag[1])*.008));order()};
@@ -43,7 +44,31 @@ function cut(rad,height,color){
  face([0,.41*height,0],a,b,i*3);face(a,b,v,i+1);face(a,u,v,i*5);face(u,v,p,i+2);face(p,q,v,i*3+2);face(p,q,[0,-.62*height,0],i*5+4)
  }
  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
- return new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,roughness:.09,metalness:.28,envMapIntensity:1.15}))
+ if(rad<.3)return new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide,roughness:.09,metalness:.28,envMapIntensity:1.15}));
+ const gem=new T.ShaderMaterial({
+ side:T.DoubleSide,uniforms:{hue:{value:new T.Color(color)}},
+ vertexShader:`varying vec3 P;varying vec3 N;varying vec3 V;
+ void main(){P=position;N=normalMatrix*normal;V=(modelViewMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*vec4(V,1.);}
+ `,fragmentShader:`varying vec3 P;varying vec3 N;varying vec3 V;uniform vec3 hue;
+ float h(vec2 u){return fract(sin(dot(u,vec2(35.41,17.3)))*314.147);}
+ void main(){
+ vec3 eye=normalize(V),n=normalize(N);n=faceforward(n,eye,n);vec3 ray=reflect(eye,n);
+ float polar=atan(P.x,P.z)*2.54648;float rad=length(P.xz)*1.595;
+ float bend=polar+(sin(polar*3.14159)*.29)+rad*1.18+ray.x*.43;
+ float shift=abs(fract(bend)-.5);
+ float k=floor(bend*2.0)+floor((rad+shift*.33)*4.5)*16.;
+ float depth=h(vec2(k,17.));
+ float flash=sin(depth*29.+dot(ray,vec3(6.,5.,6.)));
+ float fres=pow(1.-abs(dot(n,eye)),3.);
+ vec3 light=mix(hue,vec3(.57,.8,1.),.065)*(0.035+depth*depth*2.45)*(.68+.51*flash);
+ light+=vec3(.56,.84,1.)*smoothstep(.75,1.,flash)*.46;
+ light+=vec3(1.)*(.68*fres+.95*pow(max(0.,dot(ray,normalize(vec3(.31,.45,.9)))),33.));
+ light+=vec3(1.)*.17*smoothstep(.98,1.,sin((polar+rad)*6.283))*rad;
+ light*=.53+.42*smoothstep(-.1,.78,ray.y+.52);
+ gl_FragColor=vec4(light,1.);
+ #include <colorspace_fragment>
+ }`});
+ return new T.Mesh(geo,gem)
 }
 function ring(){
  const {metal:gold='0',stone='0',shape='0',width='2.4'}=el.dataset;

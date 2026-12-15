@@ -18,7 +18,7 @@ if($('[data-copy]'))$('[data-copy]').onclick=async()=>{
 };
 function selectChoice(el,chosen){$$('button',el).forEach(b=>b.setAttribute('aria-pressed',String(b===chosen)))}
 const scene=$('[data-scene]');function refresh(){scene?.dispatchEvent(new Event('render'))}
-if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){scene.classList.add('fallback');return}
+if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){const local=document.createElement('script');local.src='offline.js';local.onerror=()=>scene.classList.add('fallback');document.head.append(local);return}
  import('./model.js').catch(()=>scene.classList.add('fallback'))}},{rootMargin:'320px'});io.observe(scene)}
 if(!reduce){
  const layers=$$('[data-drift]');let tick=false;
@@ -48,3 +48,7 @@ if(scene){
 }
 $$('[data-jewel]').forEach(b=>b.onclick=()=>{const p=b.closest('article');message('Здравствуйте, Владимир! Интересует '+b.dataset.jewel+'. Пример в вашей галерее — '+$('.ref',p).href+'. Можно обсудить материалы, стоимость и сроки?');$('#result').scrollIntoView()});
 if($('.gallery')){message('Здравствуйте, Владимир! Хочу обсудить индивидуальный заказ. Как начать работу над эскизом?')}
+if($('[data-stone]')){
+ const btn=$('[data-stone]'),pic=$('.royal img');let set=false;
+ btn.onclick=()=>{set=!set;btn.setAttribute('aria-pressed',String(set));pic.src='img/j426-'+(set?'180':'120')+'.webp';pic.alt=set?'Танзанит в оправе из белого золота':'Мастер проверяет оправу перед установкой камня';btn.firstChild.nodeValue=set?'Показать оправу ':'Показать с камнем ';if(!reduce)pic.animate([{opacity:.65},{opacity:1}],{duration:500})}
+}

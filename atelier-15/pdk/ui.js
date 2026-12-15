@@ -18,7 +18,7 @@ if($('[data-copy]'))$('[data-copy]').onclick=async()=>{
 };
 function selectChoice(el,chosen){$$('button',el).forEach(b=>b.setAttribute('aria-pressed',String(b===chosen)))}
 const scene=$('[data-scene]');function refresh(){scene?.dispatchEvent(new Event('render'))}
-if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){scene.classList.add('fallback');return}
+if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){const local=document.createElement('script');local.src='offline.js';local.onerror=()=>scene.classList.add('fallback');document.head.append(local);return}
  import('./model.js').catch(()=>scene.classList.add('fallback'))}},{rootMargin:'320px'});io.observe(scene)}
 if(!reduce){
  const layers=$$('[data-drift]');let tick=false;
@@ -31,10 +31,15 @@ if(scene){
  function calculate(){
  const data=Object.fromEntries(new FormData(model)),w=+data.width,l=+data.length,f=+data.floors;
  Object.assign(scene.dataset,data);
- $('#area').textContent=w*l;$('#perimeter').textContent=2*(w+l);$('#total').textContent=w*l*f;$('#wd').textContent=w+' м';$('#ln').textContent=l+' м';$('#fig').textContent=w+' × '+l+' м';refresh();
- message('Здравствуйте! Планирую '+types[data.type]+' '+w+' × '+l+' м. Материал стен — '+names[data.material]+'. Этажей — '+f+'.\nПлощадь застройки по внешнему контуру — '+w*l+' м², периметр — '+2*(w+l)+' м.\nИнтересует '+data.work+'. Какие данные об участке вам нужны, чтобы оценить сроки и стоимость?')
+ $('#area').textContent=String(w*l).replace('.',',');$('#perimeter').textContent=2*(w+l);$('#total').textContent=String(w*l*f).replace('.',',');$('#wd').textContent=String(w).replace('.',',')+' м';$('#ln').textContent=String(l).replace('.',',')+' м';$('#fig').textContent=String(w).replace('.',',')+' × '+String(l).replace('.',',')+' м';refresh();
+ message('Здравствуйте! Планирую '+types[data.type]+' '+String(w).replace('.',',')+' × '+String(l).replace('.',',')+' м. Материал стен — '+names[data.material]+'. Этажей — '+f+'.\nПлощадь застройки по внешнему контуру — '+$('#area').textContent+' м², периметр — '+2*(w+l)+' м.\nРаботы — '+data.work.toLowerCase()+'. Какие данные об участке вам нужны, чтобы оценить сроки и стоимость?')
  }
  model.oninput=calculate;model.onreset=()=>setTimeout(calculate,0);calculate()
 }
 $$('[data-filter]').forEach(b=>b.onclick=()=>{selectChoice(b.parentElement,b);$$('article[data-key]').forEach(a=>a.hidden=b.dataset.filter!=='all'&&a.dataset.key!==b.dataset.filter)});
 
+if($('#cases')&&!reduce){
+ let pending=false;
+ const drawProgress=()=>{const progress=Math.min(1,scrollY/Math.max(1,innerHeight));$('.phero').style.setProperty('--zoom',1+progress*.095);$('#cases').style.setProperty('--progress',Math.min(1,progress*1.5));pending=false};
+ addEventListener('scroll',()=>{if(!pending){requestAnimationFrame(drawProgress);pending=true}},{passive:true});drawProgress()
+}

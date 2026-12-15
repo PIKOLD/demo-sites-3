@@ -18,7 +18,7 @@ if($('[data-copy]'))$('[data-copy]').onclick=async()=>{
 };
 function selectChoice(el,chosen){$$('button',el).forEach(b=>b.setAttribute('aria-pressed',String(b===chosen)))}
 const scene=$('[data-scene]');function refresh(){scene?.dispatchEvent(new Event('render'))}
-if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){scene.classList.add('fallback');return}
+if(scene){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();if(location.protocol==='file:'){const local=document.createElement('script');local.src='offline.js';local.onerror=()=>scene.classList.add('fallback');document.head.append(local);return}
  import('./model.js').catch(()=>scene.classList.add('fallback'))}},{rootMargin:'320px'});io.observe(scene)}
 if(!reduce){
  const layers=$$('[data-drift]');let tick=false;

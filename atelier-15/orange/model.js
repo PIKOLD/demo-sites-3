@@ -25,6 +25,7 @@ function mount(build,orient,dist){
  function draw(t){busy=0;if(dirty){clear();build();dirty=false}
  let a=reduced?1:Math.min(1,(t-start)/1800);cam.position.z=dist()/Math.min(1,cam.aspect);
  orient(yaw,tilt,(1-a)**3);r.render(scene,cam);el.classList.add('ready');if(a<1)order()}
+ el.addEventListener('pose',order);
  el.addEventListener('render',()=>{dirty=true;order()});
  el.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,tilt];el.setPointerCapture(e.pointerId)};
  el.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.011;tilt=Math.max(-.6,Math.min(.6,drag[3]+(e.clientY-drag[1])*.008));order()};
@@ -43,6 +44,7 @@ ctx.fillStyle='#ffffff50';ctx.beginPath();ctx.moveTo(0,610);ctx.lineTo(650,151);
 const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;
 let leaf,baseRotation=1;
 function windowModel(){
+ leaf=null;
  const w=Number(el.dataset.w||156)/52,h=Number(el.dataset.h||152)/52,n=Number(el.dataset.n||2),sash=Number(el.dataset.sash??1),isDark=el.dataset.tone==='1';
  depth=Math.max(w+.6,h+.44)*2.65;side=w/n;
  const pvc=metal(isDark?0x323940:0xfbf9f3,.14,.32),seal=metal(0x3d494e),joint=metal(isDark?0x111921:0xb9bbbc),glass=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide}),shiny=metal(0xf6f2ed,.4,.2),dark=metal(0x596572);
@@ -61,8 +63,8 @@ function windowModel(){
  const parent=new T.Group();group.add(parent);
  const hinge=i===0?-1:1,opening=i===sash,xx=opening?-hinge*side*.5:0;
  parent.position.set(x-xx,0,.08);
- if(opening){leaf=parent;baseRotation=hinge;parent.rotation.y=hinge*Number(el.dataset.open||.83);
- for(let k of [-1,1])rod(.034,.19,shiny,0,k*(h/2-.31),.17,parent)
+ if(opening){leaf=parent;baseRotation=hinge;parent.rotation.y=hinge*Number(el.dataset.open||.97);
+ for(let k of [-1,1])rod(.034,.19,shiny,-hinge*.037,k*(h/2-.31),.018,parent)
  }
  frame(xx,0,0,side-.14,h-.18,.106,.17,pvc,parent);
  frame(xx,0,-.02,side-.34,h-.38,.025,.08,seal,parent);
@@ -73,4 +75,4 @@ function windowModel(){
  }
  }
 }
-mount(windowModel,(y,x,a)=>{group.rotation.set(.105+x,-.26+y-a*.29,.014);if(leaf)leaf.rotation.y=baseRotation*Number(el.dataset.open||.83)*(1-a)},()=>depth);
+mount(windowModel,(y,x,a)=>{group.rotation.set(.155+x,-.115+y-a*.29,.014);if(leaf)leaf.rotation.y=baseRotation*Number(el.dataset.open||.97)*(1-a)},()=>depth);
