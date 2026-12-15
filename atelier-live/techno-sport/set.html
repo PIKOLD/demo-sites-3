@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru" data-type="place"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="page-type" content="place"><meta name="page-kind" content="place"><meta name="site-kind" content="other">
+<title>Собрать комплект на воду — Техно-Спорт</title><meta name="description" content="Сопоставьте паспорт лодки с параметрами мотора и соберите вопрос о совместимости для магазина.">
+<meta property="og:title" content="Собрать комплект на воду — Техно-Спорт"><meta property="og:type" content="website"><meta property="og:description" content="Сопоставьте паспорт лодки с параметрами мотора и соберите вопрос о совместимости для магазина."><meta property="og:image" content="img/2.jpg">
+<meta name="theme-color" content="#f5f3eb"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body class="p-set" data-tg="slava_moreman"><a class="skip" href="#top">К содержанию</a>
+<header><div class="deck"><a href="index.html" class="logo"><img src="icon.svg" alt="">Техно-Спорт</a><nav id="links" aria-label="Основное меню"><a href="catalog.html">Каталог</a><a href="set.html" aria-current="page">Комплект</a><a href="service.html">Сервис</a><a href="shore.html">Мототехника</a><a href="contacts.html">Магазин</a></nav><a class="tel" href="tel:+79856650868">+7 985 665‑08‑68</a><button class="menu" aria-controls="links" aria-expanded="false">Меню</button></div></header><main id="top"><section class="heading deck" data-enter><div class="buoy">Лодка и мотор</div><h1>Комплект на воду</h1><p>Начните с того, что у вас есть. Если паспорт не под рукой, пропустите технические поля и уточните их у специалиста.</p></section>
+<section class="deck planner space short"><form data-message="Подберите, пожалуйста, технику. Хочу уточнить совместимость, комплектацию и стоимость." id="kit">
+<label for="task">Что подбираем<select id="task" name="Что подбираем" ><option>Нужны лодка и мотор</option><option>Мотор к моей лодке</option><option>Лодка к моему мотору</option><option>Гидроцикл</option></select></label><label for="model">Модель или ориентир<input id="model" name="Модель или ориентир" placeholder="Марка, индекс или год" maxlength="100" ></label>
+<div class="columns"><label for="place">Где планируете ходить<input id="place" name="Где планируете ходить" placeholder="Акватория" maxlength="100" ></label><label for="people">Сколько человек<input id="people" name="Сколько человек" placeholder="Вместе с вами" maxlength="100" type="number" inputmode="decimal" min="1" max="999"></label></div>
+<div id="passports"><div><h3>Из паспорта лодки</h3><a class="out" href="#transom-guide">Где искать значения ↓</a></div><div class="columns"><label for="limit">Предел мощности, л. с.<input id="limit" name="Предел мощности, л. с." placeholder="" maxlength="100" type="number" inputmode="decimal" min="0.1" step="any"></label><label for="weight">Предел массы мотора, кг<input id="weight" name="Предел массы мотора, кг" placeholder="" maxlength="100" type="number" inputmode="decimal" min="0.1" step="any"></label></div>
+<label for="transom">Высота транца, мм<input id="transom" name="Высота транца, мм" placeholder="" maxlength="100" type="number" inputmode="decimal" min="1" max="9999"></label>
+<h3>Из паспорта мотора</h3><div class="columns"><label for="power">Мощность, л. с.<input id="power" name="Мощность, л. с." placeholder="" maxlength="100" type="number" inputmode="decimal" min="0.1" step="any"></label><label for="mass">Масса, кг<input id="mass" name="Масса, кг" placeholder="" maxlength="100" type="number" inputmode="decimal" min="0.1" step="any"></label></div><label for="leg">Для транца высотой, мм<input id="leg" name="Для транца высотой, мм" placeholder="" maxlength="100" type="number" inputmode="decimal" min="1" max="9999"></label></div>
+<label for="notes">Багаж, бюджет и доставка<textarea id="notes" name="Багаж, бюджет и доставка" rows="3" maxlength="300" ></textarea></label><button class="btn" type="submit">Подготовить запрос<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button></form>
+<aside class="reading"><img src="img/2.jpg" alt="Катер с двумя моторами" class="" fetchpriority="high"><div><h2 id="report">Сверка данных</h2><p id="hint"></p><div id="results" role="status"></div>
+<p id="rule">Сравнение рассчитано на один мотор. Сверяйте одинаковые единицы и исполнение. Совместимость подтверждает специалист по документации обеих моделей.</p></div></aside></section><section class="lagoon" id="transom-guide"><div class="deck space repair">
+ <div class="drawing">
+  <svg viewBox="0 0 560 360" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Схема кормы лодки с транцем и подвесным мотором">
+   <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" opacity=".11"/></pattern></defs>
+   <rect width="560" height="360" fill="url(#grid)" stroke="none"/>
+   <g class="water">
+    <path d="M-12 265q24 8 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0M-19 279q24 8 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0M-35 293q24 8 48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0t48 0" stroke="#2087a6" opacity=".6"/>
+   </g>
+   <g fill="#f8f7f0">
+    <path d="M34 174h316v79H139Q83 246 34 174Z"/><path d="M42 169h300v12H42zM96 166q19-39 39-60h74l22 62M153 106l-9 62m62-62 51 62M128 132h101"/>
+    <rect x="54" y="162" width="279" height="49" rx="24"/><path d="M118 168v37m122-37v37M60 187h267M135 211l34 34h163"/>
+    <path d="M384 166h-36l-2 15h43M351 204h21l25-28-9-6-19 23h-18ZM387 151l24 114h24l-5-93"/>
+    <path d="M366 119q-1-23 15-24l83 3q18 2 13 21l-10 40-84 3-17-21Z" fill="#164657"/><path d="M371 132h98m-77 12h53" stroke="#b3dde4"/>
+    <path d="M390 243h69l-25 8 5 40h-22l-7-38ZM402 290q15-9 42-5l4 12-13 2-8 27-7-27q-21 0-18-9Z"/>
+    <path d="M447 293q-10-25 1-34 14 10 2 31 14 17 6 29-12-1-9-26Z"/>
+   </g>
+   <g class="ruler" stroke="#bd572c" stroke-width="3.5">
+    <path d="M350 168v85M338 168h24m-24 85h24M365 168h144m-143 85h143" stroke-dasharray="5 6" stroke-width="1.5"/>
+    <path d="M502 168v85m-6-77 6-8 6 8m-12 69 6 8 6-8M350 168v85"/>
+   </g>
+   <g stroke="none" fill="currentColor" font-family="Text" font-size="20">
+    <text x="54" y="66">Лодка</text><text x="366" y="66">Мотор</text>
+    <text x="265" y="310" fill="#994820">Транец</text>
+   </g><path d="m340 294 10-32" stroke="#994820"/>
+  </svg>
+ </div>
+ <div><h2>Где искать данные</h2>
+ <details open><summary>Высота транца</summary><p>Транец — задняя стенка лодки, на которой крепится мотор. Найдите её высоту в документации лодки. Для мотора нужен указанный производителем размер транца. Общая высота мотора для сравнения не подходит.</p></details>
+ <details><summary>Масса и мощность</summary><p>В паспорте лодки проверьте оба ограничения отдельно. Грузоподъёмность лодки и предельная масса мотора — разные величины. Для мотора возьмите данные именно вашей модификации.</p></details>
+ <details><summary>Когда нужна фотография</summary><p>Если индекс модели не читается или в паспорте только буквенный код высоты, оставьте поле пустым. В Telegram к тексту можно приложить снимки заводских табличек и страницы паспорта.</p></details>
+ </div>
+</div></section>
+</main>
+<footer><div class="deck"><div class="moor"><div><a href="index.html" class="logo"><img src="icon.svg" alt="">Техно-Спорт</a><p>Геленджик<br>Геленджикский проспект, 165а</p></div><div><a class="tel" href="tel:+79856650868">+7 985 665‑08‑68</a><p>Пн–пт с 10:00 до 17:00</p><a class="out" href="https://2gis.ru/krasnodar/firm/70000001052349081" rel="noopener noreferrer" target="_blank">Открыть в 2ГИС ↗</a></div><div><button type="button" class="btn" data-ask="Хочу уточнить наличие водной техники в Геленджике.">Написать в магазин<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></button></div></div><div class="directory"><a href="index.html">Главная</a><a href="catalog.html">Каталог</a><a href="service.html">Сервис</a><a href="shore.html">Мототехника</a><a href="contacts.html">Магазин</a></div><div class="legal"><span>Демонстрационная версия</span><a class="out" href="https://2gis.ru/krasnodar/firm/70000001052349081" rel="noopener noreferrer" target="_blank">Источник · 2ГИС ↗</a></div></div></footer><dialog id="draft" aria-labelledby="draftTitle"><button class="x" aria-label="Закрыть" data-close>×</button><h2 id="draftTitle">Ваше сообщение</h2><label>Текст для @slava_moreman<textarea rows="7" maxlength="1500"></textarea></label><p>Можно изменить текст. Отправку вы подтверждаете в Telegram.</p><a class="btn" id="openTg" target="_blank" rel="noopener noreferrer">Открыть Telegram <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></dialog>
+<dialog id="viewer" aria-label="Фото крупно"><button class="x" aria-label="Закрыть" data-close>×</button><img alt=""></dialog></body></html>

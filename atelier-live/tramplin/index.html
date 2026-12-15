@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru" data-type="service">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#9ad9ff">
+<title>Вместе выше! — Благотворительный фонд «Трамплин»</title>
+<meta name="description" content="Выберите сумму поддержки и соберите открытку с тёплыми словами. На этой странице нет приёма платежей.">
+<meta property="og:title" content="Вместе выше! Фонд «Трамплин»">
+<meta property="og:description" content="Благотворительная акция и открытка для близкого человека. Платежи отключены.">
+<meta property="og:image" content="heart.webp">
+<link rel="icon" href="sign.svg">
+<link rel="preload" href="../type/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="sky.css">
+<script defer src="kind.js"></script>
+<script type="module" src="flight.js"></script>
+</head>
+<body>
+<a class="skip" href="#amount">Выбрать сумму</a>
+<main>
+<section class="sky" id="top" data-enter>
+ <header class="wrap">
+  <a class="brand" href="#top"><img src="sign.svg" width="54" height="54" alt=""><span>Трамплин<small>Благотворительный фонд</small></span></a>
+  <nav aria-label="По странице">
+   <a href="#amount">Выбрать сумму</a>
+   <a href="#post" class="postlink"><svg viewBox="0 0 28 23" aria-hidden="true"><rect x="1.5" y="3" width="25" height="17.5" rx="3"/><path d="m3 5 10 8a2 2 0 002 0l10-8"/></svg>Открытка</a>
+  </nav>
+ </header>
+ <svg class="skyline" viewBox="0 0 1500 770" preserveAspectRatio="none" aria-hidden="true" fill="none">
+  <path d="M-30 575C135 785 440 750 518 561S361 50 622 58 845 671 1165 621 1368 84 1590 159" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 13"/>
+ </svg>
+ <div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div>
+ <div class="wrap stage">
+  <div class="slogan">
+   <p class="kicker"><span></span> Благотворительная акция</p>
+   <h1>Вместе <span>выше!<svg viewBox="0 0 310 49" fill="none" aria-hidden="true"><path d="M8 32C117 1 230 9 296 16 225 16 160 28 99 42" stroke="#ff5246" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+   <p class="lead">Поддержите фонд «Трамплин» суммой, которая вам комфортна.</p><a class="waylink" href="#way">Как помочь фонду ↓</a>
+  </div>
+  <div class="play">
+   <button type="button" class="figure" aria-label="Подбросить сердечко на батуте"><img src="heart.webp" alt="" fetchpriority="high"><canvas aria-hidden="true"></canvas></button>
+   <button type="button" id="jump"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11l6-6 6 6M6 18l6-6 6 6"/></svg>Подбросить</button>
+  </div>
+  <div class="paper" id="amount">
+   <div class="tape"></div>
+   <form id="donate" novalidate autocomplete="off">
+    <h2>Хочу помочь</h2><p>Выберите сумму пожертвования</p>
+    <div class="choices" role="group" aria-label="Сумма в рублях">
+     <button type="button" data-sum="300" aria-pressed="false">300 ₽</button>
+     <button type="button" data-sum="500" aria-pressed="true">500 ₽</button>
+     <button type="button" data-sum="1000" aria-pressed="false">1 000 ₽</button>
+     <button type="button" data-sum="2000" aria-pressed="false">2 000 ₽</button>
+    </div>
+    <label class="other"><input id="custom" type="text" inputmode="decimal" maxlength="14" aria-label="Своя сумма в рублях" placeholder="Своя сумма" aria-describedby="warning"><span>₽</span></label>
+    <p id="warning" role="alert" hidden></p>
+    <button type="submit" class="action">Проверить сумму <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   </form>
+   <div id="verify" hidden tabindex="-1" aria-live="polite">
+    <h2>Ваш выбор</h2><output for="custom"></output>
+    <p>Платёжная форма не подключена. Деньги останутся у вас.</p>
+    <button class="action" type="button" id="edit">Изменить сумму</button>
+    <a href="#way" data-review>Как продолжить ↓</a>
+   </div>
+   <div class="notice"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg>Приём платежей отключён</div>
+  </div>
+ </div>
+ <div class="horizon" aria-hidden="true"></div>
+</section>
+<section class="route wrap" id="way" aria-labelledby="way-title">
+ <div class="routeTop">
+  <p class="kicker"><span></span> От решения до помощи</p>
+  <h2 id="way-title">Как поддержать <br>фонд?</h2>
+  <svg class="jet" viewBox="0 0 560 216" fill="none" aria-hidden="true">
+   <path d="M9 186C100 225 252 192 224 112 199 43 139 115 209 151 255 174 339 164 425 86" stroke="#3864dc" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 12"/>
+   <g><path d="m334 65 202-54-49 141-46-49-65 15 19-43Z" fill="#ffc23c"/>
+    <path d="m334 65 202-54-141 64Z" fill="#ffd95a"/><path d="m395 75 141-64-112 80-48 27Z" fill="#f99116"/><path d="m424 91 112-80-49 141Z" fill="#ffcc39"/><path d="m376 118 48-27 12 11Z" fill="#e47720"/>
+   </g>
+  </svg>
+ </div>
+ <div class="wayLayout">
+  <div class="steps" role="group" aria-label="Этапы помощи">
+   <button data-way="0" aria-pressed="true"><b>1</b><span>Выбрать сумму</span></button>
+   <button data-way="1" aria-pressed="false"><b>2</b><span>Уточнить цель акции</span></button>
+   <button data-way="2" aria-pressed="false"><b>3</b><span>Проверить форму фонда</span></button>
+   <button data-way="3" aria-pressed="false"><b>4</b><span>Сохранить подтверждение</span></button>
+  </div>
+  <div class="notebook" aria-live="polite">
+   <div class="sheetTab"><small id="currentStep">Шаг 1 из 4</small><div class="holes" aria-hidden="true"></div></div>
+   <div class="stepContent">
+    <div data-sheet="0">
+     <h3>Ваша сумма</h3>
+     <div id="planSum">500 ₽</div>
+     <p>Вы решаете, сколько готовы пожертвовать. Кнопки с суммами нужны для быстрого выбора. В поле «Своя сумма» можно указать другое значение, в том числе с копейками.</p>
+     <a href="#amount" id="changeSum">Изменить сумму ↑</a>
+    </div>
+    <div data-sheet="1" hidden>
+     <h3>О чём спросить фонд</h3>
+     <p>До перевода узнайте, кому адресована акция и какие расходы фонд планирует покрыть. Попросите ссылку на описание акции и уточните, где появится отчёт.</p>
+     <p class="example" id="askText">Здравствуйте! Хочу поддержать «Трамплин». Подскажите, на что пойдут пожертвования и где можно будет узнать об итогах акции?</p>
+     <button id="askCopy">Скопировать вопросы</button>
+    </div>
+    <div data-sheet="2" hidden>
+     <h3>Перед переводом</h3>
+     <p>Для перевода понадобится официальная форма фонда. На этой странице приём платежей отключён.</p>
+     <ul><li>Сверьте название получателя и цель пожертвования.</li><li>Проверьте сумму и валюту.</li><li>Уточните, разовый это платёж или регулярный.</li></ul>
+    </div>
+    <div data-sheet="3" hidden>
+     <h3>После пожертвования</h3>
+     <p>Если вы сделали перевод через фонд, сохраните подтверждение с датой и суммой. Эти данные помогут найти платёж, если возникнет вопрос.</p>
+     <p>Хотите поддержать кого-то ещё и словами? Подготовьте личную открытку. Для этого перевод не нужен.</p>
+     <a href="#post">Собрать открытку ↓</a>
+    </div>
+   </div>
+   <div class="flip"><button id="previous" aria-label="Предыдущий шаг" disabled>←</button><button id="forward">Дальше <span>→</span></button></div>
+  </div>
+ </div>
+</section>
+<section class="letter" id="post">
+ <div class="wrap envelope">
+  <div class="studio">
+   <p class="kicker"><span></span> Открытка для близких</p>
+   <h2>Пара тёплых<br>слов</h2>
+   <p>Кому сегодня пригодится немного поддержки? Выберите фразу или напишите свою. Открытку можно сохранить и отправить лично.</p>
+   <div class="mood"><label for="mood">Я хочу</label><select id="mood"><option>Подбодрить</option><option>Поблагодарить</option><option>Быть рядом</option><option>Разделить радость</option></select></div>
+   <div class="phrases" role="group" aria-label="Надпись на открытке">
+    <button aria-pressed="true">Я рядом!</button><button aria-pressed="false">Верю в тебя!</button><button aria-pressed="false">Ты справишься!</button>
+   </div>
+   <label for="wish">Ваши слова</label>
+   <div class="customwish"><input id="wish" maxlength="46" value="Я рядом!" autocomplete="off"><small id="counter">8 / 46</small></div>
+   <div class="colors"><b>Цвет открытки</b>
+    <button data-color="#ffda63" aria-label="Солнечный" aria-pressed="true"></button><button data-color="#a4e2ff" aria-label="Небесный" aria-pressed="false"></button><button data-color="#d2ef92" aria-label="Лаймовый" aria-pressed="false"></button><button data-color="#ffc4d7" aria-label="Розовый" aria-pressed="false"></button>
+   </div>
+  </div>
+  <div class="print">
+   <div class="postcard"><canvas width="1200" height="1440" aria-label="Предпросмотр открытки"></canvas></div>
+   <button class="action" id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Скачать открытку</button>
+   <p id="tip" role="status"></p>
+  </div>
+ </div>
+</section>
+<section class="questions" id="questions">
+ <div class="wrap qgrid">
+  <div>
+   <p class="kicker"><span></span> Об участии в акции</p>
+   <h2>Есть вопрос?</h2>
+   <svg aria-hidden="true" class="bubbles" viewBox="0 0 415 270">
+    <g transform="rotate(-10 141 111)">
+     <path d="M39 67Q39 31 75 31H233Q269 31 269 67V137Q269 166 234 166H123L72 201 78 166H74Q39 166 39 133Z" fill="#2653db"/>
+     <g fill="#fefced"><circle cx="104" cy="101" r="12"/><circle cx="151" cy="101" r="12"/><circle cx="198" cy="101" r="12"/></g>
+    </g>
+    <g transform="rotate(9 275 165)">
+     <path d="M177 145Q177 108 214 108H332Q367 108 367 144V189Q367 222 331 222L333 249 293 222H213Q177 222 177 189Z" fill="#ffcc4a"/>
+     <path d="M271 196C183 138 259 118 271 153 293 113 357 144 271 196Z" fill="#ff5747"/>
+    </g>
+   </svg>
+  </div>
+  <div class="faqs">
+   <details open><summary>Я выбрал сумму. Деньги уже списались?</summary><p>Нет. Кнопка «Проверить сумму» показывает ваш выбор на экране. Сайт не запрашивает данные карты и не отправляет поручений на перевод.</p></details>
+   <details><summary>Можно указать другую сумму?</summary><p>Да. Введите число в поле «Своя сумма». Для копеек используйте запятую или точку. Сумму можно изменить и после проверки.</p><a href="#amount">Перейти к выбору суммы ↑</a></details>
+   <details><summary>Как узнать, кому поможет акция?</summary><p>Запросите у фонда описание акции с целью и ожидаемыми расходами. В разделе «Как поддержать фонд?» можно скопировать вопросы о назначении пожертвований и отчётности.</p><a data-ask href="#way">Посмотреть вопросы ↑</a></details>
+   <details><summary>Кто получит мою открытку?</summary><p>Вы сами выбираете адресата. Картинка создаётся в браузере и скачивается на ваше устройство. Фонд не получает ни текст, ни изображение.</p><p>Чтобы поделиться открыткой, откройте чат с близким человеком и прикрепите сохранённый файл.</p><a href="#post">Выбрать слова ↑</a></details>
+   <details><summary>Можно помочь профессиональными навыками?</summary><p>Для работы над сайтом акции «Трамплин» рассматривал помощь веб-дизайнеров и разработчиков на волонтёрских началах. Уточните у Анастасии, актуальна ли эта задача.</p><a id="volunteer" href="https://t.me/nastasia_shaih?text=Анастасия%2C%20здравствуйте%21%20Подскажите%2C%20нужна%20ли%20ещё%20волонтёрская%20помощь%20с%20сайтом%20акции%20фонда%20«Трамплин»%3F" target="_blank" rel="noopener noreferrer">Подготовить вопрос в Telegram ↗</a><p class="aside">Откроется черновик. Отправку вы подтверждаете сами.</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a href="#top" class="brand"><img src="sign.svg" width="44" height="44" alt=""><span>Трамплин<small>Благотворительный фонд</small></span></a><span>Демонстрационная версия</span><a href="https://t.me/program_job/7140" target="_blank" rel="noopener noreferrer">Источник заявки ↗</a><a href="#top" class="back" aria-label="К началу">↑</a></footer>
+</body></html>
