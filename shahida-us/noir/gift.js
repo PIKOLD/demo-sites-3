@@ -9,11 +9,11 @@ const themeList=[
  [L('Rose silk','Розовый шёлк'),'#530e30','#c33860','#fff2ec','#ffbad1','#ae194b','#f6d9df'],
  [L('Liquid silver','Серебро'),'#fbf9f0','#b7c1cc','#192137','#fffaf5','#7a7796','#e7e6eb'],
  [L('Tangerine','Мандарин'),'#ffaf79','#ffd9b4','#6a2515','#fff6dd','#dd4815','#f6d0af'],
- [L('Blue hour','Кобальт'),'#0b1683','#315dfc','#ffffff','#c3ffef','#3679ee','#c9d8ff']
+ [L('Red satin','Красный атлас'),'#430611','#bc002a','#fffbef','#ffd1c9','#ac1230','#efdbd3']
 ];
 const recipient=L('For you','Для вас'),sample=L('SAMPLE ONLY','ОБРАЗЕЦ'),currency=L('Gift card','Сертификат');
 const wishes=[L('A little time just for you.','Пусть это будет время только для тебя.'),L('Happy birthday! Enjoy a day of your own.','С днём рождения! Побалуй себя тем, о чём давно мечтала.'),L('Thank you for being there for me.','Спасибо, что ты рядом.'),L('With love, just because.','Просто так. С любовью!')];
-const first=()=>({amt:150,look:noir?2:line?3:0,step:0,name:'',from:'',wish:0,text:'',mode:0,ref:0});
+const first=()=>({amt:150,look:3,step:0,name:'',from:'',wish:0,text:'',mode:0,ref:0});
 let state=first(),back=false,grab=null;
 const storeKey='sense:preview:'+kind;
 try{

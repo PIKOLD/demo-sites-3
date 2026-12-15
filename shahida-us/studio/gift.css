@@ -105,3 +105,11 @@
 body.page-gift .dock{display:none!important}
 #giftStudio .gx-top h1{word-spacing:.055em}
 #giftStudio .gx-card:after{content:"";position:absolute;inset:0;transform:translateZ(2px);pointer-events:none;border-radius:inherit;background:linear-gradient(123deg,transparent 34%,#fff2 45%,#fff0 60%);backface-visibility:hidden}
+#giftStudio[data-edition="line"]{--g-bg:white;--g-tint:white}
+#giftStudio .gx-view{position:static}
+#giftStudio .gx-surface{background:white;border-radius:0}
+#giftStudio .gx-surface:before{display:none}
+#giftStudio .gx-tabs,#giftStudio .gx-body :is(button,textarea,input),#giftStudio .gx-steps span,#giftStudio .gx-actions button{border:0!important;border-bottom:1px solid var(--g-line)!important;background:white!important;box-shadow:none!important;border-radius:0!important}
+#giftStudio .gx-body button[aria-pressed=true],#giftStudio .gx-actions .gx-next{color:var(--g-accent);border-bottom:2px solid var(--g-accent)!important}
+#giftStudio .gx-steps [aria-current] span,#giftStudio .gx-steps .gx-done span{color:var(--blue)}
+#giftStudio .gx-top h1{color:var(--blue)}

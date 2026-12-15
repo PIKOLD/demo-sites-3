@@ -21,8 +21,6 @@ function show(dialog){
   dialog.showModal();
   dialog.scrollTop=0;
 }
-$('menu').onclick=()=>{show(menu);$('menu').setAttribute('aria-expanded','true')};
-menu.onclose=()=>$('menu').setAttribute('aria-expanded','false');
 document.querySelectorAll('dialog').forEach(d=>{
   d.addEventListener('click',e=>{
     if(e.target.closest('[data-close],a')) d.close();
@@ -54,15 +52,15 @@ function setLanguageLink(){
 setLanguageLink();
 addEventListener('hashchange',setLanguageLink);
 document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>show($('help')));
-const photos=Array.from(document.querySelectorAll('.gallery a'));
+const photos=Array.from(document.querySelectorAll('.folio a, .gallery a'));
 if(photos.length){
  const modal=$('photo'),status=modal.querySelector('[role=status]');
  let position=0;
  function display(i){
   position=i;
-  const source=photos[i], img=new Image();
+  const source=photos[i], img=new Image(), pool=photos.filter(x=>!x.hidden);
   const ru=document.documentElement.lang==='ru';
-  $('photoTitle').textContent=source.textContent.trim()+' · '+(i+1)+' / '+photos.length;
+  $('photoTitle').textContent=source.textContent.trim().replace(/ · [0-9]+$/,'')+' · '+(pool.indexOf(source)+1)+' / '+pool.length;
   modal.querySelector('a').href=source.href;
   status.textContent=ru?'Загружаем фото студии…':'Loading studio photo…';
   img.alt=source.textContent;
@@ -76,16 +74,56 @@ if(photos.length){
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();display(i);show(modal);
  });
- $('nextPhoto').onclick=()=>display((position+1)%photos.length);
+ $('nextPhoto').onclick=()=>{const pool=photos.filter(x=>!x.hidden);display(photos.indexOf(pool[(pool.indexOf(photos[position])+1)%pool.length]))};
  $('bookPhoto').onclick=()=>{
   const selected=photos[position];
-  window.startVisit('permanent-makeup');
+  window.startVisit(selected.dataset.dept||'permanent-makeup');
   const box=$('visualRef');
   box.hidden=false;
   box.replaceChildren(selected.querySelector('img').cloneNode(),(document.documentElement.lang==='ru'?'Пример из галереи · ':'Gallery reference · ')+selected.textContent.trim());
  };
- modal.onclose=()=>$('frame').replaceChildren();
+ if($('prevPhoto'))$('prevPhoto').onclick=()=>{const pool=photos.filter(x=>!x.hidden);display(photos.indexOf(pool[(pool.indexOf(photos[position])+pool.length-1)%pool.length]))};modal.onclose=()=>$('frame').replaceChildren();
 }
+if($('focusarea')){
+ const ru=document.documentElement.lang==='ru', t=(a,b)=>ru?b:a;
+ const area=$('focusarea'), expand=$('expand');
+ const tables=[...document.querySelectorAll('.table')];
+ let extended=false;
+ const reset=()=>{extended=false; $('find').oninput();};
+ area.value='facials';
+ for(const el of tables)if(location.hash==='#'+el.id)area.value=el.id;
+ area.onchange=()=>{$('find').value='';reset()};
+ $('find').addEventListener('input',()=>extended=false);
+ $('compare').setAttribute('aria-expanded','false');
+ expand.onclick=()=>{
+   extended=!extended;
+   $('find').oninput();
+   if(!extended)$('services').scrollIntoView({block:'start'});
+ };
+ window.smallList=term=>{
+  const limit=extended?15:5;
+  let total=0;
+  for(const table of tables){
+    if(!term&&table.id!==area.value){table.hidden=true;continue}
+    const hits=[...table.querySelectorAll('button:not([hidden])')];
+    hits.forEach(row=>{row.hidden=++total>limit});
+    table.hidden=!hits.some(row=>!row.hidden);
+    table.querySelectorAll('.subhead').forEach(h=>h.hidden=!!term||h.nextElementSibling.hidden);
+    const note=table.querySelector('.footnote');
+    if(note)note.hidden=table.querySelector('[data-visit="technology-5"]').hidden;
+  }
+  expand.hidden=total<=5;
+  expand.setAttribute('aria-expanded',String(extended));
+  expand.textContent=extended?t('Show less','Свернуть'):t('Show more treatments','Показать ещё процедуры');
+  if(total>15&&extended){
+    expand.textContent=t('Open all prices','Открыть весь прайс');
+    expand.onclick=()=>{location.assign('prices.html')};
+  }
+  if(!extended)expand.onclick=()=>{extended=true;$('find').oninput()};
+  if(extended&&total<=15)expand.onclick=()=>{extended=false;$('find').oninput();$('services').scrollIntoView()};
+ };
+}
+
 const search=$('find');
 if(search){
  const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ё/g,'е').replace(/[-·/]/g,' ').trim();
@@ -109,7 +147,8 @@ if(search){
     if(note)note.hidden=section.querySelector('[data-visit="technology-5"]').hidden;
   }
   clear.hidden=!term;
-  categories.hidden=!!term;
+  if(categories)categories.hidden=!!term;
+  if($('focusarea'))window.smallList(term);
   status.textContent=!term?'':count?(localized?'Найдено · ':'Matches · ')+count:(localized?'Совпадений нет. Попробуйте одно слово или выберите консультацию.':'No matches. Try one word or choose a consultation.');
  }
  const tempKey='sense-lang-'+location.pathname.replace('/ru/','/');
@@ -125,21 +164,54 @@ if(search){
  clear.onclick=()=>{search.value='';filter();search.focus()};
  filter();
 }
-const flower=document.getElementById('bloom');
-if(flower){
- let angle=0;
- flower.addEventListener('click',()=>{
-   if(!flower.classList.contains('live'))flower.querySelector('img').style.transform='rotate('+(angle+=35)+'deg)';
- });
-}
-if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
- const reveal=new IntersectionObserver(entries=>{
-   for (const entry of entries)if(entry.isIntersecting){
-     entry.target.classList.add('unfold');
-     reveal.unobserve(entry.target);
-   }
- },{threshold:0.22});
- document.querySelectorAll('.tinyGift,.choices,.gallery').forEach(el=>reveal.observe(el));
+if($('compare')){
+  const ru=document.documentElement.lang==='ru';
+  const t=(en,rus)=>ru?rus:en;
+  const inline=$('inlineDuo');const panel=document.createElement(inline?'section':'dialog');
+  panel.id='duo';if(inline){panel.hidden=true;panel.close=()=>{panel.hidden=true;$('compare').setAttribute('aria-expanded','false')}}
+  panel.setAttribute('aria-labelledby','duotitle');
+  const top=document.querySelector('#visit .dtop').cloneNode(true);
+  top.querySelector('h2').id='duotitle';
+  top.querySelector('h2').textContent=t('Compare prices','Сравнить цены');
+  top.querySelector('button').onclick=()=>panel.close();
+  const note=document.createElement('p');
+  note.className='note';
+  note.textContent=t('Compare two services. Check whether a price is per unit, syringe or hour before booking.','Выберите две процедуры. Обратите внимание на цены за единицу, шприц или час.');
+  panel.append(top,note);
+  (inline||document.body).append(panel);
+  const rows=[...document.querySelectorAll('.table button')];
+  const selects=[];
+  for(const i of [0,1]){
+    const pair=document.createElement('div');
+    pair.className='pair';
+    const label=document.createElement('label');
+    label.textContent=t('Treatment ','Процедура ')+(i+1);
+    const pick=document.createElement('select');
+    const price=document.createElement('p');
+    const name=document.createElement('div');
+    const plan=document.createElement('button');
+    plan.className='line';
+    plan.textContent=t('Choose for my visit','Выбрать для записи');
+    rows.forEach((row,j)=>pick.add(new Option(row.querySelector('span').textContent,j)));
+    pick.onchange=()=>{
+      const row=rows[pick.selectedIndex];
+      price.textContent=row.querySelector('strong').textContent;
+      name.textContent=row.querySelector('span').textContent;
+      plan.onclick=()=>{panel.close();window.startVisit(row.dataset.visit)};
+    };
+    label.append(pick);pair.append(label,name,price,plan);panel.append(pair);
+    selects.push(pick);
+  }
+  $('compare').onclick=()=>{
+    if(inline&&!panel.hidden){panel.close();return}
+    const preferred=rows.filter(row=>!row.hidden&&!row.closest('.table').hidden);
+    selects.forEach((select,i)=>{
+      select.selectedIndex=rows.indexOf(preferred[i]||rows.find(r=>r!==preferred[0]&&r!==rows[selects[0].selectedIndex])||rows[i]);
+      select.onchange();
+    });
+    if(inline){panel.hidden=false;$('compare').setAttribute('aria-expanded','true');panel.scrollIntoView({block:'nearest'})}else show(panel);
+  };
+  if(!inline)panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)panel.close()}};
 }
 
 (()=>{
@@ -158,4 +230,14 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
    catch{const r=document.createRange();r.selectNodeContents(original);const selection=getSelection();selection.removeAllRanges();selection.addRange(r);n.textContent=ru?'Текст выделен. Скопируйте его.':'Text selected. Copy it now.'}
  };
  document.getElementById('review').addEventListener('click',()=>n.textContent=label);
+})();
+;(()=>{
+ const nav=document.getElementById('mainLinks'),btn=document.querySelector('.openMenu');
+ const toggle=on=>{
+  nav.classList.toggle('opened',on);btn.setAttribute('aria-expanded',String(on));
+  btn.querySelector('path').setAttribute('d',on?'M5 5l14 14M5 19 19 5':'M2 5h20M2 12h20M2 19h20')
+ };
+ btn.onclick=()=>toggle(!nav.classList.contains('opened'));
+ document.addEventListener('click',e=>{if(!btn.contains(e.target))toggle(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('opened')){toggle(false);btn.focus()}});
 })();

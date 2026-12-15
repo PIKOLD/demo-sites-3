@@ -3,13 +3,13 @@
 const root=document.getElementById('giftStudio');
 if(!root)return;
 const ru=document.documentElement.lang==='ru',L=(a,b)=>ru?b:a;
-const kind=root.dataset.edition||'studio',noir=kind==='noir',line=kind==='line';
+const kind=root.dataset.edition||'line',noir=kind==='noir',line=kind==='line';
 const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
 const themeList=[
- [L('Rose silk','Розовый шёлк'),'#530e30','#c33860','#fff2ec','#ffbad1','#ae194b','#f6d9df'],
+ [L('Rose silk','Розовый шёлк'),'#471329','#983e55','#fff5e8','#ebbbb1','#872c46','#f8dfce'],
  [L('Liquid silver','Серебро'),'#fbf9f0','#b7c1cc','#192137','#fffaf5','#7a7796','#e7e6eb'],
  [L('After dark','Чёрное золото'),'#151115','#382a27','#ffecce','#f5c283','#986334','#ddc8ae'],
- [L('Blue hour','Кобальт'),'#0b1683','#315dfc','#ffffff','#c3ffef','#3679ee','#c9d8ff']
+ [L('Cashmere','Кашемир'),'#f1d9d2','#eabdaa','#562c2a','#ffeada','#b25c44','#ffc7ae']
 ];
 const recipient=L('For you','Для вас'),sample=L('SAMPLE ONLY','ОБРАЗЕЦ'),currency=L('Gift card','Сертификат');
 const wishes=[L('A little time just for you.','Пусть это будет время только для тебя.'),L('Happy birthday! Enjoy a day of your own.','С днём рождения! Побалуй себя тем, о чём давно мечтала.'),L('Thank you for being there for me.','Спасибо, что ты рядом.'),L('With love, just because.','Просто так. С любовью!')];
