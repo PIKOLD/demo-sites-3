@@ -201,3 +201,10 @@ dialog .first{justify-content:flex-start;min-height:42px;cursor:pointer;font-wei
 .first input{accent-color:var(--ink);width:19px;height:19px;flex:none;margin:0}
 .first+.solid{margin-top:10px}
 @media(max-width:360px){.photonav .line{font-size:12px;gap:4px}}
+
+footer :focus-visible{outline-color:#fff2bc}
+.priceLink{min-height:44px}
+figcaption{background:linear-gradient(transparent,rgba(14,29,20,.85))}
+@media(min-width:361px){.langs a{min-width:44px}}
+@media(max-width:360px){.langs a{min-width:40px}.service,.service:first-child{min-height:68px;padding-block:10px}.services{padding-top:16px}}
+@media(max-height:690px) and (max-width:440px){.introtext{padding-block:18px 9px}.intro h1{margin-block:10px 12px}.service,.service:first-child{min-height:68px;padding-block:10px}.services{padding-top:14px}.heading{margin-bottom:4px}}
