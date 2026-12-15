@@ -22,3 +22,7 @@ nav [aria-current=true]{padding-left:28px;color:#0c45d8}nav [aria-current=true]:
 @media(max-width:640px){header{height:62px}.title{font-size:18px;gap:8px}.title img{height:34px;width:34px}.studio{font-size:14px;gap:7px}svg{width:16px;height:16px}h1{font-size:8.35vw}.bar{margin:22px 0}.work{gap:16px}#pages{gap:0;justify-content:space-between;padding-top:2px}#pages a{font-size:3.6vw}body{font-size:16px}.desc p{margin:.4em 0 1em}}
 @media(prefers-reduced-motion:no-preference){main{animation:arrive .5s ease-out}@keyframes arrive{from{transform:translateY(12px);opacity:.5}}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#image:focus-visible{outline:3px solid #144ee4;outline-offset:4px}
+.viewer{display:flow-root;min-height:calc(100svh - 109px)}
+@media(max-width:640px){h1{font-size:7.85vw}#image{margin:0}}
