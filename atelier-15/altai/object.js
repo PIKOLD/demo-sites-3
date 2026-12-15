@@ -9,6 +9,7 @@ function mount(){
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));el.append(cvs)
  const world=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,90),root=new T.Group()
  world.add(root)
+ root.position.y=.19
  const env=document.createElement('canvas');env.width=1024;env.height=512
  const g=env.getContext('2d'),grad=g.createLinearGradient(0,0,0,512)
  ;['#ffffff','#8595ab','#f5f2ed','#191a21','#c9a592'].forEach((s,i)=>grad.addColorStop(i*.25,s))
@@ -31,13 +32,13 @@ function mount(){
  ;({pitch,yaw,range,motion}=Object.assign({pitch,yaw,range,motion},parts))
  const resize=()=>{const w=el.clientWidth,h=el.clientHeight
  if(!w||!h)return
- renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,0,range*Math.max(1,1.14/cam.aspect));cam.updateProjectionMatrix()}
+ renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,0,range*Math.max(1,1.46/cam.aspect));cam.updateProjectionMatrix()}
  new ResizeObserver(resize).observe(el);resize()
  let drag,theta=yaw,active=false,time=0,last=0
- el.onpointerdown=e=>{drag=e.clientX;el.setPointerCapture(e.pointerId)}
+ el.onpointerdown=e=>{if(!paused){paused=true;showControl()}drag=e.clientX;el.setPointerCapture(e.pointerId)}
  el.onpointermove=e=>{if(drag!=null){theta+=(e.clientX-drag)*.013;drag=e.clientX}}
  el.onlostpointercapture=()=>drag=null
- el.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();theta+=e.key==='ArrowRight'?.4:-.4}}
+ el.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();if(!paused){paused=true;showControl()}theta+=e.key==='ArrowRight'?.4:-.4}}
  let paused=reduce,dirty=true
  const motionControl=document.createElement('button')
  motionControl.className='playback'
@@ -48,7 +49,9 @@ function mount(){
  motionControl.onpointerdown=e=>e.stopPropagation()
  motionControl.onclick=()=>{paused=!paused;showControl()}
  el.append(motionControl);showControl()
- document.addEventListener('input',()=>dirty=true)
+ matchMedia('(prefers-reduced-motion: reduce)').onchange=e=>{
+  if(e.matches){paused=true;showControl();dirty=true}
+ }
  new ResizeObserver(()=>dirty=true).observe(el)
  function draw(now){
   if(!active)return
@@ -68,7 +71,7 @@ function mount(){
 }
 
 function build({T,mat,cyl,box,ball,root,world}){
- const black=mat(0x272928,.35,.4),steel=mat(0x505356,.45,.4),glass=mat(0x324356,.83,.14),wood=mat(0xd69156),warm=mat(0xffc977)
+ const black=mat(0x272928,.35,.4),steel=mat(0x505356,.45,.4),glass=mat(0x507083,.55,.21),wood=mat(0xd69156),warm=mat(0xffc977)
  const pine=[0xcd8953,0xdba269,0xf2b875,0xd69764].map(c=>mat(c))
  const slab=mat(0xcac4af)
  box(7,.22,3.5,black,0,-1.3,0)
@@ -87,11 +90,11 @@ function build({T,mat,cyl,box,ball,root,world}){
  }
  for(let i=0;i<6;i++)box(.085,2.44,.085,black,[-3.48,3.48,3.48,-3.48,.51,-3.48][i],0,[-1.72,-1.72,1.72,1.72,1.72,.14][i])
  for(let i=0;i<12;i++)box(4,.06,.142,pine[i%4],-1.49,-1.165,.19+i*.15)
- for(let i=0;i<3;i++)box(4.02,.12,.28,pine[i],-1.49,-1.3-i*.15,1.99+i*.28)
- box(3.37,.12,.92,wood,1.92,-1.55,2.16)
- box(.91,2.13,.11,black,-.25,-.06,.21)
- box(.77,1.91,.055,glass,-.25,-.06,.29)
- box(.04,.47,.09,warm,-.57,-.07,.33)
+ for(let i=0;i<3;i++)box(4.02,.16,.28,pine[i],-1.49,-1.3-i*.15,1.89+i*.28)
+ for(let j=0;j<7;j++) box(3.04,.145,.13,pine[j%4],2.04,-1.6,1.79+j*.137)
+ box(.91,2.13,.11,black,-.62,-.06,.21)
+ box(.77,1.91,.055,glass,-.62,-.06,.29)
+ box(.04,.47,.09,warm,-.94,-.07,.33)
  box(.09,2.11,1.31,black,3.55,-.05,.42)
  box(.045,1.96,1.16,glass,3.61,-.05,.42)
  for(let j=0;j<4;j++){
@@ -100,5 +103,5 @@ function build({T,mat,cyl,box,ball,root,world}){
   cyl(.083,.083,.04,new T.MeshBasicMaterial({color:0xffefbe}),x,1.16,.69)
  }
  for(let x of [-3.3,0,3.3])for(let z of [-1.51,1.51])box(.26,.35,.25,slab,x,-1.58,z)
- return {pitch:.31,yaw:-.43,range:16.7,motion:t=>root.rotation.y-=.19*Math.sin(t*.48)}
+ return {pitch:.24,yaw:-.51,range:14.65,motion:t=>root.rotation.y-=.19*Math.sin(t*.48)}
 }

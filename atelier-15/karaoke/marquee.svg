@@ -1,0 +1,11 @@
+<svg viewBox="0 0 640 670" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs><path id="arc" d="M22 673V321a298 298 0 1 1 596 0V673" pathLength="1000"/></defs>
+  <g fill="none" stroke="#550c25">
+    <use href="#arc" stroke-width="45"/>
+    <use href="#arc" stroke="#ffd2d9" stroke-width="39"/>
+    <use href="#arc" stroke="#b91832" stroke-width="31"/>
+    <use href="#arc" stroke="#660a25" stroke-width="22"/>
+    <use href="#arc" stroke="#ff9d64" stroke-dasharray=".1 15.05" stroke-linecap="round" stroke-width="11"/>
+    <use href="#arc" stroke="#fff2bd" stroke-dasharray=".1 15.05" stroke-linecap="round" stroke-width="8"/>
+  </g>
+</svg>

@@ -19,7 +19,7 @@ let yaw=.42,pitch=.14,size=6,update=()=>{}
 yaw=-.62;pitch=.45;size=8.5
 box(root,0x343844,3.7,.16,2.85,0,-.48,0)
 for(let x of [-1.15,0,1.15]){
- const car=group(root,x,-.12,0),c=x===0?0xff5816:x<0?0xf6f5ef:0x667896
+ const car=group(root,x,-.12,0),c=x===0?0xd52518:x<0?0xf6f5ef:0x667896
  box(car,c,.87,.37,1.78,0,0,0)
  box(car,0x1b2734,.755,.32,.96,0,.3,-.13)
  box(car,c,.78,.05,1,0,.468,-.13)
@@ -32,7 +32,7 @@ for(let x of [-1.15,0,1.15]){
  }
  if(!x)update=t=>car.position.z=Math.sin(t)*.35
 }
-let pin=group(root,0,.97,0);tor(pin,0xff5a12,.194,.063,0,0,0);obj(pin,new T.ConeGeometry(.154,.205,24),0xff5a12,0,-.26,0).rotation.x=Math.PI
+let pin=group(root,0,.97,0);tor(pin,0xd52518,.194,.063,0,0,0);obj(pin,new T.ConeGeometry(.154,.205,24),0xd52518,0,-.26,0).rotation.x=Math.PI
 let drag=false,x=0,start,progress=0
 function draw(){root.rotation.set(pitch,yaw,0,'YXZ');update(progress);render.render(s,cam)}
 function resize(){let w=el.clientWidth,h=el.clientHeight;cam.aspect=w/h;cam.position.z=size/Math.min(1,cam.aspect);cam.updateProjectionMatrix();render.setSize(w,h,false);draw()}

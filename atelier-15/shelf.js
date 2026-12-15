@@ -1,11 +1,11 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),star='<svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7 .9-5.1 5 1.25 7.25L12 18.2l-6.25 3.45L7 14.4l-5.1-5 7-.9z"/></svg>',pencil='<svg viewBox="0 0 24 24"><path d="M3 21l5-1L22 6l-4-4L4 16zM15 5l4 4"/></svg>',arrow='<svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></svg>';
-const key='kd.works.15',tabs=['Все',...new Set(items.map(x=>x.cat)),'Отмеченные'];let memory={},current,chosen=$('#notes');
+const fresh=new Set(['karaoke','altai','avangard','discount','gallery','ink','kamin']),key='kd.works.15',tabs=['Все','Обновлены',...new Set(items.map(x=>x.cat)),'Отмеченные'];let memory={},current,chosen=$('#notes');
 try{memory=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-let params=new URLSearchParams(location.search),cat=tabs.includes(params.get('tag'))?params.get('tag'):'Все',size=params.get('view')==='mobile'?'mobile':'wide';
+let params=new URLSearchParams(location.search),cat=params.get('new')==='7'?'Обновлены':tabs.includes(params.get('tag'))?params.get('tag'):'Все',size=params.get('view')==='mobile'?'mobile':'wide';
 function persist(){try{localStorage.setItem(key,JSON.stringify(memory))}catch{}}
 function reflect(){
- const p=new URLSearchParams();if(size==='mobile')p.set('view',size);if(cat!=='Все')p.set('tag',cat);if($('#q').value)p.set('q',$('#q').value);
+ const p=new URLSearchParams();if(size==='mobile')p.set('view',size);if(cat==='Обновлены')p.set('new','7');else if(cat!=='Все')p.set('tag',cat);if($('#q').value)p.set('q',$('#q').value);
  try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:''))}catch{}
 }
 function render(){
@@ -21,15 +21,15 @@ function render(){
 function update(){
  document.body.classList.toggle('mob',size==='mobile');
  all('[data-size]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.size===size));
- all('[data-tag]').forEach((b,i)=>{b.setAttribute('aria-pressed',cat===tabs[i]);if(tabs[i]==='Отмеченные')b.querySelector('span').textContent=items.filter(x=>memory[x.s]?.pin).length});
+ all('[data-tag]').forEach((b,i)=>{b.setAttribute('aria-pressed',cat===tabs[i]);if(tabs[i]==='Обновлены')b.querySelector('span').textContent=fresh.size;if(tabs[i]==='Отмеченные')b.querySelector('span').textContent=items.filter(x=>memory[x.s]?.pin).length});
  const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^\da-zа-я]/g,''),q=norm($('#q').value);
  let visible=0;
  all('article').forEach((a,i)=>{
   const x=items[i],m=memory[x.s];
-  a.hidden=!((cat==='Все'||x.cat===cat||cat==='Отмеченные'&&m.pin)&&norm([x.name,x.city,x.info,x.s].join(' ')).includes(q));
+  a.hidden=!((cat==='Все'||x.cat===cat||cat==='Обновлены'&&fresh.has(x.s)||cat==='Отмеченные'&&m.pin)&&norm([x.name,x.city,x.info,x.s].join(' ')).includes(q));
   if(!a.hidden)visible++;
   a.querySelector('.mark').setAttribute('aria-pressed',!!m.pin);a.querySelector('.pen').setAttribute('aria-pressed',!!m.note);
-  const img=a.querySelector('img'),src='previews/'+x.s+(size==='mobile'?'-m':'')+'.jpg';if(img.getAttribute('src')!==src)img.src=src
+  const img=a.querySelector('img'),src='previews/'+x.s+(size==='mobile'?'-m':'')+'.jpg'+(fresh.has(x.s)?'?v=2':'');if(img.getAttribute('src')!==src)img.src=src
  });
  $('#none').hidden=!!visible;reflect()
 }

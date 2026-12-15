@@ -42,7 +42,7 @@ function tick(){if(!raf)raf=requestAnimationFrame(frame)}
 new ResizeObserver(()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();tick()}).observe(host)
 const poster=new Image()
 poster.alt='';poster.className='rest'
-host.append(poster)
+poster.src=host.querySelector('.fallback').src;host.append(poster)
 new IntersectionObserver(([e])=>{
  active=e.isIntersecting
  if(active){host.classList.remove('idle');tick()}
@@ -64,15 +64,15 @@ export function redraw(s){
 
 function build({set:s,vanity}){
  const w=s?2.99:1.85,h=s?2.765:2.65,d=s?.575:.57,n=s?6:4,step=w/n,offset=vanity?-.51:0
- width=(w+(vanity?1.16:.45))*1.15;height=3.84;aim=1.17;pitch=.18;target=.29
+ width=(w+(vanity?1.16:.45))*1.15;height=4.18;aim=1.09;pitch=.18;target=.29
  const finish=s?mat(0xc6ab94,.08,.51,{map:grain}):mat(0xd7cec2),handle=mat(s?0x2a2220:0xa5794b,.73,.34)
  ground(width*1.3,1.45);box(w-.02,h-.05,d-.03,offset,h/2,0,0x5e5045)
  box(w,h,.03,offset,h/2,-d/2,finish)
  for(let side of [-1,1])box(.023,h,d,offset+side*(w/2-.012),h/2,0,finish)
  for(let j=0;j<n;j++){
  let x=offset-w/2+step*(j+.5),side=j%2?-1:1
- box(step-.009,h-.5,.04,x,(h-.44)/2,.288,finish)
- box(step-.009,.468,.04,x,h-.234,.288,finish)
+ box(step-.013,h-.5,.04,x,(h-.44)/2,.288,finish)
+ box(step-.013,.462,.04,x,h-.234,.288,finish)
  box(.019,.67,.044,x+side*(step/2-.048),1.08,.33,handle)
  }
  if(vanity){

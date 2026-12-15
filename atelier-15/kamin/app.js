@@ -28,7 +28,7 @@ let pendingFrame
 function draw(){if(view3d){cancelAnimationFrame(pendingFrame);pendingFrame=requestAnimationFrame(()=>view3d({...state}))}}
 function start(){
  refresh()
- if($('.model')){let io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){io.disconnect();import('./space.js').then(m=>{view3d=m.redraw;draw()}).catch(e=>{$('.model').classList.add('static');console.warn(e)})}},{rootMargin:'300px'});io.observe($('.model'))}
+ if($('.model')){let io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){io.disconnect();import('./space.js?v=atelier2').then(m=>{view3d=m.redraw;draw()}).catch(e=>{$('.model').classList.add('static');console.warn(e)})}},{rootMargin:'300px'});io.observe($('.model'))}
 }
 function swap(el,src,alt){
  if(el.getAttribute('src')===src)return
@@ -36,17 +36,9 @@ function swap(el,src,alt){
  if(motion)el.animate([{opacity:.3,scale:1.04}, {opacity:1,scale:1}],{duration:480})
 }
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
-if(motion){
- let list=all('[data-scroll]'),run=()=>{for(let e of list){let r=e.getBoundingClientRect(),h=innerHeight;if(r.top<h&&r.bottom>0)e.style.setProperty('--p',((h-r.top)/(h+r.height)).toFixed(3))}}
- if(list.length){addEventListener('scroll',run,{passive:true});run()}
-}
-
-let idx=0
-function flip(delta){idx=(idx+delta+3)%3;let t=['Подвесной','Угловой','Круглая топка'][idx];swap($('.theatre img'),'m'+[3,18,2][idx]+'.webp',t);$('#frame').textContent='0'+(idx+1)+'   /   '+t}
-if($('#next')){$('#next').onclick=()=>flip(1);$('#prev').onclick=()=>flip(-1)}
 function refresh(){
  let {type:t,stage,light,tile,look}=state
- if($('.tile .picks'))swap($('.tile img'),'t348-'+(tile+1)+'.webp','Изразцовый камин')
+
  all('article').forEach((a,i)=>a.hidden=i!==look)
  if($('#request')){
  let title=['Дровяной камин','Электрокамин','Уличный костровый камин'][t]
@@ -60,3 +52,25 @@ function refresh(){
  draw()
 }
 start()
+
+if($('#choose')){
+ const options=[
+ ['m17','Гостиная с угловым камином','Обсудить камин для дома',$('#details').textContent],
+ ['m4','Электрический камин под телевизором','Выбрать электрокамин','В салоне можно сравнить эффект пламени у разных моделей. Чтобы сузить выбор, измерьте ширину стены и сфотографируйте место установки.'],
+ ['t351-5','Костровая чаша салона для улицы','Посмотреть очаг в 3D','У салона есть собственная модель для сада. Рассмотрите её со всех сторон и переключите освещение с дневного на вечернее.']
+ ];
+ all('[data-place]').forEach((b,i)=>b.onclick=()=>{
+  all('[data-place]').forEach(el=>el.setAttribute('aria-pressed',el===b))
+  const [src,alt,cta,details]=options[i]
+  swap($('#room'),src+'.webp',alt)
+  $('#details').textContent=details
+  $('#where').href='fire.html?type='+i
+  $('#where').firstChild.nodeValue=cta+' '
+ });
+ const lens=$('#lens'),setView=()=>{
+  $('.detail').style.setProperty('--pos',lens.value+'%')
+  lens.setAttribute('aria-valuetext','Общий вид на '+lens.value+' %')
+ }
+ lens.oninput=setView; setView()
+ all('[data-zoom]').forEach(btn=>btn.onclick=()=>{lens.value=btn.dataset.zoom;setView()})
+}

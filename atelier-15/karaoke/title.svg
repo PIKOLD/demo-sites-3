@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 354" fill="#510c26">
+  <title>Караоке-Театр</title>
+  <defs>
+    <path id="ka" d="M2 3H53V7Q43 10 43 25V80C68 71 53 1 85 1C100 1 103 20 95 30Q71 17 68 50Q65 70 57 76C94 78 91 113 95 147Q97 159 101 161V165H62L55 116Q51 88 43 88V143Q43 159 53 161V165H2V161Q10 158 10 143V25Q10 10 2 7Z"/>
+    <path id="a" fill-rule="evenodd" d="M4 165V161Q10 157 14 134L39 3H68L94 143Q97 160 100 161V165H49V161Q62 159 58 139L55 119H25L22 138Q18 158 32 161V165ZM27 110H54L41 31Z"/>
+    <path id="er" fill-rule="evenodd" d="M2 3H48Q95 3 95 55Q95 106 49 106H43V140Q43 159 57 161V165H2V161Q10 158 10 143V25Q10 10 2 7ZM43 11V98H47Q61 98 61 55Q61 11 47 11Z"/>
+    <path id="e" d="M2 3H90L92 61H87Q77 11 46 11H43V78Q64 78 67 47H72V117H67Q63 86 43 86V157H46Q78 157 88 103H93L91 165H2V161Q10 158 10 143V25Q10 10 2 7Z"/>
+    <path id="te" d="M3 3H99L102 66H97Q86 15 68 11V141Q68 159 82 161V165H20V161Q34 159 34 141V11Q16 15 5 66H0Z"/>
+    <g id="fan"><path d="M0 82Q36 79 38 31Q40 79 76 82Q40 85 38 133Q36 85 0 82M6 42L29 69L12 56ZM6 122L29 95L12 108ZM70 42L47 69L64 56ZM70 122L47 95L64 108Z"/></g>
+  </defs>
+  <use href="#ka"/><use href="#a" x="102"/><use href="#er" x="205"/><use href="#a" x="291"/>
+  <path fill-rule="evenodd" d="M448 0C518 0 518 168 448 168S378 0 448 0M448 8C470 8 470 160 448 160S426 8 448 8"/>
+  <use href="#ka" x="511"/><use href="#e" x="622"/>
+  <g fill="#c51a33" transform="translate(0 181) scale(1 1.02)">
+    <use href="#fan"/><use href="#fan" x="640"/>
+    <g transform="translate(86) scale(1.105 1)">
+      <use href="#te"/><use href="#e" x="106"/><use href="#a" x="200"/><use href="#te" x="290"/><use href="#er" x="396"/>
+    </g>
+  </g>
+</svg>

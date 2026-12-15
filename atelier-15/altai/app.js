@@ -1,78 +1,156 @@
 'use strict'
-const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),
-val=id=>$('#'+id).value, checked=id=>$('#'+id+' input:checked')?.value,
-picks=id=>all('#'+id+' input:checked').map(e=>e.value),
-param=id=>new URLSearchParams(location.search).get(id),
-rub=n=>n.toLocaleString('ru-RU')+' ₽',
-decrease=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const toggle=$('#toggle')
-function openNav(open){
- $('header').classList.toggle('opened',open)
- toggle.setAttribute('aria-expanded',String(open))
- toggle.setAttribute('aria-label',open?'Закрыть меню':'Меню')
+
+const find = selector => document.querySelector(selector)
+const toggle = find('#toggle')
+function menu(open) {
+  find('header').classList.toggle('opened',open)
+  toggle.setAttribute('aria-expanded',open)
+  toggle.setAttribute('aria-label',open ? 'Закрыть меню' : 'Открыть меню')
 }
-toggle.onclick=()=>openNav(toggle.getAttribute('aria-expanded')!=='true')
-document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))openNav(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)})
-for(const btn of all('[data-zoom]'))btn.onclick=()=>{
- const d=document.createElement('dialog')
- d.append(btn.querySelector('img').cloneNode())
- d.insertAdjacentHTML('beforeend','<button aria-label="Закрыть"><svg class="icon" viewBox="0 0 32 32" stroke="currentColor"><path d="M8 8L24 24M8 24L24 8"/></svg></button>')
- document.body.append(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
+toggle.onclick = () => menu(toggle.getAttribute('aria-expanded') !== 'true')
+document.addEventListener('click', event => {
+  if (!event.target.closest('#toggle')) menu(false)
+})
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('header')) menu(false)
+})
+matchMedia('(min-width:940px)').onchange = () => menu(false)
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    menu(false)
+    toggle.focus()
+  }
+})
+
+const choices = document.querySelectorAll('.tabs button')
+choices.forEach((choice, i) => {
+  choice.onclick = () => {
+    choices.forEach(button => {
+      const active = button === choice
+      button.setAttribute('aria-pressed',active)
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active
+    })
+    find('.fit').href = 'plot.html?size=' + (i ? 'small' : 'large')
+    find('nav a[href^="plot.html"]').href = find('.fit').getAttribute('href')
+  }
+})
+
+const viewer = find('#viewer')
+const full = new Image()
+let album = [], current = 0
+function step(by) {
+  current = (current + by + album.length) % album.length
+  const shot = album[current].querySelector('img')
+  full.alt = shot.alt
+  full.src = shot.src
+  viewer.querySelector('span').textContent = (current+1) + ' / ' + album.length
 }
-function bind(f){
- const refresh=()=>{for(const x of all('input[type=range]'))x.previousElementSibling.textContent=x.value.replace('.',',')+x.dataset.unit
- f()}
- document.addEventListener('input',refresh);refresh()
+for (const btn of document.querySelectorAll('[data-zoom]')) {
+  btn.onclick = () => {
+    album = Array.from(btn.closest('[data-album]').querySelectorAll('[data-zoom]'))
+    current = album.indexOf(btn)
+    step(0)
+    viewer.prepend(full)
+    viewer.showModal()
+  }
 }
-function message(s){
- $('#message').textContent=s
- $('#status').textContent=''
- if($('#wa'))$('#wa').href='https://wa.me/'+$('#wa').dataset.tel+'?text='+encodeURIComponent(s)
+viewer.onclick = event => {
+  const move = event.target.closest('[data-step]')
+  if (move) step(Number(move.dataset.step))
+  else if (event.target === viewer || event.target.closest('[data-dismiss]')) viewer.close()
 }
-async function clipboard(el,status){
- try{await navigator.clipboard.writeText(el.innerText);status.textContent='Текст скопирован'}
- catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(el);sel.removeAllRanges();sel.addRange(r)
- status.textContent=document.execCommand('copy')?'Текст скопирован':'Текст выделен. Выберите «Копировать».'}
+viewer.onkeydown = event => {
+  if (event.key === 'ArrowRight') step(1)
+  if (event.key === 'ArrowLeft') step(-1)
 }
-if($('#copy'))$('#copy').onclick=()=>clipboard($('#message'),$('#status'))
-const drifting=all('[data-flow]')
-if(!decrease&&drifting.length){
- const frame=()=>drifting.forEach(n=>{
-  const b=n.getBoundingClientRect()
-  const shift=Math.max(-1,Math.min(1,(innerHeight/2-b.y-b.height/2)/innerHeight))
-  n.style.setProperty('--shift',shift)
- })
- document.addEventListener('scroll',frame,{passive:true});frame()
+let start
+full.ontouchstart = event => { start = event.touches[0].clientX }
+full.ontouchend = event => {
+  const dx = event.changedTouches[0].clientX - start
+  if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1)
 }
 
-all('.tabs button').forEach((btn,i)=>btn.onclick=()=>{
- all('.tabs button').forEach(b=>b.setAttribute('aria-pressed',btn===b))
- $('.slide').classList.toggle('other',i===1)
- $('#case strong').textContent=i?'6 × 3,6 м':'7 × 3,5 м'
- $('#case').href=i?'built.html#six':'built.html#seven'
-})
-if($('#shed')){
- if(param('size')==='small')$('#size input').checked=true
- const fmt=n=>Number(n.toFixed(1)).toLocaleString('ru'),dims=(x,y)=>fmt(x)+' × '+fmt(y)+' м'
- let turned=false
- function update(){
-  const x=+val('x'),y=+val('y'),small=checked('size')==='small'
-  let l=small?6:7,w=small?3.6:3.5
-  const label=dims(l,w)
-  if(turned)[l,w]=[w,l]
-  const fit=x>=l&&y>=w
-  const unit=84/Math.max(x,y,l,w)
-  $('.grid').style.backgroundSize=unit+'% '+unit+'%'
-  $('#lot').style.width=x*unit+'%';$('#lot').style.height=y*unit+'%'
-  $('#shed').style.width=l*unit+'%';$('#shed').style.height=w*unit+'%'
-  $('#shed').classList.toggle('over',!fit)
-  $('#shed').textContent=dims(l,w)
-  const spare=(a,b)=>a<b?'не хватает '+fmt(b-a)+' м':'остаток '+fmt(a-b)+' м'
-  $('#verdict').textContent=fmt(l*w)+' м². '+(fit?'Баня помещается. ':'Баня не помещается. '+(x>=w&&y>=l?'Попробуйте повернуть её. ':''))+'По длине '+spare(x,l)+', по ширине '+spare(y,w)+'.'
-  $('.preview img').src=small?'t745-2.webp':'t757-2.webp'
-  message('Здравствуйте! Интересует баня '+label+'. Свободная площадка '+dims(x,y)+'. '+(fit?'Хочу поставить баню так, чтобы сторона '+fmt(l)+' м шла вдоль участка.':'По габаритам места недостаточно, возможна ли адаптация?')+' Подскажите стоимость комплектации, условия доставки и что подготовить для установки.')
- }
- $('#rotate').onclick=()=>{turned=!turned;update()}
- bind(update)
+if (find('#shed')) {
+  const grid = find('.grid'), lot = find('#lot'), shed = find('#shed')
+  const x = find('#x'), y = find('#y'), rotate = find('#rotate')
+  const small = find('[value=small]'), preview = find('.preview img')
+  const msg = find('#message'), status = find('#status')
+  const format = n => Number(n.toFixed(1)).toLocaleString('ru-RU')
+  const dimensions = (a,b) => format(a) + ' × ' + format(b) + ' м'
+  let turned = false
+  if (new URLSearchParams(location.search).get('size') === 'small') small.checked = true
+
+  function refresh() {
+    const a = Number(x.value), b = Number(y.value)
+    const length = small.checked ? 6 : 7, width = small.checked ? 3.6 : 3.5
+    const [l,w] = turned ? [width,length] : [length,width]
+    const fit = a>=l && b>=w
+    const other = small.checked ? (a>=7 && b>=3.5) || (a>=3.5 && b>=7)
+      : (a>=6 && b>=3.6) || (a>=3.6 && b>=6)
+    const canTurn = a>=w && b>=l
+    for (const input of [x,y]) {
+      const text = format(+input.value)+' м'
+      input.previousElementSibling.textContent = text
+      input.setAttribute('aria-valuetext',text)
+    }
+    // One common scale on both axes, even on wide screens.
+    const unit = Math.min((grid.clientWidth-66)/Math.max(a,l),(grid.clientHeight-66)/Math.max(b,w))
+    grid.style.backgroundSize = unit+'px '+unit+'px'
+    grid.style.backgroundPosition = 'calc(50% + '+unit/2+'px) calc(50% + '+unit/2+'px)'
+    lot.style.width = a*unit+'px'
+    lot.style.height = b*unit+'px'
+    lot.classList.toggle('short',!fit)
+    find('#along').textContent = format(a)+' м'
+    find('#across').textContent = format(b)+' м'
+    shed.style.width = l*unit+'px'
+    shed.style.height = w*unit+'px'
+    shed.classList.toggle('over',!fit)
+    shed.classList.toggle('turned',turned)
+    shed.innerHTML = '<span>'+dimensions(l,w)+'</span>'
+    const label = shed.firstChild
+    if (l<w) label.className='vertical'
+    if (Math.max(l,w)*unit < 86) label.textContent = format(length*width)+' м²'
+    if (Math.max(l,w)*unit < 58) label.hidden=true
+    const spare = (a,b) => a<b ? 'не хватает '+format(b-a)+' м' : a===b ? 'ровно в размер' : 'остаётся '+format(a-b)+' м'
+    const heading = fit ? 'Баня помещается' : 'Баня не помещается'
+    const hint = !fit && canTurn ? ' Поверните баню на 90°.' : ''
+    const option = !fit && !canTurn && other ? '<button class="line" id="alternative">Проверить '+(small.checked?'7 × 3,5':'6 × 3,6')+' м</button>' : ''
+    find('#verdict').innerHTML = '<strong>'+heading+' · '+format(length*width)+' м²</strong>По длине '+spare(a,l)+', по ширине '+spare(b,w)+'.'+hint+option
+    const alternative = find('#alternative')
+    if (alternative) alternative.onclick = () => {
+      const target = find('#size input:not(:checked)')
+      target.checked = true
+      target.focus()
+      turned = a < (small.checked?6:7)
+      refresh()
+    }
+    rotate.setAttribute('aria-pressed',turned)
+    const src = small.checked?'t745-2.webp':'t757-2.webp'
+    if (preview.getAttribute('src')!==src) preview.src = src
+    preview.alt = small.checked?'Баня с крыльцом':'Баня с террасой'
+    find('.preview a').href='built.html#'+(small.checked?'six':'seven')
+    const intro = 'Здравствуйте! Интересует баня '+dimensions(length,width)+'. Свободная площадка '+dimensions(a,b)+'. '
+    const orientation = fit ? 'Хочу поставить баню стороной '+format(l)+' м вдоль площадки.' : canTurn ? 'Баня помещается только при повороте. Подойдёт ли такое расположение?' : 'Места мало. Можно ли изменить габариты?'
+    msg.textContent = intro + orientation + ' Подскажите стоимость комплектации, условия доставки и что подготовить для установки.'
+    find('#wa').href = 'https://wa.me/79137215898?text='+encodeURIComponent(msg.textContent)
+    status.textContent = ''
+  }
+  rotate.onclick = () => { turned = !turned; refresh() }
+  find('.controls').oninput = refresh
+  refresh()
+  new ResizeObserver(refresh).observe(grid)
+  find('#copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(msg.textContent)
+      status.textContent='Текст скопирован'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(msg)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      status.textContent = 'Текст выделен. Выберите «Копировать».'
+      if (document.execCommand('copy')) status.textContent='Текст скопирован'
+    }
+  }
 }

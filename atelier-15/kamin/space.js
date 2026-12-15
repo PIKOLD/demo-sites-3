@@ -39,14 +39,15 @@ function frame(ms){
  if(Math.abs(diff)>.0005||(anim&&!reduce))tick()
 }
 function tick(){if(!raf)raf=requestAnimationFrame(frame)}
-new ResizeObserver(()=>{let w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();tick()}).observe(host)
+new ResizeObserver(()=>{let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();tick()}).observe(host)
 const poster=new Image()
 poster.alt='';poster.className='rest'
-host.append(poster)
+
 new IntersectionObserver(([e])=>{
  active=e.isIntersecting
  if(active){host.classList.remove('idle');tick()}
  else if(host.classList.contains('ready')){
+  if(!poster.isConnected)host.append(poster)
   poster.src=canvas.toDataURL('image/webp',.91)
   host.classList.add('idle')
  }
