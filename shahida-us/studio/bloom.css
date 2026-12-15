@@ -238,3 +238,4 @@ html{scroll-padding-bottom:88px}
 .dock::after{content:"";position:absolute;inset:0;background:#241e23;border-radius:inherit;z-index:-1}
 }
 @media(min-width:741px) and (max-width:970px){.top nav{display:none}#menu{display:grid}.langs{margin-left:auto}}
+@media(min-width:741px) and (max-width:920px){.service .words{width:100%}.service.product0 .words b{max-width:100%}}

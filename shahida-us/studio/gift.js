@@ -1,270 +1,235 @@
-(() => {
+(()=>{
 'use strict';
-const root = document.querySelector('#giftStudio');
-if (!root) return;
-const ru = document.documentElement.lang.startsWith('ru');
-const t = (en,rus) => ru ? rus : en;
-const themes = [
-  { label:t('Cherry','Вишня'), primary:'#6d1830', light:'#ab385d', dark:'#451226', type:'#fff6ec', foil:'#f0cd96', env:'#e3b6ad', crease:'#bb8079', paper:'#fbdfcf' },
-  { label:t('Pearl','Жемчуг'), primary:'#e3d6c8', light:'#fff9f0', dark:'#ceb6a2', type:'#432523', foil:'#865233', env:'#885061', crease:'#572338', paper:'#b57684' },
-  { label:t('Onyx','Оникс'), primary:'#25232d', light:'#45424e', dark:'#12121a', type:'#fff8e8', foil:'#eac998', env:'#cbb99e', crease:'#927963', paper:'#f0e1c5' }
+const root=document.getElementById('giftStudio');
+if(!root)return;
+const ru=document.documentElement.lang==='ru',L=(a,b)=>ru?b:a;
+const kind=root.dataset.edition||'studio',noir=kind==='noir',line=kind==='line';
+const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
+const themeList=[
+ [L('Rose silk','Розовый шёлк'),'#530e30','#c33860','#fff2ec','#ffbad1','#ae194b','#f6d9df'],
+ [L('Liquid silver','Серебро'),'#fbf9f0','#b7c1cc','#192137','#fffaf5','#7a7796','#e7e6eb'],
+ [L('After dark','Чёрное золото'),'#151115','#382a27','#ffecce','#f5c283','#986334','#ddc8ae'],
+ [L('Blue hour','Кобальт'),'#0b1683','#315dfc','#ffffff','#c3ffef','#3679ee','#c9d8ff']
 ];
-const icon = d => '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="'+d+'"/></svg>';
-const boxIcon = icon('M3 12h18V7H3ZM5 12v9h14v-9M12 21V7C11 1 5 1 6 5Q6 7 12 7C13 1 19 1 18 5Q18 7 12 7');
-const flipIcon = icon('M3 8a9 9 0 0 1 16-1l2 3m0-6v6h-6m6 6A9 9 0 0 1 5 17l-2-3m0 6v-6h6');
-const arrow = icon('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5');
-const title = t('Gift card','Подарочный сертификат');
-const stamp = t('PREVIEW ONLY · NO CASH VALUE','ОБРАЗЕЦ · НЕ ДЛЯ ОПЛАТЫ');
-const defaults = t('A little time just for you.','Пусть это будет время только для тебя.');
-const qs = s => root.querySelector(s);
-const items = s => Array.from(root.querySelectorAll(s));
-const wrapText = t('Wrap the gift','Упаковать в конверт');
-const openText = t('Open envelope','Открыть конверт');
-const nameLabel = t('Recipient','Кому');
-const cardLabel = t('Turn card over','Перевернуть карту');
-root.innerHTML = `
-<section class="sg-inner">
-  <div class="sg-heading">
-    <div class="sg-kicker">Sense of Beauty <span>/</span> NYC</div>
-    <h1>${title}</h1>
-    <p>${t('A design preview. No payment, delivery or redemption.','Демо оформления. Покупка, отправка и оплата услуг недоступны.')}</p>
-  </div>
-  <div class="sg-view">
-    <button type="button" class="sg-scene" aria-label="${cardLabel}">
-      <span class="sg-env" aria-hidden="true">
-        <span class="sg-base"></span>
-        <span class="sg-lid"></span>
-        <span class="sg-folds"><span></span><span></span><span></span></span>
-        <span class="sg-seal"><span>S<i>B</i></span></span>
-        <span class="sg-position"><span class="sg-rotate">
-          <canvas width="1500" height="912" class="sg-face"></canvas>
-          <canvas width="1500" height="912" class="sg-face sg-back"></canvas>
-        </span></span>
-      </span>
-    </button>
-    <div class="sg-tools">
-      <button type="button" class="sg-flip">${flipIcon}<span>${cardLabel}</span></button>
-      <button type="button" class="sg-save">${arrow}<span>${t('Save PNG','Скачать PNG')}</span></button>
-    </div>
-    <span class="sg-status" role="status"></span>
-  </div>
-  <div class="sg-editor">
-    <fieldset class="sg-design"><legend>${t('Card design','Оформление')}</legend>
-    <div class="sg-options">${themes.map((th,i)=>`<button type="button" aria-pressed="${i===0}" style="--sg-c:${th.primary}">${th.label}</button>`).join('')}</div></fieldset>
-    <fieldset class="sg-amount"><legend>${t('Gift amount','Номинал')} <small>USD</small></legend>
-    <div class="sg-options">${[100,150,250,500].map(n=>`<button type="button" aria-pressed="${n===150}">$${n}</button>`).join('')}</div></fieldset>
-    <label>${nameLabel}<input class="sg-name" type="text" maxlength="28" autocomplete="off" placeholder="${t('Recipient’s name','Имя получателя')}"></label>
-    <label>${t('Message on the back','Пожелание на обороте')}<textarea class="sg-text" rows="2" maxlength="140" autocomplete="off" placeholder="${defaults}"></textarea></label>
-    <button type="button" class="sg-pack">${boxIcon}<span>${wrapText}</span></button>
-    <p class="sg-note">${t('Your message stays on this device. The PNG is a sample, not a valid gift card.','Текст останется на вашем устройстве. PNG содержит образец без права на получение услуг.')}</p>
-  </div>
-</section>`;
-const scene=qs('.sg-scene'), card=qs('.sg-rotate'), intro=qs('.sg-name'), msg=qs('.sg-text'), pack=qs('.sg-pack');
-const canvases=items('canvas');
-const status=qs('.sg-status');
-let theme=themes[0], amount='$150', packed=false, side=0, queued=false, exporting=false;
-const paper=document.createElement('canvas');
-paper.width=paper.height=240;
-const texture=paper.getContext('2d');
-const grain=texture.createImageData(240,240);
-for(let i=0;i<grain.data.length;i+=4){
-  const grey=Math.random()>0.5 ? 255:0;
-  grain.data[i]=grain.data[i+1]=grain.data[i+2]=grey;
-  grain.data[i+3]=Math.random()*14;
-}
-texture.putImageData(grain,0,0);
-function printed(c, back) {
-  const g=c.getContext('2d');
-  g.setTransform(1.5,0,0,1.5,0,0);
-  function grad(x,y,u,v,colors){
-    const p=g.createLinearGradient(x,y,u,v);
-    colors.forEach((col,i)=>p.addColorStop(i/(colors.length-1),col));
-    return p;
-  }
-  const isLight=theme===themes[1];
-  const gold=grad(60,0,945,610,isLight?['#976137','#6f3a1d','#b78748','#6e3c2d','#ad7b41']:['#e3ab69','#fff7c9','#be8947','#fff3cb','#e9b976','#fffbdc']);
-  function label(str,x,y,font,color,align='left',max=850,spacing=0) {
-    g.save();
-    g.font=font;
-    g.letterSpacing=spacing+'px';
-    g.textAlign=align;
-    g.fillStyle=color;
-    g.fillText(str,x,y,max);
-    g.restore();
-  }
-  g.fillStyle=grad(10,30,970,560,[theme.light,theme.primary,theme.dark,theme.primary]);
-  g.fillRect(0,0,1000,608);
-  g.fillStyle=g.createPattern(paper,'repeat');
-  g.fillRect(0,0,1000,608);
-  // Fine engraved, overlapping petal lines.
-  g.save();
-  g.translate(back?1045:871,back?145:141);
-  g.rotate(-0.48);
-  g.globalAlpha=back?.3:.81;
-  g.strokeStyle=grad(-255,-120,280,250,['#99623b',isLight?'#b99563':'#fff1c1','#b27b43',isLight?'#895938':'#fff6d5','#c68f4d']);
-  g.lineWidth=.95;
-  for(let j=0;j<8;j++){
-    g.rotate(Math.PI/4);
-    for(let i=0;i<17;i++){
-      const r=302-i*7, s=i*1.7;
-      g.beginPath();
-      g.moveTo(0,0);
-      g.bezierCurveTo(-93+s,-r*.39,-97+s,-r*.82,0,-r);
-      g.bezierCurveTo(54+s,-r*.84,132-s,-r*.25,0,0);
-      g.stroke();
+const recipient=L('For you','Для вас'),sample=L('SAMPLE ONLY','ОБРАЗЕЦ'),currency=L('Gift card','Сертификат');
+const wishes=[L('A little time just for you.','Пусть это будет время только для тебя.'),L('Happy birthday! Enjoy a day of your own.','С днём рождения! Побалуй себя тем, о чём давно мечтала.'),L('Thank you for being there for me.','Спасибо, что ты рядом.'),L('With love, just because.','Просто так. С любовью!')];
+const first=()=>({amt:150,look:noir?2:line?3:0,step:0,name:'',from:'',wish:0,text:'',mode:0,ref:0});
+let state=first(),back=false,grab=null;
+const storeKey='sense:preview:'+kind;
+try{
+ const saved=sessionStorage.getItem(storeKey);
+ sessionStorage.removeItem(storeKey);
+ if(saved){const value=JSON.parse(saved);if(Date.now()-value.at<30000&&value.to===location.pathname)state=value.state}
+}catch{}
+const icons={arrow:'M3 12h17m-7-7 7 7-7 7',back:'M21 12H4m7-7-7 7 7 7',flip:'M4 10a8 8 0 0 1 14-4l2 4M15 10h5V5M20 14a8 8 0 0 1-14 4l-2-4M4 19v-5h5',save:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',yes:'M4 12l5 5L20 6',edit:'M4 16l12-12 4 4-12 12H4v-4zm9-9 4 4',reset:'M4 4v6h6M5 9a8 8 0 1 1 0 7'};
+function ic(k){return '<svg viewBox="0 0 24 24" class="gx-icon" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+const names=[L('Amount','Сумма'),L('Design','Стиль'),L('Message','Текст'),L('Preview','Итог')];
+const refs=[['facials-0',150],['facials-1',200],['permanent-makeup-1',350],['permanent-makeup-6',400]].map(([k,amt])=>[document.querySelector('#treatment option[value="'+k+'"]')?.text.replace(/ · [^·]+$/,'')||'',amt]);
+const W=1500,H=900;
+const canvas=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+const metal=(d,x1,y1,x2,y2,col)=>{const r=d.createLinearGradient(x1,y1,x2,y2);col.forEach((v,i)=>r.addColorStop(i/(col.length-1),v));return r};
+function bg(i,rear=false){
+ const c=canvas(),d=c.getContext('2d'),[,lo,hi,text,light,mid]=themeList[i];
+ d.fillStyle=metal(d,0,0,W,H,[lo,hi,lo]);d.fillRect(0,0,W,H);
+ const foil=metal(d,600,80,1580,780,[mid,light,'#fff',mid,light,'#fff',mid]);
+ d.save();
+ if(rear){d.globalAlpha=.075;d.translate(310,90)}
+ if(i===0||i===3){
+   d.translate(i===0?1170:1220,480);d.rotate(-.28);
+   const count=i===0?6:4;
+   for(let j=0;j<count;j++){
+    d.rotate(2*Math.PI/count);d.save();d.beginPath();
+    d.moveTo(0,0);d.bezierCurveTo(-230,-150,-220,-528,6,-487);d.bezierCurveTo(243,-448,210,-117,0,0);
+    d.shadowColor='#13052160';d.shadowBlur=22;d.shadowOffsetX=8;d.shadowOffsetY=14;
+    d.fillStyle=metal(d,-180,-230,160,-175,[lo,mid,hi,light,'#fff3ef',light,mid,lo]);d.fill();
+    d.shadowColor='transparent';d.clip();
+    for(let h=0;h<54;h++){
+      d.beginPath();d.moveTo(0,0);d.bezierCurveTo(-230+h*8,-190,-220+h*7,-430,10+h*4,-535);
+      d.lineWidth=1.4;d.strokeStyle=h%2?light+'88':'#ffffff44';d.stroke();
     }
+    d.restore()
+   }
+   const pearl=d.createRadialGradient(-21,-22,2,0,0,76);
+   ['#ffffff',light,hi,lo,light].forEach((v,n)=>pearl.addColorStop(n/4,v));d.fillStyle=pearl;
+   d.beginPath();d.arc(0,0,76,0,2*Math.PI);d.fill();
+ }else{
+   d.translate(1220,430);d.rotate(.35);
+   for(let j=0;j<155;j++){
+    const a=j/154;d.beginPath();d.ellipse(48*Math.sin(5*a),100*Math.cos(a*4),472-165*a,172+98*a,a*(i===1?4.1:2.75),0,Math.PI*2);
+    d.strokeStyle=metal(d,-390,-300,200,370,[mid,light,'#fff',mid,light,mid]);d.lineWidth=i===1?3.6:2.3;d.stroke()
+   }
+ }
+ d.restore();
+ const grain=d.getImageData(0,0,W,H);
+ for(let k=0;k<grain.data.length;k+=4){let noise=8*(Math.random()-.5);for(let j=0;j<3;j++)grain.data[k+j]+=noise}
+ d.putImageData(grain,0,0);
+ return c
+}
+const cache=new Map();
+function base(i,b){const key=i+'-'+b;if(!cache.has(key))cache.set(key,bg(i,b));return cache.get(key)}
+function draw(c,i,b,mini=false){
+ const d=c.getContext('2d'),[,lo,hi,ink,light]=themeList[i];
+ d.save();d.scale(c.width/W,c.height/H);d.drawImage(base(i,b),0,0);
+ d.fillStyle=ink;d.textBaseline='middle';
+ function say(s,x,y,size,weight=650,max=1250,font='M,Arial',align='left'){
+  d.font=weight+' '+size+'px '+font;d.textAlign=align;
+  d.fillText(s,x,y,max)
+ }
+ const name=state.name.trim()||recipient;
+ if(!b){
+  say('sense',87,115,86,800);say('OF BEAUTY',378,125,25,800);
+  say(currency,88,303,47,630,590);
+  say('$'+(state.amt||'0'),78,450,177,770,625);
+  say(name,90,687,name.length>16?52:65,650,630);
+  d.globalAlpha=.88;say('BROOKLYN   /   NY      •      '+sample,92,811,28,700,715);
+ }else{
+  say('sense   /   OF BEAUTY',90,96,35,800);
+  say('$'+state.amt,1410,96,47,700,490,'M,Arial','right');
+  say(name,750,245,58,750,1250,'M,Arial','center');
+  const msg=(state.wish===-1?state.text:wishes[state.wish]).trim();
+  let lines=[],s='';d.font='550 48px M,Arial';
+  for(const token of msg.split(/\s+/)){
+   if(d.measureText(s+' '+token).width>1190&&s){lines.push(s);s=''}
+   for(const char of token){if(d.measureText(s+char).width>1180){lines.push(s);s=''}s+=char}
+   s+=' '
   }
-  for(let i=1;i<=6;i++){g.beginPath();g.arc(0,0,5+i*3,0,2*Math.PI);g.stroke();}
-  g.restore();
-  g.strokeStyle=gold;
-  g.lineWidth=1.4;
-  g.strokeRect(23,23,954,562);
-  g.lineWidth=.6;
-  g.strokeRect(30,30,940,548);
-  const name=intro.value.trim();
-  if(!back){
-    label('SENSE OF BEAUTY  /  NYC',69,94,'650 19px M, sans-serif',gold,'left',560,4.6);
-    label(t('Gift Card','Подарочный'),66,242,'550 98px S, Georgia, serif',theme.type,'left',554);
-    label(t('Brooklyn','сертификат'),67,321,'italic 530 87px S, Georgia, serif',gold,'left',550);
-    label(amount,62,489,'500 131px S, Georgia, serif',theme.type,'left',344);
-    if (name) {
-      label(nameLabel.toUpperCase(),929,422,'650 17px M, sans-serif',gold,'right',370,3.1);
-      label(name,930,487,'italic 560 66px S, Georgia, serif',theme.type,'right',487);
-    }
-  } else {
-    label(name || t('Just for you','Для тебя'),70,136,'italic 550 78px S, Georgia, serif',gold,'left',695);
-    const text=(msg.value.trim() || defaults).replace(/\s+/g,' ');
-    const lines=[];
-    g.font='520 44px S, Georgia, serif';
-    let line='';
-    for(const word of text.split(' ')){
-      if (g.measureText((line+' '+word).trim()).width>812 && line){lines.push(line);line=''}
-      for (const ch of (line?' ':'')+word) {
-        if(g.measureText(line+ch).width>812){lines.push(line);line=''}
-        line+=ch;
-      }
-    }
-    if(line)lines.push(line);
-    const gap=Math.min(55,247/Math.max(1,lines.length-1));
-    lines.forEach((s,i)=>label(s.trim(),70,214+i*gap,'520 '+Math.min(44,gap*.93)+'px S, Georgia, serif',theme.type,'left',820));
-    label('Sense of Beauty NYC',930,510,'italic 540 36px S, Georgia, serif',gold,'right',420);
-  }
-  label(stamp,70,552,'700 18px M, sans-serif',theme.type,'left',835,2.6);
+  if(s.trim())lines.push(s.trim());
+  const step=Math.min(68,290/Math.max(1,lines.length));
+  lines.forEach((l,j)=>say(l.trim(),750,438+(j-(lines.length-1)/2)*step,Math.min(48,step*.78),550,1230,'M,Arial','center'));
+  say(state.from.trim(),750,678,54,700,1190,'M,Arial','center');
+  say('SENSE OF BEAUTY     /     BROOKLYN, NY',90,815,27,680);
+  say(sample,1410,815,28,750,415,'M,Arial','right');
+ }
+ d.restore();
 }
-function draw(){
-  queued=false;
-  canvases.forEach((c,i)=>printed(c,i===1));
+root.innerHTML=`<div class="gx">
+<div class="gx-top"><h1>${L('Gift card','Подарочный сертификат')}</h1><span>${L('Preview only · No payments','Демо без оплаты')}</span></div>
+<div class="gx-columns">
+<section class="gx-view">
+<div class="gx-surface">
+<button class="gx-scene" type="button" aria-label="${L('Flip gift card','Перевернуть сертификат')}">
+<span class="gx-depth"><span class="gx-card">
+<canvas class="gx-front" width="1500" height="900"></canvas>
+<canvas class="gx-back" width="1500" height="900"></canvas></span></span></button>
+</div>
+<button class="gx-flip" type="button">${ic('flip')}<span></span></button>
+</section>
+<section class="gx-settings"><div class="gx-steps">${names.map((n,j)=>'<button data-step="'+j+'"><span>'+(j+1)+'</span>'+n+'</button>').join('')}</div>
+<div class="gx-body"></div><div class="gx-actions"></div>
+<p role="status" class="gx-status"></p></section>
+</div></div>`;
+const scene=$('.gx-scene'),pane=$('.gx-body'),action=$('.gx-actions');
+function turn(rear){
+ back=rear;
+ scene.classList.toggle('gx-turned',rear);
+ $('.gx-flip span').textContent=rear?L('Show front','Лицевая сторона'):L('Show message','Показать оборот');
 }
-function repaint(){if(!queued){queued=true;requestAnimationFrame(draw)}}
-function themeSet(th){
-  theme=th;
-  for(const prop of ['env','crease','paper'])scene.style.setProperty('--sg-'+prop,theme[prop]);
-  repaint();
+function paint(){
+ const t=themeList[state.look];
+ $('.gx-surface').style.setProperty('--tint',t[6]);
+ draw($('.gx-front'),state.look,false);
+ draw($('.gx-back'),state.look,true);
+ all('[data-look] canvas').forEach((c,j)=>draw(c,j,false,true));
+ scene.setAttribute('aria-label',currency+' $'+state.amt+' · '+(state.name||recipient)+' · '+L('Flip','Перевернуть'));
 }
-function turn(n){
-  side=n;
-  card.style.transform='rotateY('+(180*n)+'deg)';
-  status.textContent=n===0?t('Front','Лицевая сторона'):t('Back','Оборотная сторона');
+function press(list,selected){
+ all('[data-'+list+']').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset[list]===selected)))
 }
-function wrap(on){
-  if(on===packed)return;
-  packed=on;
-  const lab=on?openText:wrapText;
-  scene.classList.toggle('sg-closed',on);
-  scene.classList.toggle('sg-unfold',!on);
-  scene.setAttribute('aria-label',on?openText:cardLabel);
-  pack.querySelector('span').textContent=lab;
-  qs('.sg-flip span').textContent=on?openText:cardLabel;
-  status.textContent=on?t('Envelope sealed','Конверт запечатан'):t('Envelope open','Конверт открыт');
+function cleanAmount(){
+ const ok=Number.isInteger(state.amt)&&state.amt>=1&&state.amt<=9999;
+ $('.gx-next').disabled=!ok;
+ $('.gx-status').textContent=ok?'':L('Use a whole dollar amount between $1 and $9,999 for this preview.','Для макета введите целую сумму от $1 до $9 999.');
 }
-function preview(n){
-  wrap(false);
-  turn(n);
+const title=s=>'<h2 tabindex="-1">'+s+'</h2>';
+const next=()=>go(state.step+1);
+function go(step){
+ if(step!==0&&(!state.amt||state.amt>9999))return;
+ state.step=step;
+ render();
+ pane.querySelector('h2').focus({preventScroll:true});
+ if(root.getBoundingClientRect().top<-20)root.scrollIntoView({block:'start'});
 }
-function selectAll(css,fn){
-  const buttons=items(css+' button');
-  buttons.forEach((button,i)=>button.onclick=()=>{
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    fn(button,i);
-    preview(0);
-  });
+function render(){
+ const j=state.step;
+ $('.gx-status').textContent='';
+ all('[data-step]').forEach((b,i)=>{
+   if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+   b.classList.toggle('gx-done',i<j);
+   b.onclick=()=>go(i);
+ });
+ action.innerHTML=(j?'<button class="gx-prev" aria-label="'+L('Back','Назад')+'">'+ic('back')+'</button>':'')+
+ '<button class="gx-next">'+[L('Choose a design','Выбрать дизайн'),L('Write a note','Добавить пожелание'),L('Preview gift','Посмотреть итог'),L('Save sample PNG','Сохранить макет PNG')][j]+ic(j===3?'save':'arrow')+'</button>';
+ if(j)$('.gx-prev').onclick=()=>go(j-1);
+ $('.gx-next').onclick=j===3?save:next;
+ if(j===0){
+   pane.innerHTML=title(L('Choose an amount','На какую сумму?'))+
+    '<div class="gx-tabs"><button data-mode="0">'+L('Amount','Номинал')+'</button><button data-mode="1">'+L('By treatment price','По цене услуги')+'</button></div>'+
+    (state.mode===0?'<div class="gx-amounts">'+[100,150,250,350].map(n=>'<button data-amt="'+n+'">$'+n+'</button>').join('')+'</div><label>'+L('Or enter a different amount, USD','Или своя сумма, USD')+'<input inputmode="numeric" id="gx-amt" maxlength="4" placeholder="'+L('e.g. 200','Например, 200')+'"></label>':
+    '<div class="gx-refs">'+refs.map(([n,amt],i)=>'<button data-ref="'+i+'"><span>'+n+'</span><b>$'+amt+'</b></button>').join('')+'</div><p>'+L('These prices are a guide to the amount. The card is not tied to a treatment.','Цена из прайса помогает выбрать сумму. Сертификат не привязан к процедуре.')+'</p>');
+   press('mode',state.mode);press('ref',state.ref);
+   all('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=+b.dataset.mode;if(state.mode)state.amt=refs[state.ref][1];render()});
+   all('[data-ref]').forEach(b=>b.onclick=()=>{state.ref=+b.dataset.ref;state.amt=refs[state.ref][1];press('ref',state.ref);paint()});
+   if(!state.mode){
+     const custom=$('#gx-amt');
+     const standard=[100,150,250,350].includes(state.amt);
+     if(!standard&&state.amt)custom.value=state.amt;
+     press('amt',state.amt);
+     all('[data-amt]').forEach(b=>b.onclick=()=>{state.amt=+b.dataset.amt;custom.value='';press('amt',state.amt);cleanAmount();paint()});
+     custom.oninput=()=>{custom.value=custom.value.replace(/[^0-9]/g,'').slice(0,4);state.amt=+custom.value;press('amt',-1);cleanAmount();paint()};
+     custom.onkeydown=e=>{if(e.key==='Enter'&&state.amt)next()};
+   }
+   cleanAmount()
+ }
+ if(j===1){
+  pane.innerHTML=title(L('Pick a finish','Выберите оформление'))+'<div class="gx-options">'+themeList.map(([n],i)=>'<button data-look="'+i+'"><canvas width="375" height="225"></canvas><span>'+n+ic('yes')+'</span></button>').join('')+'</div>';
+  press('look',state.look);
+  all('[data-look]').forEach(b=>b.onclick=()=>{state.look=+b.dataset.look;press('look',state.look);turn(false);paint()});
+ }
+ if(j===2){
+   pane.innerHTML=title(L('Add a personal note','Пара тёплых слов'))+'<div class="gx-pair"><label>'+L('To','Кому')+'<input autocomplete="off" maxlength="30" id="gx-name" placeholder="'+recipient+'"></label><label>'+L('From','От кого')+'<input autocomplete="off" maxlength="30" id="gx-from" placeholder="'+L('Your name','Ваше имя')+'"></label></div><div class="gx-wish">'+[L('Just for you','Для тебя'),L('Birthday','День рождения'),L('Thank you','Спасибо'),L('With love','С любовью')].map((n,i)=>'<button data-wish="'+i+'">'+n+'</button>').join('')+'</div><label>'+L('Your message','Ваше пожелание')+'<textarea maxlength="140" rows="3"></textarea></label>';
+   for(const k of ['name','from']){
+     const el=$('#gx-'+k);el.value=state[k];el.oninput=()=>{state[k]=el.value;paint()};el.onfocus=()=>turn(k==='from')
+   }
+   const msg=$('textarea');
+   msg.value=state.wish<0?state.text:wishes[state.wish];
+   msg.onfocus=()=>turn(true);
+   msg.oninput=()=>{state.text=msg.value;state.wish=-1;press('wish',-1);paint()};
+   press('wish',state.wish);
+   all('[data-wish]').forEach(b=>b.onclick=()=>{state.wish=+b.dataset.wish;msg.value=wishes[state.wish];press('wish',state.wish);turn(true);paint()});
+ }
+ if(j===3){
+   pane.innerHTML=title(L('Your gift card','Ваш сертификат'))+'<div class="gx-overview">'+[L('Amount','Сумма'),L('Design','Дизайн'),L('To','Кому')].map((v,i)=>'<button data-change="'+i+'"><span>'+v+'</span><b></b>'+ic('edit')+'</button>').join('')+'</div><p>'+L('Save both sides in one image. This sample has no value and cannot be redeemed.','Обе стороны сохранятся одной картинкой. Это образец, оплатить им услуги нельзя.')+'</p><button class="gx-reset">'+ic('reset')+L('Start over','Собрать заново')+'</button>';
+   all('[data-change]').forEach((b,i)=>{b.querySelector('b').textContent=['$'+state.amt,themeList[state.look][0],state.name.trim()||recipient][i];b.onclick=()=>go(i)});
+   $('.gx-reset').onclick=()=>{state=first();render()};
+ }
+ turn(j===2);paint();
 }
-selectAll('.sg-design',(_,i)=>themeSet(themes[i]));
-selectAll('.sg-amount',b=>{amount=b.textContent;repaint()});
-for(const [i,input] of [intro,msg].entries()){
-  input.onfocus=()=>preview(i);
-  input.oninput=()=>{if(packed||side!==i)preview(i);repaint()};
+function save(){
+ const c=document.createElement('canvas');c.width=W+130;c.height=H*2+220;
+ const d=c.getContext('2d');d.fillStyle=themeList[state.look][6];d.fillRect(0,0,c.width,c.height);
+ [$('.gx-front'),$('.gx-back')].forEach((face,i)=>{
+    d.save();d.beginPath();d.roundRect(65,65+i*(H+44),W,H,49);d.clip();d.drawImage(face,65,65+i*(H+44));d.restore()
+ });
+ d.fillStyle='#251824';d.textAlign='center';d.font='700 28px M,Arial';d.fillText(L('DESIGN SAMPLE ONLY   /   NOT VALID FOR PAYMENT','ОБРАЗЕЦ ДИЗАЙНА   /   НЕ ДЛЯ ОПЛАТЫ'),c.width/2,c.height-45);
+ c.toBlob(blob=>{
+   if(!blob){$('.gx-status').textContent=L('Could not create the image. Please try again.','Не удалось собрать изображение. Попробуйте ещё раз.');return}
+   const a=document.createElement('a');a.download='Sense-of-Beauty-sample.png';a.href=URL.createObjectURL(blob);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),40000)
+ },'image/png')
 }
-pack.onclick=()=>{
-  wrap(!packed);
-  const view=scene.getBoundingClientRect();
-  if(view.top<0||view.bottom>innerHeight) scene.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-};
-function flip(){if(packed)wrap(false);else turn(1-side)}
-qs('.sg-flip').onclick=flip;
-let touch=null,ignoreClick=false;
-scene.onpointerdown=e=>{
-  if(packed||!e.isPrimary||e.button!==0)return;
-  touch={id:e.pointerId,x:e.clientX};
-  ignoreClick=false;
-  scene.setPointerCapture(e.pointerId);
-};
-scene.onpointermove=e=>{
-  if(!touch||touch.id!==e.pointerId)return;
-  const dx=e.clientX-touch.x;
-  if(Math.abs(dx)<7 && !ignoreClick)return;
-  ignoreClick=true;
-  card.style.transition='none';
-  const delta=Math.max(-1,Math.min(1,dx/(scene.clientWidth*.56)));
-  card.style.transform='rotateY('+(180*side+delta*152)+'deg)';
-};
-function lift(e){
-  if(!touch||touch.id!==e.pointerId)return;
-  card.style.transition='';
-  const dx=e.clientX-touch.x;
-  touch=null;
-  if(!ignoreClick)return;
-  if(e.type==='pointerup' && Math.abs(dx)>scene.clientWidth*.12){
-    const end=side*180+Math.sign(dx)*180;
-    side=1-side;
-    card.style.transform='rotateY('+end+'deg)';
-    status.textContent=side?t('Back','Оборотная сторона'):t('Front','Лицевая сторона');
-    if(end!==side*180){
-      card.ontransitionend=()=>{
-        card.ontransitionend=null;
-        card.style.transition='none';
-        card.style.transform='rotateY('+(180*side)+'deg)';
-        void card.offsetWidth;
-        card.style.transition='';
-      };
-    }
-  } else turn(side);
-  setTimeout(()=>{ignoreClick=false},350);
+$('.gx-flip').onclick=()=>turn(!back);
+scene.onclick=()=>turn(!back);
+const relax=()=>{scene.style.setProperty('--x','0deg');scene.style.setProperty('--y','0deg')};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ scene.onpointermove=e=>{
+  if(e.pointerType!=='mouse')return;
+  const r=scene.getBoundingClientRect();
+  scene.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*22+'deg');scene.style.setProperty('--x',(.5-(e.clientY-r.top)/r.height)*16+'deg');
+ };
+ scene.onpointerleave=relax;
 }
-scene.onpointerup=scene.onpointercancel=lift;
-scene.onclick=e=>{if(!ignoreClick||e.detail===0)flip()};
-qs('.sg-save').onclick=async()=>{
-  if(exporting)return;
-  exporting=true;
-  try {
-    await document.fonts.ready;
-    draw();
-    const out=document.createElement('canvas');
-    out.width=1640;out.height=2028;
-    const c=out.getContext('2d');
-    c.fillStyle='#f7f5f2'; c.fillRect(0,0,out.width,out.height);
-    c.drawImage(canvases[0],70,68);
-    c.drawImage(canvases[1],70,1048);
-    const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));
-    if(!blob)throw new Error('PNG');
-    const url=URL.createObjectURL(blob), a=document.createElement('a');
-    a.href=url;a.download='Sense-of-Beauty-sample.png';
-    root.append(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }catch{
-    status.textContent=t('Unable to save. Please retry in your browser.','Не удалось сохранить. Повторите в браузере.');
-  }finally{exporting=false}
-};
-themeSet(theme);
-Promise.all(['520 44px S','italic 550 68px S','650 19px M'].map(f=>document.fonts.load(f,'Gift Сертификат'))).then(repaint).catch(repaint);
+document.querySelectorAll('a[hreflang],a[data-switch]').forEach(a=>a.addEventListener('click',()=>{
+ if(a.href.includes('gift.html'))try{sessionStorage.setItem(storeKey,JSON.stringify({state,at:Date.now(),to:new URL(a.href).pathname}))}catch{}
+}));
+render();
+document.fonts.ready.then(paint);
 })();

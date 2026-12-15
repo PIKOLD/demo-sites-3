@@ -34,7 +34,9 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 $('ask').onclick=()=>show($('help'));
 group.onchange=()=>{updateProcedures();$('visualRef').hidden=true};
-window.startVisit=(key='')=>{
+treatment.addEventListener('change',()=>{$('visualRef').hidden=true});
+window.startVisit=(key='',resume=false)=>{
+  if(resume && !key && group.value!=='general'){review(false);show(visit);return}
   $('visualRef').hidden=true;
   group.value=key.replace(/-\d+$/,'')||'general';
   updateProcedures();
@@ -42,7 +44,7 @@ window.startVisit=(key='')=>{
   review(false);
   show(visit);
 };
-document.querySelectorAll('[data-visit]').forEach(button=>button.onclick=()=>window.startVisit(button.dataset.visit));
+document.querySelectorAll('[data-visit]').forEach(button=>button.onclick=()=>window.startVisit(button.dataset.visit,button.matches('header *, .dock *, footer *, #nav *')));
 $('review').onclick=()=>{review(true);$('change').focus()};
 $('change').onclick=()=>{review(false);group.focus()};
 function setLanguageLink(){
@@ -110,6 +112,15 @@ if(search){
   categories.hidden=!!term;
   status.textContent=!term?'':count?(localized?'Найдено · ':'Matches · ')+count:(localized?'Совпадений нет. Попробуйте одно слово или выберите консультацию.':'No matches. Try one word or choose a consultation.');
  }
+ const tempKey='sense-lang-'+location.pathname.replace('/ru/','/');
+ if(langLink)langLink.addEventListener('click',()=>{
+    try{sessionStorage.setItem(tempKey,JSON.stringify([Date.now(),search.value.slice(0,90)]))}catch{}
+ });
+ try{
+   const stored=JSON.parse(sessionStorage.getItem(tempKey)||'null');
+   sessionStorage.removeItem(tempKey);
+   if(stored&&Date.now()-stored[0]<30000)search.value=stored[1];
+ }catch{}
  search.oninput=filter;
  clear.onclick=()=>{search.value='';filter();search.focus()};
  filter();
@@ -130,3 +141,21 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
  },{threshold:0.22});
  document.querySelectorAll('.tinyGift,.choices,.gallery').forEach(el=>reveal.observe(el));
 }
+
+(()=>{
+ const ru=document.documentElement.lang==='ru';
+ const el=document.getElementById('summary');
+ if(!el)return;
+ const n=document.createElement('button');
+ n.type='button'; n.className='line copyBrief';
+ const label=ru?'Скопировать заявку':'Copy request';
+ n.textContent=label;
+ const original=el.querySelector('#request');
+ original.after(n);
+ n.onclick=async()=>{
+   const full=(ru?'Здравствуйте! Хочу уточнить условия записи.':'Hello! I’d like to ask about a visit.')+'\n'+original.innerText;
+   try{await navigator.clipboard.writeText(full);n.textContent=ru?'Скопировано':'Copied'}
+   catch{const r=document.createRange();r.selectNodeContents(original);const selection=getSelection();selection.removeAllRanges();selection.addRange(r);n.textContent=ru?'Текст выделен. Скопируйте его.':'Text selected. Copy it now.'}
+ };
+ document.getElementById('review').addEventListener('click',()=>n.textContent=label);
+})();
