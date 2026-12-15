@@ -178,3 +178,6 @@ input::placeholder,textarea::placeholder{color:#e7cfc9a6}
 @media(min-width:871px){[data-stage=movie] .scene{height:min(65svh,960px)}.dedication{top:12%;font-size:min(5.5svh,64px)}}
 
 #giftStudio :is(.air,.burst){display:none}
+
+.scene:not(.rear) .gx-back,.scene.rear .gx-front{visibility:hidden}
+.duplex canvas{transition:visibility 0s .36s;-webkit-backface-visibility:hidden;backface-visibility:hidden}
