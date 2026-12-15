@@ -1,0 +1,8 @@
+const en=document.documentElement.lang==='en', $=id=>document.getElementById(id),choice=$('choice'),lang=document.querySelector('.lang');lang.href+=location.search+location.hash
+if(choice){
+ const data=en?['I would like a free introductory meeting. When would be convenient?','Could you let me know how long an individual session lasts and what it costs?','Could you share the topic, dates and fee for the next group?','Are any digital journals available? How can I get a copy?']:['Хочу познакомиться на короткой бесплатной встрече. Когда вам удобно?','Интересует личная консультация. Подскажите, пожалуйста, сколько длится встреча и какова стоимость?','Расскажите, пожалуйста, о теме, датах и условиях участия в ближайшей группе.','Подскажите, какие электронные материалы сейчас доступны и как их приобрести?']
+ const i=Number(new URLSearchParams(location.search).get('f'));choice.selectedIndex=data[i]?i:0;
+ choice.onchange=()=>{$('letter').textContent=(en?'Hello! ':'Здравствуйте! ')+data[choice.selectedIndex];$('copy').textContent=en?'Copy enquiry':'Скопировать обращение';let url=new URL(lang.href);url.search='?f='+choice.selectedIndex;url.hash='start';lang.href=url};choice.onchange()
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('letter').textContent);$('copy').textContent=en?'Copied':'Скопировано'}catch{getSelection().selectAllChildren($('letter'));$('copy').textContent=en?'Text selected':'Текст выделен'}}
+}
+if($('next')){let i=0,pages=document.querySelectorAll('.leaf');$('next').onclick=()=>{pages[i].hidden=true;i=(i+1)%3;pages[i].hidden=false;$('next').textContent=i===2?(en?'Back to start':'В начало'):(en?'Next page':'Следующий лист')}}
