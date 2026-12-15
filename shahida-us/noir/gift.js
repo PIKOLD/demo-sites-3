@@ -8,7 +8,7 @@ const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
 const themeList=[
  [L('Rose silk','Розовый шёлк'),'#530e30','#c33860','#fff2ec','#ffbad1','#ae194b','#f6d9df'],
  [L('Liquid silver','Серебро'),'#fbf9f0','#b7c1cc','#192137','#fffaf5','#7a7796','#e7e6eb'],
- [L('After dark','Чёрное золото'),'#151115','#382a27','#ffecce','#f5c283','#986334','#ddc8ae'],
+ [L('Tangerine','Мандарин'),'#ffaf79','#ffd9b4','#6a2515','#fff6dd','#dd4815','#f6d0af'],
  [L('Blue hour','Кобальт'),'#0b1683','#315dfc','#ffffff','#c3ffef','#3679ee','#c9d8ff']
 ];
 const recipient=L('For you','Для вас'),sample=L('SAMPLE ONLY','ОБРАЗЕЦ'),currency=L('Gift card','Сертификат');

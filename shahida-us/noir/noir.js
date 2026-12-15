@@ -1,10 +1,14 @@
 (() => {
   if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-    document.querySelectorAll('.way').forEach(link => {
+    document.querySelectorAll('.sculpture').forEach(link => {
+      const artwork=link.querySelector('img');
       link.addEventListener('pointermove', event => {
         const box = link.getBoundingClientRect();
-        link.style.setProperty('--reflect', (event.clientX - box.left) / box.width * 100 + '%');
+        const nx=(event.clientX-box.left)/box.width-.5;
+        const ny=(event.clientY-box.top)/box.height-.5;
+        artwork.style.transform='rotateY('+(nx*24)+'deg) rotateX('+(-ny*20)+'deg) rotateZ('+(nx*13)+'deg)';
       }, {passive:true});
+      link.addEventListener('pointerleave',()=>artwork.style.removeProperty('transform'));
     });
   }
   const search = document.getElementById('find');

@@ -1,0 +1,66 @@
+:root{--blue:#224f91;--ink:#162b42;--body:#3a4e60;--deep:#163d73;--rule:#d1dce4}
+body :is(h1,h2,h3),.sig,.ending{letter-spacing:-.038em;font-weight:700;color:var(--ink)}
+header.wrap{position:relative;z-index:10;height:81px;display:flex;align-items:center;gap:2.3vw;justify-content:space-between;background:white;padding:0;width:90%;max-width:1320px;font-size:14px;color:var(--ink)}
+header .sig{font:760 clamp(19px,1.8vw,28px)/1 M;letter-spacing:-.052em;white-space:nowrap}
+header .langs a{font-size:13px;min-width:36px;min-height:44px;color:#65798a}
+header .langs a[aria-current]{color:#183054;font-weight:800;text-decoration-thickness:1px}
+header #mainLinks{gap:1.8vw}
+.openMenu,#mainLinks .headcta{display:none}
+.arrival{display:grid;grid-template-columns:52% 48%;width:100%;background:#eaf2f7;align-items:stretch}
+.arrivalText{align-self:center;padding:60px 30px 60px max(6vw,calc((100vw - 1260px)/2))}
+.arrival h1{font:740 clamp(44px,5vw,79px)/1.07 M,Arial;letter-spacing:-.055em;word-spacing:.055em;text-wrap:nowrap;color:#122e4c}
+.arrival p{font-size:clamp(17px,1.35vw,21px);line-height:1.53;color:#36495d;margin-top:24px;letter-spacing:-.017em;max-width:22em;text-wrap:pretty}
+.explore{font-weight:700;display:inline-flex;align-items:center;gap:38px;margin-top:34px;background:#1c4e88;color:#fff;padding:15px 25px;min-height:54px;border-radius:4px}
+.arrival figure{height:clamp(476px,44vw,735px);overflow:hidden;margin:0}
+.arrival img{width:100%;height:100%;object-position:55% 40%;object-fit:cover}
+.wrap{width:min(88%,1260px)}
+h2,.bio h2,.dintro h2,.reviews h2{font-size:clamp(32px,3vw,48px);letter-spacing:-.045em;line-height:1.11}
+.teamin,.directory,.examples,.reviews,.present,footer>.wrap{border-top:1px solid var(--rule);padding-block:clamp(54px,6vw,88px)}
+.directory{border:none}
+.dintro{margin:0 0 36px}
+.dintro .line{font-size:15px}
+.directory .table h2,.inner .table h2,.table h2,.guide h2,.cats h2{font-size:clamp(22px,2vw,31px);font-weight:670;line-height:1.22;letter-spacing:-.026em}
+.directory .table button{font-size:16px}
+.teamin figcaption b{font-size:clamp(32px,3.4vw,52px);letter-spacing:-.042em}
+.bio p,.welcome p,.present p,.examples p{font-size:17px;line-height:1.55;letter-spacing:-.016em}
+.ending{font-size:clamp(27px,4.4vw,56px)}
+.inner .brief h1{font-size:clamp(34px,3.55vw,56px);letter-spacing:-.041em;line-height:1.08}
+.welcome{border-color:var(--rule)}
+.welcome h3{font-size:24px}
+.solid,.line,.explore{letter-spacing:0}
+@media(max-width:1080px){
+header #mainLinks{display:none}
+header.wrap{height:68px;gap:14px}
+header.wrap>.headcta{display:none}
+.openMenu{display:grid;place-items:center;width:44px;height:44px;margin-right:-9px}
+header .langs{margin-left:auto}
+#mainLinks .headcta{display:flex}
+header #mainLinks.opened{display:flex;position:absolute;top:100%;inset-inline:-5.56%;width:auto;z-index:15;flex-direction:column;background:white;padding:0 6% 29px;align-items:stretch;box-shadow:0 26px 36px #1a263919;gap:0}
+#mainLinks.opened a{display:flex;justify-content:space-between;align-items:center;padding:10px 0;min-height:48px;font-size:16px;border-top:1px solid var(--rule)}
+#mainLinks.opened .headcta{margin-top:16px}
+.arrivalText{padding-left:5vw}.arrival h1{font-size:5.15vw}
+}
+@media(max-width:740px){
+header.wrap{height:64px;gap:9px}.wrap{width:89%}
+.arrival{display:flex;flex-direction:column}
+.arrivalText{width:100%;padding:37px 5.6% 33px}
+.arrival h1{font-size:clamp(34px,9.3vw,48px);line-height:1.09;word-spacing:.03em}
+.arrival p{font-size:16px;margin-top:17px;line-height:1.5;max-width:26em}
+.explore{margin-top:23px;min-height:49px;padding:12px 20px;gap:26px;font-size:15px}
+.arrival figure{height:clamp(250px,78vw,390px)}
+.arrival img{object-position:52% 43%}
+.teamin,.directory,.examples,.reviews,.present,footer>.wrap{padding-block:42px}
+.dintro{margin:0 0 18px}
+.dintro .line{font-size:14px;gap:4px}
+.dintro .line svg{width:15px}
+h2,.dintro h2,.bio h2,.reviews h2{font-size:28px}
+.directory .table button{font-size:14px}
+.directory .table h2,.inner .table h2,.table h2,.guide h2,.cats h2{font-size:21px}
+.bio p,.welcome p,.present p,.examples p{font-size:16px}
+.ending{font-size:31px}
+.teamin figcaption b{font-size:24px}
+.teamin figure,.teamin figure+figure{gap:17px}
+.inner .brief h1{font-size:clamp(28px,7.45vw,38px)}
+}
+@media(max-width:355px){.dintro h2{font-size:23px}.dintro .line{font-size:13px}.arrival p{font-size:15px}.arrivalText{padding-block:25px}.teamin figure,.teamin figure+figure{gap:13px}}
+@media(hover:hover){.explore:hover{background:#17345b}}

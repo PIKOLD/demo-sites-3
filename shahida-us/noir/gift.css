@@ -1,6 +1,6 @@
 #giftStudio{--g-bg:#f8f6f3;--g-ink:#231e22;--g-sub:#65585f;--g-line:#dfd7d9;--g-accent:#a62550;--g-on:#fff;--g-paper:white;--g-tint:#fbeaf0;display:block;background:var(--g-bg);color:var(--g-ink);font:570 15px/1.45 M,Arial,sans-serif;min-height:80svh;margin:auto;width:100%;max-width:none;padding:0;letter-spacing:-.02em}
 #giftStudio[data-edition="line"]{--g-bg:#f6f9ff;--g-ink:#101e3c;--g-sub:#425372;--g-line:#cad5ef;--g-accent:#173ddb;--g-tint:#e5edff}
-#giftStudio[data-edition="noir"]{--g-bg:#0d0c0b;--g-ink:#fff9f0;--g-sub:#cbbeb3;--g-line:#50473c;--g-accent:#f4d4ae;--g-on:#28180c;--g-paper:#191511;--g-tint:#35291e;color-scheme:dark}
+#giftStudio[data-edition="noir"]{--g-bg:#fff9ee;--g-ink:#372a21;--g-sub:#685347;--g-line:#d9bda9;--g-accent:#ae401e;--g-on:#fff;--g-paper:#ffffff;--g-tint:#ffe2c9;color-scheme:light}
 #giftStudio *{box-sizing:border-box}
 #giftStudio :where(h1,h2,p,label,button,input,textarea){margin:0;padding:0;max-width:none;min-width:0;letter-spacing:inherit;border:0;background:none;font:inherit;line-height:inherit;color:inherit;text-transform:none;text-align:left}
 #giftStudio button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;gap:8px;min-height:44px;padding:8px;font:700 14px/1.25 M,Arial,sans-serif;letter-spacing:-.025em;box-shadow:none;border:1px solid transparent;border-radius:13px;color:var(--g-ink);background:transparent;touch-action:manipulation}

@@ -130,3 +130,7 @@
   #sense-match .sm-row .sm-cost{grid-column:1;margin-left:0}
   #sense-match .sm-row .sm-icon{grid-column:2;grid-row:1 / 3}
 }
+#sense-match{border-radius:0;box-shadow:none}
+#sense-match button,#sense-match .sm-card{background:white;border-radius:0;color:var(--blue);padding-inline:0}
+#sense-match .sm-submit,#sense-match .sm-consult{border-bottom:1px solid var(--blue)}
+#sense-match .sm-row{color:var(--ink)}
