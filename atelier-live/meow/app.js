@@ -24,7 +24,7 @@ function bind(update,submit){const refresh=()=>{for(let t of $$('input[type=date
 if($('.foldpick')){
  $$('.foldpick button').forEach((b,i)=>b.onclick=()=>{
  $$('.foldpick button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.foldpick a').href='ask.html?device=0&screen='+i;
- $('.foldpick a').textContent=['Описать внутренний экран ↗','Описать внешний экран ↗','Описать оба экрана ↗'][i];
+ $('.foldpick a').textContent=['Описать внутренний экран','Описать внешний экран','Описать оба экрана'][i];$('.foldpick a').insertAdjacentHTML('beforeend',' <svg aria-hidden="true" focusable="false" width=".9em" height=".9em" viewBox="0 0 20 20" style="display:inline-block;flex:none;vertical-align:-.09em;pointer-events:none" fill="none"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>');
  $('.model').dataset.view=i;$('.fx').dispatchEvent(new Event('refresh'))
  })
 }

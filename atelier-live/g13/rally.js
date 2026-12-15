@@ -26,7 +26,7 @@ function card(v){
 if($('#pause')){
  const v=$('.pista video'),pause=$('#pause');
  let auto=!red&&!navigator.connection?.saveData;
- function status(){pause.textContent=v.paused?'▶':'Ⅱ';pause.setAttribute('aria-label',v.paused?'Включить видео':'Пауза')}
+ function status(){pause.innerHTML=v.paused?'<svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1.5 14 8 3 14.5Z"/></svg>':'<svg width="14" height="14" aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg>';pause.setAttribute('aria-label',v.paused?'Включить видео':'Пауза')}
  v.onplay=v.onpause=status;if(!auto){v.autoplay=false;v.pause()}status();
  function play(){v.play().catch(()=>status())}
  pause.onclick=()=>{auto=v.paused;auto?play():v.pause()};
@@ -39,7 +39,7 @@ if($('#pause')){
   $('#habitat').textContent=['01 • Снежный склон','02 • Пересечённая местность','03 • Открытая вода'][surf];
   $('#pos').textContent='G13 / 0'+(surf+1);
   $('.mount').dataset.surface=surf;window.dispatchEvent(new Event('surface'));
-  $('#pick').innerHTML=list.length?'<b>'+['Снегоходы','Квадроциклы и багги','Гидроциклы'][surf]+' · от '+money(list[0].price)+'</b><a class="primary" href="'+target+'">Смотреть подборку ('+list.length+') ↗</a>':'<p>Для такой группы не нашлось одной машины. Подберём несколько.</p><a class="primary" href="order.html">Связаться</a>'
+  $('#pick').innerHTML=list.length?'<b>'+['Снегоходы','Квадроциклы и багги','Гидроциклы'][surf]+' · от '+money(list[0].price)+'</b><a class="primary" href="'+target+'">Смотреть подборку ('+list.length+') <svg aria-hidden="true" focusable="false" width=".9em" height=".9em" viewBox="0 0 20 20" style="display:inline-block;flex:none;vertical-align:-.09em;pointer-events:none" fill="none"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>':'<p>Для такой группы не нашлось одной машины. Подберём несколько.</p><a class="primary" href="order.html">Связаться</a>'
  }
  all('[data-s]').forEach(b=>b.onclick=()=>{surf=+b.dataset.s;match()});all('[data-cr]').forEach(b=>b.onclick=()=>{n=+b.dataset.cr;match()});match()
 }

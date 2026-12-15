@@ -21,7 +21,7 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-pin]');if(
 function flight(i){
  const c=archive[i];$('.origin em').textContent=['Кореи','Японии','Китая'][i];$('.fromtag').textContent=['Инчхон','Япония','Китай'][i];
  qa('[data-air]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- const t=$('.ticket');t.innerHTML='<a href="auto-'+c.k+'.html"><div class="pass"><small>'+c.country+'</small><i></i><small>'+c.port+'</small></div><div class="photo" style="--p:'+[57,54,57][i]+'%"><img alt="" src="'+c.k+'-0.jpg"></div><h3>'+c.n+' <span>'+c.y+'</span></h3><div class="rip"><strong>'+rub(c.cost)+'</strong><span>↗</span></div><div class="note">Расчёт от '+c.date+' · '+to(c)+'</div></a>';
+ const t=$('.ticket');t.innerHTML='<a href="auto-'+c.k+'.html"><div class="pass"><small>'+c.country+'</small><i></i><small>'+c.port+'</small></div><div class="photo" style="--p:'+[57,54,57][i]+'%"><img alt="" src="'+c.k+'-0.jpg"></div><h3>'+c.n+' <span>'+c.y+'</span></h3><div class="rip"><strong>'+rub(c.cost)+'</strong><span><svg aria-hidden="true" focusable="false" width=".74em" height=".74em" viewBox="0 0 20 20" style="display:inline-block;flex:none;vertical-align:-.09em;pointer-events:none" fill="none"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="note">Расчёт от '+c.date+' · '+to(c)+'</div></a>';
  if(motion)t.animate([{opacity:0,transform:'translateY(25px) rotateY(45deg)'},{opacity:1,transform:'none'}],{duration:560,easing:'cubic-bezier(.22,.72,.2,1)'});
  window.dispatchEvent(new CustomEvent('air',{detail:i}))
 }
@@ -61,7 +61,7 @@ if($('#done')){
 }
 if($('#brief')){
  let stage=0;const f=$('#brief'),p=query.get('from'),set=p==='list'?ids.map(car):car(p)?[car(p)]:[],out=$('#out'),send=$('#brief a.go'),btns=qa('.crumbs button'),elem=f.elements;
- $('#short').innerHTML=set.map(c=>'<a href="auto-'+c.k+'.html">'+c.n+' · '+c.y+' ↗</a>').join('');
+ $('#short').innerHTML=set.map(c=>'<a href="auto-'+c.k+'.html">'+c.n+' · '+c.y+' <svg aria-hidden="true" focusable="false" width=".74em" height=".74em" viewBox="0 0 20 20" style="display:inline-block;flex:none;vertical-align:-.09em;pointer-events:none" fill="none"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/></svg></a>').join('');
  if(p==='link'||p==='swap'||p==='again')elem.mode.value=p;
  elem.model.value=set.length?set.map(c=>c.full+' '+c.y).join(', '):['Seltos','Audi Q3','BMW X3','Корея'].includes(p)?p:'';
  if(set.length){try{const old=JSON.parse(sessionStorage.getItem('dvFilters')||'{}');for(const name of ['max','hold','port'])if(!query.has(name)&&old[name])query.set(name,old[name])}catch{}}
