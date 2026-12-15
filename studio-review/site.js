@@ -69,6 +69,7 @@ function calc(){
   if($('#arrival')){$('#arrival').textContent=x.value?date(x.value).slice(0,5):'—';$('#departure').textContent=y.value?date(y.value).slice(0,5):'—'}
   if(x.value&&y.value){let n=(y.valueAsNumber-x.valueAsNumber)/86400000;if(n<1){error='Выберите выезд позже заезда.';y.setCustomValidity(error)}else result='Ночей · '+n}
  }
+ if(c.id===72&&form&&(+state.reserve>0&&+state.reserve>=b)){error='Проверьте бюджет с учётом резерва '+money(+state.reserve)+' ₽.';y.setCustomValidity(error)}
  if(c.kind==='party'&&b&&d)result='Ваш бюджет на стол · '+money(b*d)+' ₽';
  if(c.kind==='hall'&&a)result=(form&&a>[50,60,110][state.cat]?'Для выбранного формата гостей слишком много. ':'')+claim(a);
  if(c.kind==='area'&&a&&b)result='Площадь пола · '+money(a*b)+' м²';
