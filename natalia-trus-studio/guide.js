@@ -140,7 +140,9 @@ function campaign(path){
  if(n<0)return
  const opener=document.createElement('div')
  opener.className='promo-tag'
- opener.innerHTML=`<button data-preview aria-haspopup="dialog"><b>${specials[n][2]}</b><span>Спецпредложение<small>${specials[n][1]}</small></span></button><button aria-label="Скрыть предложение" data-dismiss-promo>${ntIcon('close')}</button>`
+ const card=specials[n][4]==='first'
+ const preview=card?'<b>4 000 ₽</b><span>Карта клиента<small>В подарок</small></span>':`<b>${specials[n][2]}</b><span>Спецпредложение<small>${specials[n][1]}</small></span>`
+ opener.innerHTML=`<button data-preview aria-haspopup="dialog">${preview}</button><button aria-label="Скрыть предложение" data-dismiss-promo>${ntIcon('close')}</button>`
  opener.onclick=e=>{
   if(e.target.closest('[data-dismiss-promo]')){welcome.hidden=true;opener.remove();return}
   show()
@@ -155,7 +157,8 @@ function campaign(path){
    dialog.id='welcome'
    dialog.setAttribute('aria-labelledby','pass-title')
    document.body.append(dialog)
-   buildPass(dialog,n,id||specials[n][0])
+   if(card)buildWelcomeCard(dialog)
+   else buildPass(dialog,n,id||specials[n][0])
   }
   dialog.showModal()
   dialog.scrollTop=0
@@ -177,6 +180,33 @@ function campaign(path){
   show()
  }
  welcome.schedule()
+}
+
+// The welcome card is issued in Telegram. Manual offers keep their own forms.
+function buildWelcomeCard(dialog){
+ dialog.className='nt-welcome-card'
+ dialog.innerHTML=`<div class="nt-card-layout">
+  <button type="button" class="pass-x" aria-label="Закрыть предложение" autofocus>${ntIcon('close')}</button>
+  <div class="nt-card-art"><img src="assets/client-card-4000.jpg" width="1440" height="900" alt="Карта клиента Natalia Trus Studio на 4 000 ₽"></div>
+  <div class="nt-card-info">
+   <div class="pass-eyebrow">Новым клиентам</div>
+   <h2 id="pass-title">Подарок <em>от Натальи</em></h2>
+   <p>Карта действует <strong>30&nbsp;дней</strong> с&nbsp;момента активации. Используйте её за&nbsp;несколько визитов.</p>
+   <table aria-label="Сколько можно списать за одну процедуру">
+    <thead><tr><th scope="col">Цена процедуры</th><th scope="col">Спишем с карты</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">До 5 000 ₽</th><td>500 ₽</td></tr>
+     <tr><th scope="row">5 000 – 9 999 ₽</th><td>1 000 ₽</td></tr>
+     <tr><th scope="row">От 10 000 ₽</th><td>1 500 ₽</td></tr>
+    </tbody>
+   </table>
+   <a class="btn" href="https://t.me/${ntConnection.assistant}?start=card" target="_blank" rel="noopener noreferrer">Активировать в Telegram ${ntIcon('send')}</a>
+   <small>Покажите карту до&nbsp;оплаты. С&nbsp;акциями не&nbsp;суммируется, на&nbsp;деньги не&nbsp;обменивается.</small>
+  </div>
+ </div>`
+ dialog.onclick=e=>{
+  if(e.target===dialog||e.target.closest('.pass-x,.nt-card-info a'))dialog.close()
+ }
 }
 
 function openSpecial(n){
