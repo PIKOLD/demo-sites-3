@@ -264,3 +264,9 @@
  #stage .sideTip:last-child{rotate:5deg}
 }
 
+
+.skip{transition:none}
+.skip:focus-visible{transform:none}
+.paintBand:focus-within .paintLoop{animation:none}
+.paintBand:focus-within{overflow-x:auto;scrollbar-width:none}
+.paintBand:focus-within .paintLoop button:focus-visible{outline:2px solid #fff2df;outline-offset:-4px}

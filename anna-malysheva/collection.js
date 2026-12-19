@@ -5,6 +5,7 @@
  function cover(n){
   frame=(n+3)%3
   hero.dataset.frame=String(frame)
+  $('.issue').innerHTML='0'+(frame+1)+' <i></i> 03'
   frames.forEach((im,i)=>{im.classList.toggle('active',i===frame);im.setAttribute('aria-hidden',i!==frame)})
   pressed($('.strips'),frame)
   const b=$('.seal')
@@ -35,6 +36,8 @@
    row.append(b)
   })
   strip.append(row)
+  if(!j)row.onfocusin=e=>{if(e.target.matches(':focus-visible'))e.target.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})}
+
  }
  // Choose one look according to occasion, tone and shape.
  const questions=[
@@ -166,4 +169,26 @@
  window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);move()
  const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inframe');reveal.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'})
  for(const item of $$('.poll,.prints,.bigend,.workbench,.faq,.spread')){item.classList.add('take');reveal.observe(item)}
+})()
+
+;(()=>{
+ const card=$('#pass')
+ const update=()=>{
+  $('#picked').textContent=palette[choice[0]][0]
+  $('#desc').textContent=forms[choice[1]]+' · '+finishes[choice[2]]
+  $('.stub small').textContent='№ '+String(choice[0]+1).padStart(2,'0')
+  card.style.setProperty('--stock',palette[choice[0]][2])
+  render($('.stub canvas'),choice)
+ }
+ update()
+ document.addEventListener('polishchange',update)
+ card.onclick=()=>$('#download').click()
+ $('#another').onclick=()=>stage.scrollIntoView({block:'start',behavior:reduce()?'instant':'smooth'})
+ card.onpointermove=e=>{
+  if(reduce()||e.pointerType==='touch')return
+  const r=card.getBoundingClientRect()
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+  card.style.transform='perspective(950px) rotateX('+(-y*23)+'deg) rotateY('+(x*22)+'deg)'
+ }
+ card.onpointerleave=()=>card.style.removeProperty('transform')
 })()

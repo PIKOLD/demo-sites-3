@@ -13,15 +13,16 @@
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/cherry.webp" as="image" imagesrcset="media/cherry-s.webp 760w, media/cherry.webp 1672w" imagesizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw">
+<link rel="preload" href="media/cherry.webp" as="image" imagesrcset="media/cherry-s.webp 760w, media/cherry.webp 1672w" imagesizes="(max-width: 540px) 178vw, (max-width: 740px) 120vw, 100vw">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/moments/photo-chapters/moment.css">
 <link rel="stylesheet" href="assets/moments/picture-develops/moment.css">
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="revue.css?v=2">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script defer src="lacquer.js"></script><script defer src="studio.js"></script>
-<script defer src="collection.js"></script>
+
+
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/moments/moments.js"></script>
 </head>
@@ -40,7 +41,7 @@
 <symbol id="pair" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M15 37C25 35 36 12 36 7C35 19 45 26 47 36M36 8Q24 0 10 11Q32 21 36 8Z"/></g><path fill="currentColor" fill-rule="evenodd" d="M17 35C6 29-2 47 11 56c13 9 25-18 13-22q-3-1-7 1Zm-1 3q-8-1-7 8q1 2 2 0q1-5 5-6q2-1 0-2ZM46 34Q31 30 34 46C38 62 59 59 60 45Q60 31 46 34ZM41 38q-6 1-3 10q2 2 2-1q-1-5 3-7q2-2-2-2Z"/></symbol>
 </svg>
 <header class="head nav"><div class="wrap">
-<a href="#top" class="brand" aria-label="Анна Малышева, главная"><span class="mono" aria-hidden="true">am</span><svg class="spark" aria-hidden="true"><use href="#shine"/></svg></a>
+<a href="#top" class="brand" aria-label="Анна Малышева, главная"><span class="mono" aria-hidden="true">am</span><svg class="spark" aria-hidden="true"><use href="#shine"/></svg><span class="named">Анна<br>Малышева</span></a>
 <nav class="mainnav" id="nav" aria-label="По сайту">
 <a href="#mood">Подбор</a><a href="#lab">Примерочная</a><a href="#ideas">Коллекция</a><a href="#petersburg">Петербург</a><a href="#visit">К визиту</a><a href="#route">Как найти</a>
 </nav>
@@ -52,23 +53,31 @@
 </div></div></header>
 <main id="main">
 <section class="hero" data-enter id="home">
-<div class="cover"><img class="active keynote" src="media/cherry.webp" srcset="media/cherry-s.webp 760w, media/cherry.webp 1672w" sizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw" data-source="illustration" data-subject="Вишнёвый маникюр" width="1672" height="941" fetchpriority="high" alt="Иллюстрация идеи маникюра цвета вишни"><img class="keynote" src="media/lily.webp" srcset="media/lily-s.webp 760w, media/lily.webp 1672w" sizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw" width="1672" height="941" alt="Розовый маникюр и белая калла" decoding="async" fetchpriority="low"><img class="keynote" src="media/cacao.webp" srcset="media/cacao-s.webp 760w, media/cacao.webp 1672w" sizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw" width="1672" height="941" alt="Эспрессо и серебряное сердце" decoding="async" fetchpriority="low"></div>
+<div class="cover"><img class="active keynote" src="media/cherry.webp" srcset="media/cherry-s.webp 760w, media/cherry.webp 1672w" sizes="(max-width: 540px) 178vw, (max-width: 740px) 120vw, 100vw" data-source="illustration" data-subject="Вишнёвый маникюр" width="1672" height="941" fetchpriority="high" alt="Иллюстрация идеи маникюра цвета вишни"><img class="keynote" src="media/lily.webp" srcset="media/lily-s.webp 760w, media/lily.webp 1672w" sizes="(max-width: 540px) 178vw, (max-width: 740px) 120vw, 100vw" width="1672" height="941" alt="Розовый маникюр и белая калла" decoding="async" fetchpriority="low"><img class="keynote" src="media/cacao.webp" srcset="media/cacao-s.webp 760w, media/cacao.webp 1672w" sizes="(max-width: 540px) 178vw, (max-width: 740px) 120vw, 100vw" width="1672" height="941" alt="Эспрессо и серебряное сердце" decoding="async" fetchpriority="low"></div>
+<div class="lux" aria-hidden="true"><span></span><span></span></div>
+<svg class="night" aria-hidden="true" viewBox="0 0 138 144"><defs><linearGradient id="alloy" x1="0" y1=".24" x2=".32" y2="1"><stop stop-color="#747078"/><stop offset=".19" stop-color="white"/><stop offset=".29" stop-color="#999197"/><stop offset=".35" stop-color="#eee8ec"/><stop offset=".48" stop-color="#403a43"/><stop offset=".53" stop-color="#16151d"/><stop offset=".56" stop-color="#eeeefa"/><stop offset=".68" stop-color="#95939a"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="#595959"/></linearGradient>
+<radialGradient id="swell" cx=".38" cy=".36" r=".62"><stop stop-color="white"/><stop offset=".42" stop-color="#aaa4a8"/><stop offset=".63" stop-color="#504046"/><stop offset=".78" stop-color="white"/><stop offset="1" stop-color="#72676d"/></radialGradient>
+<path id="puff" d="M65 9Q69 -3 73 9C80 50 86 57 129 67Q140 71 129 75C90 83 82 90 73 134Q69 148 65 134C56 93 51 85 9 75Q-2 71 9 67C47 60 59 51 65 9Z"/>
+</defs><use href="#puff" fill="url(#alloy)" stroke="#69616d" stroke-width=".65"/><use href="#puff" transform="translate(7 5) scale(.9 .93)" fill="url(#swell)"/><path fill="url(#alloy)" d="M69 9Q64 63 47 64L9 71Q58 72 60 87L69 136Q74 85 84 79L129 71Q78 67 76 52Z"/><path fill="white" d="M66 38Q63 65 26 70Q57 69 63 75Z"/></svg>
+<div class="slip"><span>Выбор оттенка</span><span class="issue">01 <i></i> 03</span></div>
 <div class="flashes" aria-hidden="true"><svg><use href="#shine"/></svg><svg><use href="#shine"/></svg><svg><use href="#shine"/></svg></div>
 <div class="wrap hero-inner"><div class="hero-copy">
-<div class="kicker"><i></i> Маникюр · Санкт-Петербург</div>
-<h1 data-enter-whole>Анна <span class="sewn" aria-hidden="true"><svg viewBox="0 0 178 71"><path d="M4 45Q50 27 92 22C186 6 84 54 70 45S137 10 169 8C197 6 116 49 64 62Q12 75 50 45"/></svg></span><br><em>Малышева</em><span class="sr"> — маникюр в Петербурге</span></h1>
-<a class="location" href="#route"><svg class="ico"><use href="#pin"/></svg> ТЦ «Богатырь» <span></span> Комендантский проспект</a>
-<div class="hero-action"><a class="btn dark btn--xl" href="#lab">Подобрать маникюр <svg class="ico"><use href="#ar"/></svg></a><button data-book="repeat" class="plain">Я уже была</button></div>
+<div class="eyebrow"><span>Анна Малышева</span><svg viewBox="0 0 40 52"><use href="#shine"/></svg> ТЦ «Богатырь»</div>
+<h1 data-enter-whole><span class="loud">Маникюр</span><em>в Петербурге</em><span class="sr"> — Анна Малышева</span></h1>
+<div class="noteprint">Анна Малышева</div>
+<p class="standfirst">Примерьте оттенок, сравните формы и&nbsp;сохраните идею для визита к&nbsp;Анне.</p>
+<a class="location" href="#route"><svg class="ico"><use href="#pin"/></svg> Богатырский проспект, 18 к. 2</a>
+<div class="hero-action"><a class="btn dark btn--xl" href="#mood">Подобрать маникюр <svg class="ico"><use href="#ar"/></svg></a><button data-book="repeat" class="plain">Я уже была</button></div>
 </div>
 <button class="seal" data-look="0" aria-label="Примерить вишнёвый оттенок">
 <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs>
 <text><textPath href="#circ" textLength="281">ПРИМЕРИТЬ ЦВЕТ  •  ПРИМЕРИТЬ ЦВЕТ  •  </textPath></text>
-<use href="#pair" x="27" y="27" width="66" height="66"/></svg></button>
-<div class="swipeLooks">
+</svg><img src="media/bijou.webp" alt="" width="235" height="235" fetchpriority="high"></button>
+<div class="swipeLooks"><span class="watch" aria-hidden="true">Образы</span>
 <div class="strips" role="group" aria-label="Образ на обложке">
-<button aria-pressed="true" aria-label="Вишня" data-frame="0"><img src="media/cherry-mini.webp" width="144" height="144" alt=""></button>
-<button aria-pressed="false" aria-label="Молочная вуаль" data-frame="1"><img src="media/lily-mini.webp" width="144" height="144" alt=""></button>
-<button aria-pressed="false" aria-label="Эспрессо" data-frame="2"><img src="media/cacao-mini.webp" width="144" height="144" alt=""></button></div>
+<button aria-pressed="true" aria-label="Вишня" data-frame="0"><span>01</span><img src="media/cherry-mini.webp" width="144" height="144" alt=""></button>
+<button aria-pressed="false" aria-label="Молочная вуаль" data-frame="1"><span>02</span><img src="media/lily-mini.webp" width="144" height="144" alt=""></button>
+<button aria-pressed="false" aria-label="Эспрессо" data-frame="2"><span>03</span><img src="media/cacao-mini.webp" width="144" height="144" alt=""></button></div>
 <button class="next-frame" aria-label="Следующий образ"><span aria-live="polite"><small>01 / 03</small><b>Вишня</b></span><svg class="ico"><use href="#ar"/></svg></button>
 </div>
 </div></section>
@@ -108,24 +117,33 @@
 <button class="plain" id="shareIdea"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 13.5a4.4 4.4 0 0 0 6.3 0l3.1-3.1a4.4 4.4 0 0 0-6.3-6.3l-1.4 1.4m1.3 5a4.4 4.4 0 0 0-6.3 0l-3.1 3.1a4.4 4.4 0 0 0 6.3 6.3l1.4-1.4"/></svg>Поделиться эскизом</button><p class="note">Оттенок и возможность повторить дизайн уточните у Анны.</p></div>
 </div></div></div></section>
 <section id="ideas" class="section" data-moment="photo-chapters">
-<div class="wrap mo-ph"><div class="mo-ph__head row"><h2>Крупным <em>планом</em></h2><p>Три образа для вдохновения. Иллюстрации созданы для демо.</p></div>
+<div class="wrap mo-ph"><div class="mo-ph__head row"><h2>Крупным <em>планом</em></h2><p>Три образа для вдохновения. Это иллюстрации для демо.</p></div>
 <ol class="mo-ph__list">
-<li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="media/lily.webp" srcset="media/lily-s.webp 760w, media/lily.webp 1672w" sizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw" width="1672" height="941" loading="lazy" data-source="illustration" data-subject="Молочный оттенок" alt="Нежно-розовый маникюр с белой каллой"></figure><h3>Молочная вуаль</h3><p>Мягкий квадрат и полупрозрачный розовый с глянцевым блеском.</p><button class="plain" data-look="1">Примерить <svg class="ico"><use href="#ar"/></svg></button></li>
-<li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="media/cacao.webp" srcset="media/cacao-s.webp 760w, media/cacao.webp 1672w" sizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw" width="1672" height="941" loading="lazy" data-source="illustration" data-subject="Шоколадный маникюр" alt="На фоне серебристого сердца видны шоколадные ногти"></figure><h3>Эспрессо</h3><p>Глубокий шоколадный оттенок. Миндалевидная форма и глянец.</p><button class="plain" data-look="2">Примерить <svg class="ico"><use href="#ar"/></svg></button></li>
+<li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="media/lily.webp" srcset="media/lily-s.webp 760w, media/lily.webp 1672w" sizes="(max-width: 540px) 178vw, (max-width: 740px) 120vw, 100vw" width="1672" height="941" loading="lazy" data-source="illustration" data-subject="Молочный оттенок" alt="Нежно-розовый маникюр с белой каллой"></figure><h3>Молочная вуаль</h3><p>Мягкий квадрат и полупрозрачный розовый с глянцевым блеском.</p><button class="plain" data-look="1">Примерить <svg class="ico"><use href="#ar"/></svg></button></li>
+<li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="media/cacao.webp" srcset="media/cacao-s.webp 760w, media/cacao.webp 1672w" sizes="(max-width: 540px) 178vw, (max-width: 740px) 120vw, 100vw" width="1672" height="941" loading="lazy" data-source="illustration" data-subject="Шоколадный маникюр" alt="На фоне серебристого сердца видны шоколадные ногти"></figure><h3>Эспрессо</h3><p>Глубокий шоколадный оттенок. Миндалевидная форма и глянец.</p><button class="plain" data-look="2">Примерить <svg class="ico"><use href="#ar"/></svg></button></li>
 <li class="mo-ph__ch"><figure class="mo-ph__pic"><img src="media/french.webp" srcset="media/french-s.webp 760w, media/french.webp 1122w" sizes="(max-width: 540px) 100vw, (max-width: 740px) 110vw, 100vw" width="1122" height="1402" loading="lazy" data-source="illustration" data-subject="Вишнёвый френч" alt="Тонкая вишнёвая линия на овальных ногтях"></figure><h3>Тонкий френч</h3><p>Нежная розовая основа и узкая полоска вишнёвого цвета по краю.</p><button class="plain" data-look="3">Примерить <svg class="ico"><use href="#ar"/></svg></button></li>
 </ol></div></section>
 <section id="petersburg">
 <div class="wrap">
 <div class="spread"><div><div class="smallcap"><svg><use href="#shine"/></svg> Палитра города</div><h2>В цветах<br><em>Петербурга</em></h2></div>
-<p>Что взять с собой в маникюр? Сияние жемчуга, прохладу Невы или бархат театрального занавеса. Выберите сюжет, чтобы примерить его оттенок.</p>
+<p>Перламутр в утреннем свете, прохладная синева Невы или вишнёвый бархат театрального занавеса. Коснитесь снимка, чтобы примерить оттенок.</p>
 </div>
 <div class="prints">
-<button data-town="0"><span class="film"><img src="media/city-0.webp" alt="Жемчужный оттенок на фоне атласа" loading="lazy"></span><span class="print-note">Утро в балете <svg class="ico"><use href="#diag"/></svg></span><span class="detail"><i></i>Жемчуг · Сияние</span></button>
-<button data-town="1"><span class="film"><img src="media/city-1.webp" alt="Серо-голубой маникюр в гамме Невы" loading="lazy"></span><span class="print-note">У воды <svg class="ico"><use href="#diag"/></svg></span><span class="detail"><i></i>Ладога · Мягкий квадрат</span></button>
-<button data-town="2"><span class="film"><img src="media/city-2.webp" alt="Красный маникюр и театральный бархат" loading="lazy"></span><span class="print-note">Вечер в ложе <svg class="ico"><use href="#diag"/></svg></span><span class="detail"><i></i>Вишня · Миндаль</span></button>
+<button data-town="0"><span class="film"><img src="media/city-0.webp" width="508" height="1024" alt="Жемчужный оттенок на фоне атласа" loading="lazy"></span><span class="print-note">Утро в балете <svg class="ico"><use href="#diag"/></svg></span><span class="detail"><i></i>Жемчуг · Сияние</span></button>
+<button data-town="1"><span class="film"><img src="media/city-1.webp" width="508" height="1024" alt="Серо-голубой маникюр в гамме Невы" loading="lazy"></span><span class="print-note">У воды <svg class="ico"><use href="#diag"/></svg></span><span class="detail"><i></i>Ладога · Мягкий квадрат</span></button>
+<button data-town="2"><span class="film"><img src="media/city-2.webp" width="508" height="1024" alt="Красный маникюр и театральный бархат" loading="lazy"></span><span class="print-note">Вечер в ложе <svg class="ico"><use href="#diag"/></svg></span><span class="detail"><i></i>Вишня · Миндаль</span></button>
 </div>
 </div>
 </section>
+<aside class="voucher" aria-labelledby="sketchTitle">
+<div class="wrap mylook">
+<div class="mycopy"><div class="smallcap"><svg><use href="#shine"/></svg> С собой на визит</div><h2 id="sketchTitle">Ваш <em>эскиз</em></h2>
+<p>Сохраните картинку или добавьте детали маникюра в сообщение Анне.</p>
+<div class="actions"><button class="btn light" data-book="chosen">Обсудить с Анной <svg class="ico"><use href="#ar"/></svg></button><button class="plain" id="another">Изменить</button></div></div>
+<button id="pass" aria-label="Скачать выбранный эскиз">
+<span class="stub"><b class="mono">am</b><canvas width="154" height="248"></canvas><small>№ 01</small></span>
+<span class="ticket-text"><span class="tickname">Маникюр · Анна Малышева</span><b id="picked"></b><span id="desc"></span><span class="tear">Скачать эскиз <svg class="ico"><use href="#save"/></svg></span></span></button>
+</div></aside>
 <section id="visit" class="visit section"><div class="wrap visit-inner">
 <div class="faq"><h2>Перед <em>визитом</em></h2>
 <details open><summary>Как узнать стоимость?</summary><p>Укажите, есть ли сейчас покрытие и какой дизайн хочется. В сообщение для Анны добавится просьба уточнить цену и длительность визита.</p></details>
@@ -154,4 +172,576 @@
 <div class="actions"><button class="btn dark" id="copyLetter">Скопировать <svg class="ico"><use href="#copy"/></svg></button><button class="btn outline" id="send" hidden>Поделиться</button><a class="btn dark" id="tg" hidden target="_blank" rel="noopener">В Telegram</a></div>
 </div></dialog>
 <div id="flash" role="status" aria-live="polite"></div>
+<script>
+/* Parametric nail tips, software shaded for touch devices without a GPU context. */
+window.Lacquer = (() => {
+ const clamp = x=>Math.max(0,Math.min(1,x))
+ const memo=new Map()
+ const sq=a=>a*a
+ function radius(t,form){
+   const u=clamp(t)
+   const heel=u<.77?1:Math.sqrt(1-sq((u-.77)/.23))
+   if(form===2)return (.985-.036*u)*heel*(u>.095?1:.69+.31*Math.sqrt(1-sq(1-u/.095)))
+   if(form===1)return heel*(u>.385?1:Math.sqrt(1-sq(1-u/.385)))
+   return heel*(u>.68?1:Math.pow(Math.sin(Math.PI*.5*u/.68),.72))
+ }
+ function surface(w,h,form){
+   const key=[w,h,form].join('-')
+   if(memo.has(key))return memo.get(key)
+   if(memo.size>14)memo.clear()
+   const D=new Float32Array(w*h*6)
+   const H=Math.min(h*.95,w*(form===0?1.81:form===1?1.62:1.42))
+   const R=H/(form===0?3.92:form===1?3.38:2.99)
+   const top=(h-H)/2
+   let n=0
+   for(let y=0;y<h;y++){
+     const t=(y+.5-top)/H
+     if(t<=0||t>=1)continue
+     const r=radius(t,form)
+     const dr=(radius(t+.0007,form)-radius(t-.0007,form))/.0014
+     const camber=.58+.12*Math.sin(Math.PI*t)
+     const cut=Math.min(t,1-t)
+     for(let x=0;x<w;x++){
+       const a=(x+.5-w*.5)/R
+       if(Math.abs(a)>r)continue
+       const u=a/r,z=Math.sqrt(Math.max(0,(1-u*u)))
+       const nx=camber*u
+       const ny=R/H*(-camber*dr+z*(t-.51)*1.25)-.052
+       const il=1/Math.hypot(nx,ny,z)
+       const aa=clamp( (r-Math.abs(a))*R+.35 )*clamp(cut*H)
+       D[n++]=(w*y+x)*4
+       D[n++]=nx*il
+       D[n++]=ny*il
+       D[n++]=z*il
+       D[n++]=clamp((.095-t+Math.abs(a)**2*.136)*H*.5+.5)
+       D[n++]=aa
+     }
+   }
+   const m=D.subarray(0,n);memo.set(key,m);return m
+ }
+ const rgb=hex=>hex.match(/[0-9a-f]{2}/ig).map(z=>parseInt(z,16))
+ function draw(canvas,hex,form=0,style=0,tilt=0){
+  const w=canvas.width,h=canvas.height
+  const c=canvas.getContext('2d'),im=c.createImageData(w,h)
+  const vertices=surface(w,h,form),d=im.data
+  const [r,g,b]=rgb(hex)
+  const french=style===1,pearl=style===2
+  for(let j=0;j<vertices.length;j+=6){
+   const p=vertices[j],x=vertices[j+1],y=vertices[j+2],z=vertices[j+3]
+   const edge=1-z
+   const base=.46+.5*z-.24*x-.21*y+.05*z*z
+   const X=x-tilt*.21
+   const shadow=.055/(1+sq((X-.26)*8))
+   const gloss=.265/(1+sq((X+.33)*6)+sq((y+.20)*4))
+   const l1=sq((X+.296-.11*y)*19)+sq((y+.21)*6)
+   const l2=sq((X+.202-.15*y)*51)+sq((y+.23)*7)
+   const l3=sq((X-.56-.16*y)*24)+sq((y+.07)*3.35)
+   const l4=sq((X+.02)*6.2)+sq((y+.60)*19)
+   const spec= .89*clamp(1.5-l1*1.6)+.6*clamp(1.4-l2*1.6)+.49/(1+sq(l3))+.48/(1+sq(l4))
+   let shine=(gloss+.034/(.55+sq((x-.49)*5))+.34*edge*edge+spec)
+   const film=pearl?.62/(1+sq((X-.38*y+.05)*6.3)):0
+   const tint=french?1-vertices[j+4]:0
+   const factor=(base-shadow)*(1-.39*shine)-.35*film
+   d[p]=factor*(r+tint*(239-r))+246*shine+film*248
+   d[p+1]=factor*(g+tint*(179-g))+247*shine+film*216
+   d[p+2]=factor*(b+tint*(166-b))+253*shine+film*251
+   d[p+3]=vertices[j+5]*255
+  }
+  c.putImageData(im,0,0)
+ }
+ return {draw}
+})()
+
+</script>
+<script>
+'use strict';
+// Fill only after the artist confirms a public account used for bookings.
+const masterTelegram=''
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
+const palette=[
+ ['Вишня','#940d24','#f7dfdf'],['Малина','#ce1f50','#fae1e7'],['Мак','#dc362a','#ffe2d3'],
+ ['Чайная роза','#d99896','#f7e6dc'],['Молочный','#f3c8bf','#efe1cd'],['Жемчуг','#fff3dd','#e4e7e0'],
+ ['Пыльный розовый','#bd7881','#efddda'],['Карамель','#b76a4c','#f6e7d9'],['Эспрессо','#562820','#d9e7ed'],
+ ['Олива','#73784c','#ecead9'],['Ладога','#7892ac','#e5ebef'],['Чернила','#212334','#e2e3e7']
+]
+const forms=['Миндаль','Овал','Мягкий квадрат']
+const paths=['M10 1C7 1 1 11 1 19Q1 27 10 27Q19 27 19 19C19 11 13 1 10 1Z','M10 1Q1 1 1 15L1 19Q1 27 10 27Q19 27 19 19L19 15Q19 1 10 1Z','M5 2H15Q19 2 19 6V19Q19 27 10 27Q1 27 1 19V6Q1 2 5 2Z']
+const finishes=['Однотонный','Френч','Сияние']
+const templates=[[0,0,0],[4,2,0],[8,0,0],[0,1,1]]
+const valid=a=>Array.isArray(a)&&a.length===3&&a.every((n,i)=>Number.isInteger(n)&&n>=0&&n<[palette.length,3,3][i])
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+function read(k){try{return JSON.parse(localStorage.getItem('am-studio-'+k))}catch{return null}}
+function write(k,x){try{localStorage.setItem('am-studio-'+k,JSON.stringify(x));return true}catch{return false}}
+let choice=read('look')
+if(!valid(choice))choice=templates[0].slice()
+const queryLook=new URL(location.href).searchParams.get('look')
+if(queryLook&&/^\d{1,2}-[0-2]-[0-2]$/.test(queryLook)){
+ const option=queryLook.split('-').map(Number)
+ if(valid(option)){
+  choice=option;write('look',choice)
+  const clean=new URL(location.href)
+  clean.searchParams.delete('look')
+  history.replaceState(null,'',clean)
+  window.addEventListener('load',()=>requestAnimationFrame(()=>document.querySelector('#stage').scrollIntoView({block:'start',behavior:'instant'})),{once:true})
+ }
+}
+function lookLink(cfg){
+ const link=new URL(location.href);link.search=""
+ link.searchParams.set('look',cfg.join('-'))
+ link.hash='stage'
+ return link.href
+}
+$('#shareIdea').onclick=async()=>{
+ const url=lookLink(choice),text='Маникюр. '+nameOf(choice)
+ if(typeof navigator.share==='function'){
+  try{await navigator.share({title:'Эскиз маникюра',text,url});return}
+  catch(error){if(error.name==='AbortError')return}
+ }
+ if(await copy(url))toast('Ссылка на эскиз скопирована')
+ else prompt('Ссылка на выбранный маникюр',url)
+}
+let saved=read('favs')
+saved=Array.isArray(saved)?saved.filter(valid).slice(0,108):[]
+const equal=(x,y)=>x.join()===y.join()
+const nameOf=([color,form,finish])=>[palette[color][0],forms[form],finishes[finish]].join(' · ')
+let timer
+function toast(t){
+ const v=$('#flash')
+ ;($('dialog[open]')?.querySelector('.drawer')||document.body).append(v)
+ v.textContent=t
+ clearTimeout(timer);timer=setTimeout(()=>v.textContent='',2500)
+}
+async function copy(t){
+ try{await navigator.clipboard.writeText(t);return true}catch{
+  const temp=document.createElement('textarea');temp.value=t;temp.style='position:fixed;top:0;left:-999px'
+  ;($('dialog[open]')||document.body).append(temp)
+  temp.focus();temp.select()
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  temp.remove();return ok
+ }
+}
+$('#copyAddress').onclick=async()=>toast(await copy('Санкт-Петербург, Богатырский проспект, 18, корпус 2, лит. А, ТЦ «Богатырь»')?'Адрес скопирован':'Богатырский пр., 18, корп. 2')
+const menu=$('#menu'),nav=$('#nav')
+function lock(){document.body.classList.toggle('blocked',!!$('dialog[open]')||nav.classList.contains('open'))}
+function menuState(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',open)
+ menu.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');lock()
+}
+menu.onclick=()=>menuState(!nav.classList.contains('open'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menuState(false);menu.focus()}})
+document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menuState(false)})
+matchMedia('(max-width:740px)').addEventListener('change',()=>menuState(false))
+const open=id=>{
+ menuState(false)
+ const dialog=$('#'+id);dialog.showModal();lock();dialog.scrollTop=0
+}
+$$('dialog').forEach(d=>{
+ d.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')||e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()
+ })
+ d.addEventListener('close',()=>{lock();if(d.contains($('#flash')))document.body.append($('#flash'))})
+})
+function group(el,vals,onPick,icons){
+ vals.forEach((s,i)=>{
+  const b=document.createElement('button')
+  b.type='button';b.textContent=s
+  if(icons)b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 20 28" aria-hidden="true"><path d="'+paths[i]+'"/></svg>')
+  b.onclick=()=>onPick(i)
+  el.append(b)
+ })
+}
+function pressed(el,num){
+ Array.from(el.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===num))
+}
+const tip=$('#tip'),samples=$('.samples'),stage=$('#stage')
+const norm=n=>(n+palette.length)%palette.length
+function render(canvas,cfg,move=0){Lacquer.draw(canvas,palette[cfg[0]][1],cfg[1],cfg[2],move)}
+function savedCount(){
+ $('#like').setAttribute('aria-pressed',saved.some(s=>equal(s,choice)))
+ $('#like').setAttribute('aria-label',saved.some(s=>equal(s,choice))?'Удалить из сохранённых':'Сохранить идею')
+ $('#nSaved').hidden=!saved.length;$('#nSaved').textContent=saved.length
+}
+function display(animate=true){
+ const [k,form,finish]=choice
+ $('#shadeTitle').textContent=palette[k][0]
+ $('#shadeNum').textContent=String(k+1).padStart(2,'0')+' / '+palette.length
+ stage.style.backgroundColor=palette[k][2]
+ pressed($('#swatches'),k);pressed($('#shapes'),form);pressed($('#styles'),finish)
+ render(tip,choice)
+ const peek=$('#peek')
+ peek.setAttribute('aria-label','Вернуться к эскизу. '+nameOf(choice))
+ render(peek.querySelector('canvas'),choice)
+ tip.setAttribute('aria-label',nameOf(choice))
+ for(const [q,dir] of [['#tipL',-1],['#tipR',1]]){
+  const canvas=$(q),n=norm(k+dir)
+  render(canvas,[n,form,finish],dir*.6)
+  canvas.parentElement.setAttribute('aria-label','Примерить цвет «'+palette[n][0]+'»')
+ }
+ if(animate&&!reduce())tip.animate([{scale:'.9',opacity:.6},{scale:'1',opacity:1}],{duration:340,easing:'cubic-bezier(.16,.8,.3,1)'})
+ savedCount()
+ if(animate)write('look',choice)
+ document.dispatchEvent(new Event('polishchange'))
+}
+palette.forEach(([name,color],i)=>{
+ const b=document.createElement('button')
+ b.className='swatch';b.title=name;b.setAttribute('aria-label',name)
+ b.innerHTML='<span style="--c:'+color+'"></span>'
+ b.onclick=()=>{choice[0]=i;display()}
+ $('#swatches').append(b)
+})
+group($('#shapes'),forms,n=>{choice[1]=n;display()},true)
+group($('#styles'),finishes,n=>{choice[2]=n;display()})
+function shift(dir){choice[0]=norm(choice[0]+dir);display()}
+$$('[data-dir]').forEach(b=>b.onclick=()=>shift(Number(b.dataset.dir)))
+let begin=null,ignoreUntil=0,raf=0,shine=0
+function setLight(n){
+ if(reduce())return
+ shine=n
+ if(!raf)raf=requestAnimationFrame(()=>{render(tip,choice,shine);raf=0})
+}
+samples.addEventListener('pointerdown',e=>{begin=[e.clientX,e.clientY]})
+samples.addEventListener('pointermove',e=>{
+ const r=samples.getBoundingClientRect()
+ setLight((e.clientX-r.x)*2/r.width-1)
+})
+samples.addEventListener('pointerleave',()=>setLight(0))
+samples.addEventListener('pointercancel',()=>{begin=null;setLight(0)})
+samples.addEventListener('pointerup',e=>{
+ const dx=e.clientX-begin?.[0],dy=e.clientY-begin?.[1]
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){ignoreUntil=Date.now()+350;shift(dx<0?1:-1)}
+ begin=null;setLight(0)
+})
+samples.addEventListener('click',e=>{if(Date.now()<ignoreUntil)e.stopPropagation()},true)
+function choose(c){
+ choice=c.slice();display()
+ if(location.hash!=='#lab')history.pushState(null,'','#lab')
+ $('#lab').scrollIntoView({behavior:'instant'})
+}
+$$('[data-look]').forEach(b=>b.onclick=()=>choose(templates[b.dataset.look]))
+function syncChapters(){
+ const chapter=$('#ideas')
+ for(const el of $$('.mo-ph__ch'))el.inert=chapter.classList.contains('is-live')&&!el.classList.contains('is-on')
+}
+new MutationObserver(syncChapters).observe($('#ideas'),{attributes:true,attributeFilter:['class'],subtree:true})
+syncChapters()
+$('#like').onclick=()=>{
+ const adding=!saved.some(s=>equal(s,choice))
+ if(adding)saved.unshift([...choice]);else saved=saved.filter(s=>!equal(s,choice))
+ const ok=write('favs',saved);savedCount()
+ toast(adding?(ok?'Идея сохранена':'Сохранено до закрытия страницы'):'Идея удалена')
+}
+function showSaved(){
+ const box=$('#kept');box.replaceChildren()
+ if(!saved.length)box.innerHTML='<p>Нажмите на сердечко в примерочной, чтобы вернуться к понравившемуся цвету.</p>'
+ saved.forEach((item,i)=>{
+  const row=document.createElement('article')
+  row.innerHTML='<canvas width="110" height="188"></canvas><div><h3>'+palette[item[0]][0]+'</h3><p>'+forms[item[1]]+' · '+finishes[item[2]]+'</p><button class="plain">Примерить</button></div><button class="round" aria-label="Удалить идею '+palette[item[0]][0]+'"><svg class="ico"><use href="#close"/></svg></button>'
+  render(row.querySelector('canvas'),item)
+  row.querySelector('.plain').onclick=()=>{$('#favorites').close();choose(item)}
+  row.querySelector('.round').onclick=()=>{saved.splice(i,1);write('favs',saved);savedCount();showSaved();($('#kept .round')||$('#favorites .close')).focus()}
+  box.append(row)
+ })
+}
+$('[data-open="favorites"]').onclick=()=>{showSaved();open('favorites')}
+let repeat=false
+const letter=$('#letter'),when=$('#when'),removal=$('#removal'),include=$('#withLook')
+let lastAuto=''
+function updateLink(){
+ if(masterTelegram)$('#tg').href='https://t.me/'+masterTelegram+'?text='+encodeURIComponent(letter.value)
+ const disabled=!letter.value.trim()
+ $('#send').disabled=$('#copyLetter').disabled=disabled
+}
+function draft(){
+ let t='Анна, здравствуйте! '
+ if(repeat)t+=include.checked?'Я уже была у вас и хочу записаться снова.':'Я уже была у вас и хотела бы повторить прошлый маникюр.'
+ else t+='Хочу впервые записаться к вам на маникюр.'
+ if(include.checked)t+='\nПонравилась идея «'+palette[choice[0]][0]+'». Форма — '+forms[choice[1]].toLowerCase()+', дизайн — '+finishes[choice[2]].toLowerCase()+'. Получится так сделать?'
+ if(removal.value)t+='\nСейчас у меня '+(removal.value==='Без покрытия'?'ногти без покрытия':removal.value.toLowerCase())+'.'
+ if(when.value.trim())t+='\nМне удобно '+when.value.trim().replace(/[.!]+$/,'')+'.'
+ t+='\nПодскажите, пожалуйста, '+(when.value.trim()?'есть ли время, ':'когда можно прийти, ')+'сколько будет стоить маникюр и сколько времени займёт?'
+ if(!repeat)t+=' Как найти ваш кабинет в «Богатыре»?'
+ if(letter.value===lastAuto||!letter.value.trim())letter.value=t
+ else if(lastAuto&&letter.value.startsWith(lastAuto))letter.value=t+letter.value.slice(lastAuto.length)
+ else {$('#refresh').hidden=false;return}
+ lastAuto=t;updateLink()
+}
+const refresh=document.createElement('button');refresh.id='refresh';refresh.className='plain';refresh.textContent='Обновить текст по выбранным параметрам';refresh.hidden=true;letter.after(refresh)
+refresh.onclick=()=>{lastAuto=letter.value;refresh.hidden=true;draft()}
+function mode(index){
+ repeat=index===1;pressed($('#mode'),index);include.checked=!repeat&&!!read('look');draft()
+}
+group($('#mode'),['Первый визит','Я уже была'],mode)
+$$('[data-book]').forEach(b=>b.onclick=()=>{
+ repeat=b.dataset.book==='repeat'
+ pressed($('#mode'),repeat?1:0);include.checked=!repeat&&(b.dataset.book==='chosen'||!!read('look'))
+ $('#yourLook').textContent='Добавить идею «'+palette[choice[0]][0]+'»'
+ if(letter.value!==lastAuto){letter.value='';refresh.hidden=true}
+ draft();open('booking')
+})
+for(const el of [when,removal,include])el.addEventListener('input',draft)
+letter.oninput=updateLink
+$('#copyLetter').onclick=async()=>{
+ if(await copy(letter.value))toast('Сообщение скопировано')
+ else{letter.focus();letter.select();toast('Текст выделен. Нажмите «Копировать».')}
+}
+if(masterTelegram){$('#notice').textContent='Отправьте сообщение Анне в Telegram. Анна подтвердит время и стоимость.';$('#tg').hidden=false}
+else if(typeof navigator.share==='function'){
+ $('#send').hidden=false;$('#send').onclick=async()=>{try{await navigator.share({text:letter.value})}catch(err){if(err.name!=='AbortError')toast('Скопируйте сообщение вручную')}}
+}else $('#notice').textContent='Это демо. Скопируйте текст и отправьте его Анне в своём мессенджере. Время подтвердит мастер.'
+display(false)
+// Keep a small live sample within reach on narrow phones.
+const quickView=$('#peek')
+let scheduled=false
+function previewPosition(){
+ if(scheduled)return
+ scheduled=true
+ requestAnimationFrame(()=>{
+  scheduled=false
+  const head=$('.head').getBoundingClientRect().bottom
+  const links=$$('.mainnav a')
+  let active=links.filter(a=>$(a.hash)?.getBoundingClientRect().top<=head+innerHeight*.32).pop()
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=links.at(-1)
+  links.forEach(a=>{
+   if(a===active){if(!a.hasAttribute('aria-current'))a.setAttribute('aria-current','location')}
+   else if(a.hasAttribute('aria-current'))a.removeAttribute('aria-current')
+  })
+  const y=stage.getBoundingClientRect().bottom-80
+  const end=$('.options').getBoundingClientRect().bottom
+  quickView.hidden=innerWidth>740||y>head+56||end<head+80
+ })
+}
+quickView.onclick=()=>stage.scrollIntoView({block:'start',behavior:reduce()?'instant':'smooth'})
+window.addEventListener('scroll',previewPosition,{passive:true})
+window.addEventListener('resize',previewPosition)
+previewPosition()
+
+async function lookFile(){
+ const cfg=[...choice]
+ await document.fonts.ready
+ const a=document.createElement('canvas');a.width=1080;a.height=1350
+ const c=a.getContext('2d')
+ c.fillStyle=palette[cfg[0]][2];c.fillRect(0,0,a.width,a.height)
+ c.textAlign='center';c.fillStyle='#690e25'
+ c.font='italic 650 134px Cormorant';c.fillText('am',540,155)
+ c.font='500 24px Onest';c.fillText('А Н Н А   М А Л Ы Ш Е В А     /     М А Н И К Ю Р',540,220)
+ const item=document.createElement('canvas');item.width=405;item.height=630
+ render(item,cfg)
+ c.save();c.shadowColor='#40061b4d';c.shadowOffsetX=18;c.shadowOffsetY=40;c.shadowBlur=38;c.drawImage(item,338,272);c.restore()
+ c.font='italic 500 112px Cormorant';c.fillText(palette[cfg[0]][0],540,1055,962)
+ c.font='450 37px Onest';c.fillText(forms[cfg[1]]+'   /   '+finishes[cfg[2]],540,1140)
+ c.font='400 26px Onest';c.fillText('Эскиз для визита    ·    Санкт-Петербург, ТЦ «Богатырь»',540,1260,924)
+ return new Promise((resolve,reject)=>a.toBlob(blob=>blob?resolve(blob):reject(),'image/png'))
+}
+$('#download').onclick=async()=>{
+ try{
+ const blob=await lookFile(),name='AM-'+choice.join('-')+'.png'
+ const file=new File([blob],name,{type:'image/png'})
+ if(navigator.canShare?.({files:[file]})&&matchMedia('(pointer:coarse)').matches){
+  try{await navigator.share({files:[file]});return}catch(err){if(err.name==='AbortError')return}
+ }
+ const href=URL.createObjectURL(blob),a=document.createElement('a')
+ a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000)
+ }catch{toast('Не удалось сохранить картинку. Попробуйте ещё раз.')}
+}
+
+
+</script>
+<script>
+'use strict';
+(()=>{
+ const hero=$('#home'), frames=$$('.keynote'), pictures=['Вишня','Молочная вуаль','Эспрессо']
+ let frame=0,down=0
+ function cover(n){
+  frame=(n+3)%3
+  hero.dataset.frame=String(frame)
+  $('.issue').innerHTML='0'+(frame+1)+' <i></i> 03'
+  frames.forEach((im,i)=>{im.classList.toggle('active',i===frame);im.setAttribute('aria-hidden',i!==frame)})
+  pressed($('.strips'),frame)
+  const b=$('.seal')
+  b.dataset.look=String(frame)
+  b.setAttribute('aria-label','Примерить образ «'+pictures[frame]+'»')
+  $('.next-frame small').textContent='0'+(frame+1)+' / 03'
+  $('.next-frame b').textContent=pictures[frame]
+  if(!reduce())$('.next-frame span').animate([{opacity:.15,translate:'0 8px'},{opacity:1,translate:'0'}],{duration:450})
+ }
+ $$('.strips button').forEach((b,i)=>b.onclick=()=>cover(i))
+ $('.next-frame').onclick=()=>cover(frame+1)
+ const pane=$('.cover')
+ pane.onpointerdown=e=>{down=e.clientX;pane.setPointerCapture(e.pointerId)}
+ pane.onpointerup=e=>{if(Math.abs(e.clientX-down)>40)cover(frame+Math.sign(down-e.clientX))}
+ cover(0)
+
+ const strip=$('#paintStrip')
+ for(let j=0;j<2;j++){
+  const row=document.createElement('div')
+  row.className='paintLoop'
+  if(j)row.setAttribute('aria-hidden','true')
+  palette.forEach(([label,col],i)=>{
+   const b=document.createElement('button')
+   if(j)b.tabIndex=-1
+   b.innerHTML='<svg viewBox="0 0 40 52" aria-hidden="true"><use href="#shine"/></svg><i style="--c:'+col+'"></i>'+label
+   b.setAttribute('aria-label','Примерить оттенок '+label)
+   b.onclick=()=>choose([i,choice[1],choice[2]])
+   row.append(b)
+  })
+  strip.append(row)
+  if(!j)row.onfocusin=e=>{if(e.target.matches(':focus-visible'))e.target.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'})}
+
+ }
+ // Choose one look according to occasion, tone and shape.
+ const questions=[
+  ['Какое сегодня <em>настроение?</em>',['Нежное и спокойное','Яркое, хочу акцент','Сдержанное и тёмное']],
+  ['К чему тянет <em>больше?</em>',['К чистому цвету','К тонкому френчу','К мягкому сиянию']],
+  ['Какую форму <em>примерим?</em>',forms]
+ ]
+ const match=[[4,3,5],[0,2,1],[8,11,10]]
+ const notes=[
+ 'Глубокий красный с холодным подтоном. Особенно выразителен рядом с серебром.',
+ 'Ягодный розовый с прохладным отблеском. Красивый акцент к светлой одежде.',
+ 'Тёплый красный с каплей оранжевого. Примерьте его рядом с золотом.',
+ 'Пудровый розовый. На френче линия получается мягкой и едва заметной.',
+ 'Нежный светло-розовый для спокойного маникюра на каждый день.',
+ 'Сливочный оттенок с жемчужным бликом. Попробуйте его на овальной форме.',
+ 'Приглушённая роза с сероватым подтоном. Особенно красиво в тонкой линии по краю.',
+ 'Тёплый коричневый с карамельным подтоном. Попробуйте мягкий квадрат.',
+ 'Тёмный шоколад с красным подтоном. Здорово сочетается с гладкими кольцами.',
+ 'Тёплый оливковый с золотистым отливом. Примерьте с тонким френчем.',
+ 'Холодный серо-голубой с серебристым бликом. Цвет Невы в сумерках.',
+ 'Очень тёмный синий. Оставьте на кончиках узкую чернильную полосу.'
+ ]
+ const ask=$('#ask'),still=$('#still'),back=$('#backPoll')
+ let answers=[],last=0
+ function tint(n){
+  const [name,c]=palette[n]
+  still.style.setProperty('--lac',c)
+  still.style.setProperty('--print',[4,5].includes(n)?'#47091c':'#fff9ef')
+  $('#bottleColor').textContent=name
+  $('#shadeID').textContent=String(n+1).padStart(2,'0')
+  if(last!==n)still.dispatchEvent(new CustomEvent('tint',{detail:c}))
+  last=n
+ }
+ function step(){
+  const k=answers.length
+  const col=k?match[answers[0]][answers[1]??0]:0
+  tint(col)
+  $('#steps').textContent=k===3?'Готово':'0'+(k+1)+' / 03'
+  $$('.ticks i').forEach((el,i)=>el.classList.toggle('lit',i<=k))
+  back.hidden=!k
+  if(k===3){
+   const look=[col,answers[2],answers[1]]
+   ask.innerHTML='<h2>Ваш оттенок<br><em>'+palette[col][0]+'</em></h2><p>'+notes[col]+'</p><div class="myanswer">'+forms[answers[2]]+' · '+finishes[answers[1]]+'</div><button class="btn light" id="wear">Примерить <svg class="ico"><use href="#ar"/></svg></button><button id="again" class="plain">Заново</button>'
+   $('#wear').onclick=()=>choose(look)
+   $('#again').onclick=()=>{answers=[];step()}
+  }else{
+   ask.innerHTML='<h2>'+questions[k][0]+'</h2>'
+   questions[k][1].forEach((answer,i)=>{
+    const b=document.createElement('button')
+    const shade=k===0?match[i][0]:match[answers[0]][k===1?i:answers[1]]
+    b.className='choice-row'
+    b.innerHTML='<span>'+answer+'</span><svg class="ico"><use href="#ar"/></svg>'
+    b.onpointerenter=e=>{if(e.pointerType==='mouse')tint(shade)}
+    b.onpointerleave=()=>tint(col)
+    b.onfocus=()=>tint(shade)
+    b.onclick=e=>{answers.push(i);step();
+     const bounds=$('#mood').getBoundingClientRect()
+     if(bounds.top>$('.head').offsetHeight+12 || (k===2 && $('#wear').getBoundingClientRect().bottom>innerHeight)){
+      window.scrollBy({top:Math.min(bounds.bottom-innerHeight+5,bounds.top-$('.head').offsetHeight+Math.max(0,bounds.height-innerHeight+$('.head').offsetHeight)),behavior:reduce()?'instant':'smooth'})
+     }
+     if(e.detail===0)ask.querySelector('button').focus({preventScroll:true})}
+    ask.append(b)
+   })
+  }
+  if(!reduce())ask.animate([{opacity:0,transform:'translateY(13px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
+ }
+ back.onclick=()=>{answers.pop();step()}
+ step()
+ $('.spin').onclick=()=>{still.dispatchEvent(new Event('spin'));if(!reduce())$('.stand').animate([{rotate:'-14deg'},{rotate:'346deg'}],{duration:850})}
+ const bottleObserver=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return
+  bottleObserver.disconnect()
+  if(location.protocol!=='file:')import('./vial.js').then(m=>m.start(still,reduce)).catch(()=>still.classList.add('simple'))
+ },{rootMargin:'560px'})
+ bottleObserver.observe(still)
+
+ const beds=$('.compareBeds'),control=$('#vs')
+ let pinned=null
+ function compare(){
+  const on=!!pinned
+  control.setAttribute('aria-pressed',on)
+  $('#stage').classList.toggle('comparing',on)
+  beds.hidden=!on;samples.hidden=on
+  control.querySelector('span').textContent=on?'Готово':'Сравнить'
+  $('#shadeH').textContent=on?'Справа ваш новый вариант':'Оттенок'
+  if(!on)return
+  ;[pinned,choice].forEach((v,i)=>{
+   const el=beds.children[i]
+   render(el.querySelector('canvas'),v)
+   el.querySelector('span').textContent=palette[v[0]][0]
+   el.querySelector('canvas').setAttribute('aria-label',nameOf(v))
+  })
+ }
+ function stopCompare(){pinned=null;compare()}
+ control.onclick=()=>{
+  if(pinned){stopCompare();return}
+  pinned=choice.slice()
+  const alt=saved.find(s=>!equal(s,pinned))
+  choice=alt?alt.slice():[norm(choice[0]+1),choice[1],choice[2]]
+  compare();display()
+ }
+ const left=beds.firstElementChild
+ left.setAttribute('role','button');left.tabIndex=0;left.setAttribute('aria-label','Поменять варианты местами')
+ left.onclick=()=>{[pinned,choice]=[choice.slice(),pinned.slice()];display()}
+ left.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();left.click()}}
+ document.addEventListener('polishchange',()=>{if(pinned)compare()})
+ document.addEventListener('click',e=>{if(pinned&&e.target.closest('[data-look],[data-town],.paintLoop,#wear,#kept'))stopCompare()},true)
+ const city=[[5,1,2],[10,2,0],[0,0,0]]
+ $$('[data-town]').forEach((b,i)=>b.onclick=()=>choose(city[i]))
+ // Keep the spatial rhythm tied to the actual scroll position.
+ let waiting=false
+ const spread=$('#petersburg'),prints=$$('.prints button'),sticker=$('.seal text')
+ function move(){
+  waiting=false
+  const simple=reduce()
+  const y=hero.getBoundingClientRect().top
+  if(y+hero.offsetHeight>=-20){
+   const dy=simple?0:Math.max(0,-y)
+   pane.style.setProperty('--par',dy*.17+'px')
+   sticker.style.rotate=dy*.26+'deg'
+  }
+  const top=spread.getBoundingClientRect().top
+  if(top<innerHeight+90&&top>-spread.offsetHeight){
+   const r=simple?0:Math.max(-1,Math.min(1,(top+spread.offsetHeight*.5-innerHeight*.5)/innerHeight))
+   prints.forEach((el,i)=>el.style.setProperty('--drift',r*[68,-53,86][i]+'px'))
+  }
+ }
+ const tick=()=>{if(!waiting){waiting=true;requestAnimationFrame(move)}}
+ window.addEventListener('scroll',tick,{passive:true});window.addEventListener('resize',tick);move()
+ const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inframe');reveal.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px'})
+ for(const item of $$('.poll,.prints,.bigend,.workbench,.faq,.spread')){item.classList.add('take');reveal.observe(item)}
+})()
+
+;(()=>{
+ const card=$('#pass')
+ const update=()=>{
+  $('#picked').textContent=palette[choice[0]][0]
+  $('#desc').textContent=forms[choice[1]]+' · '+finishes[choice[2]]
+  $('.stub small').textContent='№ '+String(choice[0]+1).padStart(2,'0')
+  card.style.setProperty('--stock',palette[choice[0]][2])
+  render($('.stub canvas'),choice)
+ }
+ update()
+ document.addEventListener('polishchange',update)
+ card.onclick=()=>$('#download').click()
+ $('#another').onclick=()=>stage.scrollIntoView({block:'start',behavior:reduce()?'instant':'smooth'})
+ card.onpointermove=e=>{
+  if(reduce()||e.pointerType==='touch')return
+  const r=card.getBoundingClientRect()
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5
+  card.style.transform='perspective(950px) rotateX('+(-y*23)+'deg) rotateY('+(x*22)+'deg)'
+ }
+ card.onpointerleave=()=>card.style.removeProperty('transform')
+})()
+
+</script>
 </body></html>
