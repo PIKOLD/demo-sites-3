@@ -90,6 +90,10 @@
   }
 
   function syncCard() {
+    if (card) {
+      card.dataset.amount = String(state.amount);
+      card.dataset.description = [state.exp, MAT_NAMES[state.mat], state.delivery].join(' · ');
+    }
     document.body.setAttribute('data-mat', state.mat);
     if (cardTo) cardTo.textContent = state.to || 'Someone Special';
     if (cardExp) cardExp.textContent = state.exp;

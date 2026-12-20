@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/fonts.css?v=12">
   <link rel="stylesheet" href="assets/site.css?v=12">
   <link rel="stylesheet" href="assets/v7.css?v=12">
+  <link rel="stylesheet" href="assets/desk.css?v=13">
 </head>
 <body class="v7 is-subpage">
   <div class="scroll-bar" id="ppScrollBar" aria-hidden="true"></div>
@@ -241,7 +242,7 @@
         <strong id="ppDrawerContext" style="color:var(--ink)">Free Studio Consultation</strong>
       </div>
 
-      <form id="ppDrawerForm">
+      <form method="post" id="ppDrawerForm">
         <input type="hidden" id="drService" name="service" value="Free Studio Consultation">
         <div class="field">
           <label for="drName">Your Name</label>
@@ -260,8 +261,8 @@
             <option>Text / SMS Preferred</option>
           </select>
         </div>
-        <button type="submit" class="btn btn--primary" style="width:100%;margin-top:6px">Request Free Callback</button>
-        <p id="ppDrawerMsg" style="font-size:13px;color:var(--muted);margin-top:12px">No deposit required. We respond by call or text within 2 business hours.</p>
+        <button type="submit" disabled class="btn btn--primary" style="width:100%;margin-top:6px">Request Free Callback</button>
+        <p id="ppDrawerMsg" style="font-size:13px;color:var(--muted);margin-top:12px">For an appointment, please book directly through GlossGenius.</p>
       </form>
     </div>
 
@@ -271,7 +272,8 @@
     </div>
   </aside>
 
-  <script src="assets/site.js?v=12"></script>
-  <script src="assets/v7.js?v=12"></script>
+  <script src="assets/site.js?v=13"></script>
+  <script src="assets/v7.js?v=13"></script>
+  <script src="assets/desk.js?v=13"></script>
 </body>
 </html>

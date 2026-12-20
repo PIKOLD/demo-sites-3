@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/fonts.css?v=12">
   <link rel="stylesheet" href="assets/site.css?v=12">
   <link rel="stylesheet" href="assets/v7.css?v=12">
+  <link rel="stylesheet" href="assets/desk.css?v=13">
 </head>
 <body class="v7 is-subpage">
   <div class="scroll-bar" id="ppScrollBar" aria-hidden="true"></div>
@@ -103,10 +104,10 @@
           </div>
         </div>
 
-        <form class="consult-form" id="consultForm" novalidate>
-          <span class="eyebrow eyebrow--accent">30-Second Inquiry</span>
+        <form method="post" class="consult-form" id="consultForm" novalidate>
+          <span class="eyebrow eyebrow--accent">Studio desk</span>
           <h2 class="h3" style="margin-bottom:6px">Request a Free Consultation</h2>
-          <p style="margin:0 0 20px;font-size:15px;color:var(--muted)">Leave your contact details and our studio will reply promptly — or book directly on GlossGenius anytime.</p>
+          <p style="margin:0 0 20px;font-size:15px;color:var(--muted)">Talk to the studio or book directly on GlossGenius.</p>
           <div class="field"><label for="cName">Your Name</label><input type="text" id="cName" name="name" autocomplete="name" placeholder="e.g. Sarah Mitchell" required><span class="field__err" id="errName" aria-live="polite"></span></div>
           <div class="field"><label for="cContact">Phone or Email</label><input type="text" id="cContact" name="contact" autocomplete="tel" placeholder="(215) 555-0192 or email@domain.com" required><span class="field__err" id="errContact" aria-live="polite"></span></div>
           <div class="field">
@@ -121,9 +122,9 @@
               <option value="Sugar Waxing">Sugar Waxing</option>
             </select>
           </div>
-          <div class="field"><label for="cNote">Optional Details</label><textarea id="cNote" name="note" placeholder="Preferred days, zones, or questions (optional)"></textarea></div>
+          <div class="field"><label for="cNote">Optional Details</label><textarea id="cNote" name="note" placeholder="Preferred days or times only"></textarea></div>
           <div class="btn-row" id="heroPrimaryCta">
-            <button type="submit" class="btn btn--primary" style="flex:1">Send Free Request</button>
+            <button type="submit" disabled class="btn btn--primary" style="flex:1">Send Free Request</button>
             <a class="btn btn--secondary" href="https://perfectplacestudio.glossgenius.com/services" target="_blank" rel="noopener">Book GlossGenius</a>
           </div>
           <div class="form-status" id="consultStatus" role="status" hidden></div>
@@ -249,7 +250,7 @@
         <strong id="ppDrawerContext" style="color:var(--ink)">Free Studio Consultation</strong>
       </div>
 
-      <form id="ppDrawerForm">
+      <form method="post" id="ppDrawerForm">
         <input type="hidden" id="drService" name="service" value="Free Studio Consultation">
         <div class="field">
           <label for="drName">Your Name</label>
@@ -268,8 +269,8 @@
             <option>Text / SMS Preferred</option>
           </select>
         </div>
-        <button type="submit" class="btn btn--primary" style="width:100%;margin-top:6px">Request Free Callback</button>
-        <p id="ppDrawerMsg" style="font-size:13px;color:var(--muted);margin-top:12px">No deposit required. We respond by call or text within 2 business hours.</p>
+        <button type="submit" disabled class="btn btn--primary" style="width:100%;margin-top:6px">Request Free Callback</button>
+        <p id="ppDrawerMsg" style="font-size:13px;color:var(--muted);margin-top:12px">For an appointment, please book directly through GlossGenius.</p>
       </form>
     </div>
 
@@ -279,7 +280,8 @@
     </div>
   </aside>
 
-  <script src="assets/site.js?v=12"></script>
-  <script src="assets/v7.js?v=12"></script>
+  <script src="assets/site.js?v=13"></script>
+  <script src="assets/v7.js?v=13"></script>
+  <script src="assets/desk.js?v=13"></script>
 </body>
 </html>

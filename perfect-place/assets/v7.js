@@ -632,8 +632,7 @@
     const closeBtn = document.getElementById('ppDrawerClose');
     const ctxEl = document.getElementById('ppDrawerContext');
     const svcInput = document.getElementById('drService');
-    const form = document.getElementById('ppDrawerForm');
-    const msg = document.getElementById('ppDrawerMsg');
+
 
     const setOpen = (open, svcLabel) => {
       if (!drawer || !bg) return;
@@ -661,19 +660,7 @@
       if (e.key === 'Escape' && drawer?.classList.contains('is-open')) setOpen(false);
     });
 
-    const wireForm = (f, out) => {
-      if (!f || !out) return;
-      f.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = (f.querySelector('[name="name"]')?.value || '').trim();
-        out.style.color = '#211917';
-        out.innerHTML = `<strong>Request received${name ? ', ' + name : ''}.</strong> On the live site this routes directly to Iryna &amp; Sviatlana within 2 business hours. Want an exact time right now? <a href="${BOOK_URL}" target="_blank" rel="noopener" style="color:#980808;text-decoration:underline;font-weight:600">Book on GlossGenius →</a>`;
-        f.reset();
-      });
-    };
 
-    wireForm(form, msg);
-    wireForm(document.getElementById('ppConsultForm'), document.getElementById('ppConsultNote'));
   }
 
   document.addEventListener('DOMContentLoaded', () => {

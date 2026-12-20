@@ -1,0 +1,22 @@
+.desk-hidden,.desk-hp{display:none!important}
+.desk-links{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-top:14px}
+.desk-links a{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;min-height:46px;line-height:1.45;text-align:center;font-size:14px;border-radius:30px;border:1px solid rgba(132,76,49,.32);padding:10px 13px;color:#78141d;background:#fffaf5;transition:background .22s,color .22s}
+.desk-links .desk-tg{background:#770d1a;border-color:transparent;color:#fff}
+.desk-links .desk-tg svg{flex:none}
+.desk-links a:hover,.desk-links a:focus-visible{background:#421216;color:white}
+.desk-consent{display:flex!important;align-items:flex-start;gap:10px;font:400 12px/1.55 Poppins,Arial,sans-serif;letter-spacing:0!important;text-transform:none!important;margin:10px 0 14px;cursor:pointer}
+.desk-consent input[type=checkbox]{min-width:19px;width:19px;height:19px;min-height:19px;flex:none;margin:1px 0;accent-color:#841627}
+.desk-status{line-height:1.6;overflow-wrap:anywhere;font-size:13px;margin-top:12px}
+.desk-status[data-done]{border-left:2px solid #be9c62;padding-left:12px}
+.desk-status:empty{display:none}
+#ppGiftForm{margin:14px 0}
+#ppGiftForm .desk-links{flex-flow:row wrap}
+#ppGiftForm .desk-links a{background:none;color:var(--g-gold-b);border-color:rgba(226,197,126,.52);font-size:13px}
+#ppGiftForm .desk-links a:hover{background:#352824}
+#ppGiftForm .gift-callback-fields{display:grid;gap:12px;margin-top:10px}
+#ppGiftForm .ga-input{font-size:16px;margin-top:6px}
+#ppGiftForm label,.gift-callback summary{font-size:14px}
+#ppGiftForm .desk-consent{font-size:12px;color:#f3e6d5}
+.gift-callback{margin:20px 0;color:#fff0d2}
+.gift-callback summary{cursor:pointer;border-top:1px solid #826a4f;padding:16px 0 4px}
+@media(max-width:720px){.drawer .field input,.drawer .field select,#consultForm .field input,#ppConsultForm .field input{font-size:16px}}

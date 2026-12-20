@@ -912,50 +912,6 @@
     if (nameInput) setTimeout(() => nameInput.focus(), 420);
   }
 
-  function initConsultForm() {
-    const form = document.getElementById('consultForm');
-    if (!form) return;
-
-    const nameEl = document.getElementById('cName');
-    const contactEl = document.getElementById('cContact');
-    const serviceEl = document.getElementById('cService');
-    const errName = document.getElementById('errName');
-    const errContact = document.getElementById('errContact');
-    const statusEl = document.getElementById('consultStatus');
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      errName.textContent = '';
-      errContact.textContent = '';
-
-      let ok = true;
-      if (!nameEl.value.trim() || nameEl.value.trim().length < 2) {
-        errName.textContent = 'Please enter your name.';
-        ok = false;
-      }
-      const cVal = contactEl.value.trim();
-      if (!cVal || cVal.length < 6) {
-        errContact.textContent = 'Please enter a US phone number or email address.';
-        ok = false;
-      }
-      if (!ok) {
-        (!nameEl.value.trim() ? nameEl : contactEl).focus();
-        return;
-      }
-
-      const code = 'PP-' + Math.floor(1000 + Math.random() * 9000);
-      statusEl.hidden = false;
-      statusEl.innerHTML = `
-        <b>Request Preview Ready (${code})</b><br>
-        Thank you, ${nameEl.value.trim()}. Your inquiry for <b>${serviceEl.value}</b> has been formatted.<br>
-        <span style="color:var(--muted);font-size:13.5px;display:block;margin-top:6px">
-          Demo Mode: on the live studio website, this form sends an instant private alert to Iryna's owner notification bot while you can also lock in an exact time directly via
-          <a href="${BOOK_URL}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline">GlossGenius Online Booking</a>.
-        </span>`;
-      form.reset();
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     initHours();
     initNav();
@@ -965,6 +921,5 @@
     initPriceMenu();
     initGallery();
     initGiftPreview();
-    initConsultForm();
   });
 })();

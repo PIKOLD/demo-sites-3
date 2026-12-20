@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-original.svg">
   <link rel="stylesheet" href="assets/fonts.css?v=12">
   <link rel="stylesheet" href="assets/gift-v7.css?v=12">
+  <link rel="stylesheet" href="assets/desk.css?v=13">
 </head>
 <body data-mat="silk">
   <div class="ga-spot" aria-hidden="true"></div>
@@ -204,8 +205,8 @@
       <!-- STEP 5: SEALED 3D ENVELOPE FINALE -->
       <div class="ga-pane" data-step="5">
         <p class="ga-step-num">05 / 05 · Sealed &amp; Ready</p>
-        <h2 class="ga-h1">Your gift is <em>sealed.</em></h2>
-        <p class="ga-sub">Complete instant digital delivery online via GlossGenius, or call our Southampton studio to reserve a physical wax-sealed envelope for pickup at 260 Knowles Ave, Unit 116.</p>
+        <h2 class="ga-h1">Your gift <em>preview.</em></h2>
+        <p class="ga-sub">This is your design preview. Confirm payment and delivery separately with the studio. Your personal message stays on this page.</p>
         <div class="ga-chips">
           <button type="button" class="ga-chip is-on" data-deliv="GlossGenius Digital">Instant Digital (Email / SMS)</button>
           <button type="button" class="ga-chip" data-deliv="Wax-Sealed Pickup">Wax-Sealed Studio Envelope (Southampton)</button>
@@ -215,11 +216,23 @@
           <a class="ga-btn ga-btn--sec" href="tel:+14452147232">Call (445) 214-7232</a>
           <button type="button" class="ga-btn ga-btn--sec" data-go="1">Edit Card</button>
         </div>
+        <details class="gift-callback">
+          <summary>Ask the studio about this gift</summary>
+          <form method="post" id="ppGiftForm">
+            <div class="gift-callback-fields">
+              <label>Your name<input class="ga-input" name="name" required autocomplete="name" placeholder="Your name"></label>
+              <label>Phone or email<input class="ga-input" name="contact" required placeholder="Where can we reach you?"></label>
+            </div>
+            <button class="ga-btn ga-btn--pri" type="submit" disabled>Send gift inquiry</button>
+            <p id="giftRequestStatus" role="status"></p>
+          </form>
+        </details>
         <p style="font-size:12px;color:var(--g-muted);margin-top:16px">Gift certificates are final sale and redeemable toward any service or package at Perfect Place Studio.</p>
       </div>
     </section>
   </main>
 
-  <script src="assets/gift-v7.js?v=12"></script>
+  <script src="assets/gift-v7.js?v=13"></script>
+  <script src="assets/desk.js?v=13"></script>
 </body>
 </html>
