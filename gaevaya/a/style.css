@@ -98,14 +98,35 @@ input,select,textarea{font:inherit;color:inherit}
 .hero-name .it{font-size:22px;color:var(--lime);display:block}
 
 /* marquee */
-.mq{background:var(--esp);padding:22px 0;overflow:hidden;position:relative}
-.mq-t{display:flex;gap:14px;width:max-content;animation:mq 60s linear infinite}
-.mq:hover .mq-t{animation-play-state:paused}
-.mq-t figure{flex:none;width:200px;height:250px;border-radius:20px;overflow:hidden;position:relative}
-.mq-t figure img{width:100%;height:100%;object-fit:cover}
+.mq{background:var(--esp);padding:22px 0 10px;overflow:hidden;overflow:clip;position:relative}
+.mq-t{display:flex;gap:14px;width:max-content;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}
+.mq-t figure{flex:none;width:200px;height:250px;border-radius:20px;overflow:hidden;position:relative;cursor:zoom-in}
+.mq-t.mq-drag,.mq-t.mq-drag figure{cursor:grabbing}
+.mq-t figure img{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .mq-t .wd{width:auto;padding:0 18px;display:flex;align-items:center;font:500 italic 54px/1 var(--g2);color:var(--cream);white-space:nowrap}
 .mq-t .wd i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--lime);margin:0 22px}
-@keyframes mq{to{transform:translateX(-50%)}}
+.mq-bar{display:flex;align-items:center;justify-content:space-between;color:var(--cream);gap:8px;padding-top:10px}
+.mq-bar>span{font:600 13px/1.35 var(--g3);color:#e7dbce}
+.mq-controls{display:flex;gap:6px;flex:none}
+.mq-controls button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #f2ede554;border-radius:50%}
+.mq-controls button:nth-child(2){color:var(--lime);border-color:transparent}
+.mq-controls button:active{background:var(--lime);color:var(--esp)}
+.mq-controls button:focus-visible,.mq-t figure:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.lb img{touch-action:pan-y pinch-zoom}
+body:has(.lb.on){overflow:hidden}
+@media(hover:hover){.mq-controls button:hover{background:var(--lime);color:var(--esp)}}
+@media(max-width:560px){
+  .mq{padding:16px 0 8px}
+  .mq .mq-t .wd{padding:0 6px;font-size:34px}
+  .mq .mq-t .wd i{width:10px;height:10px;margin:0 8px 0 14px}
+  .mq-bar{padding-top:6px}
+  .mq-bar>span{font-size:12px}
+  .mq-controls{gap:2px}
+  .lb.on p{font-size:12px;line-height:1.3;bottom:12px}
+  .lb.on img{max-height:calc(100dvh - 242px)!important}
+}
+
+
 
 /* sections */
 .sec{padding:120px 0;position:relative}
