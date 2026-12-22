@@ -4,8 +4,22 @@
   const server = 'https://bba8ifkksa4v3tlqsf4r.containers.yandexcloud.net';
   const section = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const booking = 'https://perfectplacestudio.glossgenius.com/services';
-  const topic = ['gift','laser','pmu','prices'].includes(section) ? section : 'studio';
-  const tg = 'https://t.me/PerfectPlacePAAdminBot?start=' + topic;
+  const topic = ({gift:'gift',laser:'laser',pmu:'pmu',prices:'prices',contact:'contact',care:'visit',portfolio:'works',journal:'prepare'})[section] || 'menu';
+  const sourceTag = (new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();
+  const channels = ['profile','maps','qr','reels'];
+  let source = channels.includes(sourceTag)?sourceTag: ['ig','vk','instagram'].includes(sourceTag)?'profile':'site';
+  // A tab can cross several pages. Only a source category and timestamp are retained.
+  try {
+    const key='pp.entry.v1';
+    if (!sourceTag) {
+      const prev=JSON.parse(sessionStorage.getItem(key)||'null');
+      if(prev && channels.includes(prev.id) && prev.until>Date.now())source=prev.id;
+    } else if (source==='site') sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key,JSON.stringify({id:source,until:Date.now()+1800000}));
+  } catch {}
+  document.documentElement.dataset.ppSource=source;
+  const botURL = 'https://t.me/PerfectPlacePAAdminBot?start=web_'+(source==='site'?'':source+'_');
+  const tg = botURL + topic;
   const connect = (where, kind) => {
     const link = document.createElement('a');
     link.className = 'desk-tg';
@@ -13,7 +27,23 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.innerHTML = '<svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.55" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5A9 9 0 0 1 8 19.6L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg>' + (kind ? 'Ask about a gift on Telegram' : 'Ask our assistant on Telegram');
-    where.append(link);
+    const picker = document.createElement('a');
+    picker.dataset.maya=kind?'gift':topic==='studio'?'menu':topic==='laser'?'packages':topic==='contact'?'ask':topic;
+    picker.href='#maya';
+    picker.textContent=kind?'Ask about a gift here':'Ask Maya on this page';
+    where.append(picker,link);
+    const selectTarget=()=>{
+      if(kind){
+        const budget=Number(document.getElementById('gaCard3d')?.dataset.amount);
+        link.href=botURL+(Number.isInteger(budget)&&budget>=25&&budget<=5000?'gift_'+budget:'gift');
+      }else{
+        const f=where.closest('form');
+        const value=f?.elements.namedItem('service')?.value||f?.elements.namedItem('topic')?.value||'';
+        const pick=/removal|correction.*pmu/i.test(value)?'item_38':/men[’']?s laser/i.test(value)&&!/women/i.test(value)?'item_116':/laser/i.test(value)?'menu_laser':/permanent|pmu/i.test(value)?'pmu':/lashes/i.test(value)?'menu_lashes':/makeup/i.test(value)?'menu_makeup':topic;
+        link.href=botURL+pick;
+      }
+    };
+    for(const k of ['focus','pointerdown','click'])link.addEventListener(k,selectTarget);
   };
   const availability = fetch(server + '/availability', {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)})
     .then(async r => r.ok && (await r.json()).ready === true).catch(() => false);
@@ -77,7 +107,7 @@
       if(!/^[^@\s]+@[\w.-]+\.[a-zA-Z]{2,24}$/.test(contact)&&!(/^\+?[\d() .-]+$/.test(contact)&&/^\d{10,15}$/.test(contact.replace(/\D/g,''))))return invalid('contact','Please enter a full phone number or email.');
       const giftCard=gift ? document.querySelector('#gaCard3d').dataset : {};
       const data={
-        name,contact,consent:f.has('consent'),company:f.get('company'),page:section,
+        name,contact,source,consent:f.has('consent'),company:f.get('company'),page:section,
         kind:gift?'gift':'consult',
         amount:gift ? Number(giftCard.amount) : null,
         topic:gift ? clean(giftCard.description) : clean(f.get('topic') || f.get('service')).slice(0,180),
