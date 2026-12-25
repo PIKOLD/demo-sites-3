@@ -284,14 +284,6 @@ ul,ol{list-style:none}
 .gift__ul li{display:flex;gap:12px;align-items:center;color:var(--ink2)}
 .gift__ul li::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--champ);flex:none}
 
-/* journal */
-.jr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.ja{display:flex;flex-direction:column;gap:16px}
-.ja figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--sand)}
-.ja img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-.ja:hover img{transform:scale(1.03)}
-.ja span{font-size:14px;color:var(--gold-d)}
-.ja h3{font:500 21px/1.25 var(--sans);letter-spacing:-.015em}
 
 /* faq */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,88px)}
@@ -388,9 +380,6 @@ ul,ol{list-style:none}
   .pick{min-height:0}
   .pick__ph{min-height:300px}
   .rv__list{grid-template-columns:minmax(0,1fr)}
-  .jr{grid-template-columns:minmax(0,1fr)}
-  .ja{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center}
-  .ja figure{grid-row:span 2}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .doc__ph{max-height:620px;aspect-ratio:auto;height:120vw}
 }
@@ -426,7 +415,6 @@ ul,ol{list-style:none}
   .card__top b{font-size:16px;letter-spacing:.12em}
   .arr{display:none}
   .facts{grid-template-columns:minmax(0,1fr)}
-  .ja{grid-template-columns:110px minmax(0,1fr)}
   .qa p{padding-right:0}
   .ft{border-radius:28px 28px 0 0}
   .ft__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 20px}
@@ -445,6 +433,8 @@ ul,ol{list-style:none}
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="journal/issue.css?v=1">
+<script src="journal/issue.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -454,7 +444,7 @@ ul,ol{list-style:none}
   <div class="hd__in">
     <a class="logo" href="index.html" aria-label="Soi Éclat — на главную"><b>SOI ÉCLAT</b><small>врачебная косметология</small></a>
     <nav class="nav" aria-label="Основное меню">
-      <a href="#services">Услуги</a><a href="prices.html">Цены</a><a href="#doctor">Врачи</a><a href="#clinic">Клиника</a><a href="#gift">Сертификаты</a><a href="#contacts">Контакты</a>
+      <a href="#services">Услуги</a><a href="prices.html">Цены</a><a href="#doctor">Врачи</a><a href="#clinic">Клиника</a><a href="#gift">Сертификаты</a><a href="#journal">Журнал</a><a href="#contacts">Контакты</a>
     </nav>
     <a class="hd__tel" href="tel:+78452000000">+7 (8452) 00-00-00</a>
     <a class="btn" href="book.html">Записаться</a>
@@ -462,7 +452,7 @@ ul,ol{list-style:none}
   </div>
 </header>
 <nav class="mm" id="mm" aria-label="Мобильное меню">
-  <a class="mm__l" href="#services">Услуги</a><a class="mm__l" href="prices.html">Цены</a><a class="mm__l" href="#pick">Подбор процедуры</a><a class="mm__l" href="#doctor">Врачи</a><a class="mm__l" href="#clinic">Клиника</a><a class="mm__l" href="#gift">Сертификаты</a><a class="mm__l" href="#contacts">Контакты</a>
+  <a class="mm__l" href="#services">Услуги</a><a class="mm__l" href="prices.html">Цены</a><a class="mm__l" href="#pick">Подбор процедуры</a><a class="mm__l" href="#doctor">Врачи</a><a class="mm__l" href="#clinic">Клиника</a><a class="mm__l" href="#gift">Сертификаты</a><a class="mm__l" href="#journal">Журнал</a><a class="mm__l" href="#contacts">Контакты</a>
   <div class="mm__b"><a class="btn" href="book.html">Записаться на консультацию</a><a class="btn btn--line" href="tel:+78452000000">+7 (8452) 00-00-00</a></div>
 </nav>
 
@@ -713,19 +703,37 @@ ul,ol{list-style:none}
   </div>
 </section>
 
-<section class="sec" id="journal" aria-labelledby="jr-h">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="kick">Журнал</p><h2 class="h2" id="jr-h">Читать <em>о коже</em></h2></div>
-      <a class="ln" href="journal.html">Все статьи</a>
-    </div>
-    <div class="jr">
-      <a class="ja" href="journal-acne.html"><figure><img src="img/w/mirror.webp" alt="Женщина у зеркала" loading="lazy"></figure><span>Лечение кожи, 6 минут</span><h3>Акне после 25: почему «просто прыщи» — это диагноз</h3></a>
-      <a class="ja" href="journal-longevity.html"><figure><img src="img/w/mature.webp" alt="Женщина с ухоженной кожей" loading="lazy"></figure><span>Долголетие, 7 минут</span><h3>Долголетие кожи: почему это не про морщины</h3></a>
-      <a class="ja" href="journal-spf.html"><figure><img src="img/w/window.webp" alt="Женщина у окна в солнечном свете" loading="lazy"></figure><span>Уход, 5 минут</span><h3>SPF в Саратове: семь ошибок, из-за которых кожа стареет быстрее</h3></a>
-    </div>
-  </div>
-</section>
+<section class="se-issue" id="journal" aria-labelledby="issue-title">
+        <div class="wrap se-issue-grid">
+            <div class="se-colophon">
+                <h2 id="issue-title" class="h2">Журнал <em>о коже</em></h2>
+                <a href="journal.html" class="ln"><span>Все статьи</span><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            </div>
+            <a class="se-feature" href="journal/redness.html">
+                <div class="se-publication">
+                    <div class="se-binding">
+                        <div class="se-front">
+                            <img src="journal/img/portrait-phone.webp" srcset="journal/img/portrait-phone.webp 820w" sizes="(max-width:700px) 90vw, 42vw" width="820" height="817" alt="" loading="lazy" decoding="async" data-subject="portrait-phone">
+                            <span class="se-mast" aria-hidden="true"><img src="journal/inscription.svg" width="561" height="108" alt="" loading="lazy"></span>
+                            <div class="se-headline">
+                                <span class="se-rubric">Состояние кожи</span>
+                                <h3>О чём говорит покраснение</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="se-synopsis"><p>Почему на&nbsp;ветру краснеют щёки, а привычный крем вдруг начинает щипать?</p><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+            </a>
+            <div class="se-notes"><a class="se-note" href="journal/barrier.html">
+        <figure><img src="journal/img/towels.webp" srcset="journal/img/towels-mobile.webp 720w, journal/img/towels.webp 1100w" sizes="(max-width:700px) 27vw, 13vw" width="1100" height="1375" alt="" loading="lazy" decoding="async" data-subject="towels"></figure>
+        <div><span class="se-rubric">Уход</span>
+        <h3>Когда кожу стягивает после умывания</h3><p>Что меняют температура воды и привычка растирать лицо полотенцем.</p></div>
+        <svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="se-note" href="journal/sun.html">
+        <figure><img src="journal/img/window.webp" srcset="journal/img/window-288.webp 288w, journal/img/window-480.webp 480w, journal/img/window-720.webp 720w, journal/img/window.webp 1100w" sizes="(max-width:800px) 26vw, 13vw" width="1100" height="597" alt="" loading="lazy" decoding="async" data-subject="window"></figure>
+        <div><span class="se-rubric">Уход</span>
+        <h3>Как читать этикетку крема с&nbsp;SPF</h3><p>Что означают буквы UVA и UVB и когда обновлять защиту.</p></div>
+        <svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+        </div></section>
 
 <section class="sec" id="faq" aria-labelledby="faq-h" style="padding-top:0">
   <div class="wrap faq">
