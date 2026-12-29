@@ -22,6 +22,7 @@ dialog{font:inherit;color:inherit}
 .nav-links{display:flex;flex-direction:column}
 .nav-links :is(a,button){display:flex;align-items:center;justify-content:space-between;padding-block:14px;border-top:1px solid var(--line);font-size:22px;line-height:1.18;min-height:52px}
 .nav-links .icon{width:19px;height:19px;color:var(--accent)}
+.nav-links .drawer-reviews .score-drawer{padding-right:14px}
 .nav-links small{font-size:16px;margin:0 auto 0 12px;color:var(--accent)}
 .menu-lower,.menu-social,.other-actions,.proof-actions,.proof-link,.turns,.find-back,.book-desk,.booking-h,.book-switch,.appointment-summary{display:flex;align-items:center;flex-wrap:wrap;gap:15px 24px}
 .menu-lower,.menu-social{margin-top:25px}
@@ -236,16 +237,16 @@ dialog .notice{position:sticky;bottom:10px;margin:0 auto;transform:none;left:aut
 .focus .gift-mat{padding-bottom:10px}
 .p-meta,.f-location a{display:flex;align-items:center}
 .p-meta .p-study,.f-direct.act{display:none}
-.p-meta .address-line,.f-location a{gap:0}
+.p-meta .address-line,.f-location a:first-child{gap:0}
 .p-meta .address-line .icon,.f-location a .icon:first-child{margin-right:7px}
 .f-location a .icon:last-child{margin-left:6px}
-.p-meta .address-line span,.f-location a span{white-space:pre}
-@media(min-width:611px) and (max-width:1250px){.f-location a span{display:none}}
+.p-meta .address-line span,.f-location a:first-child>.f-borough{white-space:pre}
+@media(min-width:611px) and (max-width:1250px){.f-location a:first-child>.f-borough{display:none}}
 @media(max-width:737px){.compact-nav .h-call small{display:none}.compact-nav .h-call{min-width:36px;justify-content:center}.compact-nav .h-keep{width:34px}}
 @media(max-width:630px){
  .p-meta{order:0;justify-content:space-between;gap:14px;width:100%}
  .p-meta .p-study{display:inline-flex;gap:4px;font-size:13px;color:var(--accent);min-height:35px}
- .p-meta .address-line span,.f-location a span{display:none}
+ .p-meta .address-line span,.f-location a:first-child>.f-borough{display:none}
  .jewel{margin-top:12px}
  .compact-nav .h-menu span{display:none}
  .compact-nav .wrap{font-size:14px;gap:16px}
@@ -319,4 +320,22 @@ body .caption-label select,body .gift-panel .gift-by-service select{
 @media(max-height:520px){
  .with-comparison .opening .playback{right:14px;top:59px;bottom:70px;justify-content:center;flex-direction:column;gap:0;width:auto;align-items:flex-end;font-size:13px}
  .with-comparison .opening .projected{max-width:min(45vw,82svh)}
+}
+
+.visit-note .note-options{display:flex;flex:none;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:14px 23px;margin-left:auto}
+.note-options .act{margin:0}
+@media(min-width:831px) and (max-width:1120px){
+ .visit-note .note-options{flex-direction:column;gap:2px}
+}
+@media(max-width:830px){
+ .visit-note .note-options{justify-content:flex-start;gap:4px 20px;margin-top:19px}
+ .visit-note .note-options .act{margin:0;font-size:14px;min-height:44px;gap:7px}
+ .visit-note .note-options .act:not(.inline){padding-inline:15px}
+ .pearl .visit-note .ribbon{top:34%}
+}
+@media(max-width:389px){
+ .visit-note .note-options{gap:4px 14px}
+ .visit-note .note-options .act{font-size:13px;gap:5px}
+ .visit-note .note-options .act:not(.inline){padding-inline:12px}
+ .visit-note .note-options .act:not(.inline)>.icon{display:none}
 }

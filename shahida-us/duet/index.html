@@ -3,7 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Shakhida Karimova · Жемчуг и Кадр</title>
+<title>Shakhida Karimova · Жемчуг, Кадр и Шёлк</title>
+<meta name="description" content="Три варианта сайта. Переключайте их кнопками внизу экрана.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shakhida Karimova">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://pikold.github.io/demo-sites-3/shahida-us/duet/">
+<meta property="og:title" content="Shakhida Karimova · Жемчуг, Кадр и Шёлк">
+<meta property="og:description" content="Три варианта сайта. Переключайте их кнопками внизу экрана.">
+<meta property="og:image" content="https://pikold.github.io/demo-sites-3/shahida-us/duet/share/comparison.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shakhida Karimova · Жемчуг, Кадр и Шёлк">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pikold.github.io/demo-sites-3/shahida-us/duet/share/comparison.jpg">
 <style>html,body,#stage,iframe{width:100%;height:100%;display:block;margin:0;border:0;overflow:hidden}body{background:#fff7ee}@media(min-width:861px) and (min-height:610px){body[data-inner="gift"] #stage{height:calc(100% - 72px)}}@media(max-width:860px),(max-height:609px){#stage{height:calc(100% - 72px)}}.proto-picker {
   position: fixed;
   bottom: 24px;
@@ -107,13 +121,14 @@
   <span class="proto-picker-highlight" aria-hidden="true"></span>
   <button class="proto-picker-item" data-active aria-current="true">Жемчуг</button>
   <button class="proto-picker-item">Кадр</button>
+  <button class="proto-picker-item">Шёлк</button>
   <span class="proto-picker-divider" aria-hidden="true"></span>
   <button class="proto-picker-item proto-picker-replay" aria-label="Replay animation (R)">↻</button>
 </nav>
 
 <script>
-const embed=(name,title)=>()=>'<iframe src="./'+name+(location.protocol==='file:'?'/index.html':'/')+'" title="'+title+'"></iframe>'
-const variants=[embed('pearl','Жемчуг'),embed('focus','Кадр')]
+const embed=(name,title)=>()=>'<iframe src="./'+name+(location.protocol==='file:'?'/index.html':'/')+'?edition=3" title="'+title+'"></iframe>'
+const variants=[embed('pearl','Жемчуг'),embed('focus','Кадр'),embed('silk','Шёлк')]
 // `variants` is an array of render functions, one per variant, in picker order.
 const stage = document.getElementById('stage');
 const picker = document.querySelector('.proto-picker');
@@ -177,7 +192,7 @@ stage.addEventListener('load',ev=>{
  if(doc.body?.dataset.page!=='gift'&&!matchMedia('(max-width:860px),(max-height:609px)').matches)doc.body?.classList.add('with-comparison')
  doc.addEventListener('keydown',ev=>{
   if(ev.defaultPrevented||doc.querySelector('dialog[open]')||ev.metaKey||ev.ctrlKey||ev.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)||ev.target.isContentEditable)return
-  if(['1','2','r','R','ArrowLeft','ArrowRight'].includes(ev.key)){
+  if(['1','2','3','r','R','ArrowLeft','ArrowRight'].includes(ev.key)){
     ev.preventDefault()
     document.dispatchEvent(new KeyboardEvent('keydown',{key:ev.key,bubbles:true}))
   }

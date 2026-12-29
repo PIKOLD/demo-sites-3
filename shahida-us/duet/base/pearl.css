@@ -25,7 +25,9 @@ h1 em,h2 em,h3 em{font:400 1.018em/1 var(--italic);color:var(--accent);letter-sp
 .p-invitation{font-size:15px;display:flex;align-items:center;gap:28px;margin-top:24px;color:var(--muted)}
 .p-invitation .act{font-weight:400;gap:6px}
 .p-invitation .act>.icon{width:14px}
-.p-invitation>a+a{border-bottom:1px solid #a6898459}
+.p-invitation .score-hero{padding-left:24px;border-left:1px solid var(--line)}
+.p-invitation .score-meta>span{font-size:12px}
+.p-invitation .score-stars{color:#9f6329}
 .jewel{--width:clamp(391px,34vw,542px);position:absolute;right:-1.2%;width:49%;height:100%;display:grid;place-items:center;inset-block:0}
 .mirror-frame,.mirror-glass,.m-rim,.m-rim::before,.m-rim::after,.mirror-frame::before,.mirror-frame::after{border-radius:50%}
 .mirror-frame{position:relative;isolation:isolate;width:var(--width);aspect-ratio:.9;transform:rotate(7deg);transition:transform .7s}
@@ -106,7 +108,12 @@ h1 em,h2 em,h3 em{font:400 1.018em/1 var(--italic);color:var(--accent);letter-sp
  .p-intro-buttons{order:4;gap:18px;margin-top:18px;font-size:14px;justify-content:center;width:100%}
  .p-intro-buttons>.act:not(.inline,.h-book){padding-inline:19px;gap:13px;min-height:49px}
  .p-intro-buttons .inline{gap:6px}
- .p-invitation{order:5;gap:20px;font-size:13px;margin-top:16px}
+ .p-invitation{order:5;gap:14px;font-size:14px;margin-top:16px}
+ .p-invitation .score-hero{padding-left:14px}
+ .p-invitation .act span{max-width:10.85em;text-align:left;text-wrap:balance;line-height:1.23}
+ .p-invitation .act{flex:none}
+ .p-invitation .score-hero{padding-left:19px}
+ .p-invitation{justify-content:center;gap:19px}
  .magnify{padding:11px;right:-7%;bottom:13%}
  .j-chain{left:-21%}
  .brooch{width:51%;left:-18%;bottom:-9%}
@@ -123,7 +130,8 @@ h1 em,h2 em,h3 em{font:400 1.018em/1 var(--italic);color:var(--accent);letter-sp
  .p-intro-buttons,.p-invitation{gap:11px;font-size:13px}.p-invitation{font-size:12px}
  .p-intro-buttons>.act:not(.inline,.h-book){padding-inline:14px;gap:8px}
  .p-intro-buttons .inline .icon{display:none}
- .p-invitation .act>.icon{width:13px}
+ .p-invitation .act>.icon{display:none}
+ .p-invitation .score-hero{padding-left:11px}
  .brand-art{width:100px}
 }
 
@@ -257,7 +265,8 @@ h1 em,h2 em,h3 em{font:400 1.018em/1 var(--italic);color:var(--accent);letter-sp
 .visit-note{background:linear-gradient(90deg,#f7e8d8e6,#f6e8d3b5,#fcefe996),url(../media/veil.webp) center 73%/cover;border-block:1px solid #97735d44}
 .ribbon{width:clamp(120px,12vw,186px);margin:-24px 0;flex:none;transform:rotate(-14deg);filter:drop-shadow(2px 7px 6px #77431a44)}
 .visit-note p{color:var(--muted)}
-.visit-note .act{border-color:#793f42;color:var(--accent);background:transparent}
+.visit-note .act.inline{color:var(--accent);background:transparent}
+.visit-note h2{max-width:14em}
 .visit{display:grid;grid-template-columns:43fr 57fr;gap:8%;align-items:center}
 .guest h2{font-size:clamp(42px,4.72vw,78px);margin-bottom:33px}
 .address-copy address{font-size:clamp(18px,1.47vw,25px);font-weight:400}
@@ -408,3 +417,26 @@ h1 em,h2 em,h3 em{font:400 1.018em/1 var(--italic);color:var(--accent);letter-sp
 .chapter[data-chapter=eyes] .study-pencil{transform:translate(-50%,-50%) rotate(-23deg);width:39%}
 .chapter[data-chapter=lips] .study-pencil{transform:translate(-50%,-50%) rotate(6deg);width:32%}
 .answered .study-pair figure+figure .study-pencil path{transition-delay:.22s}
+
+@media(min-width:981px) and (max-width:1340px){
+ .pearl .topnav .nav-wrap{gap:16px}
+ .pearl .topnav :is(nav,.nav-tail){gap:clamp(14px,1.48vw,21px)}
+ .pearl .topnav .h-call span{display:none}
+ .pearl .topnav .h-call small{display:inline;font-size:inherit}
+ .pearl .topnav .nav-wrap .act.h-book{padding-inline:17px}
+ .pearl .topnav .logolink{min-width:119px}
+}
+@media(min-width:981px) and (max-width:1115px){.pearl .topnav .h-call small{display:none}}
+@media(max-width:370px){
+ .pearl .nav-wrap{gap:6px}
+ .pearl .topnav .h-call{min-width:26px}
+ .pearl .topnav .h-book{padding-inline:12px}
+ .pearl .nav-tail{gap:8px}
+}
+@media(max-width:465px) and (max-height:715px){
+ .pearl .jewel{--width:min(49vw,24svh);margin:9px 0 7px}
+ .pearl .vanity{padding-block:7px 19px}
+ .pearl .p-lead h1{font-size:min(10.9vw,5.98svh);margin:9px 0}
+ .pearl .p-intro-buttons{margin-top:12px}
+ .pearl .p-invitation{margin-top:8px}
+}

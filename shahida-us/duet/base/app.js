@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s)
 const $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const ru=document.documentElement.lang==='ru',t=(en,rus)=>ru?rus:en
-const kind=document.body.dataset.art,pearl=kind==='pearl'
+const kind=document.body.dataset.art,pearl=kind==='pearl',silk=kind==='silk'
 const state=JSON.parse($('#sk-data')?.textContent||'{}')
 const {asset,links={},texts={},serviceMap={},examples={},catNames={},whatsapp}=state
 const itemKeys=Object.keys(serviceMap)
@@ -25,6 +25,8 @@ const keepService=(id,v=null)=>{
  const index=v==null&&id===currentPrice?currentVariant:Number(v)
  currentVariant=Number.isInteger(index)&&serviceMap[id].options[index]?index:0
  currentPrice=id
+ const question=$('[data-topic-service]')
+ if(question&&question.value!==id)question.value=id
  persist('service',id,'sessionStorage')
  persist('technique',currentVariant,'sessionStorage')
 }
@@ -314,6 +316,7 @@ function popups(){
    const dialog=b.dataset.dialog
    if(dialog==='finder')finder()
    if(dialog==='offer')offer()
+   if(dialog==='write-to')prepareMessage(b)
    present(dialog)
    return
   }
@@ -382,7 +385,7 @@ function finder(){
   $('span',page).textContent=question?texts.consult:quoted?t('Choose a time','Выбрать время'):t('Ask the price','Узнать цену')
   page.target=page.href.startsWith(whatsapp)?'_blank':''
   page.rel='noopener noreferrer'
-  visit.href=links.price.split('#')[0]+(current?'#service-'+sid:pearl?'#prices':'')
+  visit.href=links.price.split('#')[0]+(current?'#service-'+sid:(pearl||silk)?'#prices':'')
   $('span',visit).textContent=current?t('Details & prices','Описание и цены'):texts.prices
   ask.href=message
  }
@@ -408,6 +411,7 @@ function collections(){
   const active=cats.includes(key)?key:fallback
   allPhotos.forEach(x=>x.hidden=active!=='all'&&x.dataset.cat!==active)
   tabs.forEach(b=>toggle(b,b.dataset.filter===active))
+  if(wall?.classList.contains('condensed'))$('.photo-wall',wall).scrollLeft=0
   if(active!=='all')currentGroup=active
   const catalog=$('[data-filter-price]',wall)
   if(catalog)catalog.href=links.price.split('#')[0]+'#'+active
@@ -453,7 +457,7 @@ function collections(){
  const route=()=>{
   if(!wall)return
   let hash=hint(),isMain=wall.classList.contains('condensed')
-  if(isMain&&pearl)return
+  if(isMain&&(pearl||(silk&&!/^(look-|work-)/.test(hash)))){if(silk&&allPhotos.every(x=>!x.hidden))filters('pmu');return}
   const key=hash.replace(/^look-/,'')
   if(hash.startsWith('work-')&&workKeys.includes(hash.slice(5))){
    const id=hash.slice(5)
@@ -643,7 +647,11 @@ async function mountsGift(){
  const stage=$('[data-builder]'),modal=$('#unbox')
  const value={amount:'150',theme:0,recipient:'',sender:'',message:''}
  const W=1440,H=884
- const colors=pearl?[
+ const colors=silk?[
+  ['#5b4137','#875a40','#342422','#fff4df','#f5d7ae','#f6c995','#513734'],
+  ['#fbecdc','#fffbef','#e7c7b5','#602036','#891a33','#ab7e55','#efdacf'],
+  ['#443c51','#63586f','#2b2033','#fbf5ff','#e5d6ee','#d7c0e5','#413a51']
+ ]:pearl?[
   ['#f3dac5','#fff9e9','#e9c5bf','#612939','#915531','#b98c5b','#f7e6d2'],
   ['#49122a','#95364a','#591228','#ffefdd','#f6cf9d','#f0b987','#621b33'],
   ['#abc1b4','#e8eadb','#8ea89d','#233f34','#585831','#8c6d38','#c9d6bc']
@@ -653,10 +661,10 @@ async function mountsGift(){
   ['#efad9b','#ffd4c1','#e9a8a5','#48020f','#780819','#c23b4c','#fbd0c2']
  ]
  const {accent}=state
- const A=pearl?'Relief':'Film'
+ const A=silk?'Papillon':pearl?'Relief':'Film'
  const font=(name,x,w=400)=>w+' '+Math.round(x)+'px '+name+', sans-serif'
  const src=(n)=>new Promise(ok=>{const pic=new Image();pic.onload=()=>ok(pic);pic.onerror=()=>ok(null);pic.src=asset+'media/'+n})
- const files=pearl?['chain.webp','shell.webp','pearl.webp']:stage?['film.webp','chrome.webp','ruby.webp']:['film.webp']
+ const files=silk?['silk-word.svg','satin.webp','cuff.webp',...stage?['crepe.webp','dove.webp']:[]]:pearl?['chain.webp','shell.webp','pearl.webp']:stage?['film.webp','chrome.webp','ruby.webp']:['film.webp']
  let art=[]
  let fronts=$$('[data-front]'),backs=$$('[data-back]')
  const f=fronts[0],b=backs[0]
@@ -690,7 +698,16 @@ async function mountsGift(){
   for(const [j,color] of [[0,'#fff8ee35'],[.25,'#fff9ff00'],[.45,'#fff8ec0c'],[.62,'#fff8ec00'],[.85,'#51100b13'],[1,'#fffae92a']])polish.addColorStop(j,color)
   g.fillStyle=polish;g.fillRect(0,0,W,H)
   g.save();g.globalAlpha=reverse?.22:.38;g.lineWidth=1.4;g.strokeStyle=f
-  if(pearl){
+  if(silk){
+   const shimmer=g.createLinearGradient(650,77,1300,H)
+   shimmer.addColorStop(0,f);shimmer.addColorStop(.5,'#ffffff15');shimmer.addColorStop(1,e)
+   g.strokeStyle=shimmer;g.globalAlpha=reverse?.13:.28
+   for(let j=0;j<84;j++){
+    g.beginPath();g.moveTo(-20,655+j*4)
+    g.bezierCurveTo(800,907-j*.73,1042,246+j*4,1055+j*6,-72)
+    g.stroke()
+   }
+  }else if(pearl){
    g.translate(1190,reverse?742:476);g.rotate(.77)
    for(let j=0;j<68;j++){
     g.beginPath();g.ellipse(0,0,541+8*Math.sin(j*.09),315+j*1.9,.035*j,0,Math.PI*2);g.stroke()
@@ -705,7 +722,8 @@ async function mountsGift(){
    }
   }
   g.restore()
-  if(pearl){g.strokeStyle=f;g.lineWidth=1.2;g.beginPath();g.roundRect(23,23,W-46,H-46,38);g.stroke()}
+  if(silk){g.strokeStyle=f+'7d';g.lineWidth=1.55;g.beginPath();g.roundRect(21,21,W-42,H-42,30);g.stroke()}
+  else if(pearl){g.strokeStyle=f;g.lineWidth=1.2;g.beginPath();g.roundRect(23,23,W-46,H-46,38);g.stroke()}
   else{
    const p=1310
    g.strokeStyle=e;g.lineWidth=1.6;g.setLineDash([9,10])
@@ -717,7 +735,19 @@ async function mountsGift(){
  }
  function rim(g){
   const [a,b,c,d,e,f]=palettes()
-  if(pearl){
+  if(silk){
+   if(art[0]){
+    const lock=document.createElement('canvas')
+    lock.width=802;lock.height=168
+    const cx=lock.getContext('2d')
+    cx.drawImage(art[0],0,0,802,168)
+    cx.globalCompositeOperation='source-in';cx.fillStyle=d;cx.fillRect(0,0,802,168)
+    g.drawImage(lock,80,71,371,78)
+   }else line(g,'Shakhida',A,72,78,135,360,d)
+   line(g,'K A R I M O V A',A,19,83,188,380,d,'left',500,4)
+   line(g,'BROOKLYN, NY',A,24,82,809,291,e,'left',500,3.1)
+   line(g,sample,A,24,914,809,550,d,'right',500,1.5)
+  }else if(pearl){
    line(g,'Shakhida',A,75,75,122,450,d,'left',400,-2)
    line(g,'K A R I M O V A','Papillon',19,142,163,307,d,'left',500,4)
    line(g,'BROOKLYN, NY','Papillon',21,80,805,289,e,'left',500,4)
@@ -731,7 +761,19 @@ async function mountsGift(){
  function front(g){
   const [a,b,c,d,e,f]=palettes()
   bevel(g)
-  if(pearl){
+  if(silk){
+   g.save()
+   g.globalAlpha=.92
+   const silkband=g.createLinearGradient(978,0,1208,6)
+   const hues=value.theme===1?['#51162d','#b33c4e','#d8727c','#972139','#631432']:value.theme===2?['#7c6986','#b4a8ba','#ebdeeb','#ab9bb3','#85788f']:['#a47d54','#e4c391','#f6e5c6','#e8c797','#98724e']
+   hues.forEach((h,n)=>silkband.addColorStop(n*.25,h))
+   g.fillStyle=silkband;g.shadowBlur=22;g.shadowColor='#0d01054c';g.fillRect(978,-3,231,H+8)
+   g.restore()
+   picture(g,art[[1,3,4][value.theme]],736,87,697,-.075,8,19,32)
+   line(g,styletext,A,80,77,334,668,d,'left',400,-3.5)
+   line(g,'$'+value.amount,A,211,67,553,718,d,'left',400,-9)
+   line(g,personal(),A,50,83,687,725,d,'left',400,-1.2)
+  }else if(pearl){
    picture(g,art[0],720,6,784,-.78,0,9,11)
    picture(g,art[1],795,109,609,.28,5,23,27)
    picture(g,art[2],1042,633,78,0,7,11,12)
@@ -768,15 +810,16 @@ async function mountsGift(){
   bevel(g,true)
   const limit=pearl?960:904
   const x=pearl?84:69
-  line(g,personal(),pearl?'Plume':'Film',pearl?110:120,x,pearl?305:253,limit,d)
+  line(g,personal(),silk?A:pearl?'Plume':'Film',silk?92:pearl?110:120,x,silk?304:pearl?305:253,limit,d)
   const greeting=clean(value.message)||t('A little time just for you.','Немного времени только для вас.')
   let size=58,ls=[]
   while(size>=24){g.font=font('Papillon',size);ls=wrap(g,greeting,limit);if(ls.length*size*1.27<=309)break;size--}
-  const y=pearl?371:329
+  const y=silk?382:pearl?371:329
   ls.forEach((l,j)=>line(g,l,'Papillon',size,x,y+j*size*1.27,limit,d))
   const signature=clean(value.sender)
   if(signature)line(g,(/^(от|from)\s/iu.test(signature)?'':t('From ','От '))+signature,'Papillon',46,x,715,limit,d,'left',500)
-  if(pearl)picture(g,art[1],1074,316,310,-.14,6,14,18)
+  if(silk)picture(g,art[2],1114,310,210,-.14,7,18,30)
+  else if(pearl)picture(g,art[1],1074,316,310,-.14,6,14,18)
   else picture(g,art[value.theme],1031,294,279,.26,3,12,17)
   rim(g)
  }
@@ -903,19 +946,155 @@ async function mountsGift(){
    const sheet=document.createElement('canvas')
    sheet.width=W+160;sheet.height=H*2+290
    const g=sheet.getContext('2d')
-   g.fillStyle=pearl?'#f7eee6':'#310510'
+   g.fillStyle=silk?'#f6efe4':pearl?'#f7eee6':'#310510'
    g.fillRect(0,0,sheet.width,sheet.height)
    for(const [j,el] of [f,backs[0]].entries()){
     const y=80+j*(H+48)
-    g.save();g.beginPath();g.roundRect(80,y,W,H,pearl?50:16);g.clip();g.drawImage(el,80,y);g.restore()
+    g.save();g.beginPath();g.roundRect(80,y,W,H,silk?39:pearl?50:16);g.clip();g.drawImage(el,80,y);g.restore()
    }
-   line(g,sample+'   ·   Shakhida Karimova','Papillon',30,sheet.width/2,sheet.height-85,sheet.width-150,pearl?'#622332':'#f1d0c4','center',500,1)
+   line(g,sample+'   ·   Shakhida Karimova','Papillon',30,sheet.width/2,sheet.height-85,sheet.width-150,silk?'#342623':pearl?'#622332':'#f1d0c4','center',500,1)
    await downloadSheet(sheet,'Shakhida-Karimova-'+kind+'-sample.png')
   }catch(e){notice(t('Could not save. Open the online preview or take a screenshot.','Не удалось сохранить. Откройте онлайн-версию или сделайте снимок экрана.'))}
   finally{b.disabled=false}
  })
 }
 
+function prepareMessage(trigger){
+ const field=$('[data-topic-service]'),question=$('[data-topic-intent]')
+ const inline=trigger.hasAttribute('data-intent')&&field&&question
+ const key=inline?field.value:currentPrice
+ const s=itemKeys.includes(key)?serviceMap[key]:null
+ const name=s?s.title:''
+ const subject=s?(t(' about ',' по услуге «')+name+(ru?'»':'')):''
+ const requests={
+  price:t('Could you tell me the price and what’s included?','Подскажите, пожалуйста, сколько стоит процедура и что в неё входит?'),
+  time:t('When is your next opening?','Подскажите, пожалуйста, когда есть свободное время?'),
+  offer:t('Are there any special offers at the moment?','Есть ли сейчас спецпредложения?'),
+  visit:t('How does a first visit work?','Подскажите, пожалуйста, как проходит первый визит?')
+ }
+ const ask=inline?requests[question.value]:s?t('Could we discuss this before I book?','Можно кое-что уточнить до записи?'):t('I’d like to ask about a consultation.','Хочу узнать насчёт консультации.')
+ const salutation=t('Hi Shakhida!','Шахида, здравствуйте!')
+ const start=s?t(' I have a question'+subject+'.',' У меня вопрос'+subject+'.'):inline?t(' I’m still choosing a treatment.',' Пока не знаю, какую процедуру выбрать.'):''
+ const text=salutation+start+' '+ask
+ const mail=$('[data-send-mail]')
+ mail.href=mail.getAttribute('href').split('?')[0]+'?subject='+encodeURIComponent(name||t('Consultation','Консультация'))+'&body='+encodeURIComponent(text)
+ $('[data-note-body]').textContent=text
+ $('[data-send-wa]').href=whatsapp+'?text='+encodeURIComponent(text)
+}
+function silkUi(){
+ const area=$('[data-price-fold]')
+ if(!area)return
+ const field=$('#service-search',area),clear=$('[data-clear]',area),empty=$('.silk-empty',area),counter=$('output',area)
+ const branches=$$('[data-branch]',area),lines=$$('[data-service]',area),select=$('[data-topic-service]')
+ const plain=txt=>txt.trim().toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const findMap=lines.map(line=>[line,plain(line.dataset.keywords+' '+line.querySelector('.fee').textContent)])
+ let searching=false
+ const search=(term)=>{
+  const pattern=plain(term)
+  const bits=pattern.split(' ')
+  let n=0
+  for(const [el,words] of findMap){
+   const matches=bits.every(b=>words.includes(b))
+   el.hidden=!matches
+   el.open=false
+   if(matches)n++
+  }
+  counter.hidden=!pattern
+  counter.textContent=pattern?t('Found: ','Найдено · ')+n:''
+  clear.hidden=!term
+  empty.hidden=!!n
+  searching=!!pattern
+  for(const b of branches){
+   b.hidden=!$('[data-service]:not([hidden])',b)
+   b.open=!!pattern&&!b.hidden
+  }
+  area.classList.toggle('searching',searching)
+  if(!pattern)currentGroup='pmu'
+ }
+ field.oninput=()=>{search(field.value);putHash('prices')}
+ clear.onclick=()=>{field.value='';search('');field.focus({preventScroll:true})}
+ function openLine(key){
+  const line=lines.find(e=>e.id===key)
+  const target=line?.closest('[data-branch]')||branches.find(e=>e.id===key)
+  if(!target)return false
+  field.value='';search('')
+  target.open=true
+  if(line)line.open=true
+  currentGroup=target.dataset.branch
+  putHash(key)
+  requestAnimationFrame(()=>jumpTo(line||target))
+  return true
+ }
+ for(const b of branches){
+  $('summary',b).addEventListener('click',ev=>{
+   if(searching)return
+   ev.preventDefault()
+   if(b.open){
+    b.open=false;putHash('prices')
+    return
+   }
+   openLine(b.id)
+  })
+ }
+ for(const line of lines){
+  $('summary',line).addEventListener('click',()=>{
+   if(line.open&&!searching)putHash(line.closest('[data-branch]').id)
+  })
+  line.addEventListener('toggle',()=>{
+   if(!line.open||line.hidden)return
+   for(const el of lines)if(el!==line)el.open=false
+   keepService(line.dataset.service)
+   select.value=currentPrice
+   currentGroup=line.closest('[data-branch]').id
+   if(!searching)putHash(line.id)
+   requestAnimationFrame(()=>{
+    const r=line.getBoundingClientRect()
+    if(r.top<15||r.bottom>innerHeight*.97)jumpTo(line)
+   })
+  })
+ }
+ if(currentPrice)select.value=currentPrice
+ select.onchange=()=>{if(itemKeys.includes(select.value))keepService(select.value)}
+ const hashRoute=()=>{if(cats.includes(hint())||hint().startsWith('service-'))openLine(hint())}
+ hashRoute()
+ addEventListener('hashchange',hashRoute)
+ document.addEventListener('click',ev=>{
+  const link=ev.target.closest('a[href^="#"]')
+  if(!link||ev.defaultPrevented||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return
+  const key=link.hash.slice(1)
+  if(cats.includes(key)||key.startsWith('service-')){
+   if(!branches.some(b=>b.id===key)&&!lines.some(row=>row.id===key))return
+   ev.preventDefault()
+   if(key!==hint())putHash(key,false)
+   openLine(key)
+  }
+ })
+ const rail=$('[data-hscroll]'),figures=$$('figure',rail),label=$('[data-sc-position]')
+ function step(){return figures[1].offsetLeft-figures[0].offsetLeft}
+ const atEnd=()=>Math.abs(rail.scrollWidth-rail.clientWidth-rail.scrollLeft)<3
+ const pos=()=>Math.round(rail.scrollLeft/step())
+ function page(){
+  const left=pos()
+  const count=Math.max(1,Math.round(rail.clientWidth/step()))
+  const last=Math.min(figures.length,left+count)
+  label.textContent=(left+1)+(last>left+1?'–'+last:'')+' / '+figures.length
+ }
+ const shift=delta=>{
+  const x=atEnd()&&delta>0?0:(rail.scrollLeft<3&&delta<0)?rail.scrollWidth:Math.max(0,(pos()+delta)*step())
+  rail.scrollTo({left:x,behavior:reduced.matches?'instant':'smooth'})
+ }
+ for(const btn of $$('[data-sc-move]'))btn.onclick=()=>shift(+btn.dataset.scMove)
+ rail.addEventListener('scroll',page,{passive:true})
+ addEventListener('resize',page)
+ rail.onkeydown=ev=>{
+  if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){
+   ev.preventDefault();ev.stopPropagation();shift(ev.key==='ArrowLeft'?-1:1)
+  }
+ }
+ page()
+}
+
+if(silk)silkUi()
 directory();appointment();popups();words();collections();photoClass();cover();mountsGift()
 if(location.protocol==='file:'){
  document.addEventListener('click',e=>{
