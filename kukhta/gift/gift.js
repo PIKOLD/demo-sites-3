@@ -232,14 +232,16 @@ async function finish(){
  const hash=JSON.stringify(data);
  if(hash!==previousOrder){previousOrder=hash;orderId=Studio.id()}
  try{
-  const cfg=await Studio.ready;
-  const r=cfg?await Studio.post('gift',{...data,id:orderId}):null;
+  const cfg=await Studio.config();
+  if(!cfg?.reports)throw Error('Нет подключения');
+  const r=await Studio.post('gift',{...data,id:orderId});
+  if(!r?.url&&(!r?.id||pay))throw Error('Проверьте статус со студией');
   if(r?.url){location.assign(r.url);return}
   const ok=cfg?.reports&&r?.id;
   $('#g-fin').textContent=(ok?'Заявка №'+r.id+' принята. ':'Напишите в студию, чтобы оформить заказ. ')+'Оплата не проводилась. Согласуйте детали с администратором.';
   $('.fin .eb',scenes[7]).textContent='Оформление сертификата';
-  Studio.contacts($('#g-options'),'Здравствуйте! Меня зовут '+name+'. Хочу оформить сертификат KUKHTA'+(ok?' по заявке №'+r.id:'')+'. '+value().v+(st.m?' · '+MS[st.m]:'')+(st.type==='sum'?'':' · '+fmt(price()))+'. '+DEL[st.del]+'. Дизайн '+DES[st.des]+'.'+(st.to?' Для '+st.to+'.':'')+(st.msg?' '+st.msg:'')+(st.from?' — '+st.from:''));
- }catch(x){err.textContent=x.message;sending=b.disabled=false;return}
+  Studio.contacts($('#g-options'),'Здравствуйте! Хочу оформить сертификат KUKHTA. '+value().v+(st.m?' · '+MS[st.m]:'')+(st.type==='sum'?'':' · '+fmt(price()))+'. '+DEL[st.del]+'. Дизайн '+DES[st.des]+'.');
+ }catch(x){Studio.retry(err,'Хочу уточнить статус заказа сертификата KUKHTA.');sending=b.disabled=false;return}
  sending=b.disabled=false;
  card.classList.remove('flip');tilt.style.transform='';
  $('.env-front').innerHTML='<span class="env-name">'+esc(st.to?(st.rel?'Для '+st.to:st.to):'С любовью')+'</span>';
